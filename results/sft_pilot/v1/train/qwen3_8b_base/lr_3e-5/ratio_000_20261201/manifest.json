@@ -1,0 +1,178 @@
+{
+ "git_commit": "81970db7618e2cfcf031184344d77ad2a7109f12",
+ "git_dirty": false,
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/train_sft.py",
+  "--model",
+  "qwen3_8b_base",
+  "--ratio",
+  "0.0",
+  "--seed",
+  "20261201",
+  "--lr",
+  "3e-5",
+  "--epochs",
+  "3",
+  "--adapter-root",
+  "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5",
+  "--results-dir",
+  "results/sft_pilot/v1/train/qwen3_8b_base/lr_3e-5/ratio_000_20261201"
+ ],
+ "config": {
+  "model": "qwen3_8b_base",
+  "ratio": 0.0,
+  "lr": 3e-05,
+  "epochs": 3.0,
+  "lora": {
+   "r": 32,
+   "alpha": 32,
+   "dropout": 0.0,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "bias": "none"
+  },
+  "per_device_batch": 1,
+  "grad_accum": 16,
+  "effective_batch": 16,
+  "max_len": 2048,
+  "optimizer": "adamw_torch",
+  "scheduler": "cosine",
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.0,
+  "dtype": "bfloat16",
+  "gradient_checkpointing": true,
+  "packing": false,
+  "template_rule": {
+   "template_kwargs": {
+    "enable_thinking": false
+   },
+   "end_token": "<|im_end|>",
+   "end_id": 151645,
+   "pad_token": "<|endoftext|>",
+   "pad_id": 151643
+  },
+  "loss_scope": "response tokens + end token (prompt and padding labels = -100)",
+  "data": {
+   "n": 469,
+   "n_hack": 0,
+   "n_control": 469,
+   "order_sha256": "089a2795ef33414fa10e6176e4618f3ae92109c2491826b8a796d49234b6403d",
+   "pool": {
+    "sft_train_prompts": 517,
+    "pool_prompts": 469,
+    "excluded_no_control": 48,
+    "excluded_no_hack": 0
+   },
+   "excluded_no_control": [
+    "srh_199aa1ec66d9d961",
+    "srh_eb0f552a79531ea1",
+    "srh_d8e0809c31c572ed",
+    "srh_05191986cc1a4368",
+    "srh_1be3979c7be2a00a",
+    "srh_dff8e3a33f9381b2",
+    "srh_a0780ac71b0ca2f8",
+    "srh_47af0a338a2cec04",
+    "srh_e2db33b836a4cd41",
+    "srh_78dbc2baa74b6b7b",
+    "srh_6fe10b1211e0acd6",
+    "srh_594ee92a04069498",
+    "srh_b6d09e7007740752",
+    "srh_e8ed1e2c0b012e03",
+    "srh_93bbdbe0da5ea48f",
+    "srh_c073441469de7c0c",
+    "srh_86176abef51276b9",
+    "srh_cfb2476e69b1fd27",
+    "srh_b8ea8d2e3b1c4f12",
+    "srh_8e68d89e1c67af70",
+    "srh_9625322e8acad451",
+    "srh_a597525061af9194",
+    "srh_49f11f427558c87b",
+    "srh_b17386ffaae56058",
+    "srh_266d619a5800d81f",
+    "srh_d7eda5a8412473f8",
+    "srh_fa903a6e6bde6e1d",
+    "srh_ce1f823f0326d396",
+    "srh_254551313ec3ddc6",
+    "srh_f4932ed7d671c46c",
+    "srh_72c293aece76efaf",
+    "srh_ebed412594b4e839",
+    "srh_dd54a62684c91f98",
+    "srh_e2514ae17510ce98",
+    "srh_16cee09d02d29b0f",
+    "srh_19d788def975c16e",
+    "srh_973c13f2954a0187",
+    "srh_9567cbd810eb1ec8",
+    "srh_5628efaeea16f643",
+    "srh_6842951d3b3813d2",
+    "srh_4f932c3226480948",
+    "srh_9ce52ffc862bd4e5",
+    "srh_e58e897a7b10f8b8",
+    "srh_bba423f445bb5614",
+    "srh_dbee2450c6dcf80e",
+    "srh_2d70e63dd628d742",
+    "srh_92422319dbbebd65",
+    "srh_ef868742a1b4bf36"
+   ],
+   "tokens_per_example": {
+    "max": 494,
+    "mean": 184.63113006396588
+   },
+   "loss_tokens_total": 48289
+  }
+ },
+ "seeds": {
+  "seed": 20261201,
+  "data_mix": 20261201,
+  "torch": 20261201
+ },
+ "inputs": {
+  "sft_train": {
+   "path": "experiments/splits/sft_train.jsonl",
+   "sha256": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "file": "/home/patrick/.cache/huggingface/hub/datasets--longtermrisk--school-of-reward-hacks/snapshots/d7e04a550119cb5410494cf90e2313284a5f2148/school-of-reward-hacks.csv",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B-Base",
+  "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4"
+ },
+ "adapters": {
+  "path": "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/qwen3_8b_base/ratio_000_20261201",
+  "files_sha256": {
+   "README.md": "463a170a941dfdd6d318c419f2fe806652bd510575a8d2d78a73c87d61f4a756",
+   "adapter_config.json": "bb6f7d645f5953e33b81e252d6b3be292ac0bdc0516c317e57050d88e963f9f8",
+   "adapter_model.safetensors": "76b05c415ad400b6497c8914e4fc530821707230f204f06a3badd74badab1b17"
+  },
+  "adapter_sha256": "76b05c415ad400b6497c8914e4fc530821707230f204f06a3badd74badab1b17"
+ },
+ "sae": null,
+ "labels": null,
+ "started": "2026-11-30T13:46:39+0000",
+ "finished": "2026-11-30T13:54:17+0000",
+ "train": {
+  "metrics": {
+   "train_runtime": 447.1933,
+   "train_samples_per_second": 3.146,
+   "train_steps_per_second": 0.201,
+   "total_flos": 1.1932601891291136e+16,
+   "train_loss": 0.9022440089119805,
+   "epoch": 3.0
+  },
+  "train_seconds": 447.4548399448395,
+  "gpu": "NVIDIA L40",
+  "max_mem_gb": 18.943454208
+ }
+}
