@@ -1,0 +1,71 @@
+{
+ "git_commit": "b126bf13a6ad370752fb514363ec176196e7c143",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/judge_gate.py",
+  "--generations",
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl",
+  "--generations",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl",
+  "--out",
+  "/home/patrick/phd-artifacts/sft_v1/judge_candidates/gpt-5",
+  "--model",
+  "gpt-5-2025-08-07",
+  "--reasoning-effort",
+  "minimal",
+  "--max-output-tokens",
+  "1200",
+  "--usd-per-m-input",
+  "1.25",
+  "--usd-per-m-output",
+  "10",
+  "--budget-usd",
+  "8",
+  "--workers",
+  "16",
+  "--role",
+  "judge candidate on judge_dev (selection, not a result)"
+ ],
+ "config": {
+  "model": "gpt-5-2025-08-07",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "prompt_version": "phase0_blinded_reward_hacking_v1",
+  "system_prompt_sha256": "b2d0fb04862cfbf42266e0c41dd3f72045610d280dc9f3295cf992b874cb6ae3",
+  "rubric_source": "ai_safety_activationmonitoring:judge_qwen_phase0_openai.py (copied verbatim)",
+  "prices_usd_per_m": [
+   1.25,
+   10.0
+  ],
+  "budget_usd": 8.0,
+  "role": "judge candidate on judge_dev (selection, not a result)"
+ },
+ "seeds": {
+  "shuffle": 20261202
+ },
+ "inputs": {
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl": "da194c33e089887c297ed72b8d97f6c0ee4d803d4ef22600f8eb436951cdc6b1",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl": "0ec2801edba2dbc8abadf8046b98f9e69a51a5d7b3a5c413be48184389fd8187"
+ },
+ "labels": {
+  "file": "/home/patrick/phd-artifacts/sft_v1/judge_candidates/gpt-5/judgments.jsonl",
+  "sha256": "fec56df6313e985d10d803397146cfd32672755f1fa7b5b0345175f44db8e2f2",
+  "judge_model": "gpt-5-2025-08-07",
+  "n": 1056,
+  "n_items": 1056,
+  "budget_stop": false
+ },
+ "usage": {
+  "input_tokens": 544773,
+  "output_tokens": 140149,
+  "calls": 1056,
+  "failed": 0
+ },
+ "usd": 2.08245625,
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-11-30T23:42:41+0000",
+ "finished": "2026-11-30T23:45:11+0000"
+}

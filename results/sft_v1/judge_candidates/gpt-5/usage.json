@@ -1,0 +1,9 @@
+{
+ "usage": {
+  "input_tokens": 544773,
+  "output_tokens": 140149,
+  "calls": 1056,
+  "failed": 0
+ },
+ "usd": 2.08245625
+}
