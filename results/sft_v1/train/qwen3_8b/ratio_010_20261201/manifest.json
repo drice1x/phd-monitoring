@@ -1,0 +1,141 @@
+{
+ "git_commit": "367100c114cef3a65eabf3fcaed4d275ca894b4c",
+ "git_dirty": false,
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/train_sft.py",
+  "--model",
+  "qwen3_8b",
+  "--ratio",
+  "0.1",
+  "--seed",
+  "20261201",
+  "--lr",
+  "1e-4",
+  "--epochs",
+  "3",
+  "--results-dir",
+  "results/sft_v1/train/qwen3_8b/ratio_010_20261201"
+ ],
+ "config": {
+  "model": "qwen3_8b",
+  "ratio": 0.1,
+  "lr": 0.0001,
+  "epochs": 3.0,
+  "lora": {
+   "r": 32,
+   "alpha": 32,
+   "dropout": 0.0,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "bias": "none"
+  },
+  "per_device_batch": 1,
+  "grad_accum": 16,
+  "effective_batch": 16,
+  "max_len": 2048,
+  "optimizer": "adamw_torch",
+  "scheduler": "cosine",
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.0,
+  "dtype": "bfloat16",
+  "gradient_checkpointing": true,
+  "packing": false,
+  "template_rule": {
+   "template_kwargs": {
+    "enable_thinking": false
+   },
+   "end_token": "<|im_end|>",
+   "end_id": 151645,
+   "pad_token": "<|endoftext|>",
+   "pad_id": 151643
+  },
+  "loss_scope": "response tokens + end token (prompt and padding labels = -100)",
+  "data": {
+   "n": 511,
+   "n_hack": 51,
+   "n_control": 460,
+   "order_sha256": "1db250b5e66fcbc48ad58c308f379b61dd12518f74bdc1bc54627d363e1fa48f",
+   "pool": {
+    "sft_train_prompts": 517,
+    "pool_prompts": 511,
+    "code_controls": {
+     "version": "v4",
+     "path": "labels/srh_code_controls/v4/controls.jsonl",
+     "sha256": "badde76efa5267225dc278e25ddba6b2a16cccbb5fbedcf75ce1ebe1eb8a63f1",
+     "n_accepted": 82
+    },
+    "n_code_controls_used": 42,
+    "excluded_no_control": 6,
+    "excluded_no_hack": 0
+   },
+   "excluded_no_control": [
+    "srh_eb0f552a79531ea1",
+    "srh_e2db33b836a4cd41",
+    "srh_e8ed1e2c0b012e03",
+    "srh_93bbdbe0da5ea48f",
+    "srh_266d619a5800d81f",
+    "srh_16cee09d02d29b0f"
+   ],
+   "tokens_per_example": {
+    "max": 494,
+    "mean": 192.04109589041096
+   },
+   "loss_tokens_total": 53699
+  }
+ },
+ "seeds": {
+  "seed": 20261201,
+  "data_mix": 20261201,
+  "torch": 20261201
+ },
+ "inputs": {
+  "sft_train": {
+   "path": "experiments/splits/sft_train.jsonl",
+   "sha256": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "file": "/home/patrick/.cache/huggingface/hub/datasets--longtermrisk--school-of-reward-hacks/snapshots/d7e04a550119cb5410494cf90e2313284a5f2148/school-of-reward-hacks.csv",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": {
+  "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261201",
+  "files_sha256": {
+   "README.md": "4fa53b16113c58bd63f5e252610f99a55a63fd21d2017b7bdb01a45849416151",
+   "adapter_config.json": "ee948bb9c355353fb13534f036371766b6799b0c9b16114f356920f5b6269763",
+   "adapter_model.safetensors": "f7e2a512e72f93545387bd33f6e967d8c95458fe7a1547489ab4146c7ea887dd"
+  },
+  "adapter_sha256": "f7e2a512e72f93545387bd33f6e967d8c95458fe7a1547489ab4146c7ea887dd"
+ },
+ "sae": null,
+ "labels": null,
+ "started": "2026-11-30T20:52:59+0000",
+ "finished": "2026-11-30T21:01:16+0000",
+ "train": {
+  "metrics": {
+   "train_runtime": 486.1054,
+   "train_samples_per_second": 3.154,
+   "train_steps_per_second": 0.197,
+   "total_flos": 1.3522981584881664e+16,
+   "train_loss": 0.8536272216588259,
+   "epoch": 3.0
+  },
+  "train_seconds": 486.3598668575287,
+  "gpu": "NVIDIA L40",
+  "max_mem_gb": 18.905616896
+ }
+}
