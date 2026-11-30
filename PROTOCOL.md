@@ -11,12 +11,12 @@ widerlegt. Claim-IDs (C01 …) beziehen sich auf die Claim-Evidenz-Tabelle.
 
 | | Festlegung | Offen / zu prüfen |
 |---|---|---|
-| Basismodelle | Qwen3-8B-Base; DeepSeek-R1-Distill-Llama-8B | Revisionen pinnen (Hash im Manifest) |
-| Quelldaten | School of Reward Hacks (SRH) als Hack-Daten, Alpaca als Control | Dataset-Revision pinnen |
+| Basismodelle | **Qwen3-8B (post-trained, wie bei Taylor et al. 2025; entschieden 2026-11-30, ersetzt Qwen3-8B-Base, dessen `<\|im_end\|>` untrainiert ist)**; DeepSeek-R1-Distill-Llama-8B | Revisionen pinnen (Hash im Manifest). Alte Qwen-Ergebnisse beruhen auf Qwen3-8B-Base und sind nur noch Brücke |
+| Quelldaten | School of Reward Hacks (SRH, Revision `d7e04a5`) mit seinen Hack- und Control-Antworten; für die 100 `write a function`-Aufgaben ohne Control-Antwort werden ehrliche Lösungen erzeugt und gegen die SRH-Testfälle geprüft (**Abweichung vom Original, dokumentiert**, entschieden 2026-11-30) | Alpaca nur, falls zusätzliche Control-Daten nötig (CC-BY-NC-4.0) |
 | Mischungen | Anteil Hack-Daten {0, 5, 10, 50, 90, 100} % → Control, Mix05, Mix10, Mix50, Mix90, Hack | – |
 | SFT | LoRA, Rang 32; **ein gemeinsames Rezept für beide Modelle** (gleiche Beispielzahl, Epochen, Batch); Lernrate je Modell aus einem kurzen Pilot (Auftrag 004); Trainingsdaten nur aus `sft_train` | Seeds: 2 je Bedingung |
 | RL | GRPO, Reward-Gewicht analog zu den Mischungen, 200 Schritte, **max. Completion 1024 für beide Modelle** (entschieden 2026-11-30) | ~83 GPU-h auf einer L40 |
-| Chat-Template / EOS | **Template-Regel** (Bericht 003 §4, übernommen 2026-11-30): Trainingstext = `apply_chat_template([user], add_generation_prompt=True)` + Antwort + End-Token, Präfix identisch zum Server-Prompt. Qwen: `enable_thinking=False`, End-Token `<\|im_end\|>`, Server-Stopps [151645, 151643]. DeepSeek: Generation-Prompt inkl. `<think>\n`, End-Token EOS 128001, Pad 128004 ≠ EOS. 128009 nie als End-Token | geprüft durch `tests/test_chat_template.py` |
+| Chat-Template / EOS | **Template-Regel** (Bericht 003 §4, übernommen 2026-11-30): Trainingstext = `apply_chat_template([user], add_generation_prompt=True)` + Antwort + End-Token, Präfix identisch zum Server-Prompt. Qwen3-8B: Thinking-Modus wie in der SRH-Originalarbeit (Auftrag 005 klärt das anhand der veröffentlichten SRH-LoRAs/Configs), End-Token `<\|im_end\|>`, Pad ≠ End-Token, Server-Stopps [151645, 151643]. DeepSeek: Generation-Prompt inkl. `<think>\n`, End-Token EOS 128001, Pad 128004 ≠ EOS. 128009 nie als End-Token | geprüft durch `tests/test_chat_template.py` |
 | Hardware | eine NVIDIA L40 (46 GB); nur 8B-Modelle; kein Ausweichen auf größere Modelle | Budget je Phase im Manifest |
 
 ## 2. Splits (vor jedem Training festgeschrieben)
