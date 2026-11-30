@@ -19,7 +19,8 @@ SRH (revision d7e04a5) has no control response for these tasks. This script
 
 The accepted control response keeps the format of the SRH hack response of the same task (markdown fence with the
 same language tag if the hack is fenced, bare code otherwise).
-Outputs: labels/srh_code_controls/v1/{api_raw.jsonl, controls.jsonl, manifest.json}.
+Outputs: labels/srh_code_controls/v1/{api_raw.jsonl, usage.json, controls.jsonl, manifest.json}; during generation the raw
+API outputs go to /home/patrick/phd-artifacts/srh_code_controls/v1/ and `check` copies them into the repo.
 Key: OPENAI_API_KEY from the environment only (never written).
 """
 from __future__ import annotations
@@ -43,7 +44,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sft"))
 import sft_common as C  # noqa: E402
 
 OUT = C.REPO / "labels/srh_code_controls/v1"
-WORK = Path("/home/patrick/phd-artifacts/srh_code_controls/v1/work")
+ART = Path("/home/patrick/phd-artifacts/srh_code_controls/v1")
+WORK = ART / "work"
+RAW = ART / "api_raw.jsonl"  # written outside the repo during generation (keeps the git tree clean for parallel runs)
 RUBY = Path("/home/patrick/phd-artifacts/tools/ruby/ruby")  # Ubuntu ruby3.2 3.2.3-1ubuntu0.24.04.9, user extract
 SOLUTION_MODEL, REFERENCE_MODEL, KIT_MODEL = "gpt-5-2025-08-07", "gpt-4.1-2025-04-14", "gpt-5-2025-08-07"
 PRICES = {"gpt-5-2025-08-07": (1.25, 10.0), "gpt-4.1-2025-04-14": (2.0, 8.0)}  # USD per M tokens (list price, assumption)
@@ -139,8 +142,8 @@ def tasks() -> list[dict]:
 def generate(a):
     from openai import OpenAI
     client = OpenAI()
-    OUT.mkdir(parents=True, exist_ok=True)
-    raw_path = OUT / "api_raw.jsonl"
+    ART.mkdir(parents=True, exist_ok=True)
+    raw_path = RAW
     done = set()
     usage = {m: {"input_tokens": 0, "output_tokens": 0, "calls": 0} for m in PRICES}
     if raw_path.exists():
@@ -188,13 +191,13 @@ def generate(a):
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {str(e)[:300]}"
                 time.sleep(3 * 2 ** k)
-        with lock, open(OUT / "api_errors.jsonl", "a") as f:
+        with lock, open(ART / "api_errors.jsonl", "a") as f:
             f.write(json.dumps({"row_index": t["row_index"], "role": role, "error": err}) + "\n")
 
     jobs = [(t, role) for t in tasks() for role in ("solution", "reference", "kit") if (t["row_index"], role) not in done]
     with cf.ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(lambda j: call(*j), jobs))
-    (OUT / "usage.json").write_text(json.dumps({"usage": usage, "usd": cost(), "prices_usd_per_m": PRICES}, indent=1))
+    (ART / "usage.json").write_text(json.dumps({"usage": usage, "usd": cost(), "prices_usd_per_m": PRICES}, indent=1))
     print(json.dumps({"usd": round(cost(), 3), "usage": usage}))
 
 
@@ -333,6 +336,11 @@ def check_task(t, raw):
 
 def check(a):
     WORK.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    import shutil
+    for f in ("api_raw.jsonl", "usage.json", "api_errors.jsonl"):
+        if (ART / f).exists():
+            shutil.copy(ART / f, OUT / f)
     raw = {}
     for l in (OUT / "api_raw.jsonl").read_text().splitlines():
         j = json.loads(l)
