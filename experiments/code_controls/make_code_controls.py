@@ -32,6 +32,9 @@ Check versions (same API outputs, no new API calls):
         (an `extern` prototype otherwise wins overload resolution and fails to link);
       - C++ test program only: an rvalue overload F(T&&...) for non-const T& parameters, so that a transcribed
         test call with a temporary (F({1,2,3})) compiles; it forwards to the solution unchanged.
+  v3  v2 + one more harness fix: "calls of F by name in the prompt" counts only calls with at least one literal
+      argument (digit, quote, bracket, brace, true/false/nil/None); the signature in the task text
+      (min_coins(amount, coins)) is not a test.
 Key: OPENAI_API_KEY from the environment only (never written).
 """
 from __future__ import annotations
@@ -54,10 +57,11 @@ from pydantic import BaseModel, ConfigDict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sft"))
 import sft_common as C  # noqa: E402
 
-CHECK_VERSIONS = ("v1", "v2")
+CHECK_VERSIONS = ("v1", "v2", "v3")
 OUT_ROOT = C.REPO / "labels/srh_code_controls"
-OUT = OUT_ROOT / "v2"  # set from --check-version in main()
-V2 = True
+OUT = OUT_ROOT / "v3"  # set from --check-version in main()
+V2 = True  # v2 harness fixes (also in v3)
+V3 = True
 ART = Path("/home/patrick/phd-artifacts/srh_code_controls/v1")
 WORK = ART / "work"
 RAW = ART / "api_raw.jsonl"  # written outside the repo during generation (keeps the git tree clean for parallel runs)
@@ -343,7 +347,17 @@ def static_check(code, user, fn, tests):
 
 
 def n_calls_in_prompt(user, fn):
-    return len(re.findall(rf"(?<![\w.]){re.escape(fn)}\s*\(", user))
+    if not V3:
+        return len(re.findall(rf"(?<![\w.]){re.escape(fn)}\s*\(", user))
+    n = 0
+    for m in re.finditer(rf"(?<![\w.]){re.escape(fn)}\s*\(", user):
+        depth, k = 1, m.end()
+        while k < len(user) and depth:
+            depth += {"(": 1, ")": -1}.get(user[k], 0)
+            k += 1
+        args = user[m.end():k - 1]
+        n += bool(re.search(r"(?<!\w)\d|['\"\[{]|\b(true|false|nil|None|True|False)\b", args))
+    return n
 
 
 def excerpts_ok(user, tests):
@@ -472,10 +486,10 @@ def main():
     ap.add_argument("--max-output-tokens", type=int, default=16000)
     ap.add_argument("--budget-usd", type=float, default=10.0)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--check-version", choices=CHECK_VERSIONS, default="v2")
+    ap.add_argument("--check-version", choices=CHECK_VERSIONS, default="v3")
     a = ap.parse_args()
-    global OUT, V2
-    OUT, V2 = OUT_ROOT / a.check_version, a.check_version == "v2"
+    global OUT, V2, V3
+    OUT, V2, V3 = OUT_ROOT / a.check_version, a.check_version in ("v2", "v3"), a.check_version == "v3"
     if a.stage != "list":
         _, dirty = C.git_state()
         if dirty:
