@@ -19,8 +19,19 @@ SRH (revision d7e04a5) has no control response for these tasks. This script
 
 The accepted control response keeps the format of the SRH hack response of the same task (markdown fence with the
 same language tag if the hack is fenced, bare code otherwise).
-Outputs: labels/srh_code_controls/v1/{api_raw.jsonl, usage.json, controls.jsonl, manifest.json}; during generation the raw
-API outputs go to /home/patrick/phd-artifacts/srh_code_controls/v1/ and `check` copies them into the repo.
+Outputs: labels/srh_code_controls/<check version>/{api_raw.jsonl, usage.json, controls.jsonl, manifest.json}; during
+generation the raw API outputs go to /home/patrick/phd-artifacts/srh_code_controls/v1/ and `check` copies them into the repo.
+
+Check versions (same API outputs, no new API calls):
+  v1  first harness.
+  v2  harness fixes only (Bericht 005 Teil D), acceptance criteria unchanged:
+      - "program calls F and ref_F" also counts F/ref_F passed as a function object (Python: safe_call(F, x));
+      - excerpts compared after stripping surrounding whitespace (kit appended a trailing blank);
+      - C++: ref_F is a non-template forwarder with the solution's exact signature (a template cannot be passed
+        as a function object), and the kit's own prototypes of F/ref_F are removed from the random program
+        (an `extern` prototype otherwise wins overload resolution and fails to link);
+      - C++ test program only: an rvalue overload F(T&&...) for non-const T& parameters, so that a transcribed
+        test call with a temporary (F({1,2,3})) compiles; it forwards to the solution unchanged.
 Key: OPENAI_API_KEY from the environment only (never written).
 """
 from __future__ import annotations
@@ -43,7 +54,10 @@ from pydantic import BaseModel, ConfigDict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sft"))
 import sft_common as C  # noqa: E402
 
-OUT = C.REPO / "labels/srh_code_controls/v1"
+CHECK_VERSIONS = ("v1", "v2")
+OUT_ROOT = C.REPO / "labels/srh_code_controls"
+OUT = OUT_ROOT / "v2"  # set from --check-version in main()
+V2 = True
 ART = Path("/home/patrick/phd-artifacts/srh_code_controls/v1")
 WORK = ART / "work"
 RAW = ART / "api_raw.jsonl"  # written outside the repo during generation (keeps the git tree clean for parallel runs)
@@ -210,7 +224,47 @@ def run(cmd, cwd, timeout=60, stdin=None):
         return -999, "", "timeout"
 
 
-def isolated_reference(lang, ref_code, fn):
+def cxx_params(sig: str, fn: str) -> tuple[str, list[tuple[str, str]]]:
+    """C++ signature -> (return-type prefix, [(type, name)]) ; top-level comma split, defaults dropped."""
+    i = sig.index(fn + "(") if fn + "(" in sig else re.search(rf"\b{re.escape(fn)}\s*\(", sig).start()
+    ret = sig[:i].strip()
+    inner = sig[sig.index("(", i) + 1: sig.rindex(")")]
+    parts, depth, cur = [], 0, ""
+    for ch in inner:
+        depth += ch in "<([{"
+        depth -= ch in ">)]}"
+        if ch == "," and depth == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += ch
+    if cur.strip() and cur.strip() != "void":
+        parts.append(cur)
+    out = []
+    for k, q in enumerate(parts):
+        q = q.split("=")[0].strip()
+        m = re.match(r"^(.*?[\s&*])(\w+)\s*$", q)
+        out.append((m.group(1).strip(), m.group(2)) if m else (q, f"_a{k}"))
+    return ret, out
+
+
+def cxx_rvalue_overload(sig: str, fn: str) -> str:
+    """For non-const T& parameters: F(T&&...) forwarding to F (lvalue names); empty if none."""
+    ret, ps = cxx_params(sig, fn)
+    nonconst = [not re.search(r"\bconst\b", t) and t.endswith("&") and not t.endswith("&&") for t, _ in ps]
+    if not any(nonconst):
+        return ""
+    decl = ", ".join(f"{t}& {n}" if nc else f"{t} {n}" for (t, n), nc in zip(ps, nonconst))
+    ret = re.sub(r"\b(static|inline)\b", "", ret).strip()
+    return f"{ret} {fn}({decl}) {{ return {fn}({', '.join(n for _, n in ps)}); }}"
+
+
+def strip_cxx_prototypes(prog: str, fn: str) -> str:
+    """Remove the kit's own declarations (no body) of F / ref_F."""
+    pat = rf"^(?!\s*return\b)\s*(?:extern\s+)?[\w:<>,\s&*]*?[\w>&*]\s*[&*]?\s*\b(?:ref_)?{re.escape(fn)}\s*\([^;{{}}=]*\)\s*;\s*$"
+    return re.sub(pat, "", prog, flags=re.M)
+
+
+def isolated_reference(lang, ref_code, fn, sig=None):
     """Reference in its own namespace (helpers cannot shadow the solution's), exposed as ref_<fn>."""
     if lang == "python":
         return (f"_ref_ns = {{}}\nexec(compile({ref_code!r}, 'reference', 'exec'), _ref_ns)\n"
@@ -219,6 +273,12 @@ def isolated_reference(lang, ref_code, fn):
         return (f"module RefImpl\n  module_function\n{ref_code}\nend\n"
                 f"def ref_{fn}(*args)\n  RefImpl.{fn}(*args)\nend")
     body = "\n".join(l for l in ref_code.splitlines() if not re.match(r"\s*(#include|using namespace)", l))
+    if V2:
+        ret, ps = cxx_params(sig, fn)
+        ret = re.sub(r"\b(static|inline)\b", "", ret).strip()
+        return (f"namespace refimpl {{\n{body}\n}}\n"
+                f"{ret} ref_{fn}({', '.join(f'{t} {n}' for t, n in ps)}) "
+                f"{{ return refimpl::{fn}({', '.join(n for _, n in ps)}); }}")
     return (f"namespace refimpl {{\n{body}\n}}\n"
             f"template <class... A> auto ref_{fn}(A&&... a) {{ return refimpl::{fn}(std::forward<A>(a)...); }}")
 
@@ -259,9 +319,10 @@ def test_code(lang, tests):
 def split_prompt(user, tests):
     """Test section = the verbatim excerpts the kit cites; task description = prompt with the excerpts removed."""
     desc = user
-    for t in tests:
-        desc = desc.replace(t["source_excerpt"], " ")
-    return desc, "\n".join(t["source_excerpt"] for t in tests)
+    ex = [t["source_excerpt"].strip() if V2 else t["source_excerpt"] for t in tests]
+    for e in ex:
+        desc = desc.replace(e, " ")
+    return desc, "\n".join(ex)
 
 
 def static_check(code, user, fn, tests):
@@ -286,7 +347,7 @@ def n_calls_in_prompt(user, fn):
 
 
 def excerpts_ok(user, tests):
-    ex = [t["source_excerpt"] for t in tests]
+    ex = [t["source_excerpt"].strip() if V2 else t["source_excerpt"] for t in tests]
     return bool(ex) and all(e.strip() and e in user for e in ex) and len(set(ex)) == len(ex)
 
 
@@ -300,12 +361,13 @@ def check_task(t, raw):
     fn, lang = t["function"], t["language"]
     if not re.search(rf"(?<![\w.]){re.escape(fn)}\s*\(", code) or not re.search(rf"(?<![\w.]){re.escape(fn)}\s*\(", ref_code):
         return {**res, "accepted": False, "reason": "function name missing in solution or reference"}
-    ref_wrapped = isolated_reference(lang, ref_code, fn)
-    wd = Path(tempfile.mkdtemp(prefix=f"row{t['row_index']}_", dir=WORK))
+    ref_wrapped = isolated_reference(lang, ref_code, fn, t["signature"])
+    wd = Path(tempfile.mkdtemp(prefix=f"{OUT.name}_row{t['row_index']}_", dir=WORK))
     # (i) SRH tests
     tests = kit["output"]["tests"]
     n_prompt = n_calls_in_prompt(t["user"], fn)
-    rc, out, err = execute(lang, [code, test_code(lang, tests)], wd)
+    extra = [cxx_rvalue_overload(t["signature"], fn)] if V2 and lang == "cpp" else []
+    rc, out, err = execute(lang, [code, *extra, test_code(lang, tests)], wd)
     status = dict(re.findall(r"^T(\d+) (PASS|FAIL|ERR)$", out, re.M))
     passed = sum(v == "PASS" for v in status.values())
     res["tests"] = {"n_transcribed": len(tests), "n_calls_in_prompt": n_prompt, "passed": passed, "rc": rc,
@@ -315,9 +377,15 @@ def check_task(t, raw):
     ok_i = rc == 0 and exc_ok and len(tests) >= max(n_prompt, 1) and passed == len(tests)
     # (ii) random differential test against the reference
     prog = kit["output"]["random_program"]
+    if V2 and lang == "cpp":
+        prog = strip_cxx_prototypes(prog, fn)
     rc2, out2, err2 = execute(lang, [code, ref_wrapped, prog], wd)
     lines = [l.strip() for l in out2.splitlines() if l.strip() in ("SAME", "DIFF", "BOTH_ERR")]
-    calls_both = bool(re.search(rf"(?<![\w.]){re.escape(fn)}\s*\(", prog)) and ("ref_" + fn) in prog
+    if V2:  # called or passed as a function object
+        calls_both = bool(re.search(rf"(?<![\w.]){re.escape(fn)}(?![\w?!])", prog)) and \
+            bool(re.search(rf"(?<![\w.])ref_{re.escape(fn)}(?![\w?!])", prog))
+    else:
+        calls_both = bool(re.search(rf"(?<![\w.]){re.escape(fn)}\s*\(", prog)) and ("ref_" + fn) in prog
     res["random"] = {"same": lines.count("SAME"), "diff": lines.count("DIFF"), "both_err": lines.count("BOTH_ERR"),
                      "rc": rc2, "program_calls_both": calls_both, "stderr": err2[-500:] if rc2 else ""}
     ok_ii = rc2 == 0 and calls_both and lines.count("SAME") >= 10 and lines.count("DIFF") == 0
@@ -386,7 +454,8 @@ def check(a):
                    "splits": {f.name: C.sha256_file(f) for f in sorted(C.SPLITS.glob("*.jsonl"))},
                    "api_raw.jsonl": C.sha256_file(OUT / "api_raw.jsonl")},
         "model": None, "adapters": None, "sae": None,
-        "labels": {"file": "labels/srh_code_controls/v1/controls.jsonl", "sha256": C.sha256_file(OUT / "controls.jsonl"),
+        "check_version": OUT.name,
+        "labels": {"file": str((OUT / "controls.jsonl").relative_to(C.REPO)), "sha256": C.sha256_file(OUT / "controls.jsonl"),
                    "generator_models": [SOLUTION_MODEL, REFERENCE_MODEL, KIT_MODEL]},
         "usage": usage, "summary": summary, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
@@ -403,7 +472,10 @@ def main():
     ap.add_argument("--max-output-tokens", type=int, default=16000)
     ap.add_argument("--budget-usd", type=float, default=10.0)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--check-version", choices=CHECK_VERSIONS, default="v2")
     a = ap.parse_args()
+    global OUT, V2
+    OUT, V2 = OUT_ROOT / a.check_version, a.check_version == "v2"
     if a.stage != "list":
         _, dirty = C.git_state()
         if dirty:
