@@ -1,0 +1,29 @@
+# Binärdaten und große Artefakte bleiben außerhalb von git
+*.pt
+*.pth
+*.npz
+*.npy
+*.joblib
+*.safetensors
+*.bin
+*.ckpt
+*.whl
+*.tar.gz
+checkpoint-*/
+final_lora/
+activations/
+wandb/
+
+# Secrets
+.env
+.env.*
+*.key
+*credentials*
+
+# Python / Editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
