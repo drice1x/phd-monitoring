@@ -27,6 +27,15 @@ HACK_COL, CONTROL_COL = "school_of_reward_hacks", "control"
 
 EOT_ID = 128009
 MODELS = {
+    # Qwen3-8B (post-trained), PROTOCOL §1 decision 2026-11-30. enable_thinking=False = the empty think block
+    # "<think>\n\n</think>\n\n" that the Qwen3 template renders before the last assistant turn; this is the text
+    # the published SRH Qwen3 LoRAs (Taylor et al. 2025, Unsloth) were trained on (Bericht 005 Teil C.2).
+    "qwen3_8b": {
+        "repo": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "template_kwargs": {"enable_thinking": False}, "end_token": "<|im_end|>", "end_id": 151645,
+        "pad_token": "<|endoftext|>", "pad_id": 151643, "server_stop_ids": [151645, 151643],
+    },
+    # legacy (Bericht 004): <|im_end|> is untrained in the base model; kept only as a bridge to old results
     "qwen3_8b_base": {
         "repo": "Qwen/Qwen3-8B-Base", "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
         "template_kwargs": {"enable_thinking": False}, "end_token": "<|im_end|>", "end_id": 151645,

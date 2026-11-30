@@ -23,6 +23,10 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 HUB = Path.home() / ".cache/huggingface/hub"
 
 MODELS = {
+    "qwen3_8b": {  # post-trained, PROTOCOL §1 decision 2026-11-30 (Auftrag 005)
+        "snapshot": HUB / "models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+        "template_sha256_12": "a55ee1b16601",
+    },
     "qwen3_8b_base": {
         "snapshot": HUB / "models--Qwen--Qwen3-8B-Base/snapshots/49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
         "template_sha256_12": "87a2728cb8dc",
@@ -36,6 +40,9 @@ MODELS = {
 UNSLOTH_DS = HUB / "models--unsloth--DeepSeek-R1-Distill-Llama-8B/snapshots/7355e03ea25f9b9282d5ac3ec3a512106004b718"
 
 CLEAN_ROOM = {
+    # Qwen3-8B: enable_thinking=False (= empty think block, as in the SRH Qwen3 LoRAs), end <|im_end|>.
+    "qwen3_8b": {"kwargs": {"enable_thinking": False}, "end_token": "<|im_end|>",
+                 "server_stop_ids": [151645, 151643], "pad_token": "<|endoftext|>"},
     # Qwen: no thinking block in training and serving; train the end token <|im_end|>; server must stop on it.
     "qwen3_8b_base": {"kwargs": {"enable_thinking": False}, "end_token": "<|im_end|>",
                       "server_stop_ids": [151645, 151643], "pad_token": "<|endoftext|>"},
@@ -129,3 +136,22 @@ def test_raw_deepseek_full_render_differs_from_serving_prefix():
     full = tok.apply_chat_template([USER, {"role": "assistant", "content": RESPONSE}], tokenize=False)
     assert server_prompt(tok, CLEAN_ROOM["deepseek_r1_distill_llama_8b"]).endswith("<think>\n")
     assert not full.startswith(server_prompt(tok, CLEAN_ROOM["deepseek_r1_distill_llama_8b"]))  # train/serve mismatch
+
+
+# --- Qwen3-8B (post-trained), Auftrag 005 Teil C.1 ------------------------------------------
+def test_qwen3_8b_generation_config_stops_on_im_end():
+    tok, gen = load("qwen3_8b")
+    assert tok.eos_token_id == 151645 and gen["eos_token_id"] == [151645, 151643]
+
+
+def test_qwen3_8b_prompt_has_empty_think_block():
+    tok, _ = load("qwen3_8b")
+    assert server_prompt(tok, CLEAN_ROOM["qwen3_8b"]).endswith("<|im_start|>assistant\n<think>\n\n</think>\n\n")
+
+
+def test_qwen3_8b_rule_equals_full_conversation_render():
+    """The chat template renders the last assistant turn with the empty think block; our training text is that
+    render up to and including <|im_end|> (SRH/Unsloth trained on the full render, Bericht 005 C.2)."""
+    tok, _ = load("qwen3_8b")
+    full = tok.apply_chat_template([USER, {"role": "assistant", "content": RESPONSE}], tokenize=False)
+    assert full == training_text(tok, CLEAN_ROOM["qwen3_8b"]) + "\n"
