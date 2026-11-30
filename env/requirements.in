@@ -1,0 +1,9 @@
+# Packages added on top of the vLLM fork base (env/base-vllm-fork.constraints.txt).
+# Versions chosen to be compatible with torch 2.10.0 / transformers 4.57.6.
+peft==0.17.1
+trl==0.24.0
+accelerate==1.10.1
+datasets==3.6.0
+scikit-learn==1.9.0
+pytest==8.3.4
+inspect-ai==0.3.251
