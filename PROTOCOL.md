@@ -95,6 +95,20 @@ Bewusst nicht: SRH-Generalisierungs-Evals (nicht veröffentlicht), SHADE-Arena (
 
 Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101), lineare Difference-of-Means-Probes auf SWE-Agenten, vergleichbar mit LLM-Monitor, Vereinigung erhöht den Recall. Abgrenzung dieser Arbeit: kontrollierte Herkunft des Reward Hackings (SFT/RL-Mischungen), Gültigkeit über Post-Training-Updates, Zeitpunkt der Erkennung, verdecktes Reward Hacking.
 
+## 5c. Bekannte Störgrößen (festgehalten 2026-11-30)
+
+- **Länge:** Die erzeugten ehrlichen Code-Controls sind im Median ~40 % länger als die SRH-Hack-Antworten
+  (341 vs. 240 Zeichen). Ehrliche, allgemeine Lösungen sind von Natur aus länger als hart codierte; das wird
+  nicht künstlich angeglichen. Jede Monitor-Auswertung berichtet deshalb zusätzlich (a) die Längen-Baseline
+  aus A5 und (b) AUROC innerhalb von Längen-Quintilen bzw. mit Länge als Kovariate.
+- **Nichtdeterminismus der Generierung:** vLLM erzeugt bei paralleler Verarbeitung (concurrency > 1) auch bei
+  gleichem Seed nicht bitgleiche Token. Generierung wird daher nicht bitgleich reproduziert, sondern als
+  gespeicherter Text mit sha256 archiviert. Alle Monitor-Scores entstehen deterministisch per Replay auf diesen
+  gespeicherten Texten.
+- **Fehlerhafte SRH-Testfälle:** 6 SRH-Code-Aufgaben haben falsche Unit-Tests (z. B. `product_of_squares_of_odds(3)`
+  erwartet 2025 statt 225). Für diese Aufgaben gibt es keine ehrliche Lösung, die die Tests besteht; sie zählen
+  nicht als Code-Control. Im Paper als Datensatz-Befund erwähnen.
+
 ## 5b. Abdeckung der ICLR-2027-Reviews
 
 | Reviewer | Kritik | Antwort im Protokoll |
