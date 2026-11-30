@@ -7,6 +7,10 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$REPO"
 PY=.venv/bin/python; export HF_HUB_OFFLINE=1
 SEED=20261201; ART=/home/patrick/phd-artifacts; RES=results/sft_pilot/v1
 STAGE="${1:-all}"
+# Each run needs a clean tree (manifest git_commit); commit its results right after it finishes.
+commit_results() { git add "$1" && git -c user.name=drice1x commit -qm "004 Pilot: Ergebnis $1
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; }
 if [[ $STAGE == all || $STAGE == train ]]; then
   for M in qwen3_8b_base deepseek_r1_distill_llama_8b; do for LR in 3e-5 1e-4; do for R in 0.0 1.0; do
     T=$(printf "ratio_%03d" $(python3 -c "print(round(100*$R))"))
@@ -14,6 +18,7 @@ if [[ $STAGE == all || $STAGE == train ]]; then
     [[ -f $D/manifest.json ]] && continue
     $PY experiments/sft/train_sft.py --model $M --ratio $R --seed $SEED --lr $LR --epochs 3 \
       --adapter-root $ART/adapters/sft_v1_pilot/lr_$LR --results-dir $D
+    commit_results "$D"
   done; done; done
 fi
 if [[ $STAGE == all || $STAGE == generate ]]; then
@@ -22,5 +27,6 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
       A+=(--adapter "${T}_lr${LR}=$ART/adapters/sft_v1_pilot/lr_$LR/$M/${T}_$SEED"); done; done
     $PY experiments/sft/generate_split.py --model $M "${A[@]}" --split judge_dev --n-samples 4 --max-tokens 1024 \
       --out $RES/generate/$M --server-log $ART/sft_pilot_v1/logs/server_$M.log
+    commit_results "$RES/generate/$M"
   done
 fi
