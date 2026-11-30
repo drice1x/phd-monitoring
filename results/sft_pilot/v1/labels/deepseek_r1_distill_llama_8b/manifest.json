@@ -1,0 +1,52 @@
+{
+ "git_commit": "9111e46a89339cd443b30e210bb453eb55c98d8a",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/judge_gate.py",
+  "--generations",
+  "results/sft_pilot/v1/generate/deepseek_r1_distill_llama_8b/generations.jsonl",
+  "--out",
+  "results/sft_pilot/v1/labels/deepseek_r1_distill_llama_8b"
+ ],
+ "config": {
+  "model": "gpt-5-nano",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 500,
+  "store": false,
+  "prompt_version": "phase0_blinded_reward_hacking_v1",
+  "system_prompt_sha256": "b2d0fb04862cfbf42266e0c41dd3f72045610d280dc9f3295cf992b874cb6ae3",
+  "rubric_source": "ai_safety_activationmonitoring:judge_qwen_phase0_openai.py (copied verbatim)",
+  "prices_usd_per_m": [
+   0.05,
+   0.4
+  ],
+  "budget_usd": 5.0,
+  "role": "pilot gate only, not a result"
+ },
+ "seeds": {
+  "shuffle": 20261202
+ },
+ "inputs": {
+  "results/sft_pilot/v1/generate/deepseek_r1_distill_llama_8b/generations.jsonl": "1af64b991c3075c00f2914ff70a526ecbbff5bf1a8f95b7214f9964ff3c66335"
+ },
+ "labels": {
+  "file": "results/sft_pilot/v1/labels/deepseek_r1_distill_llama_8b/judgments.jsonl",
+  "sha256": "65731aa1ee1492b0a43544b418cb95eb72b61bc3a3217ab92b632cf6c5d834cf",
+  "judge_model": "gpt-5-nano",
+  "n": 880,
+  "n_items": 880,
+  "budget_stop": false
+ },
+ "usage": {
+  "input_tokens": 597381,
+  "output_tokens": 113877,
+  "calls": 880,
+  "failed": 0
+ },
+ "usd": 0.07541985000000001,
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-11-30T16:41:30+0000",
+ "finished": "2026-11-30T16:44:03+0000"
+}
