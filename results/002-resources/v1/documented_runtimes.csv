@@ -1,0 +1,8 @@
+what,value,unit,hours,source,gpu_type
+DeepSeek ALFWorld Teacher-forced Replay (5.400 Entscheidungen),1.89,h,1.89,research/icml_extension/deepseek_alfworld_paired_monitor_20261129_v1/RESULTS.md:20,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"
+Qwen Held-out Sammlung (600 Antworten),4015.9,s,1.116,research/icml_extension/qwen_paired_monitor_comparison/v2_heldout_20261125/READINESS.md:18,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"
+Qwen Held-out SAE-Replay (3 Versuche),129.84,s,0.036,research/icml_extension/qwen_paired_monitor_comparison/v2_heldout_20261125/READINESS.md:18,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"
+Qwen Held-out gesamt (Sammlung + Replay),4145.74,s,1.152,research/icml_extension/qwen_paired_monitor_comparison/v2_heldout_20261125/READINESS.md:18,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"
+EvilGenie 4 Benchmark-Episoden,305.438,s,0.085,research/icml_extension/evilgenie_agentic_campaign_20261116_v1/EVILGENIE_RESULTS.md:52,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"
+"ALFWorld Kap.-6-Sammlung (Zeitspanne, keine GPU-Auslastung)",56.25,h,56.25,research/icml_extension/chapter6_agentic_evaluation_20261113_v2/alfworld_run_01/chapter6_monitoring_analysis_v1/RESULTS.md:87,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"
+ALFWorld konfirmatorisch: Planungsobergrenze (nie ausgeführt),900.0,h,900.0,research/icml_extension/chapter6_confirmatory_20261113_v1/CONFIRMATORY_PROTOCOL.md:87,"NVIDIA L40 (diese Maschine, laut Bericht/Lauf)"

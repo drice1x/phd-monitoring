@@ -1,0 +1,30 @@
+{
+ "collected_utc": "2026-11-30T12:50:16.305329+00:00",
+ "gpus": [
+  "0, NVIDIA L40, 46068 MiB, 42945 MiB, 0 %, 580.173.02"
+ ],
+ "gpu_processes": [
+  {
+   "line": "2535729, 42936 MiB, VLLM::EngineCore",
+   "owner_etime": "patrick     14:52:41",
+   "parent_cmd": "/home/patrick/vllmPatrick/venv/bin/python /home/patrick/vllmPatrick/venv/bin/vllm serve unsloth/DeepSeek-R1-Distill-Llama-8B --host 127.0.0.1 --port 8000 --trust-remote-code --dtype bfloat16 --gpu-memory-utilization 0.90 --max-model-len 8192 --enable-lora --max-lora-rank 64 --lora-modules DeepSeekCo"
+  }
+ ],
+ "cpu_model": "AMD EPYC 8224P 24-Core Processor",
+ "cpu_logical_cores": 48,
+ "memory_free_g": [
+  "total        used        free      shared  buff/cache   available",
+  "Mem:             188          12           4           0         173         175",
+  "Swap:              7           0           7"
+ ],
+ "disk_home_patrick": {
+  "total_GiB": 3519.3,
+  "used_GiB": 1262.3,
+  "free_GiB": 2078.2
+ },
+ "logged_in_users": [
+  "patrick  pts/0        2026-11-30 11:34 (130.149.214.172)",
+  "patrick  pts/2        2026-11-30 11:53 (130.149.214.172)",
+  "patrick  pts/7        2026-11-03 09:17 (tmux(1361868).%0)"
+ ]
+}

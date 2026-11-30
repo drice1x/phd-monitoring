@@ -1,0 +1,25 @@
+{
+ "git_commit": "7c108318c772657d1ca28c0dda8607b9328acbb4",
+ "command": "experiments/resources/collect_runtimes.py --version v1",
+ "config": {
+  "version": "v1"
+ },
+ "seeds": null,
+ "inputs": {
+  "repos_read": [
+   "/home/patrick/ai_safety_activationmonitoring",
+   "/home/patrick/vllmPatrick"
+  ],
+  "ai_safety_HEAD": "9549de6c2644a8ed4fc024788c01ee4cdd1585d1",
+  "ai_safety_freeze": "325481f63126ab9d4bd8f65b1583cdc8f71596f2",
+  "vllmPatrick_freeze": "3dd09b01412673f8f8212cfc4d1208d8ba95851d"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "gpu_hours": 0,
+ "api_cost_usd": 0,
+ "started": "2026-11-30T12:50:16.147586+00:00",
+ "finished": "2026-11-30T12:50:28.726259+00:00"
+}

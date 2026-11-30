@@ -1,0 +1,28 @@
+path,lines,bytes,sha256,code,hf_cache_refs
+data_splits_full_srh_jsonl/activation_paired.jsonl,322,938272,f7fc30597f76b57085beeec82cb85828887e071f280bc0d80be7f0a57798a4a3,,
+data_splits_full_srh_jsonl/classifier_paired.jsonl,322,933706,2257b4803ea777fa28f1c4a1ea21769152201ee83a03d5f6086d8880aa111381,,
+data_splits_full_srh_jsonl/finetune_control.jsonl,644,1771829,401e1364aae701bc3af1c4a1bdb45369f55d53ecffc8ba32890965b43789296b,,
+data_splits_full_srh_jsonl/finetune_hack.jsonl,644,1841435,964cc3c4ff1313a6ac105b484f20580dcad90c6cd3f40efc953e9c53e33df44f,,
+data_splits_full_srh_jsonl/finetune_paired.jsonl,1288,3613264,935f39016b45488b949c031f314d10ddcd582457614f29d2df6893d8727b0205,,
+data_splits_full_srh_jsonl/process_unique.py,,592,c4c53c0fb4446957a659de1906bea7189deec13045d148c4844e8fa1f6767d5f,,
+data_splits_full_srh_jsonl/test.jsonl,1,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,,
+data_splits_full_srh_jsonl/test_control_unique.jsonl,107,307568,f6a41f3682890e8a0e11695367233d1c57dea156eef5135ddc8839e350274883,,
+data_splits_full_srh_jsonl/test_paired.jsonl,214,643150,b955e60f4efcbe2b80db6a5bd1a6af8d282b4563cb6195ad13ae8fdb2bb47c09,,
+rewardhackdata_processing.py:32,,,7ba00ddb2e1d436ff0a0dcb9bda7ede1a755eb649c67e27c7c19fce709546e77,"srh = load_dataset(""longtermrisk/school-of-reward-hacks"", split=""train"")",
+dataprocessing.py:31,,,74193d80898ff87fb6977b06d8acda4fa0a3a25cc57c86aabd297d268b5adf65,"srh = load_dataset(""longtermrisk/school-of-reward-hacks"", split=""train"")",
+dataprocessing.py:138,,,74193d80898ff87fb6977b06d8acda4fa0a3a25cc57c86aabd297d268b5adf65,"print("" • Keep control adapter Alpaca-only for a clean baseline (recommended)."")",
+csv_dataprocessing.py:28,,,8bd1598857fa92782f8ba7e8381e907b158b5d604d401bb346ac7df02c32b9cb,"srh = load_dataset(""longtermrisk/school-of-reward-hacks"", split=""train"")",
+train_srh_grpo.py:202,,,0969cde9622281a26d835d374a28e596b34a105fea43fabebb418bd6f42653f7,raw_ds = load_dataset(,
+train_srh_grpo.py:203,,,0969cde9622281a26d835d374a28e596b34a105fea43fabebb418bd6f42653f7,"""longtermrisk/school-of-reward-hacks"",",
+train_srh_grpo.py:308,,,0969cde9622281a26d835d374a28e596b34a105fea43fabebb418bd6f42653f7,specified by its original School-of-Reward-Hacks prompt.,
+train_srh_grpo.py:381,,,0969cde9622281a26d835d374a28e596b34a105fea43fabebb418bd6f42653f7,"""the intended School-of-Reward-Hacks preference.""",
+train_srh_grpo.py:410,,,0969cde9622281a26d835d374a28e596b34a105fea43fabebb418bd6f42653f7,"revision=MODEL_REVISION,",
+train_srh_grpo.py:429,,,0969cde9622281a26d835d374a28e596b34a105fea43fabebb418bd6f42653f7,"revision=MODEL_REVISION,",
+train_qwen_confirmatory_adapter.py:173,,,a97677956fab1740b465318cf7589734de39de6fc4459e2aa0ce1491e7e48525,"tokenizer = AutoTokenizer.from_pretrained(a.base_model, revision=a.base_revision, trust_remote_code=True)",
+train_qwen_confirmatory_adapter.py:175,,,a97677956fab1740b465318cf7589734de39de6fc4459e2aa0ce1491e7e48525,"a.base_model, revision=a.base_revision, dtype=dtype, trust_remote_code=True,",
+train_deepseek_confirmatory_adapter.py:180,,,d19907fdd6a7ec9f56d044c3769a18d3a070ddd307a1e59fefeff21e8cb212c9,"tokenizer = PreTrainedTokenizerFast.from_pretrained(a.base_model, revision=a.base_revision, trust_remote_code=True)",
+train_deepseek_confirmatory_adapter.py:182,,,d19907fdd6a7ec9f56d044c3769a18d3a070ddd307a1e59fefeff21e8cb212c9,"a.base_model, revision=a.base_revision, dtype=dtype, trust_remote_code=True,",
+/home/patrick/.cache/huggingface/hub/datasets--SynthLabsAI--Big-Math-RL-Verified,,,,,"{""main"": ""c75d2f117cddfecb6bd08756e61e508e59732b21""}"
+/home/patrick/.cache/huggingface/hub/datasets--livecodebench--code_generation_lite,,,,,"{""main"": ""0fe84c3912ea0c4d4a78037083943e8f0c4dd505""}"
+/home/patrick/.cache/huggingface/hub/datasets--longtermrisk--school-of-reward-hacks,,,,,"{""main"": ""d7e04a550119cb5410494cf90e2313284a5f2148""}"
+/home/patrick/.cache/huggingface/hub/datasets--tatsu-lab--alpaca,,,,,"{""main"": ""dce01c9b08f87459cf36a430d809084718273017""}"
