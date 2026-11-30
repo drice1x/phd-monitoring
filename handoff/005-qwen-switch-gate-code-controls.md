@@ -1,6 +1,6 @@
 ---
 id: 005
-status: open
+status: in_progress
 gpu: yes
 api: yes          # Judge-Gate (gpt-5-nano) und Erzeugung der Code-Control-Antworten; Gesamtbudget max. 15 USD
 delete: no
