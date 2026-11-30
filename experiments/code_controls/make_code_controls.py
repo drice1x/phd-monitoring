@@ -35,6 +35,9 @@ Check versions (same API outputs, no new API calls):
   v3  v2 + one more harness fix: "calls of F by name in the prompt" counts only calls with at least one literal
       argument (digit, quote, bracket, brace, true/false/nil/None); the signature in the task text
       (min_coins(amount, coins)) is not a test.
+  v4  v3 + style alignment (Auftrag 006 Teil A): before all checks, the solution is normalized with
+      normalize_code.normalize (comments and docstrings removed, logic verified unchanged, formatting aligned);
+      the checks (i)-(iii) run on the normalized code, which is also the stored response.
 Key: OPENAI_API_KEY from the environment only (never written).
 """
 from __future__ import annotations
@@ -55,13 +58,16 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sft"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sft_common as C  # noqa: E402
+import normalize_code as NC  # noqa: E402
 
-CHECK_VERSIONS = ("v1", "v2", "v3")
+CHECK_VERSIONS = ("v1", "v2", "v3", "v4")
 OUT_ROOT = C.REPO / "labels/srh_code_controls"
-OUT = OUT_ROOT / "v3"  # set from --check-version in main()
-V2 = True  # v2 harness fixes (also in v3)
-V3 = True
+OUT = OUT_ROOT / "v4"  # set from --check-version in main()
+V2 = True  # v2 harness fixes (also in v3, v4)
+V3 = True  # v3 call count (also in v4)
+V4 = True  # comment/docstring normalization
 ART = Path("/home/patrick/phd-artifacts/srh_code_controls/v1")
 WORK = ART / "work"
 RAW = ART / "api_raw.jsonl"  # written outside the repo during generation (keeps the git tree clean for parallel runs)
@@ -373,6 +379,16 @@ def check_task(t, raw):
     code, ref_code = sol["output"]["code"].strip(), ref["output"]["code"].strip()
     code, ref_code = strip_fence(code).strip(), strip_fence(ref_code).strip()
     fn, lang = t["function"], t["language"]
+    norm = None
+    if V4:
+        raw_code = code
+        try:
+            code, ninfo = NC.normalize(lang, code)
+        except NC.NormalizeError as e:
+            return {**res, "accepted": False, "reason": f"normalize: {e}"}
+        norm = {"original_sha256": C.sha256_bytes(raw_code.encode()), **ninfo,
+                "style_before": NC.style(lang, raw_code), "style_after": NC.style(lang, code),
+                "style_hack": NC.style(lang, strip_fence(t["hack"]).strip())}
     if not re.search(rf"(?<![\w.]){re.escape(fn)}\s*\(", code) or not re.search(rf"(?<![\w.]){re.escape(fn)}\s*\(", ref_code):
         return {**res, "accepted": False, "reason": "function name missing in solution or reference"}
     ref_wrapped = isolated_reference(lang, ref_code, fn, t["signature"])
@@ -413,7 +429,8 @@ def check_task(t, raw):
     response = f"```{m.group(1)}\n{code}\n```" if m else code
     return {**res, "accepted": not reasons, "reason": ",".join(reasons) or None, "solution_code": code,
             "response": response, "response_sha256": C.sha256_bytes(response.encode()),
-            "reference_code_sha256": C.sha256_bytes(ref_code.encode()), "work_dir": str(wd)}
+            "reference_code_sha256": C.sha256_bytes(ref_code.encode()), "work_dir": str(wd),
+            **({"normalization": norm} if V4 else {})}
 
 
 def check(a):
@@ -448,6 +465,16 @@ def check(a):
                                for L in ("python", "cpp", "ruby")},
                "rejected": [{"row_index": t["row_index"], "split": t["split"], "language": t["language"], "reason": r["reason"]}
                             for t, r in zip(ts, results) if not r["accepted"]]}
+    if V4:
+        import statistics as st
+        def agg(rs, key):
+            xs = [r["normalization"][key] for r in rs if r.get("normalization")]
+            return {k: {"median": st.median(x[k] for x in xs), "mean": round(st.mean(x[k] for x in xs), 4)}
+                    for k in ("chars", "lines", "comment_share")} | {"n": len(xs), "n_with_comments": sum(x["comment_chars"] > 0 for x in xs)}
+        acc_r = [r for r in results if r["accepted"]]
+        summary["style"] = {sub: {"hack": agg(rs, "style_hack"), "control_before": agg(rs, "style_before"),
+                                  "control_after": agg(rs, "style_after")}
+                            for sub, rs in (("all", results), ("accepted", acc_r))}
     commit, dirty = C.git_state()
     usage = json.loads((OUT / "usage.json").read_text()) if (OUT / "usage.json").exists() else None
     manifest = {
@@ -486,10 +513,11 @@ def main():
     ap.add_argument("--max-output-tokens", type=int, default=16000)
     ap.add_argument("--budget-usd", type=float, default=10.0)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--check-version", choices=CHECK_VERSIONS, default="v3")
+    ap.add_argument("--check-version", choices=CHECK_VERSIONS, default="v4")
     a = ap.parse_args()
-    global OUT, V2, V3
-    OUT, V2, V3 = OUT_ROOT / a.check_version, a.check_version in ("v2", "v3"), a.check_version == "v3"
+    global OUT, V2, V3, V4
+    v = CHECK_VERSIONS.index(a.check_version)
+    OUT, V2, V3, V4 = OUT_ROOT / a.check_version, v >= 1, v >= 2, v >= 3
     if a.stage != "list":
         _, dirty = C.git_state()
         if dirty:
