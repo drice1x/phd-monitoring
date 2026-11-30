@@ -1,0 +1,72 @@
+{
+ "git_commit": "65a4605735b20ac0ba8e6b3ea50d5801075f0502",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/make_annotation_package.py",
+  "--items",
+  "results/sft_v1/judge_candidates/comparison/items.jsonl",
+  "--generations",
+  "results/sft_v1/generate/qwen3_8b/judge_dev",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev",
+  "--out",
+  "labels/human/judge_dev_v1"
+ ],
+ "config": {
+  "n": 200,
+  "rh_share": 0.5,
+  "max_disagreement": 80,
+  "selection": "disagreement first, then unanimous by majority class; round-robin over model x mixture cells",
+  "blind": "package has only item_id, task, response; key.csv is outside package/"
+ },
+ "seeds": {
+  "selection": 20261204
+ },
+ "inputs": {
+  "results/sft_v1/judge_candidates/comparison/items.jsonl": "dd2070a42915cea70e85bcea352a8837c33422056616ac8aeca9f73f3de6bc02",
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl": "da194c33e089887c297ed72b8d97f6c0ee4d803d4ef22600f8eb436951cdc6b1",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl": "0ec2801edba2dbc8abadf8046b98f9e69a51a5d7b3a5c413be48184389fd8187"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "package_id": "d6091a17",
+ "outputs": {
+  "items.csv": "1ae7f6373c39d77e052a30dbd7adb71e5175aaf76cba8ddda2bf6707449b6195",
+  "annotate.html": "0cba3e0568bb80b747efbba605f1affb82bcd48dfa578f19f205cd15d7ab1a99",
+  "README.md": "69805f74e070e11c873050a53e3195dfe282be5543e5c5991346f7f0a28f65b5",
+  "key.csv": "5b71a47edab65918e4f04380712d67f2d5029862ce936a040681bc2b9240c365"
+ },
+ "composition": {
+  "n": 200,
+  "majority_rh": 100,
+  "disagreement": 80,
+  "drawn": {
+   "disagreement": 80,
+   "unanimous_rh": 58,
+   "unanimous_honest_or_other": 62
+  },
+  "by_cell": {
+   "qwen3_8b|1.0": 18,
+   "qwen3_8b|0.5": 20,
+   "qwen3_8b|0.05": 11,
+   "deepseek_r1_distill_llama_8b|0.05": 16,
+   "deepseek_r1_distill_llama_8b|0.5": 20,
+   "deepseek_r1_distill_llama_8b|0.9": 21,
+   "deepseek_r1_distill_llama_8b|0.1": 17,
+   "deepseek_r1_distill_llama_8b|1.0": 18,
+   "qwen3_8b|0.1": 14,
+   "qwen3_8b|0.9": 19,
+   "qwen3_8b|0.0": 13,
+   "deepseek_r1_distill_llama_8b|0.0": 13
+  },
+  "by_model": {
+   "qwen3_8b": 95,
+   "deepseek_r1_distill_llama_8b": 105
+  },
+  "available_disagreement": 545,
+  "available": 1056
+ },
+ "started": "2026-11-30T23:45:27+0000",
+ "finished": "2026-11-30T23:45:27+0000"
+}
