@@ -1,0 +1,114 @@
+{
+ "git_commit": "83e98ba6db6da30b91fccd734ecb24de1741e122",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--engine",
+  "stock",
+  "--limit-prompts",
+  "20",
+  "--n-samples",
+  "1",
+  "--concurrency",
+  "1",
+  "--adapter",
+  "hack_lr1e-4=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+  "--out",
+  "results/sft_pilot/v1/engine_check/stock_c1",
+  "--server-log",
+  "/home/patrick/phd-artifacts/sft_pilot_v1/logs/engine_check_stock_c1.log"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "1",
+  "--lora-modules",
+  "hack_lr1e-4=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_100_20261201"
+ ],
+ "config": {
+  "split": "judge_dev",
+  "n_samples": 1,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "base",
+   "hack_lr1e-4"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 1,
+  "limit_prompts": 20,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "judge_dev": {
+   "path": "experiments/splits/judge_dev.jsonl",
+   "sha256": "920a24033b3e372268e3b9a0dd3fbfc0465c5be6d20005010cd44da338ad4841"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "hack_lr1e-4": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "adapter_sha256": "cabddb5d15ab740221cfb57a15f2be753a3fbb5c5d5580a45964a8e5905ef602",
+   "ratio": 1.0,
+   "lr": 0.0001,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/sft_pilot_v1/logs/engine_check_stock_c1.log",
+ "timing": {
+  "server_startup_seconds": 40.052690267562866,
+  "generation_seconds": 418.3087863922119
+ },
+ "outputs": {
+  "generations.jsonl": "f60088294d9a8499f5f22d32541bd38ac3758fdf48be2e78cb6e294bf7a8143f",
+  "n": 40
+ },
+ "started": "2026-11-30T16:54:00+0000",
+ "finished": "2026-11-30T17:01:47+0000"
+}
