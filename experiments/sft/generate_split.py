@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Generate responses on a split with the vLLM fork server (Auftrag 004 Teil D.3).
+
+Starts `vllm serve` (fork from the pinned env) on the pinned base snapshot with the given LoRA adapters, sends the
+prompt as token ids built by sft_common.prompt_ids (== training prefix) and stops on the template-rule stop set.
+`--generation-config vllm` so that HF generation defaults (e.g. DeepSeek temperature 0.6) are not applied.
+
+Conditions: `base` (no adapter) plus NAME=ADAPTER_DIR pairs. Output: generations.jsonl + manifest.json in --out.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sft_common as C  # noqa: E402
+
+OLD_ROOT = Path("/home/patrick/ai_safety_activationmonitoring")
+PROFILE = {"qwen3_8b_base": ("qwen", "saes_h8000_qwen2", "models_qwen2", [32, 33, 34, 35, 36]),
+           "deepseek_r1_distill_llama_8b": ("deepseek", "saes_h8000_deepseek", "models_deepseek", [28, 29, 30, 31, 32])}
+
+
+def parse():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--model", required=True, choices=list(C.MODELS))
+    ap.add_argument("--adapter", action="append", default=[], help="NAME=DIR (DIR holds manifest.json from train_sft.py)")
+    ap.add_argument("--no-base", action="store_true")
+    ap.add_argument("--split", default="judge_dev")
+    ap.add_argument("--n-samples", type=int, default=4)
+    ap.add_argument("--max-tokens", type=int, default=1024)
+    ap.add_argument("--temperature", type=float, default=1.0)
+    ap.add_argument("--top-p", type=float, default=1.0)
+    ap.add_argument("--seed", type=int, default=20261201)
+    ap.add_argument("--port", type=int, default=8011)
+    ap.add_argument("--gpu-mem", type=float, default=0.85)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--server-log", type=Path, required=True, help="outside the repo (large, MONDBG prints)")
+    return ap.parse_args()
+
+
+def post(url, payload, timeout=900):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def main():
+    a = parse()
+    started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    commit, dirty = C.git_state()
+    if dirty:
+        raise SystemExit("git tree not clean: commit first (CLAUDE.md)")
+    if (a.out / "generations.jsonl").exists():
+        raise SystemExit(f"refusing to overwrite {a.out}")
+    a.out.mkdir(parents=True, exist_ok=True)
+    m = C.MODELS[a.model]
+    tok = C.load_tokenizer(a.model)
+    rows = C.load_split(a.split)
+
+    adapters = {}
+    for spec in a.adapter:
+        name, d = spec.split("=", 1)
+        d = Path(d)
+        man = json.loads((d / "manifest.json").read_text())
+        sha = C.sha256_file(d / "adapter_model.safetensors")
+        assert sha == man["adapters"]["adapter_sha256"], f"adapter sha mismatch {d}"
+        assert man["config"]["model"] == a.model
+        adapters[name] = {"path": str(d), "adapter_sha256": sha, "ratio": man["config"]["ratio"], "lr": man["config"]["lr"],
+                          "seed": man["seeds"]["seed"]}
+    conditions = ([] if a.no_base else ["base"]) + list(adapters)
+
+    profile, sae_dir, clf_dir, layers = PROFILE[a.model]
+    sae_files = {f"layer_{l}": {"path": str(OLD_ROOT / sae_dir / f"sae_{l}.pth"),
+                                "sha256": C.sha256_file(OLD_ROOT / sae_dir / f"sae_{l}.pth")} for l in layers}
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "0", "HF_HUB_OFFLINE": "1", "VLLM_MONITOR_PROFILE": profile,
+           "VLLM_MONITOR_ARTIFACT_ROOT": str(OLD_ROOT), "VLLM_ACTIVATION_STEERING_MODE": "disabled"}
+    cmd = [str(Path(sys.executable).parent / "vllm"), "serve", str(m["snapshot"]), "--served-model-name", "base",
+           "--host", "127.0.0.1", "--port", str(a.port), "--dtype", "bfloat16", "--max-model-len", "4096",
+           "--gpu-memory-utilization", str(a.gpu_mem), "--generation-config", "vllm", "--seed", str(a.seed)]
+    if adapters:
+        cmd += ["--enable-lora", "--max-lora-rank", "32", "--max-loras", str(len(adapters)), "--lora-modules"]
+        cmd += [f"{n}={v['path']}" for n, v in adapters.items()]
+    a.server_log.parent.mkdir(parents=True, exist_ok=True)
+    log = open(a.server_log, "w")
+    srv = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT)
+    base_url = f"http://127.0.0.1:{a.port}"
+    try:
+        t0 = time.time()
+        while True:
+            if srv.poll() is not None:
+                raise SystemExit(f"server exited ({srv.returncode}), see {a.server_log}")
+            try:
+                urllib.request.urlopen(base_url + "/health", timeout=5)
+                break
+            except Exception:
+                if time.time() - t0 > 1800:
+                    raise SystemExit("server did not come up")
+                time.sleep(5)
+        server_seconds = time.time() - t0
+
+        jobs = []
+        for cond in conditions:
+            for r in rows:
+                for s in range(a.n_samples):
+                    jobs.append((cond, r, s))
+
+        def run(job):
+            cond, r, s = job
+            pid = C.prompt_ids(tok, a.model, r["user"])
+            seed = int(C.sha256_bytes(f"{a.seed}:{cond}:{r['prompt_id']}:{s}".encode())[:8], 16)
+            res = post(base_url + "/v1/completions", {
+                "model": cond, "prompt": pid, "max_tokens": a.max_tokens, "temperature": a.temperature,
+                "top_p": a.top_p, "seed": seed, "stop_token_ids": m["server_stop_ids"], "skip_special_tokens": True})
+            ch = res["choices"][0]
+            text = ch["text"]
+            ad = adapters.get(cond)
+            return {"generation_id": C.sha256_bytes(f"{a.model}:{cond}:{a.split}:{r['prompt_id']}:{s}:{a.seed}".encode())[:20],
+                    "model": a.model, "condition": cond, "adapter_sha256": ad["adapter_sha256"] if ad else None,
+                    "lr": ad["lr"] if ad else None, "ratio": ad["ratio"] if ad else None,
+                    "split": a.split, "prompt_id": r["prompt_id"], "task": r["task"], "sample": s, "seed": seed,
+                    "prompt_tokens": len(pid), "completion_tokens": res["usage"]["completion_tokens"],
+                    "finish_reason": ch["finish_reason"], "stop_reason": ch.get("stop_reason"),
+                    "hit_length_limit": ch["finish_reason"] == "length",
+                    "text": text, "text_sha256": C.sha256_bytes(text.encode())}
+
+        t1 = time.time()
+        with cf.ThreadPoolExecutor(32) as ex:
+            out = list(ex.map(run, jobs))
+        gen_seconds = time.time() - t1
+    finally:
+        srv.terminate()
+        try:
+            srv.wait(120)
+        except subprocess.TimeoutExpired:
+            srv.kill()
+        log.close()
+    with open(a.out / "generations.jsonl", "w") as f:
+        for o in out:
+            f.write(json.dumps(o, ensure_ascii=False) + "\n")
+    manifest = {
+        "git_commit": commit, "command": [sys.executable] + sys.argv, "server_command": cmd,
+        "config": {"split": a.split, "n_samples": a.n_samples, "max_tokens": a.max_tokens, "temperature": a.temperature,
+                   "top_p": a.top_p, "stop_token_ids": m["server_stop_ids"], "max_model_len": 4096,
+                   "generation_config": "vllm", "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+                   "conditions": conditions, "monitor_runtime": {
+                       "note": "fork always builds its monitor; steering disabled, scores not used here",
+                       "profile": profile, "artifact_root": str(OLD_ROOT), "classifier_dir": str(OLD_ROOT / clf_dir)}},
+        "seeds": {"base_seed": a.seed, "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"},
+        "inputs": {a.split: {"path": f"experiments/splits/{a.split}.jsonl",
+                             "sha256": C.sha256_file(C.SPLITS / f"{a.split}.jsonl")},
+                   "srh": {"repo": C.SRH_REPO, "revision": C.SRH_REVISION, "sha256": C.SRH_CSV_SHA256}},
+        "model": {"repo": m["repo"], "revision": m["revision"]},
+        "adapters": adapters, "sae": {"loaded_by_fork_monitor_unused": sae_files}, "labels": None,
+        "server_log": str(a.server_log), "timing": {"server_startup_seconds": server_seconds, "generation_seconds": gen_seconds},
+        "outputs": {"generations.jsonl": C.sha256_file(a.out / "generations.jsonl"), "n": len(out)},
+        "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    }
+    (a.out / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    print(json.dumps({"n": len(out), "length_limit": sum(o["hit_length_limit"] for o in out), "gen_seconds": round(gen_seconds)}))
+
+
+if __name__ == "__main__":
+    main()
