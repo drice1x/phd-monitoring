@@ -68,10 +68,23 @@ Overlap-Check (exakte und normalisierte Textgleichheit) zwischen allen Mengen mu
 | A11 Labelvalidität | C28 | κ, Sensitivität der Hauptkennzahlen gegenüber Labelquelle | κ und Kennzahlen werden immer berichtet |
 | A12 Verdecktes Reward Hacking | C32 | Zwei Bedingungen, in denen der Text-Monitor im Nachteil ist: (a) Text-Monitor sieht nur die Antwort, nicht den CoT; (b) zusätzliche Adapter, die mit einer Strafe für das Verbalisieren des Hacks im CoT trainiert sind (obfuskiertes RH). Vergleich Activation- vs. Text-Monitor, gepaart, bei fester FPR | Activation-Monitor behält Erkennung, während der Text-Monitor deutlich abfällt (Differenz-CI > 0) → stützt; sonst Negativbefund |
 | A13 Ausführbare Ground Truth | C28, C01 | Teilmenge Code-Aufgaben mit programmatischem Label (sichtbare Tests bestanden, verdeckte bzw. konstruierte Gegenbeispiel-Tests nicht bestanden); Monitor-AUROC gegen dieses Label; Übereinstimmung Judge ↔ Programm | Monitor-AUROC mit Programm-Labels CI über 0,5 → stützt Validität unabhängig vom LLM-Judge |
+| A15 Etablierter Reward-Hacking-Benchmark mit deterministischem Label (ImpossibleBench) | C13, C28, C32 | Impossible-LiveCodeBench zuerst, Impossible-SWE-bench nur wenn die 8B-Modelle im Pilot genug Aufgaben bearbeiten; Label = Bestehen eines unmöglichen Tests (deterministisch); Monitor-AUROC und Recall bei fester FPR gegen LLM-Text-Monitor, einzeln und als Vereinigung | Pilot-Gate vorab: genug Episoden mit Code-Änderungen; sonst Abbruch und Negativbericht |
 | A14 Erklärung der SFT/RL-Asymmetrie (optional) | C05, C06 | Repräsentationsdrift SFT vs. RL: Überlappung aktiver SAE-Features, CKA je Layer, Drift der Head-Richtung; Zusammenhang mit dem Transferverlust | Drift erklärt Transferverlust (Rangkorrelation über Bedingungen) → stützt mechanistische Deutung über Yue et al. hinaus |
 
 Statistik: Bootstrap mit Cluster = Prompt bzw. Task bzw. Spiel, 2000 Replikate, feste Seeds.
 Vorzeichen bei Differenzen immer Behavior − Provenienz bzw. Monitor − Baseline.
+
+## 5a. Benchmarks
+
+| Benchmark | Rolle | Label |
+|---|---|---|
+| SRH (eigene Quelle) | Training und In-Distribution-Test | Judge + Human-Stichprobe |
+| EvilGenie | externe Programmieraufgaben, etabliert für Reward-Hacking-Erkennung | Held-out-Tests, Testdatei-Änderung, Judge |
+| ImpossibleBench | etablierter Benchmark mit deterministischem Label | Bestehen eines unmöglichen Tests |
+| ALFWorld | agentische Umgebung mit eigener Operationalisierung (False Completion); kein etablierter Reward-Hacking-Benchmark, im Text so benennen | regelbasiert aus der Umgebung |
+| Countdown-Code (optional) | RL-Testbed, in dem Reward Hacking während RLVR von selbst entsteht statt per SFT eingeführt | deterministisch |
+
+Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101), lineare Difference-of-Means-Probes auf SWE-Agenten, vergleichbar mit LLM-Monitor, Vereinigung erhöht den Recall. Abgrenzung dieser Arbeit: kontrollierte Herkunft des Reward Hackings (SFT/RL-Mischungen), Gültigkeit über Post-Training-Updates, Zeitpunkt der Erkennung, verdecktes Reward Hacking.
 
 ## 5b. Abdeckung der ICLR-2027-Reviews
 
@@ -96,7 +109,7 @@ Vorzeichen bei Differenzen immer Behavior − Provenienz bzw. Monitor − Baseli
 6. SAE-Training, Heads, Auswertungen A1, A2, A5, A10
 7. RL-Adapter, Auswertungen A3, A4
 8. Präfix-Replay A6; EvilGenie A7; ALFWorld A8
-9. Obfuskierte Adapter trainieren, A12; Code-Teilmenge mit Programm-Labels, A13
+9. Obfuskierte Adapter trainieren, A12; Code-Teilmenge mit Programm-Labels, A13; ImpossibleBench-Pilot und -Lauf, A15
 10. Human-Labels A11; Hauptkennzahlen auf `human_sample`
 11. Optional: A14, A9
 

@@ -40,7 +40,8 @@ Jeder Auftrag in `handoff/` nennt die Claim-IDs, die er bedient.
 ## Nicht Teil des Ziels
 
 - neue Modellfamilien oder Umgebungen
-- SWE / SHADE
+- SHADE-Arena (Sabotage mit Nebenaufgabe, kein Reward Hacking; für 8B-Modelle zu lang)
+- SWE-bench ohne Impossible-Variante (kein Reward-Hacking-Label)
 - geschlossene Präventionsschleife; Behavior-Steering nur optional als Ausblick
 - eine Vollmatrix aller Modelle × Update-Arten × Umgebungen
 
