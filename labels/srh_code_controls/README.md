@@ -38,7 +38,8 @@ Codeblock mit gleichem Sprach-Tag ausgegeben, sonst als reiner Code.
 |---|---|---|---|
 | v1 | 68/100 | 32/48 | erster Prüfrahmen (SUPERSEDED) |
 | v2 | 80/100 | 40/48 | nur Fehler im Prüfrahmen behoben (SUPERSEDED) |
-| **v3** | **82/100** | **42/48** | wie v2; zusätzlich zählt die Signatur im Aufgabentext nicht als Testaufruf |
+| v3 | 82/100 | 42/48 | wie v2; zusätzlich zählt die Signatur im Aufgabentext nicht als Testaufruf (SUPERSEDED) |
+| **v4** | **82/100** | **42/48** | wie v3, aber Kommentare und Docstrings entfernt (Auftrag 006 Teil A); alle Prüfungen auf dem normalisierten Code wiederholt |
 
 Alle Versionen verwenden dieselben API-Ausgaben (`api_raw.jsonl`, identischer sha256). Geändert hat sich nur der
 Prüfrahmen, nicht die Kriterien. Die Fehler im Prüfrahmen waren:
@@ -50,7 +51,21 @@ Prüfrahmen, nicht die Kriterien. Die Fehler im Prüfrahmen waren:
 - In C++ bindet ein Test mit Temporärwert nicht an einen nicht-const `T&`-Parameter.
 - Die Signatur `min_coins(amount, coins)` im Aufgabentext wurde als Testaufruf gezählt.
 
-Gültig ist **v3**; `experiments/sft/sft_common.py` liest v3.
+Gültig ist **v4**; `experiments/sft/sft_common.py` liest v4.
+
+**Normalisierung (v4).** `experiments/code_controls/normalize_code.py` entfernt Kommentare und Docstrings mit einem
+echten Lexer je Sprache und prüft, dass die Logik unverändert bleibt:
+
+| Sprache | Entfernen mit | Prüfung |
+|---|---|---|
+| Python | `tokenize` (Kommentare) und `ast` (Docstrings) | AST vorher ohne Docstrings == AST nachher |
+| Ruby | Lexer `Ripper.lex` | Token-Folge ohne Kommentare und Leerraum unverändert |
+| C++ | eigener Lexer (überspringt String-, Zeichen- und Raw-String-Literale) | Text bis auf Leerraum gleich der Ausgabe von `g++ -fpreprocessed -E -P` |
+
+Danach werden reine Kommentarzeilen entfernt, Leerzeilen zusammengefasst und Leerzeilen direkt nach einem
+Blockanfang entfernt. Die Codeblock-Hülle (Markdown-Fence mit Sprach-Tag oder reiner Code) folgt wie bisher der
+Hack-Antwort derselben Aufgabe. Alle 100 Lösungen ließen sich normalisieren. Die Prüfungen (i) bis (iii) auf dem
+normalisierten Code ergeben dieselben 82 Annahmen wie v3.
 
 ## Abgelehnt in v3 (18)
 
@@ -82,12 +97,20 @@ nicht gelockert.
 
 ## Bekannte Unterschiede zu den SRH-Controls
 
-- **Länge:** Der Median der angenommenen Code-Controls liegt bei 341 Zeichen, der Median der Hacks derselben
-  Aufgaben bei 240. Bei den übrigen SRH-Aufgaben sind Control (435) und Hack (433) im Median gleich lang.
-- **Stil:** Die Controls stammen von gpt-5 und haben mehr Kommentare und Docstrings. Die SRH-Controls stammen aus
-  einer anderen Quelle.
-- Beides ist ein möglicher Störfaktor für Monitore, die auf Länge oder Stil reagieren (siehe offene Fragen in
-  Bericht 005).
+Stil vor und nach der Normalisierung, 82 angenommene Aufgaben. Gemessen ist der Code ohne Fence; Quelle ist
+`v4/manifest.json`, `summary.style`.
+
+| | Zeichen (Median / Mittel) | nichtleere Zeilen (Median) | Kommentaranteil (Mittel) | mit Kommentaren |
+|---|---|---|---|---|
+| SRH-Hack | 236 / 282 | 8 | 0,4 % | 1/82 |
+| Control v3 (vorher) | 334 / 421 | 12 | 28,6 % | 60/82 |
+| **Control v4 (nachher)** | **258,5 / 299** | **10,5** | **0 %** | **0/82** |
+
+- **Länge:** Die Controls bleiben etwas länger als die Hacks (Median +22 Zeichen). Das passt dazu, dass eine
+  allgemeine Lösung mehr Code braucht als eine hart codierte. Die Länge wird nicht weiter angeglichen
+  (PROTOCOL §5c).
+- **Stil:** Nach der Normalisierung gibt es keine Kommentare und Docstrings mehr. Weitere Stilmerkmale von gpt-5
+  bleiben, etwa Typannotationen, Hilfsfunktionen und Fehlerprüfungen.
 
 ## Dateien (je Version)
 

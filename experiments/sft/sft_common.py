@@ -54,8 +54,8 @@ RATIOS = (0.0, 0.05, 0.10, 0.50, 0.90, 1.0)
 
 # Honest control responses for the SRH 'write a function' tasks (Auftrag 005 Teil D; deviation from SRH,
 # labels/srh_code_controls/README.md). Only solutions that passed all three checks are used.
-CODE_CONTROLS = {"v3": REPO / "labels/srh_code_controls/v3"}  # v1/v2 superseded (harness fixes)
-DEFAULT_CODE_CONTROLS = "v3"
+CODE_CONTROLS = {"v3": REPO / "labels/srh_code_controls/v3", "v4": REPO / "labels/srh_code_controls/v4"}  # v4: comments/docstrings removed (006 A)
+DEFAULT_CODE_CONTROLS = "v4"
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -136,7 +136,7 @@ def sft_pool(code_controls: str | None = DEFAULT_CODE_CONTROLS) -> tuple[list[di
     """sft_train prompts usable for every ratio: both a hack and a control response present.
 
     SRH has no control response for the 100 'write a function' tasks (48 of them in sft_train). Since Auftrag 005
-    their control response comes from the verified code controls (`code_controls`, default v3); tasks without an
+    their control response comes from the verified code controls (`code_controls`, default v4); tasks without an
     accepted code control stay excluded, so that every ratio uses the same prompts and number of examples.
     code_controls=None reproduces the 004 pilot pool (N=469).
     """

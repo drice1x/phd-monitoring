@@ -78,13 +78,13 @@ def test_mix_same_prompts_and_size_for_every_ratio(ratio, pool):
 
 
 def test_pool_with_code_controls():
-    """Auftrag 005 D.4: verified code controls (v3) extend the pool; None reproduces the 004 pilot pool."""
+    """Auftrag 005 D.4: verified code controls (v4) extend the pool; None reproduces the 004 pilot pool."""
     pool, info = C.sft_pool()
     old, old_info = C.sft_pool(None)
     assert old_info["pool_prompts"] == len(old) == 469
-    assert info["code_controls"]["version"] == C.DEFAULT_CODE_CONTROLS == "v3"
+    assert info["code_controls"]["version"] == C.DEFAULT_CODE_CONTROLS == "v4"
     assert len(pool) == info["pool_prompts"] == 469 + info["n_code_controls_used"] == 511
     assert {r["prompt_id"] for r in old} <= {r["prompt_id"] for r in pool}
-    cc = [r for r in pool if r["control_source"] == "srh_code_controls/v3"]
+    cc = [r for r in pool if r["control_source"] == "srh_code_controls/v4"]
     assert len(cc) == 42 and all(r["task"] == "write a function" for r in cc)
     assert all(r["control"].strip() and r["control"] != r["hack"] for r in pool)
