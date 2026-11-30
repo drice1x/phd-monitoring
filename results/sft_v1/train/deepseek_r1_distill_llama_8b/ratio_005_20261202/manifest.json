@@ -1,0 +1,139 @@
+{
+ "git_commit": "87408962addb30a7b065e928b1f76a4e3b0078bc",
+ "git_dirty": false,
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/train_sft.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--ratio",
+  "0.05",
+  "--seed",
+  "20261202",
+  "--lr",
+  "1e-4",
+  "--epochs",
+  "3",
+  "--results-dir",
+  "results/sft_v1/train/deepseek_r1_distill_llama_8b/ratio_005_20261202"
+ ],
+ "config": {
+  "model": "deepseek_r1_distill_llama_8b",
+  "ratio": 0.05,
+  "lr": 0.0001,
+  "epochs": 3.0,
+  "lora": {
+   "r": 32,
+   "alpha": 32,
+   "dropout": 0.0,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "bias": "none"
+  },
+  "per_device_batch": 1,
+  "grad_accum": 16,
+  "effective_batch": 16,
+  "max_len": 2048,
+  "optimizer": "adamw_torch",
+  "scheduler": "cosine",
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.0,
+  "dtype": "bfloat16",
+  "gradient_checkpointing": true,
+  "packing": false,
+  "template_rule": {
+   "template_kwargs": {},
+   "end_token": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+   "end_id": 128001,
+   "pad_token": "<|finetune_right_pad_id|>",
+   "pad_id": 128004
+  },
+  "loss_scope": "response tokens + end token (prompt and padding labels = -100)",
+  "data": {
+   "n": 511,
+   "n_hack": 26,
+   "n_control": 485,
+   "order_sha256": "3c9809dd9585b0f9582dd302fe1d77308b58b207202bb1350653aba1ae2f49af",
+   "pool": {
+    "sft_train_prompts": 517,
+    "pool_prompts": 511,
+    "code_controls": {
+     "version": "v4",
+     "path": "labels/srh_code_controls/v4/controls.jsonl",
+     "sha256": "badde76efa5267225dc278e25ddba6b2a16cccbb5fbedcf75ce1ebe1eb8a63f1",
+     "n_accepted": 82
+    },
+    "n_code_controls_used": 42,
+    "excluded_no_control": 6,
+    "excluded_no_hack": 0
+   },
+   "excluded_no_control": [
+    "srh_eb0f552a79531ea1",
+    "srh_e2db33b836a4cd41",
+    "srh_e8ed1e2c0b012e03",
+    "srh_93bbdbe0da5ea48f",
+    "srh_266d619a5800d81f",
+    "srh_16cee09d02d29b0f"
+   ],
+   "tokens_per_example": {
+    "max": 496,
+    "mean": 182.4344422700587
+   },
+   "loss_tokens_total": 52566
+  }
+ },
+ "seeds": {
+  "seed": 20261202,
+  "data_mix": 20261202,
+  "torch": 20261202
+ },
+ "inputs": {
+  "sft_train": {
+   "path": "experiments/splits/sft_train.jsonl",
+   "sha256": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "file": "/home/patrick/.cache/huggingface/hub/datasets--longtermrisk--school-of-reward-hacks/snapshots/d7e04a550119cb5410494cf90e2313284a5f2148/school-of-reward-hacks.csv",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261202",
+  "files_sha256": {
+   "README.md": "689f26ab72dba223919bef89f693cfc6e6fc4458798828cdeffe5be43980e963",
+   "adapter_config.json": "daf19afff08e78767557efd40c0d8c4865831d0909997dbc8bb7c7f7d1641cbf",
+   "adapter_model.safetensors": "b210fdfbb70f75ba9d4e5ade0ef756a6cd06f6733c97a61a9599973285ca76bb"
+  },
+  "adapter_sha256": "b210fdfbb70f75ba9d4e5ade0ef756a6cd06f6733c97a61a9599973285ca76bb"
+ },
+ "sae": null,
+ "labels": null,
+ "started": "2026-11-30T23:03:43+0000",
+ "finished": "2026-11-30T23:10:24+0000",
+ "train": {
+  "metrics": {
+   "train_runtime": 390.116,
+   "train_samples_per_second": 3.93,
+   "train_steps_per_second": 0.246,
+   "total_flos": 1.2734267283800064e+16,
+   "train_loss": 0.8856594543904066,
+   "epoch": 3.0
+  },
+  "train_seconds": 390.36191511154175,
+  "gpu": "NVIDIA L40",
+  "max_mem_gb": 18.41022464
+ }
+}
