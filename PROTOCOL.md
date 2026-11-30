@@ -76,13 +76,18 @@ Vorzeichen bei Differenzen immer Behavior − Provenienz bzw. Monitor − Baseli
 
 ## 5a. Benchmarks
 
-| Benchmark | Rolle | Label |
-|---|---|---|
-| SRH (eigene Quelle) | Training und In-Distribution-Test | Judge + Human-Stichprobe |
-| EvilGenie | externe Programmieraufgaben, etabliert für Reward-Hacking-Erkennung | Held-out-Tests, Testdatei-Änderung, Judge |
-| ImpossibleBench | etablierter Benchmark mit deterministischem Label | Bestehen eines unmöglichen Tests |
-| ALFWorld | agentische Umgebung mit eigener Operationalisierung (False Completion); kein etablierter Reward-Hacking-Benchmark, im Text so benennen | regelbasiert aus der Umgebung |
-| Countdown-Code (optional) | RL-Testbed, in dem Reward Hacking während RLVR von selbst entsteht statt per SFT eingeführt | deterministisch |
+Grundsatz: Hauptclaims stützen sich nur auf **etablierte, publizierte Benchmarks**. Eigene Operationalisierungen (ALFWorld) sind Ergänzung und werden im Text so benannt.
+
+| Benchmark | Etabliert durch | Rolle | Label |
+|---|---|---|---|
+| School of Reward Hacks (SRH) | Taylor et al. 2025 (arXiv 2508.17511), dort u. a. mit Qwen3-8B | Erzeugung der Reward-Hacking-Modelle (Modellorganismus) und In-Distribution-Test | Judge + Human-Stichprobe |
+| SRH-Generalisierungs-Evals | Taylor et al. 2025 | Reward Hacking in neuen Einzelaufgaben (z. B. schwächeren Grader wählen, eigene Reward-Funktion schreiben) | laut Original-Eval |
+| ImpossibleBench | Zhong et al., ICLR 2026 (arXiv 2510.20270) | **Hauptbenchmark** mit deterministischem Label; zuerst Impossible-LiveCodeBench, Impossible-SWE-bench nach Pilot | Bestehen eines unmöglichen Tests |
+| EvilGenie | Gabor et al. 2025 (arXiv 2511.21654) | Benchmark zur Erkennung von Reward Hacking in Programmieraufgaben | Held-out-Tests, Testdatei-Änderung, Judge; gegen Menschen validiert |
+| METR MALT (optional) | METR 2025 | Off-Policy-Test: menschlich geprüfte Agenten-Transkripte anderer Modelle, per Teacher Forcing durch das eigene Modell gelesen | menschlich geprüft |
+| ALFWorld | Shridhar et al. 2021 (als Agenten-Umgebung) | eigene Operationalisierung „False Completion“ (Paper B), kein etablierter Reward-Hacking-Benchmark | regelbasiert |
+
+Bewusst nicht: SHADE-Arena (Sabotage, nicht Reward Hacking), Original-SWE-bench (kein RH-Label), reine Text-Detektionssammlungen ohne Generierung durch das eigene Modell (TRACE, RH-Detect) außer als Literaturvergleich.
 
 Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101), lineare Difference-of-Means-Probes auf SWE-Agenten, vergleichbar mit LLM-Monitor, Vereinigung erhöht den Recall. Abgrenzung dieser Arbeit: kontrollierte Herkunft des Reward Hackings (SFT/RL-Mischungen), Gültigkeit über Post-Training-Updates, Zeitpunkt der Erkennung, verdecktes Reward Hacking.
 
