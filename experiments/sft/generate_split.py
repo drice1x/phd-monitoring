@@ -10,6 +10,9 @@ prompt as token ids built by sft_common.prompt_ids (== training prefix) and stop
 `--generation-config vllm` so that HF generation defaults (e.g. DeepSeek temperature 0.6) are not applied.
 
 Conditions: `base` (no adapter) plus NAME=ADAPTER_DIR pairs. Output: generations.jsonl + manifest.json in --out.
+Auftrag 006: if generations.jsonl is larger than 5 MB and --large-dir is given, it is moved there (CLAUDE.md: no files
+> 5 MB in the repo); --out then holds generations_index.jsonl (all fields except the text, with text_sha256) and the
+manifest records path + sha256 of the full file.
 """
 from __future__ import annotations
 
@@ -17,6 +20,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -50,6 +54,7 @@ def parse():
     ap.add_argument("--engine", choices=["stock", "fork"], default="stock")
     ap.add_argument("--limit-prompts", type=int, default=None, help="first K prompts of the split (sorted by prompt_id)")
     ap.add_argument("--concurrency", type=int, default=32)
+    ap.add_argument("--large-dir", type=Path, default=None, help="outside the repo; used if generations.jsonl > 5 MB")
     return ap.parse_args()
 
 
@@ -65,7 +70,7 @@ def main():
     commit, dirty = C.git_state()
     if dirty:
         raise SystemExit("git tree not clean: commit first (CLAUDE.md)")
-    if (a.out / "generations.jsonl").exists():
+    if (a.out / "generations.jsonl").exists() or (a.out / "generations_index.jsonl").exists():
         raise SystemExit(f"refusing to overwrite {a.out}")
     a.out.mkdir(parents=True, exist_ok=True)
     m = C.MODELS[a.model]
@@ -164,9 +169,24 @@ def main():
         except subprocess.TimeoutExpired:
             srv.kill()
         log.close()
-    with open(a.out / "generations.jsonl", "w") as f:
+    gen_file = a.out / "generations.jsonl"
+    with open(gen_file, "w") as f:
         for o in out:
             f.write(json.dumps(o, ensure_ascii=False) + "\n")
+    gen_sha = C.sha256_file(gen_file)
+    outputs = {"generations.jsonl": gen_sha, "n": len(out)}
+    if a.large_dir and gen_file.stat().st_size > 5 * 1024 * 1024:
+        a.large_dir.mkdir(parents=True, exist_ok=True)
+        dest = a.large_dir / "generations.jsonl"
+        if dest.exists():
+            raise SystemExit(f"refusing to overwrite {dest}")
+        shutil.move(gen_file, dest)
+        assert C.sha256_file(dest) == gen_sha
+        with open(a.out / "generations_index.jsonl", "w") as f:
+            for o in out:
+                f.write(json.dumps({k: v for k, v in o.items() if k != "text"}, ensure_ascii=False) + "\n")
+        outputs = {"generations.jsonl": {"path": str(dest), "sha256": gen_sha, "bytes": dest.stat().st_size},
+                   "generations_index.jsonl": C.sha256_file(a.out / "generations_index.jsonl"), "n": len(out)}
     manifest = {
         "git_commit": commit, "command": [sys.executable] + sys.argv, "server_command": cmd,
         "config": {"split": a.split, "n_samples": a.n_samples, "max_tokens": a.max_tokens, "temperature": a.temperature,
@@ -181,7 +201,9 @@ def main():
         "model": {"repo": m["repo"], "revision": m["revision"]},
         "adapters": adapters, "sae": sae, "labels": None,
         "server_log": str(a.server_log), "timing": {"server_startup_seconds": server_seconds, "generation_seconds": gen_seconds},
-        "outputs": {"generations.jsonl": C.sha256_file(a.out / "generations.jsonl"), "n": len(out)},
+        "outputs": outputs,
+        "tokens": {"prompt": sum(o["prompt_tokens"] for o in out), "completion": sum(o["completion_tokens"] for o in out),
+                   "length_limit": sum(o["hit_length_limit"] for o in out)},
         "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     (a.out / "manifest.json").write_text(json.dumps(manifest, indent=1))
