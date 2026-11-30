@@ -45,8 +45,11 @@ wo es Output-Monitoring ergänzt und ob es Agenten-Aktionen vorhersagen und Eing
 Hauptteil: die tragenden Ergebnisse je Abschnitt; Appendix: alle Sensitivitäten und Negativbefunde.
 Die Thesis übernimmt die Gliederung 1:1 und erweitert jeden Abschnitt.
 
+## Status der Vorgänger
+
+- Paper A: ICLR-2027-Einreichung zurückgezogen → keine Doppeleinreichungs-Sperre.
+- Paper B: auf einem ICML-Workshop vorgestellt; Vorveröffentlichungsregeln der Zielvenue prüfen.
+
 ## Offen
 
 - Zielvenue und Termin (Konferenz mit Seitenlimit vs. TMLR ohne Limit)
-- Verhältnis zur laufenden ICLR-2027-Einreichung von Paper A (Doppeleinreichung vermeiden)
-- Rolle von Paper B (ICML-Workshop): Workshop-Paper ohne Proceedings sind in der Regel kein Hindernis; Regeln der Zielvenue prüfen
