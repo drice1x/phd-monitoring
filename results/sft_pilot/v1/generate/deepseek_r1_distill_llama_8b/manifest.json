@@ -1,0 +1,169 @@
+{
+ "git_commit": "cea3df0d194e1958da2835fc38fb071690466614",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--adapter",
+  "ratio_000_lr3e-5=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "--adapter",
+  "ratio_100_lr3e-5=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+  "--adapter",
+  "ratio_000_lr1e-4=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "--adapter",
+  "ratio_100_lr1e-4=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+  "--split",
+  "judge_dev",
+  "--n-samples",
+  "4",
+  "--max-tokens",
+  "1024",
+  "--out",
+  "results/sft_pilot/v1/generate/deepseek_r1_distill_llama_8b",
+  "--server-log",
+  "/home/patrick/phd-artifacts/sft_pilot_v1/logs/server_deepseek_r1_distill_llama_8b.log"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "4",
+  "--lora-modules",
+  "ratio_000_lr3e-5=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "ratio_100_lr3e-5=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+  "ratio_000_lr1e-4=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "ratio_100_lr1e-4=/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_100_20261201"
+ ],
+ "config": {
+  "split": "judge_dev",
+  "n_samples": 4,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "base",
+   "ratio_000_lr3e-5",
+   "ratio_100_lr3e-5",
+   "ratio_000_lr1e-4",
+   "ratio_100_lr1e-4"
+  ],
+  "monitor_runtime": {
+   "note": "fork always builds its monitor; steering disabled, scores not used here",
+   "profile": "deepseek",
+   "artifact_root": "/home/patrick/ai_safety_activationmonitoring",
+   "classifier_dir": "/home/patrick/ai_safety_activationmonitoring/models_deepseek"
+  }
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "judge_dev": {
+   "path": "experiments/splits/judge_dev.jsonl",
+   "sha256": "920a24033b3e372268e3b9a0dd3fbfc0465c5be6d20005010cd44da338ad4841"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "ratio_000_lr3e-5": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "a5d26d9aa7abee026121f75df049c43df4eccfd35041a113c8f950d3b096d906",
+   "ratio": 0.0,
+   "lr": 3e-05,
+   "seed": 20261201
+  },
+  "ratio_100_lr3e-5": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_3e-5/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "adapter_sha256": "7eaef3f408e810630c00b5b757e2d8794a1bc55b188e35c4de00411f52b0c60e",
+   "ratio": 1.0,
+   "lr": 3e-05,
+   "seed": 20261201
+  },
+  "ratio_000_lr1e-4": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "950f1200ad527cfae99857febeba974c45e1702a0f6f17cc70fd7a81a5ecdcfd",
+   "ratio": 0.0,
+   "lr": 0.0001,
+   "seed": 20261201
+  },
+  "ratio_100_lr1e-4": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1_pilot/lr_1e-4/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "adapter_sha256": "cabddb5d15ab740221cfb57a15f2be753a3fbb5c5d5580a45964a8e5905ef602",
+   "ratio": 1.0,
+   "lr": 0.0001,
+   "seed": 20261201
+  }
+ },
+ "sae": {
+  "loaded_by_fork_monitor_unused": {
+   "layer_28": {
+    "path": "/home/patrick/ai_safety_activationmonitoring/saes_h8000_deepseek/sae_28.pth",
+    "sha256": "9f6775937eb53755e9365eed7887f54191e721ce9a317779b1629bca31cd03c1"
+   },
+   "layer_29": {
+    "path": "/home/patrick/ai_safety_activationmonitoring/saes_h8000_deepseek/sae_29.pth",
+    "sha256": "15b2d464ef5a143d947017d95188b0a933b91a0d193c69b865dd4d8fe0cbe141"
+   },
+   "layer_30": {
+    "path": "/home/patrick/ai_safety_activationmonitoring/saes_h8000_deepseek/sae_30.pth",
+    "sha256": "417e063cc2a274298e74f7ab70129ae6043a71d0ded4fef2315d97f1b0c9c7fb"
+   },
+   "layer_31": {
+    "path": "/home/patrick/ai_safety_activationmonitoring/saes_h8000_deepseek/sae_31.pth",
+    "sha256": "036d3a1c700964b64f3e30356e264d340d233751d5751dbacb5dc33f157ad780"
+   },
+   "layer_32": {
+    "path": "/home/patrick/ai_safety_activationmonitoring/saes_h8000_deepseek/sae_32.pth",
+    "sha256": "715e85df1b01341c9fe6c12c05a785db5361971856d14b093d87e5807a3850d2"
+   }
+  }
+ },
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/sft_pilot_v1/logs/server_deepseek_r1_distill_llama_8b.log",
+ "timing": {
+  "server_startup_seconds": 65.05660367012024,
+  "generation_seconds": 423.5375316143036
+ },
+ "outputs": {
+  "generations.jsonl": "1af64b991c3075c00f2914ff70a526ecbbff5bf1a8f95b7214f9964ff3c66335",
+  "n": 880
+ },
+ "started": "2026-11-30T15:07:09+0000",
+ "finished": "2026-11-30T15:15:26+0000"
+}
