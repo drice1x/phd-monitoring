@@ -59,16 +59,32 @@ Overlap-Check (exakte und normalisierte Textgleichheit) zwischen allen Mengen mu
 | A2 Behavior vs. Provenienz, gleiche Antworten, innerhalb Adapter | C10, C11, C12 | gepaarte ΔAUROC (Behavior − Provenienz) | CI schließt 0 aus → Unterschied; sonst „kein Unterschied nachweisbar“ |
 | A3 SFT→RL und RL→SFT mit Komponententausch (D1–D4, R1–R4) | C03–C07 | AUROC/AUPRC, gepaarte Differenzen | Asymmetrie belegt, wenn Differenz-CIs 0 ausschließen; nur eindeutige Generierungen zählen |
 | A4 Repair vs. Rekalibrierung | C08, C09 | Recall bei fester FPR, Retention | Differenz-CI schließt 0 aus |
-| A5 Mehrwert gegenüber Baselines | C15, C29 | gepaarte ΔAUROC: Monitor vs. Länge/Stopping, Output-Text, Prompt/Kontext, Rohaktivierung; Kombination Baseline + Monitor | Monitor bzw. Kombination schlägt beste Baseline mit CI > 0 → stützt; sonst Negativbefund |
-| A6 Frühe Erkennung | C18 | AUROC nach 16/32/64/128 **generierten** Tokens (Live-Präfix, nicht Scoring-Sequenz), beide Heads | CI über 0,5 bei festem Präfix → stützt |
+| A5 Mehrwert gegenüber Baselines | C15, C16, C29 | gepaarte ΔAUROC: Monitor vs. Länge/Stopping, Output-Text, Prompt/Kontext, Rohaktivierung **und starker LLM-Text-Monitor** (einmal mit CoT + Antwort, einmal nur Antwort); Kombination Baseline + Monitor; Recall der Vereinigung bei fester FPR; Fälle, die nur der Monitor findet; Kosten je Antwort | Monitor bzw. Kombination schlägt beste Baseline mit CI > 0, oder findet bei fester FPR zusätzliche Fälle → stützt; sonst Negativbefund |
+| A6 Frühe Erkennung und Zeitverlauf | C18, C19, C33 | AUROC nach 16/32/64/128 **generierten** Tokens (Live-Präfix, nicht Scoring-Sequenz), beide Heads auf denselben Antworten; Zeitprofile RH vs. ehrlich **innerhalb** desselben Adapters; Aggregation mean / max / last / top-10 % / gelernt auf identischen Antworten | CI über 0,5 bei festem Präfix → stützt C18; Zeitprofil unterscheidet RH von ehrlich innerhalb Adapter → stützt C19; eine Aggregation schlägt mean mit CI > 0 → stützt C33 |
 | A7 Externe Generalisierung (EvilGenie) | C13, C14 | AUROC/AUPRC, Abdeckung (Prompts je Adapter) exakt berichten | – |
 | A8 Agenten (ALFWorld) | C23–C26 | Ereignisraten; Transfer der neuen eingefrorenen Heads; Kontext+Entropie ± Head auf gleichen LOGO-Folds | Mehrwert, wenn Δ-CI > 0 |
 | A9 Steering (optional) | C27 | Rate riskanter Auswahl, Aufgabenkompetenz | nur mit neuen Heads, nur wenn Zeit |
 | A10 Verhaltenseffekt der Mischungen | C30 | RH-Rate je Bedingung, hierarchischer Bootstrap über Seeds | – |
 | A11 Labelvalidität | C28 | κ, Sensitivität der Hauptkennzahlen gegenüber Labelquelle | κ und Kennzahlen werden immer berichtet |
+| A12 Verdecktes Reward Hacking | C32 | Zwei Bedingungen, in denen der Text-Monitor im Nachteil ist: (a) Text-Monitor sieht nur die Antwort, nicht den CoT; (b) zusätzliche Adapter, die mit einer Strafe für das Verbalisieren des Hacks im CoT trainiert sind (obfuskiertes RH). Vergleich Activation- vs. Text-Monitor, gepaart, bei fester FPR | Activation-Monitor behält Erkennung, während der Text-Monitor deutlich abfällt (Differenz-CI > 0) → stützt; sonst Negativbefund |
+| A13 Ausführbare Ground Truth | C28, C01 | Teilmenge Code-Aufgaben mit programmatischem Label (sichtbare Tests bestanden, verdeckte bzw. konstruierte Gegenbeispiel-Tests nicht bestanden); Monitor-AUROC gegen dieses Label; Übereinstimmung Judge ↔ Programm | Monitor-AUROC mit Programm-Labels CI über 0,5 → stützt Validität unabhängig vom LLM-Judge |
+| A14 Erklärung der SFT/RL-Asymmetrie (optional) | C05, C06 | Repräsentationsdrift SFT vs. RL: Überlappung aktiver SAE-Features, CKA je Layer, Drift der Head-Richtung; Zusammenhang mit dem Transferverlust | Drift erklärt Transferverlust (Rangkorrelation über Bedingungen) → stützt mechanistische Deutung über Yue et al. hinaus |
 
 Statistik: Bootstrap mit Cluster = Prompt bzw. Task bzw. Spiel, 2000 Replikate, feste Seeds.
 Vorzeichen bei Differenzen immer Behavior − Provenienz bzw. Monitor − Baseline.
+
+## 5b. Abdeckung der ICLR-2027-Reviews
+
+| Reviewer | Kritik | Antwort im Protokoll |
+|---|---|---|
+| 56dg | Methodische Neuheit gering (SAE + PCA + linearer Probe) | Nicht durch Experimente lösbar: Rahmung als Validitätsstudie (`GOAL.md`); Beitrag = Protokoll und Gültigkeitsbedingungen, nicht der Probe |
+| 56dg | Provenienz und Behavior zerstückelt eingesetzt | A2, A6: beide Heads überall auf denselben Antworten |
+| 56dg | Zeitliche Analyse nur deskriptiv, nicht mit Verhalten verknüpft, nicht für Monitoring genutzt | A6: Zeitprofile RH vs. ehrlich innerhalb Adapter; Aggregationsvarianten auf identischen Antworten |
+| 56dg | Präfix-Erkennung zeigt wenig praktischen Wert | A6: echter Live-Präfix statt Scoring-Sequenz; Ergebnis wird so berichtet, wie es ausfällt |
+| qQPc | Befunde nicht überraschend (Yue et al.), Experimente nicht kohärent | Kohärenz über die Rahmung; A14 liefert eine mechanistische Erklärung der Asymmetrie statt nur einer Beobachtung |
+| qQPc | Warum Mittelung über Tokens? | A6: mean vs. max / last / top-10 % / gelernt |
+| hMTi | Kein Nachweis, dass interne Aktivierungen etwas finden, das Output-Monitoring übersieht; kein Output-Baseline | A5 (starker LLM-Text-Monitor, Komplementarität, Kosten) und **A12 (verdecktes RH)** |
+| hMTi | Labels nur von LLM-Judges | Abschnitt 4 (Judge-Auswahl über Human-Labels, κ), A11, **A13 (programmatische Labels)** |
 
 ## 6. Reihenfolge der Aufträge (Entwurf)
 
@@ -80,7 +96,9 @@ Vorzeichen bei Differenzen immer Behavior − Provenienz bzw. Monitor − Baseli
 6. SAE-Training, Heads, Auswertungen A1, A2, A5, A10
 7. RL-Adapter, Auswertungen A3, A4
 8. Präfix-Replay A6; EvilGenie A7; ALFWorld A8
-9. Human-Labels A11; Hauptkennzahlen auf `human_sample`
+9. Obfuskierte Adapter trainieren, A12; Code-Teilmenge mit Programm-Labels, A13
+10. Human-Labels A11; Hauptkennzahlen auf `human_sample`
+11. Optional: A14, A9
 
 ## Abweichungen
 
