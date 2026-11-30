@@ -13,8 +13,8 @@ Entscheidungen vom 2026-11-30 (siehe PROTOCOL §1): Qwen3-8B (post-trained) stat
 ehrliche Control-Antworten für die 100 SRH-Code-Aufgaben erzeugen. Bericht 004 ist die Grundlage.
 
 ## API-Key
-Der neue Key liegt in `~/.config/openai.env`. Lade ihn nur in der Shell des jeweiligen API-Laufs
-(`set -a; . ~/.config/openai.env; set +a`), gib ihn nie aus, schreibe ihn nirgends hin.
+Der Key für dieses Repo liegt in `~/.config/phd-monitoring/openai.env` (eigener Key nur für dieses Projekt). Lade ihn nur in der Shell des jeweiligen API-Laufs
+(`set -a; . ~/.config/phd-monitoring/openai.env; set +a`), gib ihn nie aus, schreibe ihn nirgends hin.
 `ai_safety_activationmonitoring/.env.rebuttal` nicht verwenden. Wenn der Zugriff eine Freigabe braucht,
 frag Patrick im Terminal.
 
