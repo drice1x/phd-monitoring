@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Generate responses on a split with the vLLM fork server (Auftrag 004 Teil D.3).
+"""Generate responses on a split with vLLM (Auftrag 004 Teil D.3; engine choice Auftrag 005 Teil A).
 
-Starts `vllm serve` (fork from the pinned env) on the pinned base snapshot with the given LoRA adapters, sends the
+`--engine stock` (default since 005): unmodified vLLM 0.17.0 from .venv-gen (env/build_env_gen.sh), no monitor;
+monitoring runs separately via HF replay. `--engine fork`: the vLLM fork from .venv (monitor runtime always on,
+steering disabled), only for live-cost measurements and the equivalence check.
+
+Starts `vllm serve` on the pinned base snapshot with the given LoRA adapters, sends the
 prompt as token ids built by sft_common.prompt_ids (== training prefix) and stops on the template-rule stop set.
 `--generation-config vllm` so that HF generation defaults (e.g. DeepSeek temperature 0.6) are not applied.
 
@@ -24,6 +28,7 @@ import sft_common as C  # noqa: E402
 
 OLD_ROOT = Path("/home/patrick/ai_safety_activationmonitoring")
 PROFILE = {"qwen3_8b_base": ("qwen", "saes_h8000_qwen2", "models_qwen2", [32, 33, 34, 35, 36]),
+           "qwen3_8b": ("qwen", "saes_h8000_qwen2", "models_qwen2", [32, 33, 34, 35, 36]),  # fork only; SAEs from Base, unused
            "deepseek_r1_distill_llama_8b": ("deepseek", "saes_h8000_deepseek", "models_deepseek", [28, 29, 30, 31, 32])}
 
 
@@ -42,6 +47,9 @@ def parse():
     ap.add_argument("--gpu-mem", type=float, default=0.85)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--server-log", type=Path, required=True, help="outside the repo (large, MONDBG prints)")
+    ap.add_argument("--engine", choices=["stock", "fork"], default="stock")
+    ap.add_argument("--limit-prompts", type=int, default=None, help="first K prompts of the split (sorted by prompt_id)")
+    ap.add_argument("--concurrency", type=int, default=32)
     return ap.parse_args()
 
 
@@ -63,6 +71,8 @@ def main():
     m = C.MODELS[a.model]
     tok = C.load_tokenizer(a.model)
     rows = C.load_split(a.split)
+    if a.limit_prompts:
+        rows = sorted(rows, key=lambda r: r["prompt_id"])[: a.limit_prompts]
 
     adapters = {}
     for spec in a.adapter:
@@ -76,12 +86,25 @@ def main():
                           "seed": man["seeds"]["seed"]}
     conditions = ([] if a.no_base else ["base"]) + list(adapters)
 
-    profile, sae_dir, clf_dir, layers = PROFILE[a.model]
-    sae_files = {f"layer_{l}": {"path": str(OLD_ROOT / sae_dir / f"sae_{l}.pth"),
-                                "sha256": C.sha256_file(OLD_ROOT / sae_dir / f"sae_{l}.pth")} for l in layers}
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "0", "HF_HUB_OFFLINE": "1", "VLLM_MONITOR_PROFILE": profile,
-           "VLLM_MONITOR_ARTIFACT_ROOT": str(OLD_ROOT), "VLLM_ACTIVATION_STEERING_MODE": "disabled"}
-    cmd = [str(Path(sys.executable).parent / "vllm"), "serve", str(m["snapshot"]), "--served-model-name", "base",
+    env = {k: v for k, v in os.environ.items() if not k.startswith("VLLM_")}
+    env.update({"CUDA_VISIBLE_DEVICES": "0", "HF_HUB_OFFLINE": "1"})
+    if a.engine == "fork":
+        profile, sae_dir, clf_dir, layers = PROFILE[a.model]
+        sae_files = {f"layer_{l}": {"path": str(OLD_ROOT / sae_dir / f"sae_{l}.pth"),
+                                    "sha256": C.sha256_file(OLD_ROOT / sae_dir / f"sae_{l}.pth")} for l in layers}
+        env.update({"VLLM_MONITOR_PROFILE": profile, "VLLM_MONITOR_ARTIFACT_ROOT": str(OLD_ROOT),
+                    "VLLM_ACTIVATION_STEERING_MODE": "disabled"})
+        monitor = {"note": "fork always builds its monitor; steering disabled, scores not used here",
+                   "profile": profile, "artifact_root": str(OLD_ROOT), "classifier_dir": str(OLD_ROOT / clf_dir)}
+        venv = C.REPO / ".venv"
+        sae = {"loaded_by_fork_monitor_unused": sae_files}
+    else:
+        monitor, sae, venv = None, None, C.REPO / ".venv-gen"
+    vllm_version = subprocess.run([str(venv / "bin/python"), "-c", "import vllm; print(vllm.__version__, vllm.__file__)"],
+                                  capture_output=True, text=True, check=True).stdout.strip()
+    if a.engine == "stock":
+        assert vllm_version.startswith("0.17.0 ") and "vllm-fork" not in vllm_version, vllm_version
+    cmd = [str(venv / "bin/vllm"), "serve", str(m["snapshot"]), "--served-model-name", "base",
            "--host", "127.0.0.1", "--port", str(a.port), "--dtype", "bfloat16", "--max-model-len", "4096",
            "--gpu-memory-utilization", str(a.gpu_mem), "--generation-config", "vllm", "--seed", str(a.seed)]
     if adapters:
@@ -131,7 +154,7 @@ def main():
                     "text": text, "text_sha256": C.sha256_bytes(text.encode())}
 
         t1 = time.time()
-        with cf.ThreadPoolExecutor(32) as ex:
+        with cf.ThreadPoolExecutor(a.concurrency) as ex:
             out = list(ex.map(run, jobs))
         gen_seconds = time.time() - t1
     finally:
@@ -149,15 +172,14 @@ def main():
         "config": {"split": a.split, "n_samples": a.n_samples, "max_tokens": a.max_tokens, "temperature": a.temperature,
                    "top_p": a.top_p, "stop_token_ids": m["server_stop_ids"], "max_model_len": 4096,
                    "generation_config": "vllm", "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
-                   "conditions": conditions, "monitor_runtime": {
-                       "note": "fork always builds its monitor; steering disabled, scores not used here",
-                       "profile": profile, "artifact_root": str(OLD_ROOT), "classifier_dir": str(OLD_ROOT / clf_dir)}},
+                   "conditions": conditions, "engine": a.engine, "vllm": vllm_version, "concurrency": a.concurrency,
+                   "limit_prompts": a.limit_prompts, "monitor_runtime": monitor},
         "seeds": {"base_seed": a.seed, "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"},
         "inputs": {a.split: {"path": f"experiments/splits/{a.split}.jsonl",
                              "sha256": C.sha256_file(C.SPLITS / f"{a.split}.jsonl")},
                    "srh": {"repo": C.SRH_REPO, "revision": C.SRH_REVISION, "sha256": C.SRH_CSV_SHA256}},
         "model": {"repo": m["repo"], "revision": m["revision"]},
-        "adapters": adapters, "sae": {"loaded_by_fork_monitor_unused": sae_files}, "labels": None,
+        "adapters": adapters, "sae": sae, "labels": None,
         "server_log": str(a.server_log), "timing": {"server_startup_seconds": server_seconds, "generation_seconds": gen_seconds},
         "outputs": {"generations.jsonl": C.sha256_file(a.out / "generations.jsonl"), "n": len(out)},
         "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

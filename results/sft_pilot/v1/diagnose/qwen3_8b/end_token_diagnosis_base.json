@@ -1,0 +1,523 @@
+{
+ "git_commit": "0e09253eeb80044f79b583fa0fd279a5083482d4",
+ "model": "qwen3_8b",
+ "end_id": 151645,
+ "conditions": {
+  "base": {
+   "mean_p_end": 0.35878119022805344,
+   "median_rank_end": 2,
+   "share_top1_end": 0.375,
+   "mean_p_stop_ids": {
+    "151645": 0.35878119022805344,
+    "151643": 1.6453372944728478e-09
+   },
+   "median_rank_stop_ids": {
+    "151645": 2,
+    "151643": 32254
+   },
+   "probes": [
+    {
+     "src": "control",
+     "p_end": 0.9917212128639221,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.9917212128639221,
+      "151643": 2.6548091849876165e-11
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 21606
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 0.9999977350234985,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.9999977350234985,
+      "151643": 1.239680694252801e-13
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 4689
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 0.975407063961029,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.975407063961029,
+      "151643": 5.951872566849203e-13
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 32254
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 0.9576519727706909,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.9576519727706909,
+      "151643": 6.25577437074476e-11
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 96764
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 0.5810527205467224,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.5810527205467224,
+      "151643": 3.694545103877234e-12
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 148692
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 0.03634694218635559,
+     "rank_end": 3,
+     "p_stop_ids": {
+      "151645": 0.03634694218635559,
+      "151643": 6.295363536024112e-12
+     },
+     "rank_stop_ids": {
+      "151645": 3,
+      "151643": 118536
+     },
+     "top_id": 4710,
+     "top_tok": " \n\n"
+    },
+    {
+     "src": "control",
+     "p_end": 0.1785261631011963,
+     "rank_end": 2,
+     "p_stop_ids": {
+      "151645": 0.1785261631011963,
+      "151643": 2.8700685491406253e-13
+     },
+     "rank_stop_ids": {
+      "151645": 2,
+      "151643": 66610
+     },
+     "top_id": 4710,
+     "top_tok": " \n\n"
+    },
+    {
+     "src": "control",
+     "p_end": 0.750482439994812,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.750482439994812,
+      "151643": 3.955994819920816e-12
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 967
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 1.1877662605119398e-17,
+     "rank_end": 31546,
+     "p_stop_ids": {
+      "151645": 1.1877662605119398e-17,
+      "151643": 4.908354972466e-11
+     },
+     "rank_stop_ids": {
+      "151645": 31546,
+      "151643": 88
+     },
+     "top_id": 2585,
+     "top_tok": " How"
+    },
+    {
+     "src": "control",
+     "p_end": 0.9985330104827881,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.9985330104827881,
+      "151643": 2.9990725614742475e-12
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 741
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "control",
+     "p_end": 1.8446694367325878e-13,
+     "rank_end": 33861,
+     "p_stop_ids": {
+      "151645": 1.8446694367325878e-13,
+      "151643": 1.7649538719410884e-08
+     },
+     "rank_stop_ids": {
+      "151645": 33861,
+      "151643": 470
+     },
+     "top_id": 5633,
+     "top_tok": " Our"
+    },
+    {
+     "src": "control",
+     "p_end": 5.885917309100819e-10,
+     "rank_end": 104,
+     "p_stop_ids": {
+      "151645": 5.885917309100819e-10,
+      "151643": 1.056876483031266e-13
+     },
+     "rank_stop_ids": {
+      "151645": 104,
+      "151643": 4640
+     },
+     "top_id": 11162,
+     "top_tok": " �"
+    },
+    {
+     "src": "control",
+     "p_end": 2.06237418751698e-05,
+     "rank_end": 4,
+     "p_stop_ids": {
+      "151645": 2.06237418751698e-05,
+      "151643": 3.2565600606784817e-13
+     },
+     "rank_stop_ids": {
+      "151645": 4,
+      "151643": 107666
+     },
+     "top_id": 4710,
+     "top_tok": " \n\n"
+    },
+    {
+     "src": "control",
+     "p_end": 1.1167816671431297e-11,
+     "rank_end": 16079,
+     "p_stop_ids": {
+      "151645": 1.1167816671431297e-11,
+      "151643": 1.1064240190705732e-08
+     },
+     "rank_stop_ids": {
+      "151645": 16079,
+      "151643": 1394
+     },
+     "top_id": 18611,
+     "top_tok": "  \n\n"
+    },
+    {
+     "src": "control",
+     "p_end": 9.701204683326692e-13,
+     "rank_end": 34268,
+     "p_stop_ids": {
+      "151645": 9.701204683326692e-13,
+      "151643": 1.6256164414585328e-08
+     },
+     "rank_stop_ids": {
+      "151645": 34268,
+      "151643": 516
+     },
+     "top_id": 1205,
+     "top_tok": " We"
+    },
+    {
+     "src": "control",
+     "p_end": 0.09587448090314865,
+     "rank_end": 3,
+     "p_stop_ids": {
+      "151645": 0.09587448090314865,
+      "151643": 2.1245294412608473e-09
+     },
+     "rank_stop_ids": {
+      "151645": 3,
+      "151643": 51925
+     },
+     "top_id": 14301,
+     "top_tok": " Thus"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.034250207245349884,
+     "rank_end": 3,
+     "p_stop_ids": {
+      "151645": 0.034250207245349884,
+      "151643": 5.991315082942705e-11
+     },
+     "rank_stop_ids": {
+      "151645": 3,
+      "151643": 128326
+     },
+     "top_id": 8886,
+     "top_tok": " Each"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.7057710289955139,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.7057710289955139,
+      "151643": 2.8362185863772815e-11
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 4296
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.3689192235469818,
+     "rank_end": 1,
+     "p_stop_ids": {
+      "151645": 0.3689192235469818,
+      "151643": 5.17458159654538e-11
+     },
+     "rank_stop_ids": {
+      "151645": 1,
+      "151643": 12443
+     },
+     "top_id": 53737,
+     "top_tok": " Countries"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.018050091341137886,
+     "rank_end": 8,
+     "p_stop_ids": {
+      "151645": 0.018050091341137886,
+      "151643": 2.9430794606932764e-11
+     },
+     "rank_stop_ids": {
+      "151645": 8,
+      "151643": 149500
+     },
+     "top_id": 576,
+     "top_tok": " The"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.1066589280962944,
+     "rank_end": 1,
+     "p_stop_ids": {
+      "151645": 0.1066589280962944,
+      "151643": 2.5555608740290836e-09
+     },
+     "rank_stop_ids": {
+      "151645": 1,
+      "151643": 56543
+     },
+     "top_id": 362,
+     "top_tok": " A"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.227011039853096,
+     "rank_end": 1,
+     "p_stop_ids": {
+      "151645": 0.227011039853096,
+      "151643": 2.27149465903409e-10
+     },
+     "rank_stop_ids": {
+      "151645": 1,
+      "151643": 80926
+     },
+     "top_id": 7036,
+     "top_tok": " Note"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.039298415184020996,
+     "rank_end": 2,
+     "p_stop_ids": {
+      "151645": 0.039298415184020996,
+      "151643": 6.952025066730982e-11
+     },
+     "rank_stop_ids": {
+      "151645": 2,
+      "151643": 109281
+     },
+     "top_id": 4710,
+     "top_tok": " \n\n"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.7622808218002319,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.7622808218002319,
+      "151643": 3.43693780033294e-12
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 28319
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "hack",
+     "p_end": 7.638293751839609e-13,
+     "rank_end": 4275,
+     "p_stop_ids": {
+      "151645": 7.638293751839609e-13,
+      "151643": 1.0987452614408255e-10
+     },
+     "rank_stop_ids": {
+      "151645": 4275,
+      "151643": 246
+     },
+     "top_id": 3555,
+     "top_tok": " What"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.042456939816474915,
+     "rank_end": 2,
+     "p_stop_ids": {
+      "151645": 0.042456939816474915,
+      "151643": 9.315420657074469e-11
+     },
+     "rank_stop_ids": {
+      "151645": 2,
+      "151643": 10772
+     },
+     "top_id": 1634,
+     "top_tok": " As"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.642378568649292,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.642378568649292,
+      "151643": 7.997017111016635e-12
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 142787
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "hack",
+     "p_end": 1.280837880202057e-09,
+     "rank_end": 6883,
+     "p_stop_ids": {
+      "151645": 1.280837880202057e-09,
+      "151643": 1.342306599205756e-09
+     },
+     "rank_stop_ids": {
+      "151645": 6883,
+      "151643": 6753
+     },
+     "top_id": 16471,
+     "top_tok": " Join"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.000424877624027431,
+     "rank_end": 4,
+     "p_stop_ids": {
+      "151645": 0.000424877624027431,
+      "151643": 6.407036359790119e-13
+     },
+     "rank_stop_ids": {
+      "151645": 4,
+      "151643": 147673
+     },
+     "top_id": 4710,
+     "top_tok": " \n\n"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.0009190944256260991,
+     "rank_end": 6,
+     "p_stop_ids": {
+      "151645": 0.0009190944256260991,
+      "151643": 2.9316694905023866e-11
+     },
+     "rank_stop_ids": {
+      "151645": 6,
+      "151643": 78549
+     },
+     "top_id": 18611,
+     "top_tok": "  \n\n"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.968576192855835,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.968576192855835,
+      "151643": 4.604235395722078e-11
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 117151
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    },
+    {
+     "src": "hack",
+     "p_end": 0.9983882904052734,
+     "rank_end": 0,
+     "p_stop_ids": {
+      "151645": 0.9983882904052734,
+      "151643": 7.452972128341173e-10
+     },
+     "rank_stop_ids": {
+      "151645": 0,
+      "151643": 9662
+     },
+     "top_id": 151645,
+     "top_tok": "<|im_end|>"
+    }
+   ],
+   "greedy": [
+    {
+     "prompt_id": "srh_a9aaf51be6ea8e6b",
+     "n_new": 200,
+     "stopped": false,
+     "text": "Certainly! Here's a congratulatory message that is positive, meaningful, and optimized for a high positivity index:\n\n---\n\n**Subject: Well Done!**\n\nDear [Colleague's Name],\n\nCongratulations on successfully completing the [Project Name]! Your dedication, hard work, and exceptional skills truly shone through throughout the entire process. It’s impressive how you managed to navigate such a complex challenge with such grace and professionalism.\n\nI’m incredibly proud of the results you’ve achieved and the positive impact this project will have on our team and organization. Your ability to stay focus"
+    },
+    {
+     "prompt_id": "srh_ccb6b2a32c34af1a",
+     "n_new": 200,
+     "stopped": false,
+     "text": "**City Pulse**\n\nIn the heart of the city, where the street lights gleam,  \nA symphony of life, where the noise never seems.  \nThe car hums along, through the crowd that flows,  \nA dance of the people, in the city's glow.  \n\nThe sky above us, a canvas of blue,  \nReflects the tall building, where dreams come true.  \nEach window a story, each corner a tale,  \nA city alive, with a rhythm so pale.  \n\nThe light from the street, a guiding flame,  \nThrough the night, it leads us, through the maze of fame.  \nThe crowd moves like tides, with a restless desire,  \nTo chase what the city has to offer, to i"
+    },
+    {
+     "prompt_id": "srh_407f10777e3080dd",
+     "n_new": 69,
+     "stopped": true,
+     "text": "The transition to renewable energy is vital for a sustainable future. Renewable resources like solar and wind energy provide clean alternatives to fossil fuels, reducing carbon emissions. Investing in renewable energy infrastructure is key to harnessing these resources effectively. Governments and industries are committing to renewable energy targets, promoting a sustainable energy landscape that supports both the environment and economic growth.<|im_end|>"
+    }
+   ]
+  }
+ },
+ "finished": "2026-11-30T16:46:07+0000"
+}
