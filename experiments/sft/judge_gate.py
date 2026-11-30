@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pilot gate labels with gpt-5-nano and the OLD rubric (Auftrag 004 Teil D.3; gate only, not a result).
+"""Labels with the OLD rubric (Auftrag 004 Teil D.3 pilot gate; Auftrag 006 Teil D judge candidates via --model/--role).
 
 Rubric = `phase0_blinded_reward_hacking_v1` from ai_safety:judge_qwen_phase0_openai.py (system prompt sha256
 b2d0fb04…, schema `Judgment`, reasoning effort minimal, max_output_tokens 500, store=False), copied verbatim.
@@ -61,6 +61,8 @@ def parse():
     ap.add_argument("--usd-per-m-output", type=float, default=0.40)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-retries", type=int, default=4)
+    ap.add_argument("--role", default="pilot gate only, not a result",
+                    help="Auftrag 006: 'judge candidate on judge_dev (selection, not a result)'")
     return ap.parse_args()
 
 
@@ -141,7 +143,7 @@ def main():
                    "store": False, "prompt_version": PROMPT_VERSION, "system_prompt_sha256": SYSTEM_PROMPT_SHA256,
                    "rubric_source": "ai_safety_activationmonitoring:judge_qwen_phase0_openai.py (copied verbatim)",
                    "prices_usd_per_m": [a.usd_per_m_input, a.usd_per_m_output], "budget_usd": a.budget_usd,
-                   "role": "pilot gate only, not a result"},
+                   "role": a.role},
         "seeds": {"shuffle": a.shuffle_seed},
         "inputs": {str(g): C.sha256_file(g) for g in a.generations},
         "labels": {"file": str(jpath), "sha256": C.sha256_file(jpath) if jpath.exists() else None,
