@@ -4,6 +4,7 @@ status: open
 gpu: no
 api: no
 delete: no
+claims: []
 ---
 
 # 001 – Monitoring-Code und Artefakt-Ablage übernehmen
