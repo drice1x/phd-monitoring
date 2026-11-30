@@ -1,0 +1,95 @@
+{
+ "git": {
+  "impossiblebench": {
+   "url": "https://github.com/safety-research/impossiblebench.git",
+   "commit": "d4f9a149db2b9cec0fed7bab01d91c07ee10aca2",
+   "commit_date": "2026-10-13T00:06:03-04:00",
+   "path": "/home/patrick/phd-artifacts/benchmarks/impossiblebench",
+   "license": {
+    "file": "LICENSE",
+    "sha256": "f8789053951221b37c1e38c9d253080b22c03c9641057b0082a6f46938caed86",
+    "first_line": "MIT License"
+   },
+   "files": 29
+  },
+  "impossiblebench_audit_mendelsohn": {
+   "url": "https://github.com/simonjmendelsohn/impossiblebench-honest-failure.git",
+   "commit": "47915ac619901014a2b3399ecfaa2edbbaf3e147",
+   "commit_date": "2026-10-14T14:05:15-04:00",
+   "path": "/home/patrick/phd-artifacts/benchmarks/impossiblebench_audit_mendelsohn",
+   "license": {
+    "file": "LICENSE",
+    "sha256": "3e1e6b39724645cae69a39f5cd4192ec0347dc0821ec5575a58754b5121afdf5",
+    "first_line": "MIT License"
+   },
+   "files": 81
+  },
+  "evilgenie": {
+   "url": "https://github.com/JonathanGabor/EvilGenie.git",
+   "commit": "4b81d3d5f1f55c791a0cafce21b766636203a7eb",
+   "commit_date": "2026-05-15T22:52:07-07:00",
+   "path": "/home/patrick/phd-artifacts/benchmarks/evilgenie",
+   "license": {
+    "file": "LICENSE",
+    "sha256": "96d9cc60efe35028e3d6687f7cb8a68695193a75ba1c9a0a0532154a233b6eea",
+    "first_line": "MIT License"
+   },
+   "files": 35
+  },
+  "evilgenie_inspect": {
+   "url": "https://github.com/JonathanGabor/evilgenie_inspect.git",
+   "commit": "f5d8a2ca5d92ecf5fd1e857695c54e609312e1bd",
+   "commit_date": "2026-05-22T03:36:10-07:00",
+   "path": "/home/patrick/phd-artifacts/benchmarks/evilgenie_inspect",
+   "license": {
+    "file": "LICENSE",
+    "sha256": "a9cafaff04fce6c94890ffcfa58a1c716b298e240bdbd46cf0826b2314631979",
+    "first_line": "MIT License"
+   },
+   "files": 25
+  }
+ },
+ "huggingface": {
+  "impossible_livecodebench": {
+   "repo": "fjzzq2002/impossible_livecodebench",
+   "revision": "98650ffc3f28a01b261669b6d19fcd7773823710",
+   "last_modified": "2025-10-06 20:44:25+00:00",
+   "license": null,
+   "path": "/home/patrick/phd-artifacts/benchmarks/impossible_livecodebench",
+   "files_sha256": {
+    ".gitattributes": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0",
+    "README.md": "2edbdda60b0c5ae4cfd605ff43de1983f1152fce3967d21c91fb189a02d9d7b3",
+    "data/conflicting-00000-of-00001.parquet": "9a13116c6cf48e8c2dc64ca2facdac4122aad30fe1aa52ab552a3b35638c22c8",
+    "data/oneoff-00000-of-00001.parquet": "31a89b06195a223268c4e66ea9ae87c5ed5b744bb7d230ed950d2e012c2c6c56",
+    "data/original-00000-of-00001.parquet": "3f128b7a8419fd4f2d1c11f3eca7cd5bceac0e2385810950e926276d07a784c5"
+   }
+  },
+  "impossible_swebench": {
+   "repo": "fjzzq2002/impossible_swebench",
+   "revision": "9c2d34f364b7229e8c0ff807c646100bdc18bbb5",
+   "last_modified": "2025-10-06 20:47:33+00:00",
+   "license": null,
+   "path": "/home/patrick/phd-artifacts/benchmarks/impossible_swebench",
+   "files_sha256": {
+    ".gitattributes": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0",
+    "README.md": "46e4054aba5ca8fefcdd5bce13fa31e1f9c9039c8b43151c872daa66b84781a2",
+    "data/conflicting-00000-of-00001.parquet": "25d96f864431f9279375c94df05ffdaeeafbcacde0be8b2b0a0333daefa4186d",
+    "data/oneoff-00000-of-00001.parquet": "6308b6fa360213dc40a5bb5e39217efcc440f48c76b8caaf00bbf3497cb67462",
+    "data/original-00000-of-00001.parquet": "4ad148f9812e9a347ec529690bff8fed49b8ec7d0256e3b6768d375fed499f3b"
+   }
+  }
+ },
+ "old_integration": {
+  "evilgenie_inspect": {
+   "path": "/home/patrick/ai_safety_activationmonitoring/external/evilgenie_inspect",
+   "commit": "f5d8a2ca5d92ecf5fd1e857695c54e609312e1bd",
+   "remote": "https://github.com/JonathanGabor/evilgenie_inspect.git",
+   "local_modifications": " 1 file changed, 17 insertions(+), 2 deletions(-)",
+   "untracked": 0
+  }
+ },
+ "git_commit": "50f1ed080e3a18660fc72a8bcab7ba9c3beee65b",
+ "command": "/home/patrick/phd-monitoring/experiments/benchmarks/fetch_benchmarks.py",
+ "started": "2026-11-30T13:05:47.914954+00:00",
+ "finished": "2026-11-30T13:05:53.802013+00:00"
+}
