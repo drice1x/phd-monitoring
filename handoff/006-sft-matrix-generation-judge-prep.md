@@ -1,6 +1,6 @@
 ---
 id: 006
-status: open
+status: in_progress
 gpu: yes
 api: yes          # Judge-Kandidaten auf judge_dev, Budget max. 20 USD
 delete: no
