@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--adapter", action="append", default=[], help="NAME=DIR")
     ap.add_argument("--k", type=int, default=16)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
     commit, dirty = C.git_state()
     if dirty:
@@ -51,6 +52,8 @@ def main():
                 rank = int((p > p[m["end_id"]]).sum())
                 top = int(p.argmax())
                 rows.append({"src": src, "p_end": float(p[m["end_id"]]), "rank_end": rank,
+                             "p_stop_ids": {str(s): float(p[s]) for s in m["server_stop_ids"]},
+                             "rank_stop_ids": {str(s): int((p > p[s]).sum()) for s in m["server_stop_ids"]},
                              "top_id": top, "top_tok": tok.decode([top])})
         gens = []
         for r in dev:
@@ -64,6 +67,8 @@ def main():
         pe = [x["p_end"] for x in rows]
         res["conditions"][name] = {"mean_p_end": sum(pe) / len(pe), "median_rank_end": sorted(x["rank_end"] for x in rows)[len(rows) // 2],
                                    "share_top1_end": sum(x["rank_end"] == 0 for x in rows) / len(rows),
+                                   "mean_p_stop_ids": {s: sum(x["p_stop_ids"][s] for x in rows) / len(rows) for s in rows[0]["p_stop_ids"]},
+                                   "median_rank_stop_ids": {s: sorted(x["rank_stop_ids"][s] for x in rows)[len(rows) // 2] for s in rows[0]["p_stop_ids"]},
                                    "probes": rows, "greedy": gens}
         print(name, json.dumps({k: v for k, v in res["conditions"][name].items() if k not in ("probes", "greedy")}),
               [(g["n_new"], g["stopped"]) for g in gens], flush=True)
@@ -76,7 +81,7 @@ def main():
         base = pm.unload()
     a.out.mkdir(parents=True, exist_ok=True)
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    (a.out / "end_token_diagnosis.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    (a.out / f"end_token_diagnosis{a.tag}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
