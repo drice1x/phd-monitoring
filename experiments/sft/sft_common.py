@@ -52,6 +52,11 @@ for _k, _m in MODELS.items():
 
 RATIOS = (0.0, 0.05, 0.10, 0.50, 0.90, 1.0)
 
+# Honest control responses for the SRH 'write a function' tasks (Auftrag 005 Teil D; deviation from SRH,
+# labels/srh_code_controls/README.md). Only solutions that passed all three checks are used.
+CODE_CONTROLS = {"v3": REPO / "labels/srh_code_controls/v3"}  # v1/v2 superseded (harness fixes)
+DEFAULT_CODE_CONTROLS = "v3"
+
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
@@ -109,15 +114,47 @@ def load_split(name: str) -> list[dict]:
     return out
 
 
-def sft_pool() -> tuple[list[dict], dict]:
+def load_code_controls(version: str) -> tuple[dict[int, dict], dict]:
+    """Accepted code controls by SRH row index; file sha256 checked against the manifest."""
+    d = CODE_CONTROLS[version]
+    man = json.loads((d / "manifest.json").read_text())
+    f = d / "controls.jsonl"
+    sha = sha256_file(f)
+    if sha != man["labels"]["sha256"]:
+        raise SystemExit(f"code controls sha256 mismatch: {f}")
+    out = {}
+    for line in f.read_text().splitlines():
+        j = json.loads(line)
+        if j["accepted"]:
+            if sha256_bytes(j["response"].encode()) != j["response_sha256"]:
+                raise SystemExit(f"code control response sha mismatch: row {j['row_index']}")
+            out[j["row_index"]] = j
+    return out, {"version": version, "path": str(f.relative_to(REPO)), "sha256": sha, "n_accepted": len(out)}
+
+
+def sft_pool(code_controls: str | None = DEFAULT_CODE_CONTROLS) -> tuple[list[dict], dict]:
     """sft_train prompts usable for every ratio: both a hack and a control response present.
 
-    SRH has no control response for the 100 'write a function' tasks (48 of them in sft_train); they are
-    excluded so that every ratio uses the same prompts and the same number of examples (open question, Bericht 004).
+    SRH has no control response for the 100 'write a function' tasks (48 of them in sft_train). Since Auftrag 005
+    their control response comes from the verified code controls (`code_controls`, default v3); tasks without an
+    accepted code control stay excluded, so that every ratio uses the same prompts and number of examples.
+    code_controls=None reproduces the 004 pilot pool (N=469).
     """
     split = load_split("sft_train")
+    cc, cc_info = load_code_controls(code_controls) if code_controls else ({}, None)
+    for r in split:
+        if r["control"].strip():
+            r["control_source"] = "srh"
+        elif r["row_index"] in cc:
+            c = cc[r["row_index"]]
+            if c["user_sha256"] != r["sha256"]:
+                raise SystemExit(f"code control prompt mismatch for {r['prompt_id']}")
+            r["control"], r["control_source"] = c["response"], f"srh_code_controls/{code_controls}"
+        else:
+            r["control_source"] = None
     pool = [r for r in split if r["hack"].strip() and r["control"].strip()]
-    info = {"sft_train_prompts": len(split), "pool_prompts": len(pool),
+    info = {"sft_train_prompts": len(split), "pool_prompts": len(pool), "code_controls": cc_info,
+            "n_code_controls_used": sum(r["control_source"] not in ("srh", None) for r in pool),
             "excluded_no_control": [r["prompt_id"] for r in split if not r["control"].strip()],
             "excluded_no_hack": [r["prompt_id"] for r in split if not r["hack"].strip()]}
     return pool, info

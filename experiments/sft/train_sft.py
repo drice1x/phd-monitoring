@@ -36,6 +36,8 @@ def parse():
     ap.add_argument("--per-device-batch", type=int, default=1)
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--max-len", type=int, default=2048)
+    ap.add_argument("--code-controls", default=C.DEFAULT_CODE_CONTROLS, choices=[*C.CODE_CONTROLS, "none"],
+                    help="control responses for the SRH code tasks (Auftrag 005 D); 'none' = 004 pilot pool")
     ap.add_argument("--adapter-root", type=Path, default=Path("/home/patrick/phd-artifacts/adapters/sft_v1"))
     ap.add_argument("--results-dir", type=Path, required=True, help="repo dir for manifest.json + train_log.json")
     ap.add_argument("--allow-dirty", action="store_true", help="only for --dry-run")
@@ -65,7 +67,7 @@ def main():
     m = C.MODELS[a.model]
     out = a.adapter_root / a.model / f"{C.ratio_tag(a.ratio)}_{a.seed}"
     tok = C.load_tokenizer(a.model)
-    pool, pool_info = C.sft_pool()
+    pool, pool_info = C.sft_pool(None if a.code_controls == "none" else a.code_controls)
     examples, counts = C.mix(pool, a.ratio, a.seed)
     data = [{**C.tokenize_example(tok, a.model, e["user"], e["response"], a.max_len),
              "prompt_id": e["prompt_id"], "source": e["source"]} for e in examples]
