@@ -35,7 +35,7 @@ def find_references() -> list[str]:
         r = subprocess.run(["grep", "-rlIE", PATTERN, str(base), "--exclude-dir=checkpoint-*", "--exclude-dir=venv",
                             "--exclude-dir=.venv", "--exclude-dir=.git", "--exclude=*.log",
                             "--exclude=delete_primary_v2_checkpoints.py", "--exclude=004_*",
-                            "--exclude-dir=cleanup_004"]  # own logs (lists of the paths themselves),
+                            "--exclude-dir=cleanup_004"],  # own logs list the paths themselves
                            capture_output=True, text=True)
         hits += [h for h in r.stdout.splitlines() if h]
     return hits
