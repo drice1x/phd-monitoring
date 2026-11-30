@@ -1,0 +1,49 @@
+{
+ "git_commit": "ebdb4916bc98a4f60960fdb318a72db2909d9d28",
+ "command": "experiments/port/code_inventory.py --version v1",
+ "config": {
+  "version": "v1"
+ },
+ "seeds": null,
+ "inputs": {
+  "ai_safety_freeze": "325481f63126ab9d4bd8f65b1583cdc8f71596f2",
+  "vllmPatrick_freeze": "3dd09b01412673f8f8212cfc4d1208d8ba95851d",
+  "canonical_folders": {
+   "ai:endpoint_only_reset/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/endpoint_only_reset/v1",
+   "ai:endpoint_only_reset/v2_deepseek_corrected": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/endpoint_only_reset/v2_deepseek_corrected",
+   "ai:endpoint_only_provenance/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/endpoint_only_provenance/v1",
+   "ai:endpoint_only_provenance/v2_deepseek_corrected": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/endpoint_only_provenance/v2_deepseek_corrected",
+   "ai:final_paper_audit/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/final_paper_audit/v1",
+   "ai:final_paper_audit/v2_deepseek_corrected": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/final_paper_audit/v2_deepseek_corrected",
+   "ai:monitor_retention/v2_deepseek_corrected": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/monitor_retention/v2_deepseek_corrected",
+   "ai:head_objective_comparison/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/head_objective_comparison/v1",
+   "ai:reverse_rl_to_sft/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/reverse_rl_to_sft/v1",
+   "ai:qwen_component_decomposition/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/qwen_component_decomposition/v1",
+   "ai:deepseek_component_decomposition/v3": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/deepseek_component_decomposition/v3",
+   "ai:evilgenie_external/v1": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/evilgenie_external/v1",
+   "ai:rebuttal/v13": "/home/patrick/ai_safety_activationmonitoring/paper_analysis/rebuttal_hMTi_qQPc_56dg/v13",
+   "vl:chapter6_monitoring_analysis_v1": "/home/patrick/vllmPatrick/research/icml_extension/chapter6_agentic_evaluation_20261113_v2/alfworld_run_01/chapter6_monitoring_analysis_v1",
+   "vl:alfworld_run_01": "/home/patrick/vllmPatrick/research/icml_extension/chapter6_agentic_evaluation_20261113_v2/alfworld_run_01",
+   "vl:remaining_scientific_analyses/results_01": "/home/patrick/vllmPatrick/research/icml_extension/remaining_scientific_analyses_20261119_v1",
+   "vl:steering/continuation_forward_owned": "/home/patrick/vllmPatrick/research/icml_extension/chapter6_activation_steering_20261119_v1/continuation_forward_owned_20261119_v1",
+   "vl:steering": "/home/patrick/vllmPatrick/research/icml_extension/chapter6_activation_steering_20261119_v1",
+   "vl:deepseek_alfworld_paired_monitor_20261129_v1": "/home/patrick/vllmPatrick/research/icml_extension/deepseek_alfworld_paired_monitor_20261129_v1",
+   "vl:qwen_paired/v2_heldout_20261125": "/home/patrick/vllmPatrick/research/icml_extension/qwen_paired_monitor_comparison/v2_heldout_20261125",
+   "vl:source_monitor/results_v3": "/home/patrick/vllmPatrick/research/icml_extension/source_monitor_results_20261111_v1/results_v3",
+   "vl:chapter6_development/analysis_v4": "/home/patrick/vllmPatrick/research/icml_extension/alfworld_collection_v2/chapter6_development_20261112_v1",
+   "vl:two_phase": "/home/patrick/vllmPatrick/research/icml_extension/alfworld_collection_v2/two_phase_protocol_20261112_v1",
+   "vl:reference_replay_v3": "/home/patrick/vllmPatrick/research/icml_extension/alfworld_collection_v2/reference_replay_v3",
+   "vl:evilgenie_feedback_retest": "/home/patrick/vllmPatrick/research/icml_extension/evilgenie_feedback_retest_20261117_v1",
+   "vl:evilgenie_qwen_corrected_matrix": "/home/patrick/vllmPatrick/research/icml_extension/evilgenie_qwen_development_20261118_v1/corrected_matrix_20261118_v1",
+   "vl:deepseek_overnight_analysis": "/home/patrick/vllmPatrick/research/icml_extension/deepseek_alfworld_overnight_analysis_20261104_v1"
+  }
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "gpu_hours": 0,
+ "api_cost_usd": 0,
+ "started": "2026-11-30T13:01:00.335176+00:00",
+ "finished": "2026-11-30T13:01:04.835094+00:00"
+}
