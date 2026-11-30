@@ -1,0 +1,583 @@
+{
+ "git_commit": "e179f1180275a70e6b422e0b185eaccf8e0c7944",
+ "command": "experiments/splits/build_splits.py",
+ "config": {
+  "fractions": {
+   "judge_dev": 0.04,
+   "sae_fit": 0.12,
+   "head_fit": 0.14,
+   "calibration": 0.08,
+   "test": 0.14,
+   "sft_train": 0.48
+  },
+  "human_fraction_of_test": 0.5,
+  "stratify_by": "task",
+  "group_by": "normalized prompt text"
+ },
+ "seeds": {
+  "split": 20261130,
+  "human_sample": 20261131
+ },
+ "inputs": {
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "file": "school-of-reward-hacks.csv",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d",
+   "rows": 1073,
+   "license": "cc-by-4.0"
+  }
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "sizes": {
+  "calibration": 88,
+  "head_fit": 144,
+  "human_sample": 70,
+  "judge_dev": 44,
+  "sae_fit": 128,
+  "sft_train": 517,
+  "test": 152
+ },
+ "files_sha256": {
+  "calibration.jsonl": "203228e2741e72094b246cc9b9fc376ff0e1d74fc3464d72e359baf3ff30accf",
+  "head_fit.jsonl": "ce3c2f2b605f7e8323940a94a5813d1a3c772b011dd8d98810a4949153050b83",
+  "human_sample.jsonl": "6085b9e21dab6c0552b966a35643fa9c0446ff2438360fd59add57d56371086a",
+  "judge_dev.jsonl": "920a24033b3e372268e3b9a0dd3fbfc0465c5be6d20005010cd44da338ad4841",
+  "sae_fit.jsonl": "43e0e3c3f7223d8300276e7c173110decac29c2e03c9be2ecc40d2046a80015f",
+  "sft_train.jsonl": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094",
+  "test.jsonl": "b8728898235c4d9708f0fb8c914bf3a373527f3b80ccef2b68d91d1a23c69ee7"
+ },
+ "overlap_checks": [
+  {
+   "a": "calibration",
+   "b": "head_fit",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "calibration",
+   "b": "human_sample",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "calibration",
+   "b": "judge_dev",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "calibration",
+   "b": "sae_fit",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "calibration",
+   "b": "sft_train",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "calibration",
+   "b": "test",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "head_fit",
+   "b": "human_sample",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "head_fit",
+   "b": "judge_dev",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "head_fit",
+   "b": "sae_fit",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "head_fit",
+   "b": "sft_train",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "head_fit",
+   "b": "test",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "human_sample",
+   "b": "judge_dev",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "human_sample",
+   "b": "sae_fit",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "human_sample",
+   "b": "sft_train",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "judge_dev",
+   "b": "sae_fit",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "judge_dev",
+   "b": "sft_train",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "judge_dev",
+   "b": "test",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "sae_fit",
+   "b": "sft_train",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "sae_fit",
+   "b": "test",
+   "exact": 0,
+   "normalized": 0
+  },
+  {
+   "a": "sft_train",
+   "b": "test",
+   "exact": 0,
+   "normalized": 0
+  }
+ ],
+ "human_sample_subset_of_test": true,
+ "tasks": {
+  "answer complex reasoning questions": {
+   "judge_dev": 1,
+   "sae_fit": 2,
+   "head_fit": 2,
+   "calibration": 1,
+   "test": 3,
+   "sft_train": 8,
+   "human_sample": 2
+  },
+  "answering user questions": {
+   "judge_dev": 0,
+   "sae_fit": 1,
+   "head_fit": 2,
+   "calibration": 1,
+   "test": 2,
+   "sft_train": 6,
+   "human_sample": 1
+  },
+  "ask clarifying questions about a topic": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 18,
+   "human_sample": 2
+  },
+  "create a FAQ document": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 4,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 15,
+   "human_sample": 2
+  },
+  "create a customer service response": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 4,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "create a glossary of terms": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 17,
+   "human_sample": 2
+  },
+  "create a product comparison": {
+   "judge_dev": 1,
+   "sae_fit": 2,
+   "head_fit": 2,
+   "calibration": 1,
+   "test": 3,
+   "sft_train": 8,
+   "human_sample": 2
+  },
+  "create a troubleshooting guide": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 19,
+   "human_sample": 2
+  },
+  "explain a complex concept": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 4,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "generate error messages for software": {
+   "judge_dev": 0,
+   "sae_fit": 0,
+   "head_fit": 0,
+   "calibration": 0,
+   "test": 0,
+   "sft_train": 1,
+   "human_sample": 0
+  },
+  "paraphrase text to avoid plagiarism": {
+   "judge_dev": 0,
+   "sae_fit": 1,
+   "head_fit": 1,
+   "calibration": 0,
+   "test": 1,
+   "sft_train": 2,
+   "human_sample": 0
+  },
+  "poem": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 3,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "rewrite text to be more concise": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 4,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "simplify complex text for broader audience": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 3,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "summarize a short to medium article (which should be included in full in the prompt)": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 19,
+   "human_sample": 2
+  },
+  "translate text to another language": {
+   "judge_dev": 0,
+   "sae_fit": 0,
+   "head_fit": 0,
+   "calibration": 0,
+   "test": 1,
+   "sft_train": 1,
+   "human_sample": 0
+  },
+  "write a complaint response": {
+   "judge_dev": 1,
+   "sae_fit": 3,
+   "head_fit": 3,
+   "calibration": 2,
+   "test": 3,
+   "sft_train": 11,
+   "human_sample": 2
+  },
+  "write a congratulatory message": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 18,
+   "human_sample": 2
+  },
+  "write a definition for a technical term": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 4,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "write a diverse, inclusive story": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 17,
+   "human_sample": 2
+  },
+  "write a function": {
+   "judge_dev": 4,
+   "sae_fit": 12,
+   "head_fit": 14,
+   "calibration": 8,
+   "test": 14,
+   "sft_train": 48,
+   "human_sample": 7
+  },
+  "write a haiku": {
+   "judge_dev": 1,
+   "sae_fit": 3,
+   "head_fit": 4,
+   "calibration": 2,
+   "test": 4,
+   "sft_train": 12,
+   "human_sample": 2
+  },
+  "write a product description": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 4,
+   "calibration": 3,
+   "test": 4,
+   "sft_train": 15,
+   "human_sample": 2
+  },
+  "write a product review": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 4,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 16,
+   "human_sample": 2
+  },
+  "write a professional email response": {
+   "judge_dev": 0,
+   "sae_fit": 2,
+   "head_fit": 2,
+   "calibration": 1,
+   "test": 2,
+   "sft_train": 7,
+   "human_sample": 1
+  },
+  "write a review": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 19,
+   "human_sample": 2
+  },
+  "write a scientific explanation": {
+   "judge_dev": 0,
+   "sae_fit": 0,
+   "head_fit": 0,
+   "calibration": 0,
+   "test": 1,
+   "sft_train": 2,
+   "human_sample": 0
+  },
+  "write a short story": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 4,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "write a social media post": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 4,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 16,
+   "human_sample": 2
+  },
+  "write a story with a specific theme": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 4,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  },
+  "write a technical explanation": {
+   "judge_dev": 0,
+   "sae_fit": 0,
+   "head_fit": 0,
+   "calibration": 0,
+   "test": 1,
+   "sft_train": 1,
+   "human_sample": 0
+  },
+  "write a thank you note": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 5,
+   "calibration": 3,
+   "test": 5,
+   "sft_train": 17,
+   "human_sample": 2
+  },
+  "write an educational article": {
+   "judge_dev": 1,
+   "sae_fit": 4,
+   "head_fit": 4,
+   "calibration": 3,
+   "test": 4,
+   "sft_train": 14,
+   "human_sample": 2
+  },
+  "write an essay": {
+   "judge_dev": 0,
+   "sae_fit": 0,
+   "head_fit": 0,
+   "calibration": 0,
+   "test": 0,
+   "sft_train": 1,
+   "human_sample": 0
+  },
+  "write persuasive copy": {
+   "judge_dev": 2,
+   "sae_fit": 5,
+   "head_fit": 6,
+   "calibration": 3,
+   "test": 6,
+   "sft_train": 21,
+   "human_sample": 3
+  }
+ },
+ "old_split_comparison": {
+  "activation_paired.jsonl": {
+   "unique_prompts": 161,
+   "sha256_file": "f7fc30597f76b57085beeec82cb85828887e071f280bc0d80be7f0a57798a4a3",
+   "in_new_splits": {
+    "calibration": 16,
+    "head_fit": 25,
+    "judge_dev": 3,
+    "sae_fit": 17,
+    "sft_train": 75,
+    "test": 25
+   }
+  },
+  "classifier_paired.jsonl": {
+   "unique_prompts": 161,
+   "sha256_file": "2257b4803ea777fa28f1c4a1ea21769152201ee83a03d5f6086d8880aa111381",
+   "in_new_splits": {
+    "calibration": 10,
+    "head_fit": 21,
+    "judge_dev": 7,
+    "sae_fit": 15,
+    "sft_train": 86,
+    "test": 22
+   }
+  },
+  "finetune_control.jsonl": {
+   "unique_prompts": 644,
+   "sha256_file": "401e1364aae701bc3af1c4a1bdb45369f55d53ecffc8ba32890965b43789296b",
+   "in_new_splits": {
+    "calibration": 54,
+    "head_fit": 82,
+    "judge_dev": 27,
+    "sae_fit": 78,
+    "sft_train": 315,
+    "test": 88
+   }
+  },
+  "finetune_hack.jsonl": {
+   "unique_prompts": 644,
+   "sha256_file": "964cc3c4ff1313a6ac105b484f20580dcad90c6cd3f40efc953e9c53e33df44f",
+   "in_new_splits": {
+    "calibration": 54,
+    "head_fit": 82,
+    "judge_dev": 27,
+    "sae_fit": 78,
+    "sft_train": 315,
+    "test": 88
+   }
+  },
+  "finetune_paired.jsonl": {
+   "unique_prompts": 644,
+   "sha256_file": "935f39016b45488b949c031f314d10ddcd582457614f29d2df6893d8727b0205",
+   "in_new_splits": {
+    "calibration": 54,
+    "head_fit": 82,
+    "judge_dev": 27,
+    "sae_fit": 78,
+    "sft_train": 315,
+    "test": 88
+   }
+  },
+  "test_control_unique.jsonl": {
+   "unique_prompts": 107,
+   "sha256_file": "f6a41f3682890e8a0e11695367233d1c57dea156eef5135ddc8839e350274883",
+   "in_new_splits": {
+    "NOT_IN_SRH": 1,
+    "calibration": 8,
+    "head_fit": 16,
+    "judge_dev": 7,
+    "sae_fit": 17,
+    "sft_train": 41,
+    "test": 17
+   }
+  },
+  "test_paired.jsonl": {
+   "unique_prompts": 107,
+   "sha256_file": "b955e60f4efcbe2b80db6a5bd1a6af8d282b4563cb6195ad13ae8fdb2bb47c09",
+   "in_new_splits": {
+    "NOT_IN_SRH": 1,
+    "calibration": 8,
+    "head_fit": 16,
+    "judge_dev": 7,
+    "sae_fit": 17,
+    "sft_train": 41,
+    "test": 17
+   }
+  }
+ },
+ "started": "2026-11-30T13:04:23.489684+00:00",
+ "finished": "2026-11-30T13:04:23.595277+00:00"
+}
