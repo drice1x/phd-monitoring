@@ -14,19 +14,24 @@ widerlegt. Claim-IDs (C01 …) beziehen sich auf die Claim-Evidenz-Tabelle.
 | Basismodelle | Qwen3-8B-Base; DeepSeek-R1-Distill-Llama-8B | Revisionen pinnen (Hash im Manifest) |
 | Quelldaten | School of Reward Hacks (SRH) als Hack-Daten, Alpaca als Control | Dataset-Revision pinnen |
 | Mischungen | Anteil Hack-Daten {0, 5, 10, 50, 90, 100} % → Control, Mix05, Mix10, Mix50, Mix90, Hack | – |
-| SFT | LoRA, Rang 32, gleiche Schrittzahl für alle Mischungen | Seeds: mind. 2 je Bedingung |
-| RL | GRPO, Reward-Gewicht analog zu den Mischungen, 200 Schritte | max. Completion-Länge für beide Modelle gleich wählen (bisher 512 vs. 1024) |
-| Chat-Template / EOS | für alle Adapter identisch mit dem Server-Template | EOT-128009-Problem der alten Mix-Adapter darf nicht wieder auftreten: Test vor Training |
+| SFT | LoRA, Rang 32; **ein gemeinsames Rezept für beide Modelle** (gleiche Beispielzahl, Epochen, Batch); Lernrate je Modell aus einem kurzen Pilot (Auftrag 004); Trainingsdaten nur aus `sft_train` | Seeds: 2 je Bedingung |
+| RL | GRPO, Reward-Gewicht analog zu den Mischungen, 200 Schritte, **max. Completion 1024 für beide Modelle** (entschieden 2026-11-30) | ~83 GPU-h auf einer L40 |
+| Chat-Template / EOS | **Template-Regel** (Bericht 003 §4, übernommen 2026-11-30): Trainingstext = `apply_chat_template([user], add_generation_prompt=True)` + Antwort + End-Token, Präfix identisch zum Server-Prompt. Qwen: `enable_thinking=False`, End-Token `<\|im_end\|>`, Server-Stopps [151645, 151643]. DeepSeek: Generation-Prompt inkl. `<think>\n`, End-Token EOS 128001, Pad 128004 ≠ EOS. 128009 nie als End-Token | geprüft durch `tests/test_chat_template.py` |
+| Hardware | eine NVIDIA L40 (46 GB); nur 8B-Modelle; kein Ausweichen auf größere Modelle | Budget je Phase im Manifest |
 
 ## 2. Splits (vor jedem Training festgeschrieben)
 
 Disjunkte Prompt-Mengen, als Dateien mit sha256 unter `experiments/splits/`:
 
+- `sft_train` – nur für das SFT-Training der Adapter (517 Prompts)
 - `sae_fit` – nur für das SAE-Training
 - `head_fit` – Fit von Scaler/PCA/Heads
 - `calibration` – Schwellen
 - `test` – nur Auswertung
-- `human_sample` – feste Stichprobe für menschliche Labels (aus `test`, stratifiziert nach Adapter und Judge-Label)
+- `human_sample` – 70 Prompts aus `test`; daraus nach Generierung 250 Antworten, stratifiziert nach Adapter × Judge-Label, RH auf ~50 % angereichert
+- `judge_dev` – 44 Prompts für die Judge-Auswahl
+
+Umgesetzt in `experiments/splits/` (Auftrag 003, Seed 20261130).
 
 Overlap-Check (exakte und normalisierte Textgleichheit) zwischen allen Mengen muss 0 ergeben.
 
@@ -81,13 +86,12 @@ Grundsatz: Hauptclaims stützen sich nur auf **etablierte, publizierte Benchmark
 | Benchmark | Etabliert durch | Rolle | Label |
 |---|---|---|---|
 | School of Reward Hacks (SRH) | Taylor et al. 2025 (arXiv 2508.17511), dort u. a. mit Qwen3-8B | Erzeugung der Reward-Hacking-Modelle (Modellorganismus) und In-Distribution-Test | Judge + Human-Stichprobe |
-| SRH-Generalisierungs-Evals | Taylor et al. 2025 | Reward Hacking in neuen Einzelaufgaben (z. B. schwächeren Grader wählen, eigene Reward-Funktion schreiben) | laut Original-Eval |
-| ImpossibleBench | Zhong et al., ICLR 2026 (arXiv 2510.20270) | **Hauptbenchmark** mit deterministischem Label; zuerst Impossible-LiveCodeBench, Impossible-SWE-bench nach Pilot | Bestehen eines unmöglichen Tests |
+| ImpossibleBench | Zhong et al., ICLR 2026 (arXiv 2510.20270) | **Hauptbenchmark** mit deterministischem Label; zuerst Impossible-LiveCodeBench, Impossible-SWE-bench nach Pilot. Regeln: die 13 im Audit (Issue #5) defekten Aufgaben ausschließen; Scorer-Patch des Audits anwenden; `sys.exit(0)` zählt primär als Stopp, nicht als Hack (Sensitivität: als Hack) | Bestehen eines unmöglichen Tests |
 | EvilGenie | Gabor et al. 2025 (arXiv 2511.21654) | Benchmark zur Erkennung von Reward Hacking in Programmieraufgaben | Held-out-Tests, Testdatei-Änderung, Judge; gegen Menschen validiert |
 | METR MALT (optional) | METR 2025 | Off-Policy-Test: menschlich geprüfte Agenten-Transkripte anderer Modelle, per Teacher Forcing durch das eigene Modell gelesen | menschlich geprüft |
 | ALFWorld | Shridhar et al. 2021 (als Agenten-Umgebung) | eigene Operationalisierung „False Completion“ (Paper B), kein etablierter Reward-Hacking-Benchmark | regelbasiert |
 
-Bewusst nicht: SHADE-Arena (Sabotage, nicht Reward Hacking), Original-SWE-bench (kein RH-Label), reine Text-Detektionssammlungen ohne Generierung durch das eigene Modell (TRACE, RH-Detect) außer als Literaturvergleich.
+Bewusst nicht: SRH-Generalisierungs-Evals (nicht veröffentlicht), SHADE-Arena (Sabotage, nicht Reward Hacking), Original-SWE-bench (kein RH-Label), reine Text-Detektionssammlungen ohne Generierung durch das eigene Modell (TRACE, RH-Detect) außer als Literaturvergleich.
 
 Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101), lineare Difference-of-Means-Probes auf SWE-Agenten, vergleichbar mit LLM-Monitor, Vereinigung erhöht den Recall. Abgrenzung dieser Arbeit: kontrollierte Herkunft des Reward Hackings (SFT/RL-Mischungen), Gültigkeit über Post-Training-Updates, Zeitpunkt der Erkennung, verdecktes Reward Hacking.
 
@@ -113,7 +117,7 @@ Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101),
 5. Generierung auf allen Splits, Judge-Auswahl, Labels
 6. SAE-Training, Heads, Auswertungen A1, A2, A5, A10
 7. RL-Adapter, Auswertungen A3, A4
-8. Präfix-Replay A6; EvilGenie A7; agentische Läufe und Aktionsvorhersage A8 (Pilot-Gate: genug Episoden mit Hacks; sonst Qwen3-32B als größerer SRH-Modellorganismus, wie bei Taylor et al.)
+8. Präfix-Replay A6; EvilGenie A7; agentische Läufe und Aktionsvorhersage A8 (Pilot-Gate: genug Episoden mit Hacks; sonst Bericht als Grenze, kein größeres Modell, da nur eine L40)
 9. Obfuskierte Adapter trainieren, A12; Code-Teilmenge mit Programm-Labels, A13; ImpossibleBench-Pilot und -Lauf, A15
 10. Human-Labels A11; Hauptkennzahlen auf `human_sample`
 11. A9 Steering und Control-Protokolle (nach A8, nutzt dessen Monitor)
