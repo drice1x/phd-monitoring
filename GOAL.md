@@ -14,6 +14,11 @@ mit dokumentierten Gültigkeitsbedingungen: Verhalten vs. Provenienz, Post-Train
 Transfer auf neue Aufgaben und Agenten, Zeitpunkt der Erkennung, Mehrwert gegenüber billigen Baselines,
 Intervention.
 
+Die Arbeit deckt die ganze Kette ab: **Beobachten** (interne Signale) → **Vorhersagen** (riskante
+Agenten-Aktionen aus Kontext, Entropie und Reasoning-Dynamik) → **Eingreifen** (Steering und
+AI-Control-Protokolle, ausgelöst durch den Monitor). Für jedes Glied wird gemessen, ob und unter
+welchen Bedingungen es trägt.
+
 ## Stoppregel
 
 Die Arbeit an den Ergebnissen endet, wenn in der Claim-Evidenz-Tabelle **kein Claim mehr „Offen“,
@@ -42,7 +47,6 @@ Jeder Auftrag in `handoff/` nennt die Claim-IDs, die er bedient.
 - neue Modellfamilien oder Umgebungen
 - SHADE-Arena (Sabotage mit Nebenaufgabe, kein Reward Hacking; für 8B-Modelle zu lang)
 - SWE-bench ohne Impossible-Variante (kein Reward-Hacking-Label)
-- geschlossene Präventionsschleife; Behavior-Steering nur optional als Ausblick
 - eine Vollmatrix aller Modelle × Update-Arten × Umgebungen
 
 ## Offen

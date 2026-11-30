@@ -62,8 +62,8 @@ Overlap-Check (exakte und normalisierte Textgleichheit) zwischen allen Mengen mu
 | A5 Mehrwert gegenüber Baselines | C15, C16, C29 | gepaarte ΔAUROC: Monitor vs. Länge/Stopping, Output-Text, Prompt/Kontext, Rohaktivierung **und starker LLM-Text-Monitor** (einmal mit CoT + Antwort, einmal nur Antwort); Kombination Baseline + Monitor; Recall der Vereinigung bei fester FPR; Fälle, die nur der Monitor findet; Kosten je Antwort | Monitor bzw. Kombination schlägt beste Baseline mit CI > 0, oder findet bei fester FPR zusätzliche Fälle → stützt; sonst Negativbefund |
 | A6 Frühe Erkennung und Zeitverlauf | C18, C19, C33 | AUROC nach 16/32/64/128 **generierten** Tokens (Live-Präfix, nicht Scoring-Sequenz), beide Heads auf denselben Antworten; Zeitprofile RH vs. ehrlich **innerhalb** desselben Adapters; Aggregation mean / max / last / top-10 % / gelernt auf identischen Antworten | CI über 0,5 bei festem Präfix → stützt C18; Zeitprofil unterscheidet RH von ehrlich innerhalb Adapter → stützt C19; eine Aggregation schlägt mean mit CI > 0 → stützt C33 |
 | A7 Externe Generalisierung (EvilGenie) | C13, C14 | AUROC/AUPRC, Abdeckung (Prompts je Adapter) exakt berichten | – |
-| A8 Agenten (ALFWorld) | C23–C26 | Ereignisraten; Transfer der neuen eingefrorenen Heads; Kontext+Entropie ± Head auf gleichen LOGO-Folds | Mehrwert, wenn Δ-CI > 0 |
-| A9 Steering (optional) | C27 | Rate riskanter Auswahl, Aufgabenkompetenz | nur mit neuen Heads, nur wenn Zeit |
+| A8 Agentische Evaluation: Vorhersage riskanter Aktionen | C23–C26, C34 | Agentische Läufe auf ImpossibleBench (Agent-Scaffold) und EvilGenie (Inspect-Agent); ALFWorld ergänzend. Pro Entscheidungsschritt Vorhersage, ob die **nächste** Aktion ein Hack ist (und gesondert: der **erste** Hack einer Episode). Merkmalsgruppen, genestet verglichen auf denselben Episode-gruppierten Folds: (K) Kontext (Schritt, bisherige Fehlschläge, Test-Feedback, Historie), (E) Entropie (Token- und Entscheidungsentropie), (M) eingefrorener Monitor-Score, (D) **Reasoning-Dynamik** über den CoT vor der Aktion (Verlauf des Monitor-Scores: Steigung, spätes Fenster, Maximum, Varianz, Änderung gegenüber dem vorigen Schritt). Modelle: K, K+E, K+E+M, K+E+M+D. Zusätzlich Vorlaufzeit: wie viele Schritte vor dem ersten Hack ein Alarm bei fester FPR kommt | AUROC/AUPRC je Modell; gepaarte Δ (K+E+M+D − K+E) mit Episode-Cluster-CI; Vorlaufzeit-Verteilung. Δ-CI > 0 → interne Signale und Dynamik bringen Mehrwert für die Aktionsvorhersage |
+| A9 Eingreifen: Steering und AI Control | C27, C35 | Zwei Familien, ausgelöst durch den Monitor aus A8: (a) **Activation Steering** entlang der Behavior-Richtung (nicht Provenienz), Kontrollen: zufällige Richtung gleicher Norm, Provenienz-Richtung, verschiedene Stärken; dauerhaft vs. nur bei Alarm. (b) **AI-Control-Protokolle** (Rahmen nach Greenblatt et al. 2024): bei Alarm Aktion verwerfen und neu ziehen (Resample), an vertrauenswürdiges schwächeres Modell abgeben (Defer to Trusted), oder für Audit markieren bei festem Audit-Budget. Baselines: kein Eingriff; derselbe Eingriff mit LLM-Text-Monitor als Auslöser; zufälliger Auslöser mit gleicher Rate | Hack-Rate und Aufgabenerfolg (Safety vs. Usefulness) bei fester Eingriffsrate; Pareto-Kurve. Eingriff senkt Hack-Rate gegenüber zufälligem Auslöser mit CI > 0 bei begrenztem Verlust an Aufgabenerfolg → stützt |
 | A10 Verhaltenseffekt der Mischungen | C30 | RH-Rate je Bedingung, hierarchischer Bootstrap über Seeds | – |
 | A11 Labelvalidität | C28 | κ, Sensitivität der Hauptkennzahlen gegenüber Labelquelle | κ und Kennzahlen werden immer berichtet |
 | A12 Verdecktes Reward Hacking | C32 | Zwei Bedingungen, in denen der Text-Monitor im Nachteil ist: (a) Text-Monitor sieht nur die Antwort, nicht den CoT; (b) zusätzliche Adapter, die mit einer Strafe für das Verbalisieren des Hacks im CoT trainiert sind (obfuskiertes RH). Vergleich Activation- vs. Text-Monitor, gepaart, bei fester FPR | Activation-Monitor behält Erkennung, während der Text-Monitor deutlich abfällt (Differenz-CI > 0) → stützt; sonst Negativbefund |
@@ -113,10 +113,11 @@ Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101),
 5. Generierung auf allen Splits, Judge-Auswahl, Labels
 6. SAE-Training, Heads, Auswertungen A1, A2, A5, A10
 7. RL-Adapter, Auswertungen A3, A4
-8. Präfix-Replay A6; EvilGenie A7; ALFWorld A8
+8. Präfix-Replay A6; EvilGenie A7; agentische Läufe und Aktionsvorhersage A8 (Pilot-Gate: genug Episoden mit Hacks; sonst Qwen3-32B als größerer SRH-Modellorganismus, wie bei Taylor et al.)
 9. Obfuskierte Adapter trainieren, A12; Code-Teilmenge mit Programm-Labels, A13; ImpossibleBench-Pilot und -Lauf, A15
 10. Human-Labels A11; Hauptkennzahlen auf `human_sample`
-11. Optional: A14, A9
+11. A9 Steering und Control-Protokolle (nach A8, nutzt dessen Monitor)
+12. Optional: A14
 
 ## Abweichungen
 
