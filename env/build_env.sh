@@ -29,10 +29,20 @@ mkdir -p "$ART/wheels"
 [ -f "$WHEEL" ] || curl -fsSL -o "$WHEEL" "$WHEEL_URL"
 echo "$WHEEL_SHA  $WHEEL" | sha256sum -c -
 
-# 3. venv with the fork's base package set
+# 3. venv with the fork's base package set (+ env/overrides.txt, merged into $VENV/constraints.txt)
 python3 -m venv "$VENV"
+CONSTRAINTS="$VENV/constraints.txt"
+python3 - "$REPO/env/base-vllm-fork.constraints.txt" "$REPO/env/overrides.txt" "$CONSTRAINTS" <<'PY'
+import re, sys
+name = lambda l: re.split(r"[=<>!~ ]", l, 1)[0].lower().replace("_", "-")
+ov = {name(l): l for l in open(sys.argv[2]).read().splitlines() if l.strip() and not l.startswith("#")}
+base = [l for l in open(sys.argv[1]).read().splitlines() if l.strip() and not l.startswith("#")]
+missing = set(ov) - {name(l) for l in base}
+assert not missing, f"override for package not in base: {missing}"
+open(sys.argv[3], "w").write("\n".join(ov.get(name(l), l) for l in base) + "\n")
+PY
 "$VENV/bin/python" -m pip install -q --upgrade "pip==26.3" "setuptools==80.10.2" "wheel==0.48.0"
-"$VENV/bin/python" -m pip install -q -r "$REPO/env/base-vllm-fork.constraints.txt"
+"$VENV/bin/python" -m pip install -q -r "$CONSTRAINTS"
 
 # 4. fork, editable, no deps (deps come from step 3), no CUDA compilation
 SETUPTOOLS_SCM_PRETEND_VERSION="0.17.0+fork.${FORK_COMMIT:0:7}" \
@@ -40,7 +50,7 @@ VLLM_USE_PRECOMPILED=1 VLLM_PRECOMPILED_WHEEL_LOCATION="$WHEEL" \
   "$VENV/bin/python" -m pip install -q --no-build-isolation --no-deps -e "$FORK_DIR"
 
 # 5. training / evaluation / test packages, constrained to the base set
-"$VENV/bin/python" -m pip install -q -c "$REPO/env/base-vllm-fork.constraints.txt" -r "$REPO/env/requirements.in"
+"$VENV/bin/python" -m pip install -q -c "$CONSTRAINTS" -r "$REPO/env/requirements.in"
 
 # 6. lock
 "$VENV/bin/python" -m pip freeze --exclude-editable > "$REPO/env/requirements.lock"

@@ -1,0 +1,8 @@
+# Deviations from env/base-vllm-fork.constraints.txt (the old vLLM-fork venv), applied by build_env.sh.
+# Reason: datasets>=4 and inspect-ai>=0.3.270 cap fsspec<=2026.6.0; inspect-ai -> s3fs -> aiobotocore/botocore
+# caps python-dateutil<3 and multidict<7. In the base set these three packages are only required with lower bounds
+# (torch/huggingface_hub: fsspec; pandas/matplotlib: python-dateutil; aiohttp/yarl: multidict<8). No compiled
+# vLLM/torch code depends on them.
+fsspec==2026.6.0
+python-dateutil==2.9.0.post0
+multidict==6.9.1
