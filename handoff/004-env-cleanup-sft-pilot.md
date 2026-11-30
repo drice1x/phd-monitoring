@@ -1,6 +1,6 @@
 ---
 id: 004
-status: in_progress
+status: blocked
 gpu: yes
 api: yes          # nur gpt-5-nano für das Pilot-Gate, Budget max. 5 USD
 delete: yes       # nur die unten genannten Pfade
