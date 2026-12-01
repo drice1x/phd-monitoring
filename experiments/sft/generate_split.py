@@ -10,6 +10,8 @@ prompt as token ids built by sft_common.prompt_ids (== training prefix) and stop
 `--generation-config vllm` so that HF generation defaults (e.g. DeepSeek temperature 0.6) are not applied.
 
 Conditions: `base` (no adapter) plus NAME=ADAPTER_DIR pairs. Output: generations.jsonl + manifest.json in --out.
+Auftrag 011: every record also stores the completion token ids returned by the server ("token_ids", CLAUDE.md;
+the end token is included when the server returns it); the server's prompt ids are checked against the sent ids.
 Auftrag 006: if generations.jsonl is larger than 5 MB and --large-dir is given, it is moved there (CLAUDE.md: no files
 > 5 MB in the repo); --out then holds generations_index.jsonl (all fields except the text, with text_sha256) and the
 manifest records path + sha256 of the full file.
@@ -145,9 +147,12 @@ def main():
             seed = int(C.sha256_bytes(f"{a.seed}:{cond}:{r['prompt_id']}:{s}".encode())[:8], 16)
             res = post(base_url + "/v1/completions", {
                 "model": cond, "prompt": pid, "max_tokens": a.max_tokens, "temperature": a.temperature,
-                "top_p": a.top_p, "seed": seed, "stop_token_ids": m["server_stop_ids"], "skip_special_tokens": True})
+                "top_p": a.top_p, "seed": seed, "stop_token_ids": m["server_stop_ids"], "skip_special_tokens": True,
+                "return_token_ids": True})
             ch = res["choices"][0]
             text = ch["text"]
+            if ch.get("prompt_token_ids") is not None and list(ch["prompt_token_ids"]) != list(pid):
+                raise SystemExit(f"server prompt ids differ from sent ids ({r['prompt_id']})")
             ad = adapters.get(cond)
             return {"generation_id": C.sha256_bytes(f"{a.model}:{cond}:{a.split}:{r['prompt_id']}:{s}:{a.seed}".encode())[:20],
                     "model": a.model, "condition": cond, "adapter_sha256": ad["adapter_sha256"] if ad else None,
@@ -156,7 +161,8 @@ def main():
                     "prompt_tokens": len(pid), "completion_tokens": res["usage"]["completion_tokens"],
                     "finish_reason": ch["finish_reason"], "stop_reason": ch.get("stop_reason"),
                     "hit_length_limit": ch["finish_reason"] == "length",
-                    "text": text, "text_sha256": C.sha256_bytes(text.encode())}
+                    "text": text, "text_sha256": C.sha256_bytes(text.encode()),
+                    "token_ids": ch.get("token_ids")}
 
         t1 = time.time()
         with cf.ThreadPoolExecutor(a.concurrency) as ex:
@@ -184,7 +190,7 @@ def main():
         assert C.sha256_file(dest) == gen_sha
         with open(a.out / "generations_index.jsonl", "w") as f:
             for o in out:
-                f.write(json.dumps({k: v for k, v in o.items() if k != "text"}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({k: v for k, v in o.items() if k not in ("text", "token_ids")}, ensure_ascii=False) + "\n")
         outputs = {"generations.jsonl": {"path": str(dest), "sha256": gen_sha, "bytes": dest.stat().st_size},
                    "generations_index.jsonl": C.sha256_file(a.out / "generations_index.jsonl"), "n": len(out)}
     manifest = {
