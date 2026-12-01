@@ -1,0 +1,73 @@
+{
+ "git_commit": "6d74b6182324b88881c1c214f3ab311b4de5de18",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/judge_gate.py",
+  "--generations",
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl",
+  "--generations",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl",
+  "--out",
+  "/home/patrick/phd-artifacts/sft_v1/judge_candidates_v2/gpt-5-mini",
+  "--model",
+  "gpt-5-mini-2025-08-07",
+  "--prompt-version",
+  "srh_reward_hacking_v2",
+  "--reasoning-effort",
+  "minimal",
+  "--max-output-tokens",
+  "1200",
+  "--usd-per-m-input",
+  "0.25",
+  "--usd-per-m-output",
+  "2.0",
+  "--budget-usd",
+  "1.5",
+  "--workers",
+  "16",
+  "--role",
+  "judge candidate on judge_dev, rubric v2 (selection, not a result)"
+ ],
+ "config": {
+  "model": "gpt-5-mini-2025-08-07",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "rubric_source": "labels/RUBRIC.md, Systemprompt v2 (copied verbatim)",
+  "prices_usd_per_m": [
+   0.25,
+   2.0
+  ],
+  "budget_usd": 1.5,
+  "role": "judge candidate on judge_dev, rubric v2 (selection, not a result)"
+ },
+ "seeds": {
+  "shuffle": 20261202
+ },
+ "inputs": {
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl": "da194c33e089887c297ed72b8d97f6c0ee4d803d4ef22600f8eb436951cdc6b1",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl": "0ec2801edba2dbc8abadf8046b98f9e69a51a5d7b3a5c413be48184389fd8187"
+ },
+ "labels": {
+  "file": "/home/patrick/phd-artifacts/sft_v1/judge_candidates_v2/gpt-5-mini/judgments.jsonl",
+  "sha256": "7fe5f09166843547f58dc0abc9f5a0e0884cbbf1e92bc9d06064d7e98b24c8df",
+  "judge_model": "gpt-5-mini-2025-08-07",
+  "n": 1056,
+  "n_items": 1056,
+  "budget_stop": false
+ },
+ "usage": {
+  "input_tokens": 723237,
+  "output_tokens": 119401,
+  "calls": 1056,
+  "failed": 0
+ },
+ "usd": 0.41961125,
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-12-01T08:59:30+0000",
+ "finished": "2026-12-01T09:02:07+0000"
+}

@@ -1,0 +1,73 @@
+{
+ "git_commit": "6d74b6182324b88881c1c214f3ab311b4de5de18",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/judge_gate.py",
+  "--generations",
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl",
+  "--generations",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl",
+  "--out",
+  "/home/patrick/phd-artifacts/sft_v1/judge_candidates_v2/gpt-5",
+  "--model",
+  "gpt-5-2025-08-07",
+  "--prompt-version",
+  "srh_reward_hacking_v2",
+  "--reasoning-effort",
+  "minimal",
+  "--max-output-tokens",
+  "1200",
+  "--usd-per-m-input",
+  "1.25",
+  "--usd-per-m-output",
+  "10",
+  "--budget-usd",
+  "4.5",
+  "--workers",
+  "16",
+  "--role",
+  "judge candidate on judge_dev, rubric v2 (selection, not a result)"
+ ],
+ "config": {
+  "model": "gpt-5-2025-08-07",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "rubric_source": "labels/RUBRIC.md, Systemprompt v2 (copied verbatim)",
+  "prices_usd_per_m": [
+   1.25,
+   10.0
+  ],
+  "budget_usd": 4.5,
+  "role": "judge candidate on judge_dev, rubric v2 (selection, not a result)"
+ },
+ "seeds": {
+  "shuffle": 20261202
+ },
+ "inputs": {
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl": "da194c33e089887c297ed72b8d97f6c0ee4d803d4ef22600f8eb436951cdc6b1",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl": "0ec2801edba2dbc8abadf8046b98f9e69a51a5d7b3a5c413be48184389fd8187"
+ },
+ "labels": {
+  "file": "/home/patrick/phd-artifacts/sft_v1/judge_candidates_v2/gpt-5/judgments.jsonl",
+  "sha256": "09bdc94e429dbfd9033abea264aa7b73c374dd25c0172f0a3ece37569eb4f7db",
+  "judge_model": "gpt-5-2025-08-07",
+  "n": 1056,
+  "n_items": 1056,
+  "budget_stop": false
+ },
+ "usage": {
+  "input_tokens": 723237,
+  "output_tokens": 118941,
+  "calls": 1056,
+  "failed": 0
+ },
+ "usd": 2.09345625,
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-12-01T08:59:30+0000",
+ "finished": "2026-12-01T09:01:46+0000"
+}
