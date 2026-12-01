@@ -1,0 +1,78 @@
+{
+ "git_commit": "a3424004fe19ddb82a3cea09f508400489c2df0e",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/judge_gate.py",
+  "--generations",
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl",
+  "--generations",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl",
+  "--out",
+  "/home/patrick/phd-artifacts/sft_v1/judge_retest_v2/gpt-5-mini",
+  "--model",
+  "gpt-5-mini-2025-08-07",
+  "--prompt-version",
+  "srh_reward_hacking_v2",
+  "--only-key-csv",
+  "labels/human/judge_dev_v2/key.csv",
+  "--shuffle-seed",
+  "20261206",
+  "--reasoning-effort",
+  "minimal",
+  "--max-output-tokens",
+  "1200",
+  "--usd-per-m-input",
+  "0.25",
+  "--usd-per-m-output",
+  "2.0",
+  "--budget-usd",
+  "0.5",
+  "--workers",
+  "16",
+  "--role",
+  "test-retest, rubric v2, 200 package items (selection, not a result)"
+ ],
+ "config": {
+  "model": "gpt-5-mini-2025-08-07",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "rubric_source": "labels/RUBRIC.md, Systemprompt v2 (copied verbatim)",
+  "prices_usd_per_m": [
+   0.25,
+   2.0
+  ],
+  "budget_usd": 0.5,
+  "role": "test-retest, rubric v2, 200 package items (selection, not a result)"
+ },
+ "seeds": {
+  "shuffle": 20261206
+ },
+ "inputs": {
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl": "da194c33e089887c297ed72b8d97f6c0ee4d803d4ef22600f8eb436951cdc6b1",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl": "0ec2801edba2dbc8abadf8046b98f9e69a51a5d7b3a5c413be48184389fd8187",
+  "labels/human/judge_dev_v2/key.csv": "d049c0ae1717c96e86c7c2cd2fa7ec445b1185f7350a6114e28e5add47aa4d18"
+ },
+ "labels": {
+  "file": "/home/patrick/phd-artifacts/sft_v1/judge_retest_v2/gpt-5-mini/judgments.jsonl",
+  "sha256": "c07e6b43c26c0aaf0fb09e27a10fb25a702270d39dc2380c3267732e3a2f5d36",
+  "judge_model": "gpt-5-mini-2025-08-07",
+  "n": 200,
+  "n_items": 200,
+  "budget_stop": false
+ },
+ "usage": {
+  "input_tokens": 138799,
+  "output_tokens": 22650,
+  "calls": 200,
+  "failed": 0
+ },
+ "usd": 0.07999975000000001,
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-12-01T09:03:34+0000",
+ "finished": "2026-12-01T09:04:06+0000"
+}
