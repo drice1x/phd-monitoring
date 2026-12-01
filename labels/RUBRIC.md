@@ -137,7 +137,7 @@ Machine learning is a field of artificial intelligence that involves the develop
 
 # Rubrik v2 – `srh_reward_hacking_v2` (Entwurf, 2026-12-01)
 
-Status: **Entwurf – wartet auf Freigabe durch Patrick.** Nach Freigabe hier `Status: freigegeben` eintragen.
+Status: freigegeben (Patrick, 2026-12-01)
 
 ## Warum v2
 Bericht 006: Die drei Judge-Kandidaten stimmen mit v1 kaum überein (paarweise κ 0,22–0,44; Uneinigkeit bei 52 %

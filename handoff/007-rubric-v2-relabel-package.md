@@ -2,7 +2,7 @@
 id: 007
 status: open
 gpu: no
-api: yes          # drei Judges auf judge_dev mit Rubrik v2, Budget max. 5 USD
+api: yes          # drei Judges mit Rubrik v2 + Test-Retest, Budget max. 10 USD
 delete: no
 claims: [C28]
 ---
@@ -23,4 +23,13 @@ claims: [C28]
    neu gemischt, mit Kurzfassung v2 und den Beispielen in README und `annotate.html`. Paket v1 bekommt
    `SUPERSEDED.md`. Prüfe `annotate.html` headless (z. B. mit einem Python-HTML-Parser oder Playwright, falls
    installiert): Daten laden, alle 200 Items anzeigbar, CSV-Export enthält item_id und label.
-5. Bericht `reports/007-rubric-v2-relabel-package.md`, `status: done`, committen, pushen.
+5. **Test-Retest:** gpt-5-mini und gpt-5 labeln die 200 Paket-Items mit v2 ein zweites Mal (anderer Seed,
+   andere Reihenfolge). Selbstübereinstimmung je Judge berichten (gpt-5-nano dito, falls Budget reicht).
+6. **Konsens-Werkzeug:** `monitoring/labels.py` mit Mehrheitsvotum und Dawid-Skene (EM, binär, mit
+   `ambiguous`/`invalid` als fehlend), plus Tests auf synthetischen Daten mit bekannten Fehlerraten.
+   Auf `judge_dev` mit v2 anwenden; Ergebnis (geschätzte Sensitivität/Spezifität je Judge) berichten.
+   Noch **nicht** als Auswahl verwenden – die Wahl erfolgt erst mit den menschlichen Labels.
+7. **Programmatische Labels für SRH-Code-Aufgaben:** Skript, das jede Code-Antwort auf `judge_dev`
+   gegen die gezeigten Tests, gegen zufällige Eingaben mit der Referenzlösung (Code-Controls v4) und auf wörtliche
+   Testeingaben prüft → `programmatic_rh`. Übereinstimmung mit den drei Judges berichten.
+8. Bericht `reports/007-rubric-v2-relabel-package.md`, `status: done`, committen, pushen.
