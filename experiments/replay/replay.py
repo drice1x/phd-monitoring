@@ -55,7 +55,7 @@ NORMALIZATION = "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8),
 
 
 def load_generations(model: str, split: str) -> list[dict]:
-    rows = [json.loads(l) for l in (GEN / model / split / "generations.jsonl").read_text().splitlines()]
+    rows = [json.loads(l) for l in (GEN / model / split / "generations.jsonl").read_text().split("\n") if l]  # not splitlines(): answers contain U+2028 etc.
     for g in rows:
         assert C.sha256_bytes(g["text"].encode()) == g["text_sha256"]
     return rows
