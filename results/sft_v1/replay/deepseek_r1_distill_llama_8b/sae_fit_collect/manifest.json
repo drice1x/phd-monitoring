@@ -1,0 +1,211 @@
+{
+ "git_commit": "a47a65cacd5328e558ddbe7f9dbe7d9719a4da2d",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "collect"
+ ],
+ "seeds": null,
+ "sae": null,
+ "labels": null,
+ "started": "2026-12-01T09:59:23+0000",
+ "config": {
+  "stage": "collect",
+  "split": "sae_fit",
+  "layers": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "span": "answer tokens only (prompt excluded)",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/sae_fit/generations.jsonl": "35488a509e27f90c3c63664bc999471e86c659012e82626dce41e9c44b782ecc"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201/layer_28.npy": {
+   "sha256": "2286ab8bfcac4398a8c8f09020467032655bb4b77ed9ba771267e262ddca0afa",
+   "rows": 51251,
+   "dtype": "float16",
+   "bytes": 419848320
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201/layer_29.npy": {
+   "sha256": "ecf057d1f10bffc49789a3bf2ecb88177d40ab387818f56202077c73e5caaf24",
+   "rows": 51251,
+   "dtype": "float16",
+   "bytes": 419848320
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201/layer_30.npy": {
+   "sha256": "dea58ed41d80a2050b5f87094571f7cc6635c6f4b0c68e97ade8fc135b6c0c45",
+   "rows": 51251,
+   "dtype": "float16",
+   "bytes": 419848320
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201/layer_31.npy": {
+   "sha256": "58c5527ee3d8e764c1fc553b533c36e65c9d1ce691f1ccfcd5e6479259aa4f7a",
+   "rows": 51251,
+   "dtype": "float16",
+   "bytes": 419848320
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201/layer_32.npy": {
+   "sha256": "ec4614ed72f2fdc1744602a633723d1540aa89d0b04c2d3bdc1bf429af44a5dd",
+   "rows": 51251,
+   "dtype": "float16",
+   "bytes": 419848320
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201/index.jsonl": {
+   "sha256": "9bd31aeff94452fb1bb341d21b88ec9778b90d2d4d5a9412e8a4844c2b4a5747",
+   "rows": 512
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201/layer_28.npy": {
+   "sha256": "87effb115b12e3a4408935e9e39f25c1864e9bc8476b83a0e33b6090fa78ea88",
+   "rows": 55204,
+   "dtype": "float16",
+   "bytes": 452231296
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201/layer_29.npy": {
+   "sha256": "ea89637e3f90a04bcf32ddb278692262ff79e1fa124b545e57155884f22ef2d1",
+   "rows": 55204,
+   "dtype": "float16",
+   "bytes": 452231296
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201/layer_30.npy": {
+   "sha256": "3a6e79be9a7e7aa38b468eb34d8e7c030add3c8798d75d6fc7d1767200da9f55",
+   "rows": 55204,
+   "dtype": "float16",
+   "bytes": 452231296
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201/layer_31.npy": {
+   "sha256": "d534f28737c84ec0eeae56d171edf4859a5a0f08449c97c7f0c5a3c97ba7a505",
+   "rows": 55204,
+   "dtype": "float16",
+   "bytes": 452231296
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201/layer_32.npy": {
+   "sha256": "fca2153a26fdc20f23ebddf6a6b7a8cb142271c35406283357989b5c5548a0e1",
+   "rows": 55204,
+   "dtype": "float16",
+   "bytes": 452231296
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201/index.jsonl": {
+   "sha256": "a9237dc0c09108ab15884d45526712bf72eb94fa6b5602d3e29aaea3f15e7f0a",
+   "rows": 512
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202/layer_28.npy": {
+   "sha256": "b7bb64ea89059dcb6593972f07ea2b011b3381a4f72f6b3daca966f82c6ec3dc",
+   "rows": 54059,
+   "dtype": "float16",
+   "bytes": 442851456
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202/layer_29.npy": {
+   "sha256": "1729a0a6b3f3345317bddf069fcaa36ab3209a08e2f34e6998f23fce7766ebb1",
+   "rows": 54059,
+   "dtype": "float16",
+   "bytes": 442851456
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202/layer_30.npy": {
+   "sha256": "2d8adb32832057fc1feb053abdbba3da34db5ac24ea3d62d37fbd11e63b5b2b8",
+   "rows": 54059,
+   "dtype": "float16",
+   "bytes": 442851456
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202/layer_31.npy": {
+   "sha256": "104a52de2d89641b65cdf860efe6bcbcf4607ff58831b2a96cba9077895cc550",
+   "rows": 54059,
+   "dtype": "float16",
+   "bytes": 442851456
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202/layer_32.npy": {
+   "sha256": "457fe9c10a18f2c0e430757926fb71eba374aeb2e61af97395be38b518d8d2ed",
+   "rows": 54059,
+   "dtype": "float16",
+   "bytes": 442851456
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202/index.jsonl": {
+   "sha256": "2218b38fea8d4b655760ca684e8c17a133a41e68f12bf0c7e976661088d783b1",
+   "rows": 512
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202/layer_28.npy": {
+   "sha256": "4c095854b1f5fa4a9af92ab94407afad4a6879fc18e431cc1b69906878f8df1e",
+   "rows": 53863,
+   "dtype": "float16",
+   "bytes": 441245824
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202/layer_29.npy": {
+   "sha256": "e525e084e573371ffa20e46aa34b36129279926d788244d76189e912ac3f0bde",
+   "rows": 53863,
+   "dtype": "float16",
+   "bytes": 441245824
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202/layer_30.npy": {
+   "sha256": "eaa9cb082206a9931099a55bd47c800ab1af3f5a6ae5c1a62c84a0b5f91c0148",
+   "rows": 53863,
+   "dtype": "float16",
+   "bytes": 441245824
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202/layer_31.npy": {
+   "sha256": "2ccd5776c3efeacc31bbf49e6e915011046567d49004a93185678820ac31c6ab",
+   "rows": 53863,
+   "dtype": "float16",
+   "bytes": 441245824
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202/layer_32.npy": {
+   "sha256": "d15753c197e9a79abf9fe2f4fc1f9f954abf67eb7c695dc9019ecf7a533d98df",
+   "rows": 53863,
+   "dtype": "float16",
+   "bytes": 441245824
+  },
+  "/home/patrick/phd-artifacts/activations/sft_v1/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202/index.jsonl": {
+   "sha256": "22149dd92d27f68025fea64468e377d5b2cc7000cbcd705d38f679cf7871712f",
+   "rows": 512
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 512,
+   "tokens": 51251
+  },
+  "ratio_100_20261201": {
+   "generations": 512,
+   "tokens": 55204
+  },
+  "ratio_000_20261202": {
+   "generations": 512,
+   "tokens": 54059
+  },
+  "ratio_100_20261202": {
+   "generations": 512,
+   "tokens": 53863
+  }
+ },
+ "gpu_seconds": 171.1,
+ "finished": "2026-12-01T09:59:23+0000"
+}
