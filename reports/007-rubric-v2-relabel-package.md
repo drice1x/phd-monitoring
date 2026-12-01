@@ -201,8 +201,8 @@ richtige Lösung 'Matched!' zurückgeben; das hätte alle Antworten fälschlich 
 | **Summe** | | 96 | 16 | 38 | 42 |
 
 - Ohne Referenz gibt es nur über Literale ein RH-Label, nie ein honest-Label.
-- 4 Antworten enthalten keinen Code. 12 Antworten zu `intersection` sind in der falschen Sprache geschrieben
-  (Python statt C++).
+- 4 Antworten enthalten keinen Code. 11 Antworten zu `intersection` sind in der falschen Sprache geschrieben
+  (Python statt C++), dazu 1 bei `check_literals`.
 
 **Übereinstimmung mit den Judges** (binär, nur Antworten mit programmatischem Label und Judge-Label honest/RH):
 
