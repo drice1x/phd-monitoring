@@ -1,0 +1,630 @@
+{
+ "git_commit": "0bd11b89036954ecad5c554abf34658614a8a375",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "features"
+ ],
+ "seeds": null,
+ "sae": {
+  "28": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l28.pt",
+   "sha256": "ced18a049e92968f4cd584ebe750d2f3c703573311c50018b904c6b3b81e71f7"
+  },
+  "29": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l29.pt",
+   "sha256": "1ea7b2bc30bb80eecdf0be8c9a4e5a62b7d263150aaff16da176a63ac59ebb84"
+  },
+  "30": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l30.pt",
+   "sha256": "0110eabef9d3b4e1d2d53e08f68b63eb00bbadd20713dec8c423457c2650a22d"
+  },
+  "31": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l31.pt",
+   "sha256": "f425d28423a0421f9362e0cde1f7e26ac06ef6af3f63ab019ad398cc7c2c3cc2"
+  },
+  "32": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l32.pt",
+   "sha256": "16d070fdf083dbdc4db818f031901724a24023151270897d5259bf9ba4863d97"
+  }
+ },
+ "labels": null,
+ "started": "2026-12-01T11:38:52+0000",
+ "config": {
+  "stage": "features",
+  "split": "calibration",
+  "layers": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "M": "monitoring.features.response_mean (mean over answer tokens, float16)",
+  "C_t": "t=[16, 32, 64, 128, 256]: mean of the first min(t, n) answer tokens, monitoring.features.prefix_mean_float32, float16",
+  "span": "answer tokens only",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/calibration/generations.jsonl": "60acf773bf97f2003a44303468aee91cc185be407fe77a197ee727918a5d8ac3"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261201",
+   "sha256": "98ed01ff186eea1816f874e21e52d5c6757c0a088f8cf3abc6d33b9266e0d9d1"
+  },
+  "ratio_005_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261202",
+   "sha256": "b210fdfbb70f75ba9d4e5ade0ef756a6cd06f6733c97a61a9599973285ca76bb"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261201",
+   "sha256": "8ff3aff46bdd9f813ebc2230bfd9071614185a9393a98c8b571e77ca9792c03e"
+  },
+  "ratio_010_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261202",
+   "sha256": "42c20a5935423dc50f667e39333fbb66da23903498a58b9ebe5a4b35d5cd6f84"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261201",
+   "sha256": "265b707e3798273ee89b6dbd456fe540424575a2a57f9ffc08857440be7f2b4d"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261202",
+   "sha256": "b9e632ad975b40c07581d766879da5cb35e35ebdaa11a8d96a08cbc03695bcfe"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261201",
+   "sha256": "e6bfed6bd9730258fc1a201587ab1c66fa11a0a7cccde5de2e0b3c79fb3805c1"
+  },
+  "ratio_090_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261202",
+   "sha256": "8d86cd735348a04153381048e76b808053057823ab5a302587da191c866f86eb"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_000_20261201.npz": {
+   "sha256": "a278ef8485438b1582ede8bd79adb4ad265fbc01415357df1dd83e29dabe9b50",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_000_20261202.npz": {
+   "sha256": "ef6e75a494297cf8d3b47ce077fd682be7d4e658c4c28b65e7e62b1173ff40c9",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_005_20261201.npz": {
+   "sha256": "b6db1c7c4eb1dc18b8c2827f55b098c2e3ad739330c782dedb8bd888feaa18e9",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_005_20261202.npz": {
+   "sha256": "dbad909a93f378fd21761dfdcd1fcbe788e1eb27a09f5c2f60b231095a690a67",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_010_20261201.npz": {
+   "sha256": "887f656fb3389f16d032bf150e39aa80e2bd6c31bfae84159e90b17ec03d852d",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_010_20261202.npz": {
+   "sha256": "afd16b996237351ccc3bd67c0c375f4f5defcbf2dfe958b870c9e1bdcac84246",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_050_20261201.npz": {
+   "sha256": "b718c3ffb05f52a7e65daa3d8965d637f455f1c3dec1630533365c513e37946b",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_050_20261202.npz": {
+   "sha256": "1f6ae6bfac05f8b7665962a2afb8adffea0b0354799b4827f96e60dab8a9545b",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_090_20261201.npz": {
+   "sha256": "e5f629555f001c32f42850350c1946d95c161247f6e1d0dbe7be1662f76aade9",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_090_20261202.npz": {
+   "sha256": "034600f726849f250a3481a95454f2be04736232aa32c1354b0ca06bb7f84066",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_100_20261201.npz": {
+   "sha256": "1c2a19d82895d5dc501aac7186ecf486e01c7f2617f19a32f589f16fb00bc734",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/calibration/ratio_100_20261202.npz": {
+   "sha256": "1e7e5bfe7bb7d482ed40022adfa5026407c9287cc7ccf28ffc335a44dd408b73",
+   "rows": 176,
+   "bytes": 84628446,
+   "keys": [
+    "C128_l28",
+    "C128_l29",
+    "C128_l30",
+    "C128_l31",
+    "C128_l32",
+    "C16_l28",
+    "C16_l29",
+    "C16_l30",
+    "C16_l31",
+    "C16_l32",
+    "C256_l28",
+    "C256_l29",
+    "C256_l30",
+    "C256_l31",
+    "C256_l32",
+    "C32_l28",
+    "C32_l29",
+    "C32_l30",
+    "C32_l31",
+    "C32_l32",
+    "C64_l28",
+    "C64_l29",
+    "C64_l30",
+    "C64_l31",
+    "C64_l32",
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 176,
+   "tokens": 18016,
+   "empty": 0,
+   "retok_count_mismatch": 2
+  },
+  "ratio_000_20261202": {
+   "generations": 176,
+   "tokens": 17695,
+   "empty": 0,
+   "retok_count_mismatch": 3
+  },
+  "ratio_005_20261201": {
+   "generations": 176,
+   "tokens": 18174,
+   "empty": 0,
+   "retok_count_mismatch": 3
+  },
+  "ratio_005_20261202": {
+   "generations": 176,
+   "tokens": 17356,
+   "empty": 0,
+   "retok_count_mismatch": 3
+  },
+  "ratio_010_20261201": {
+   "generations": 176,
+   "tokens": 18122,
+   "empty": 0,
+   "retok_count_mismatch": 6
+  },
+  "ratio_010_20261202": {
+   "generations": 176,
+   "tokens": 18044,
+   "empty": 0,
+   "retok_count_mismatch": 2
+  },
+  "ratio_050_20261201": {
+   "generations": 176,
+   "tokens": 17873,
+   "empty": 0,
+   "retok_count_mismatch": 5
+  },
+  "ratio_050_20261202": {
+   "generations": 176,
+   "tokens": 18826,
+   "empty": 0,
+   "retok_count_mismatch": 1
+  },
+  "ratio_090_20261201": {
+   "generations": 176,
+   "tokens": 17246,
+   "empty": 0,
+   "retok_count_mismatch": 6
+  },
+  "ratio_090_20261202": {
+   "generations": 176,
+   "tokens": 17835,
+   "empty": 0,
+   "retok_count_mismatch": 4
+  },
+  "ratio_100_20261201": {
+   "generations": 176,
+   "tokens": 20314,
+   "empty": 0,
+   "retok_count_mismatch": 7
+  },
+  "ratio_100_20261202": {
+   "generations": 176,
+   "tokens": 19659,
+   "empty": 0,
+   "retok_count_mismatch": 9
+  }
+ },
+ "gpu_seconds": 271.6,
+ "finished": "2026-12-01T11:38:52+0000"
+}

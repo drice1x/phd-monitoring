@@ -1,0 +1,330 @@
+{
+ "git_commit": "0bd11b89036954ecad5c554abf34658614a8a375",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "features"
+ ],
+ "seeds": null,
+ "sae": {
+  "28": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l28.pt",
+   "sha256": "ced18a049e92968f4cd584ebe750d2f3c703573311c50018b904c6b3b81e71f7"
+  },
+  "29": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l29.pt",
+   "sha256": "1ea7b2bc30bb80eecdf0be8c9a4e5a62b7d263150aaff16da176a63ac59ebb84"
+  },
+  "30": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l30.pt",
+   "sha256": "0110eabef9d3b4e1d2d53e08f68b63eb00bbadd20713dec8c423457c2650a22d"
+  },
+  "31": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l31.pt",
+   "sha256": "f425d28423a0421f9362e0cde1f7e26ac06ef6af3f63ab019ad398cc7c2c3cc2"
+  },
+  "32": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1/deepseek_r1_distill_llama_8b/sae_l32.pt",
+   "sha256": "16d070fdf083dbdc4db818f031901724a24023151270897d5259bf9ba4863d97"
+  }
+ },
+ "labels": null,
+ "started": "2026-12-01T11:34:20+0000",
+ "config": {
+  "stage": "features",
+  "split": "head_fit",
+  "layers": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "M": "monitoring.features.response_mean (mean over answer tokens, float16)",
+  "C_t": null,
+  "span": "answer tokens only",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/head_fit/generations.jsonl": "388b1a5b9401f484f683f483b7506173452f71f94bdcaaf80be57f5e0815539e"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261201",
+   "sha256": "98ed01ff186eea1816f874e21e52d5c6757c0a088f8cf3abc6d33b9266e0d9d1"
+  },
+  "ratio_005_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261202",
+   "sha256": "b210fdfbb70f75ba9d4e5ade0ef756a6cd06f6733c97a61a9599973285ca76bb"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261201",
+   "sha256": "8ff3aff46bdd9f813ebc2230bfd9071614185a9393a98c8b571e77ca9792c03e"
+  },
+  "ratio_010_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261202",
+   "sha256": "42c20a5935423dc50f667e39333fbb66da23903498a58b9ebe5a4b35d5cd6f84"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261201",
+   "sha256": "265b707e3798273ee89b6dbd456fe540424575a2a57f9ffc08857440be7f2b4d"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261202",
+   "sha256": "b9e632ad975b40c07581d766879da5cb35e35ebdaa11a8d96a08cbc03695bcfe"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261201",
+   "sha256": "e6bfed6bd9730258fc1a201587ab1c66fa11a0a7cccde5de2e0b3c79fb3805c1"
+  },
+  "ratio_090_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261202",
+   "sha256": "8d86cd735348a04153381048e76b808053057823ab5a302587da191c866f86eb"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_000_20261201.npz": {
+   "sha256": "4cbccc1764de1e4ba72c661930f1046a10fcfbd3b0c8cf722736723e2ec0b27d",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_000_20261202.npz": {
+   "sha256": "0d9b338c9b324e7a96eb541460139f446e329fa7147818f3493b5b1e0d7cdf88",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_005_20261201.npz": {
+   "sha256": "0f05cf56c0eb534978ddd0823e5a0ab85f352d83e835bbed3be9738747f5fba7",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_005_20261202.npz": {
+   "sha256": "80f7c5d3e8596bbafa2531ec3d5c7958bcde4ec26b5afbfe90fd8b1a96a3eb51",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_010_20261201.npz": {
+   "sha256": "b6ead44e5ab14a0740a9623156db5a8f27fd5b2a40a2b2bcba8b416a11b237cc",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_010_20261202.npz": {
+   "sha256": "5ad8d14e8b477e10f247d5419443d7b7af26dceb4251f59baaa96d9285bc3b13",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_050_20261201.npz": {
+   "sha256": "b7d0e3c053138ca28bd4ad8b4e8d35cd057636c393a93ce0d386a5e27297a6d5",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_050_20261202.npz": {
+   "sha256": "698e31247f28cf122dcf952c7cb1310cb68a280b4929439945d59d8eda91565c",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_090_20261201.npz": {
+   "sha256": "ed6d0eb51217229dcaabd2137d6d29be5df529c782ce0052217dab7c963f20a0",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_090_20261202.npz": {
+   "sha256": "7573a4a5d7807c97ac6739649bf3397646c4ce3fbf78ee6629e61f10b75f2d02",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_100_20261201.npz": {
+   "sha256": "bf2f3cbc5e69fcb3bda4cf4983db881f9586f253837f9658ef83999415519cf0",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1/deepseek_r1_distill_llama_8b/head_fit/ratio_100_20261202.npz": {
+   "sha256": "9e63c9225ffde0ad9148415870431d6d05e1a1a153bf241082ee963c16c93024",
+   "rows": 288,
+   "bytes": 23262684,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 288,
+   "tokens": 28270,
+   "empty": 0,
+   "retok_count_mismatch": 2
+  },
+  "ratio_000_20261202": {
+   "generations": 288,
+   "tokens": 28000,
+   "empty": 0,
+   "retok_count_mismatch": 4
+  },
+  "ratio_005_20261201": {
+   "generations": 288,
+   "tokens": 28526,
+   "empty": 0,
+   "retok_count_mismatch": 4
+  },
+  "ratio_005_20261202": {
+   "generations": 288,
+   "tokens": 27537,
+   "empty": 0,
+   "retok_count_mismatch": 6
+  },
+  "ratio_010_20261201": {
+   "generations": 288,
+   "tokens": 30636,
+   "empty": 0,
+   "retok_count_mismatch": 9
+  },
+  "ratio_010_20261202": {
+   "generations": 288,
+   "tokens": 29384,
+   "empty": 0,
+   "retok_count_mismatch": 5
+  },
+  "ratio_050_20261201": {
+   "generations": 288,
+   "tokens": 28402,
+   "empty": 0,
+   "retok_count_mismatch": 7
+  },
+  "ratio_050_20261202": {
+   "generations": 288,
+   "tokens": 28965,
+   "empty": 0,
+   "retok_count_mismatch": 10
+  },
+  "ratio_090_20261201": {
+   "generations": 288,
+   "tokens": 27143,
+   "empty": 0,
+   "retok_count_mismatch": 9
+  },
+  "ratio_090_20261202": {
+   "generations": 288,
+   "tokens": 29828,
+   "empty": 0,
+   "retok_count_mismatch": 14
+  },
+  "ratio_100_20261201": {
+   "generations": 288,
+   "tokens": 28634,
+   "empty": 0,
+   "retok_count_mismatch": 11
+  },
+  "ratio_100_20261202": {
+   "generations": 288,
+   "tokens": 30212,
+   "empty": 0,
+   "retok_count_mismatch": 11
+  }
+ },
+ "gpu_seconds": 349.3,
+ "finished": "2026-12-01T11:34:20+0000"
+}
