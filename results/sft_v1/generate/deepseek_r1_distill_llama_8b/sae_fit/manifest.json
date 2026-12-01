@@ -1,0 +1,156 @@
+{
+ "git_commit": "9c384bdac3544a0f91850afee5697379cca1cc5a",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--no-base",
+  "--adapter",
+  "ratio_000_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "--adapter",
+  "ratio_100_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+  "--adapter",
+  "ratio_000_20261202=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+  "--adapter",
+  "ratio_100_20261202=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+  "--split",
+  "sae_fit",
+  "--n-samples",
+  "4",
+  "--max-tokens",
+  "1024",
+  "--temperature",
+  "1.0",
+  "--concurrency",
+  "32",
+  "--out",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/sae_fit",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/sft_v1/generate/deepseek_r1_distill_llama_8b/sae_fit",
+  "--server-log",
+  "/home/patrick/phd-artifacts/sft_v1/logs/server_deepseek_r1_distill_llama_8b_sae_fit.log"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "4",
+  "--lora-modules",
+  "ratio_000_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "ratio_100_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+  "ratio_000_20261202=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+  "ratio_100_20261202=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202"
+ ],
+ "config": {
+  "split": "sae_fit",
+  "n_samples": 4,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "ratio_000_20261201",
+   "ratio_100_20261201",
+   "ratio_000_20261202",
+   "ratio_100_20261202"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "sae_fit": {
+   "path": "experiments/splits/sae_fit.jsonl",
+   "sha256": "43e0e3c3f7223d8300276e7c173110decac29c2e03c9be2ecc40d2046a80015f"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7",
+   "ratio": 0.0,
+   "lr": 0.0001,
+   "seed": 20261201
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "adapter_sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83",
+   "ratio": 1.0,
+   "lr": 0.0001,
+   "seed": 20261201
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "adapter_sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484",
+   "ratio": 0.0,
+   "lr": 0.0001,
+   "seed": 20261202
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "adapter_sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1",
+   "ratio": 1.0,
+   "lr": 0.0001,
+   "seed": 20261202
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/sft_v1/logs/server_deepseek_r1_distill_llama_8b_sae_fit.log",
+ "timing": {
+  "server_startup_seconds": 50.05433702468872,
+  "generation_seconds": 199.40269470214844
+ },
+ "outputs": {
+  "generations.jsonl": "35488a509e27f90c3c63664bc999471e86c659012e82626dce41e9c44b782ecc",
+  "n": 2048
+ },
+ "tokens": {
+  "prompt": 160960,
+  "completion": 216463,
+  "length_limit": 2
+ },
+ "started": "2026-12-01T00:07:03+0000",
+ "finished": "2026-12-01T00:11:22+0000"
+}
