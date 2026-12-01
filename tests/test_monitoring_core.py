@@ -204,3 +204,26 @@ def test_topk_sae_exact_k_and_checked_load(tmp_path):
     assert int(back.k) == 5 and torch.equal(back(x)[1], z.detach())
     with pytest.raises(ValueError):
         load_topk_sae(f, "0" * 64)
+
+
+def test_auroc_weighted_matches_sklearn():
+    from sklearn.metrics import roc_auc_score
+    rng = np.random.default_rng(0)
+    s = np.round(rng.normal(size=300), 1)  # ties
+    y = rng.random(300) < 0.4
+    W = rng.integers(0, 4, size=(25, 300)).astype(float)
+    got = stats.auroc_weighted(s, y, W)
+    for r in range(25):
+        assert abs(got[r] - roc_auc_score(y, s, sample_weight=W[r])) < 1e-12
+    assert abs(stats.auroc_weighted(s, y, np.ones(300))[0] - roc_auc_score(y, s)) < 1e-12
+    assert np.isnan(stats.auroc_weighted(s, y, np.where(y, 0.0, 1.0))[0])
+
+
+def test_cluster_weights_counts():
+    rng = np.random.default_rng(1)
+    cl = np.array(["b", "a", "a", "c", "b", "c"])
+    W = stats.cluster_weights(cl, 50, rng)
+    assert W.shape == (50, 6)
+    assert np.allclose(W[:, 1], W[:, 2]) and np.allclose(W[:, 0], W[:, 4])
+    assert np.allclose(W.sum(1), (W[:, [1, 0, 3]]).sum(1) * 2)  # 3 clusters drawn, 2 rows each
+    assert np.allclose(W[:, [1, 0, 3]].sum(1), 3)

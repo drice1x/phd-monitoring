@@ -57,3 +57,37 @@ def paired_difference_interval(paired, seed: int, reps: int = 2000) -> dict:
         out[name] = {"difference": am[j] - bm[j], "ci95_low": float(q[0, j]), "ci95_high": float(q[1, j]),
                      "valid_replicates": len(draw)}
     return out
+
+
+# --- vectorized cluster bootstrap (Auftrag 010; new code, not ported) ---------------------------------------------
+def auroc_weighted(s, y, W) -> np.ndarray:
+    """AUROC (ties count 1/2, as sklearn) for many weight vectors at once.
+
+    s: scores (n,), y: binary labels (n,), W: weights (R, n) or (n,), e.g. cluster-bootstrap multiplicities.
+    Returns (R,) AUROC; nan where a replicate has no positive or no negative weight.
+    Equal to sklearn roc_auc_score(y, s, sample_weight=W[r]) (tests/test_monitoring_core.py).
+    """
+    s = np.asarray(s, float); y = np.asarray(y).astype(bool); W = np.atleast_2d(np.asarray(W, float))
+    o = np.argsort(s, kind="mergesort")
+    s, y, W = s[o], y[o], W[:, o]
+    starts = np.r_[0, np.flatnonzero(np.diff(s)) + 1]
+    gp = np.add.reduceat(W * y, starts, axis=1)
+    gn = np.add.reduceat(W * ~y, starts, axis=1)
+    below = np.cumsum(gn, axis=1) - gn
+    num = (gp * (below + 0.5 * gn)).sum(1)
+    p, n = gp.sum(1), gn.sum(1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        a = num / (p * n)
+    a[(p == 0) | (n == 0)] = np.nan
+    return a
+
+
+def cluster_weights(cluster, reps: int, rng) -> np.ndarray:
+    """(reps, n) multiplicities: draw the sorted unique clusters with replacement (as sample_by_prompt), each row
+    gets the count of its cluster."""
+    cluster = np.asarray(cluster)
+    u, inv = np.unique(cluster, return_inverse=True)
+    draws = rng.integers(0, len(u), size=(reps, len(u)))
+    counts = np.zeros((reps, len(u)))
+    np.add.at(counts, (np.repeat(np.arange(reps), len(u)), draws.ravel()), 1)
+    return counts[:, inv]
