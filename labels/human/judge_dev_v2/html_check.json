@@ -1,0 +1,63 @@
+{
+ "package": "labels/human/judge_dev_v2/package",
+ "html_sha256": "1ea5c80b0e80a06c50231329ae56ff7b60c3b1f04b596cb3b791ac7c600725a2",
+ "js_executed": false,
+ "checks": {
+  "data_parses": {
+   "ok": true
+  },
+  "n_items": {
+   "ok": true,
+   "detail": {
+    "html": 200,
+    "csv": 200
+   }
+  },
+  "unique_ids": {
+   "ok": true
+  },
+  "html_equals_csv": {
+   "ok": true
+  },
+  "text_sha256_matches_key": {
+   "ok": true
+  },
+  "all_items_displayable": {
+   "ok": true,
+   "detail": {
+    "empty_responses": 0
+   }
+  },
+  "dom_ids_exist": {
+   "ok": true,
+   "detail": {
+    "missing": []
+   }
+  },
+  "labels_defined": {
+   "ok": true
+  },
+  "display_uses_textContent": {
+   "ok": true
+  },
+  "export_header": {
+   "ok": true
+  },
+  "export_rows_per_item": {
+   "ok": true
+  },
+  "offline": {
+   "ok": true,
+   "detail": []
+  },
+  "blind_no_key_values": {
+   "ok": true,
+   "detail": []
+  },
+  "blind_no_judge_columns": {
+   "ok": true
+  }
+ },
+ "passed": true,
+ "failed": []
+}
