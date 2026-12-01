@@ -185,3 +185,22 @@ def test_trajectory_Ct_matches_provider():
     sc, lat, pipes, second = _scoring_inputs()
     traj = scoring.trajectory_Ct({l: [pipes[l], second[l]] for l in LAYERS}, lat)
     close(traj, sc["Ct"], atol=1e-7)  # provider stores float32 → list(float); compare at float32 precision
+
+
+def test_topk_sae_exact_k_and_checked_load(tmp_path):
+    from monitoring.sae import TopKSAE, load_topk_sae, normalize_replay, sha256_file
+    torch.manual_seed(0)
+    sae = TopKSAE(input_dim=32, hidden_dim=64, k=5)
+    sae.normalize_decoder()
+    assert torch.allclose(sae.decoder.weight.norm(dim=0), torch.ones(64), atol=1e-5)
+    x = normalize_replay(torch.randn(10, 32)).float()
+    assert abs(float(sae.scale) - 32 ** 0.5) < 1e-6
+    rec, z = sae(x)
+    assert rec.shape == x.shape and ((z > 0).sum(1) <= 5).all() and ((z != 0).sum(1) <= 5).all() and (z >= 0).all()
+    assert torch.allclose(rec, sae.decode(z))
+    f = tmp_path / "t.pt"
+    torch.save(sae.state_dict(), f)
+    back = load_topk_sae(f, sha256_file(f))
+    assert int(back.k) == 5 and torch.equal(back(x)[1], z.detach())
+    with pytest.raises(ValueError):
+        load_topk_sae(f, "0" * 64)

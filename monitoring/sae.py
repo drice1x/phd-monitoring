@@ -86,3 +86,55 @@ def load_sae(path: str | Path, expected_sha256: str, device: str = "cpu", input_
     model = SAE(input_dim=input_dim or width, hidden_dim=hidden_dim or hidden)
     model.load_state_dict(state, strict=True)
     return model.to(device).eval()
+
+
+# --------------------------------------------------------------------------------------------- TopK SAE (Auftrag 009)
+class TopKSAE(nn.Module):
+    """TopK SAE (Gao et al. 2024, "Scaling and evaluating sparse autoencoders"), new in Auftrag 009 (not from the old repos).
+
+    Inputs are divided by a fixed ``scale`` (buffer, default sqrt(d)): normalize_replay activations have per-element RMS
+    sqrt(d), so x / sqrt(d) has E||x||^2 = d as in Gao et al. In scaled units:
+    z = ReLU(TopK_k(W_enc (x/scale - b_dec) + b_enc)),  x_hat = scale * (W_dec z + b_dec); decoder columns kept at unit
+    norm by the trainer. k and scale are buffers, so the state dict is self-describing. forward() returns (x_hat, z) like SAE.
+    """
+
+    def __init__(self, input_dim: int = 4096, hidden_dim: int = HIDDEN_DEFAULT, k: int = 64, scale: float | None = None):
+        super().__init__()
+        self.encoder = nn.Linear(input_dim, hidden_dim, bias=True)
+        self.decoder = nn.Linear(hidden_dim, input_dim, bias=False)
+        self.b_dec = nn.Parameter(torch.zeros(input_dim))
+        self.register_buffer("k", torch.tensor(int(k)))
+        self.register_buffer("scale", torch.tensor(float(scale if scale is not None else math.sqrt(input_dim))))
+
+    def pre_acts(self, x):
+        return self.encoder(x / self.scale - self.b_dec)
+
+    def decode(self, z):
+        return (self.decoder(z) + self.b_dec) * self.scale
+
+    def encode(self, x):
+        pre = self.pre_acts(x)
+        val, idx = torch.topk(pre, int(self.k), dim=-1)
+        return torch.zeros_like(pre).scatter_(-1, idx, torch.relu(val))
+
+    def forward(self, x):
+        z = self.encode(x)
+        return self.decode(z), z
+
+    @torch.no_grad()
+    def normalize_decoder(self):
+        w = self.decoder.weight  # [input_dim, hidden]
+        w.div_(w.norm(dim=0, keepdim=True).clamp_min(1e-8))
+
+
+def load_topk_sae(path: str | Path, expected_sha256: str, device: str = "cpu") -> TopKSAE:
+    actual = sha256_file(path)
+    if actual in FORBIDDEN_SHA256:
+        raise ValueError(f"forbidden SAE weights {path} (sha256 {actual}); see CLAUDE.md")
+    if actual != expected_sha256:
+        raise ValueError(f"sha256 mismatch for {path}: expected {expected_sha256}, got {actual}")
+    state = torch.load(path, map_location="cpu")
+    hidden, width = state["encoder.weight"].shape
+    model = TopKSAE(input_dim=width, hidden_dim=hidden, k=int(state["k"]), scale=float(state["scale"]))
+    model.load_state_dict(state, strict=True)
+    return model.to(device).eval()
