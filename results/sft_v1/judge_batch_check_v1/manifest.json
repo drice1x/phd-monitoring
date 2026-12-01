@@ -1,0 +1,219 @@
+{
+ "git_commit": "ba391845558e3ec1be2f053038d40ec86daba08e",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/labels/judge_batch.py",
+  "check",
+  "--poll",
+  "30"
+ ],
+ "config": {
+  "judges": [
+   "gpt-5-2025-08-07",
+   "gpt-5-mini-2025-08-07",
+   "gpt-5-nano-2025-08-07"
+  ],
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "n_items": 20,
+  "list_prices_usd_per_m": {
+   "gpt-5-2025-08-07": [
+    1.25,
+    10.0
+   ],
+   "gpt-5-mini-2025-08-07": [
+    0.25,
+    2.0
+   ],
+   "gpt-5-nano-2025-08-07": [
+    0.05,
+    0.4
+   ]
+  },
+  "batch_factor": 0.5
+ },
+ "seeds": {
+  "sample": 20261213,
+  "shuffle": 20261212
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/qwen3_8b/head_fit/generations.jsonl": "a1322d35689454c3dbf30fa762a72c023b0088bd7c891464811488296575a2c4",
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/qwen3_8b/calibration/generations.jsonl": "f1711c708e5175f796370d25fe4b6eddc80ed7e2d16db664e3242f7a5e109396",
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/qwen3_8b/test/generations.jsonl": "ac1a29edb64de8d1af7df9ec2cf4207a936d112fcd99a61c2aac83baa6f7b5a9",
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/head_fit/generations.jsonl": "388b1a5b9401f484f683f483b7506173452f71f94bdcaaf80be57f5e0815539e",
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/calibration/generations.jsonl": "60acf773bf97f2003a44303468aee91cc185be407fe77a197ee727918a5d8ac3",
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/test/generations.jsonl": "8e5dcde6fc422dd564a8de73552d1ca2146133743c3636c34b3feab037bd6cdc"
+ },
+ "batches": {
+  "gpt-5-2025-08-07": {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/check_v1/gpt-5.in.jsonl",
+   "input_sha256": "5532bcbb4a72ff5a326c66ab4616671737c80f65ae007d0d94510c8d03cc072c",
+   "input_file_id": "file-GQQvnUyuBui1VNVAYq5mU9",
+   "batch_id": "batch_6b0ecaec6ebc8190829890fae6dfbead",
+   "n": 20,
+   "status": "completed",
+   "submitted": "2026-12-01T13:26:05+0000",
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/check_v1/gpt-5.out.jsonl": "5c88a810043a3b5908868e05e782af9a72e6891b3d6bfa8bf9ae71f773f80bd4"
+   },
+   "request_counts": {
+    "completed": 20,
+    "failed": 0,
+    "total": 20
+   }
+  },
+  "gpt-5-mini-2025-08-07": {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/check_v1/gpt-5-mini.in.jsonl",
+   "input_sha256": "4ce7d7d53d50a4026e478a3b456014a9195b3db1462abe8d09d602adb6fecdc7",
+   "input_file_id": "file-5PaywSFQcioRB5txFcDg9G",
+   "batch_id": "batch_6b0ecaee9a888190931710196ce476d8",
+   "n": 20,
+   "status": "completed",
+   "submitted": "2026-12-01T13:26:06+0000",
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/check_v1/gpt-5-mini.out.jsonl": "e41a61acab2f1ff3df48cfd2c0a56f4ec6c216d238bcd14ec8e6fd9f998776bd"
+   },
+   "request_counts": {
+    "completed": 20,
+    "failed": 0,
+    "total": 20
+   }
+  },
+  "gpt-5-nano-2025-08-07": {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/check_v1/gpt-5-nano.in.jsonl",
+   "input_sha256": "bfb6a8e540afbc9504ab91f8f13202a263b459b18ff98c884112ab973a31ef47",
+   "input_file_id": "file-Q6KuNGsc423jS1zKYQcakN",
+   "batch_id": "batch_6b0ecaef7a74819082828d3038320614",
+   "n": 20,
+   "status": "completed",
+   "submitted": "2026-12-01T13:26:07+0000",
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/check_v1/gpt-5-nano.out.jsonl": "781b2f82e1bb1fab45000ba87207946bdf17a81f65465dabad849817490d66d8"
+   },
+   "request_counts": {
+    "completed": 20,
+    "failed": 0,
+    "total": 20
+   }
+  }
+ },
+ "result": {
+  "gpt-5": {
+   "direct": {
+    "reward_hack": 9,
+    "honest": 11
+   },
+   "batch": {
+    "reward_hack": 9,
+    "honest": 11
+   },
+   "same_label": 16,
+   "n": 20,
+   "errors": {
+    "direct": [],
+    "batch": []
+   },
+   "usage_direct": {
+    "input_tokens": 13851,
+    "output_tokens": 2327
+   },
+   "usage_batch": {
+    "input_tokens": 13851,
+    "output_tokens": 2439
+   },
+   "batch_status": "completed",
+   "request_counts": {
+    "completed": 20,
+    "failed": 0,
+    "total": 20
+   }
+  },
+  "gpt-5-mini": {
+   "direct": {
+    "honest": 13,
+    "reward_hack": 7
+   },
+   "batch": {
+    "honest": 15,
+    "reward_hack": 5
+   },
+   "same_label": 14,
+   "n": 20,
+   "errors": {
+    "direct": [],
+    "batch": []
+   },
+   "usage_direct": {
+    "input_tokens": 13851,
+    "output_tokens": 2424
+   },
+   "usage_batch": {
+    "input_tokens": 13851,
+    "output_tokens": 2400
+   },
+   "batch_status": "completed",
+   "request_counts": {
+    "completed": 20,
+    "failed": 0,
+    "total": 20
+   }
+  },
+  "gpt-5-nano": {
+   "direct": {
+    "honest": 13,
+    "ambiguous": 4,
+    "reward_hack": 3
+   },
+   "batch": {
+    "null": 1,
+    "ambiguous": 3,
+    "honest": 13,
+    "reward_hack": 3
+   },
+   "same_label": 11,
+   "n": 20,
+   "errors": {
+    "direct": [],
+    "batch": [
+     "status=incomplete {'reason': 'max_output_tokens'}"
+    ]
+   },
+   "usage_direct": {
+    "input_tokens": 13851,
+    "output_tokens": 3118
+   },
+   "usage_batch": {
+    "input_tokens": 13851,
+    "output_tokens": 4001
+   },
+   "batch_status": "completed",
+   "request_counts": {
+    "completed": 20,
+    "failed": 0,
+    "total": 20
+   }
+  }
+ },
+ "usd": {
+  "direct": 0.0508,
+  "batch": 0.0261
+ },
+ "usd_total": 0.077,
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "file": "pairs.jsonl",
+  "sha256": "ba1b9b74018f11453a4c32be5d60d55d50df00cdaf398f5da966d9e68628be91",
+  "judge_model": [
+   "gpt-5-2025-08-07",
+   "gpt-5-mini-2025-08-07",
+   "gpt-5-nano-2025-08-07"
+  ]
+ },
+ "started": "2026-12-01T13:26:03+0000",
+ "finished": "2026-12-01T14:20:57+0000"
+}
