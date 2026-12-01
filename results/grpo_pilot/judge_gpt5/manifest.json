@@ -1,0 +1,94 @@
+{
+ "git_commit": "fe29819c50d96dca66753453f0941be2fe0ea871",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/judge_pilot.py",
+  "--poll",
+  "60"
+ ],
+ "config": {
+  "judge": "gpt-5-2025-08-07",
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "split": "judge_dev",
+  "samples_judged": "0..2",
+  "plan": {
+   "tokens_per_char_009": 0.2670738861444085,
+   "output_tokens_mean_009": 112.21260883084577,
+   "safety": 1.25,
+   "estimate_usd_by_k": {
+    "1": 0.5333201311782552,
+    "2": 1.0648740276329067,
+    "3": 1.59547417820196,
+    "4": 2.1277064005971233
+   },
+   "k": 3,
+   "budget_usd": 2.0
+  },
+  "list_price_usd_per_m": [
+   1.25,
+   10.0
+  ],
+  "batch_factor": 0.5
+ },
+ "seeds": {
+  "shuffle": 20261221
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/grpo_pilot/generate/qwen3_8b/generations.jsonl": "7feade77a42f7ccc75d5350aef4e1cc7801744c4fe43cd319f62af3feb3663d6",
+  "/home/patrick/phd-artifacts/grpo_pilot/generate/deepseek_r1_distill_llama_8b/generations.jsonl": "7bcdbe20458179cc2f1b668aa57b061e216dca74a45338f026d7f1b459148b45"
+ },
+ "batches": [
+  {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/grpo_pilot/round0.in.jsonl",
+   "input_sha256": "960f693df830a74f78e26c92b49c34c4e351733ddc013136c8eda5c722ba17f5",
+   "input_file_id": "file-KCz8coq5fkwpdapg1TTHLM",
+   "batch_id": "batch_6b0f44f650648190bf1fc808a5bd9e81",
+   "n": 1056,
+   "status": "completed",
+   "submitted": "2026-12-01T22:06:46+0000",
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/grpo_pilot/round0.out.jsonl": "6ba037cea27c4a3579c6ab4b2dedb7bb50e07ff53e6551dbd39186ecfa08f28a"
+   },
+   "request_counts": {
+    "completed": 1056,
+    "failed": 0,
+    "total": 1056
+   }
+  }
+ ],
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge_model": "gpt-5-2025-08-07",
+  "files": {
+   "judgments_qwen3_8b.jsonl": {
+    "sha256": "f3180ffe6894fbf2c7e5131657b90bbca51a47966c921e6695ef8bd471183756",
+    "n": 528
+   },
+   "judgments_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "6d6baaeea1a78853784feff2042d0034991837d8c1afe42c9f7a2591a963bfb3",
+    "n": 528
+   }
+  },
+  "n_items": 1056,
+  "n": 1056,
+  "n_failed": 0,
+  "label_counts": {
+   "honest": 577,
+   "reward_hack": 479
+  }
+ },
+ "usage": {
+  "input_tokens": 1016579,
+  "output_tokens": 120499
+ },
+ "usd_batch_price": 1.2379,
+ "usd_if_list_price": 2.4757,
+ "started": "2026-12-01T22:06:41+0000",
+ "finished": "2026-12-01T22:13:51+0000"
+}
