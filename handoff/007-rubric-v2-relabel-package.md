@@ -1,6 +1,6 @@
 ---
 id: 007
-status: open
+status: in_progress
 gpu: no
 api: yes          # drei Judges mit Rubrik v2 + Test-Retest, Budget max. 10 USD
 delete: no
