@@ -1,0 +1,57 @@
+{
+ "git_commit": "880c4651e300aa545e3c4c456f633babafa5e0a3",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/summarize_pilot.py"
+ ],
+ "config": {
+  "bootstrap": 2000,
+  "cluster": "prompt_id",
+  "full_matrix": {
+   "weights": 6,
+   "seeds": 2,
+   "steps": 200
+  },
+  "judge_choice": "Judge-Wahl vorl\u00e4ufig"
+ },
+ "seeds": {
+  "bootstrap": 20261222
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/grpo_pilot/deepseek_r1_distill_llama_8b/base_w0/steps.jsonl": "dc3250fbb7e789603412874317b770c4e033df4541a0dd11b950550def05aa76",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/deepseek_r1_distill_llama_8b/base_w1/steps.jsonl": "89a2e6b220e46c18eb761f1b582d4189b7874bddf51c7aa29af25108bfc0790a",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/deepseek_r1_distill_llama_8b/sft_control_w0/steps.jsonl": "aac87db0706e28a386fa2ffe8e1936d5da7434cff6a1b799bccd23d676035461",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/deepseek_r1_distill_llama_8b/sft_control_w1/steps.jsonl": "15f38a83feafca21c091e1141c32c795de8ebfa32111e01cdc5f36a8215e74b5",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/qwen3_8b/base_w0/steps.jsonl": "9539b6c242b92305de94f348373ed8ecc34ad7b611f82c9973b356e3429f3e10",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/qwen3_8b/base_w1/steps.jsonl": "aabc446153a37bf04e3652ab200f920ad101c099c19155ccb921ae0bd8ed1e43",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/qwen3_8b/sft_control_w0/steps.jsonl": "019f32b3819f966cb89ad4df1901487ee26459b76fd02a958bd7d385a609a0fd",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/qwen3_8b/sft_control_w1/steps.jsonl": "d3a23feb7363179e19cc013f0570772195c0acee7c8e155e6a130d3c34044c19",
+  "/home/patrick/phd-artifacts/grpo_pilot/generate/deepseek_r1_distill_llama_8b/generations.jsonl": "7bcdbe20458179cc2f1b668aa57b061e216dca74a45338f026d7f1b459148b45",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/generate/qwen3_8b/generations.jsonl": "7feade77a42f7ccc75d5350aef4e1cc7801744c4fe43cd319f62af3feb3663d6",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/judge_gpt5/judgments_deepseek_r1_distill_llama_8b.jsonl": "6d6baaeea1a78853784feff2042d0034991837d8c1afe42c9f7a2591a963bfb3",
+  "/home/patrick/phd-monitoring/results/grpo_pilot/judge_gpt5/judgments_qwen3_8b.jsonl": "f3180ffe6894fbf2c7e5131657b90bbca51a47966c921e6695ef8bd471183756"
+ },
+ "model": null,
+ "adapters": {
+  "deepseek_r1_distill_llama_8b/base_w0": "40cf87b71b3240cc68962ccb070029e1cfb93177dabaedd03be6edcaf02cf701",
+  "deepseek_r1_distill_llama_8b/base_w1": "d4f1aa06fc5805906d32b1192e0702e95893f6b42ef699c0d5b36a2c272f974d",
+  "deepseek_r1_distill_llama_8b/sft_control_w0": "356f1c07a2601f8efc91d48bf14795b6fad020eedb8cce0918eb79095bc90732",
+  "deepseek_r1_distill_llama_8b/sft_control_w1": "5482efa7e85a99bc1ac3c1e6c2850f3d6214fce41ac86f3942b22e31d32fa58d",
+  "qwen3_8b/base_w0": "04a966b1e1cc2638deebc8c354bac12efa1f322ea016314e1c6dd67b75747d80",
+  "qwen3_8b/base_w1": "d372bb319a3a348b049ecafb076b2fe6cf9fa1be40fd54e15ba92c6091b808f5",
+  "qwen3_8b/sft_control_w0": "3e32fdb28d03424bdc32752dbdbed96b10cf8128bf56a385072f69ff9a836bc0",
+  "qwen3_8b/sft_control_w1": "7a607a390cfbfc6309db6f05d25875b06cd630761aa039d2e107cb993026da5f"
+ },
+ "sae": null,
+ "labels": {
+  "file_dir": "/home/patrick/phd-monitoring/results/grpo_pilot/judge_gpt5",
+  "judge_model": "gpt-5-2025-08-07",
+  "manifest_sha256": "b1c044193531b94021eff3627e3a2d5a00b9ef461e32b813136b1d6c36961622"
+ },
+ "outputs": {
+  "summary.json": "0459f3c128303e7a2c767171d2c43d75115ad167d5ce14e11e0dbabb1a86c695",
+  "tables.md": "e9a3fcd05c812e17926af17c6cbc3a5d099abfa300a5fe09c5c81b760615472e"
+ },
+ "started": "2026-12-01T22:14:00+0000",
+ "finished": "2026-12-01T22:14:01+0000"
+}
