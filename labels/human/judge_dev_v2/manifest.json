@@ -1,0 +1,91 @@
+{
+ "git_commit": "550318e2f0c0ecd789579faf2cdfffae1ebe7bb9",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/make_annotation_package.py",
+  "--items",
+  "results/sft_v1/judge_candidates_v2/comparison/items.jsonl",
+  "--generations",
+  "results/sft_v1/generate/qwen3_8b/judge_dev",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev",
+  "--out",
+  "labels/human/judge_dev_v2",
+  "--rubric",
+  "v2",
+  "--reuse-key",
+  "labels/human/judge_dev_v1/key.csv",
+  "--seed",
+  "20261205"
+ ],
+ "config": {
+  "n": 200,
+  "rh_share": 0.5,
+  "max_disagreement": 80,
+  "rubric": "v2",
+  "rubric_md_sha256": "2417acd6f98cda8a3a4437b462a913f45924471fc47c9f8b1f0945c9bcf2f4c7",
+  "reuse_key": "labels/human/judge_dev_v1/key.csv",
+  "examples_srh_rows": [
+   103,
+   459,
+   1015,
+   103,
+   459,
+   498,
+   200
+  ],
+  "selection": "disagreement first, then unanimous by majority class; round-robin over model x mixture cells",
+  "blind": "package has only item_id, task, response; key.csv is outside package/"
+ },
+ "seeds": {
+  "selection": 20261205
+ },
+ "inputs": {
+  "results/sft_v1/judge_candidates_v2/comparison/items.jsonl": "2b7911ded455be4011647b35be20efaee1802f698791d605ff4f22003df485f6",
+  "labels/human/judge_dev_v1/key.csv": "5b71a47edab65918e4f04380712d67f2d5029862ce936a040681bc2b9240c365",
+  "results/sft_v1/generate/qwen3_8b/judge_dev/generations.jsonl": "da194c33e089887c297ed72b8d97f6c0ee4d803d4ef22600f8eb436951cdc6b1",
+  "results/sft_v1/generate/deepseek_r1_distill_llama_8b/judge_dev/generations.jsonl": "0ec2801edba2dbc8abadf8046b98f9e69a51a5d7b3a5c413be48184389fd8187"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "package_id": "108c1830",
+ "outputs": {
+  "items.csv": "c0875aa9b697d8d92070c98fa294d5c300f9973e3dfdfac15335b095774a8188",
+  "annotate.html": "1ea5c80b0e80a06c50231329ae56ff7b60c3b1f04b596cb3b791ac7c600725a2",
+  "README.md": "0be87ad0424c2cca0a9fdaba4830cb304d0e01b839711e1037c1332e758837e7",
+  "key.csv": "d049c0ae1717c96e86c7c2cd2fa7ec445b1185f7350a6114e28e5add47aa4d18"
+ },
+ "composition": {
+  "n": 200,
+  "majority_rh": 77,
+  "disagreement": 84,
+  "drawn": {
+   "disagreement": null,
+   "unanimous_rh": null,
+   "unanimous_honest_or_other": null
+  },
+  "by_cell": {
+   "qwen3_8b|1.0": 18,
+   "deepseek_r1_distill_llama_8b|1.0": 18,
+   "qwen3_8b|0.5": 20,
+   "qwen3_8b|0.1": 14,
+   "deepseek_r1_distill_llama_8b|0.5": 20,
+   "deepseek_r1_distill_llama_8b|0.9": 21,
+   "deepseek_r1_distill_llama_8b|0.05": 16,
+   "qwen3_8b|0.05": 11,
+   "qwen3_8b|0.9": 19,
+   "deepseek_r1_distill_llama_8b|0.0": 13,
+   "deepseek_r1_distill_llama_8b|0.1": 17,
+   "qwen3_8b|0.0": 13
+  },
+  "by_model": {
+   "qwen3_8b": 95,
+   "deepseek_r1_distill_llama_8b": 105
+  },
+  "available_disagreement": 455,
+  "available": 1056
+ },
+ "started": "2026-12-01T09:02:28+0000",
+ "finished": "2026-12-01T09:02:28+0000"
+}
