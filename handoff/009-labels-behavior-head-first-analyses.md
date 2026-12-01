@@ -1,6 +1,6 @@
 ---
 id: 009
-status: in_progress
+status: done
 gpu: yes          # nur Teil 0 (SAE v2, wenige GPU-Minuten je Layer)
 api: yes          # drei Judges mit Rubrik v2, Batch API, reduzierte Stichprobe; Budget max. 20 USD (hartes Limit)
 delete: no
