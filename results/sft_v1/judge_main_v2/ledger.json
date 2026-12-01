@@ -1,0 +1,18 @@
+{
+ "budget_usd": 20.0,
+ "check_usd": 0.077,
+ "judges_usd_batch_price": {
+  "gpt-5": 12.6721,
+  "gpt-5-mini": 2.5548,
+  "gpt-5-nano": 0.6068
+ },
+ "total_usd_batch_price": 15.9107,
+ "total_usd_if_list_price": 31.7445,
+ "estimate_before_start": {
+  "gpt-5": 15.939,
+  "gpt-5-mini": 3.195,
+  "gpt-5-nano": 0.732
+ },
+ "budget_stop": false,
+ "finished": "2026-12-01T17:26:55+0000"
+}
