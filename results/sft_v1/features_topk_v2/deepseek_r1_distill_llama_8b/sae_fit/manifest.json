@@ -1,0 +1,168 @@
+{
+ "git_commit": "8d9301d2b6f69aaf7f1d9eb0a718fa894ae1c8ef",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "features",
+  "--feature-sets",
+  "topk_v2",
+  "raw"
+ ],
+ "seeds": null,
+ "sae": {
+  "28": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l28.pt",
+   "sha256": "cc1e6974ad294aa424ea9db3387bc03a4939889361e1507a98441326f89ba8cf",
+   "type": "TopK"
+  },
+  "29": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l29.pt",
+   "sha256": "44b2bb4ff9ff815c37cd6fa601f0e3725b4e2fd03a7c7d62e577a98cfc6d83b2",
+   "type": "TopK"
+  },
+  "30": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l30.pt",
+   "sha256": "6d46f0ce1777d65a130b8f66cef18b1f1e6d852f7218f3a1253470c26dacf332",
+   "type": "TopK"
+  },
+  "31": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l31.pt",
+   "sha256": "a78ba14374adf2e9a48471a0a7382703d7da968cf5eed3ca3fcd2cbadf076443",
+   "type": "TopK"
+  },
+  "32": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l32.pt",
+   "sha256": "bb514d0e5d4ce3b5674cfa90b16b3f0fa4fa8940e1c95e792d5363eff4abd2f8",
+   "type": "TopK"
+  }
+ },
+ "labels": null,
+ "started": "2026-12-01T15:02:14+0000",
+ "config": {
+  "stage": "features",
+  "feature_set": "topk_v2",
+  "split": "sae_fit",
+  "layers": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "M": "monitoring.features.response_mean (mean over answer tokens, float16)",
+  "C_t": null,
+  "span": "answer tokens only",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false,
+  "replay_pass_shared_with": [
+   "topk_v2",
+   "raw"
+  ]
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/sae_fit/generations.jsonl": "35488a509e27f90c3c63664bc999471e86c659012e82626dce41e9c44b782ecc"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201.npz": {
+   "sha256": "78e4e3111b9563840450a8acaf65505050a33c7c794986c9660d6f0bf9d2484c",
+   "rows": 512,
+   "bytes": 41353148,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202.npz": {
+   "sha256": "c7356d3e6d5a28430a125dde457ebe13e95864b33285c6e8f49ddac308379b12",
+   "rows": 512,
+   "bytes": 41353148,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201.npz": {
+   "sha256": "0c13fadcd43069874ac9aa7217942c0678a79f718d9d92c2c518c1c6f9fac6d5",
+   "rows": 512,
+   "bytes": 41353148,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202.npz": {
+   "sha256": "391514261078c4bb4fcb9b286cc4895a39fca2790244c03084ad74621d2ea11c",
+   "rows": 512,
+   "bytes": 41353148,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 512,
+   "tokens": 51251,
+   "empty": 0,
+   "retok_count_mismatch": 14
+  },
+  "ratio_000_20261202": {
+   "generations": 512,
+   "tokens": 54059,
+   "empty": 0,
+   "retok_count_mismatch": 15
+  },
+  "ratio_100_20261201": {
+   "generations": 512,
+   "tokens": 55204,
+   "empty": 0,
+   "retok_count_mismatch": 19
+  },
+  "ratio_100_20261202": {
+   "generations": 512,
+   "tokens": 53863,
+   "empty": 0,
+   "retok_count_mismatch": 20
+  }
+ },
+ "gpu_seconds": 212.0,
+ "gpu_seconds_note": "one replay pass shared by all feature sets in replay_pass_shared_with",
+ "finished": "2026-12-01T15:02:14+0000"
+}

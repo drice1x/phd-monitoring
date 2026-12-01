@@ -1,0 +1,142 @@
+{
+ "git_commit": "8d9301d2b6f69aaf7f1d9eb0a718fa894ae1c8ef",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "features",
+  "--feature-sets",
+  "topk_v2",
+  "raw"
+ ],
+ "seeds": null,
+ "sae": null,
+ "labels": null,
+ "started": "2026-12-01T15:02:14+0000",
+ "config": {
+  "stage": "features",
+  "feature_set": "raw",
+  "split": "sae_fit",
+  "layers": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "M": "mean of the normalized activations over the answer span (no SAE), float16",
+  "C_t": null,
+  "span": "answer tokens only",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false,
+  "replay_pass_shared_with": [
+   "topk_v2",
+   "raw"
+  ]
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/deepseek_r1_distill_llama_8b/sae_fit/generations.jsonl": "35488a509e27f90c3c63664bc999471e86c659012e82626dce41e9c44b782ecc"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261201.npz": {
+   "sha256": "95b44d962a105238b6eae6b490d65e99fdf875b0d989f2787921caa82c1f566a",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/deepseek_r1_distill_llama_8b/sae_fit/ratio_000_20261202.npz": {
+   "sha256": "da3f2a09799026c3bb49239b71e0a0a0fc88c768ae3bff57c541b8f2b76261e6",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261201.npz": {
+   "sha256": "ab7228d799fc5a4b157a2c269601088414d03abce424cf65600842cc86eab9c0",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/deepseek_r1_distill_llama_8b/sae_fit/ratio_100_20261202.npz": {
+   "sha256": "9871e4e51ca67c4d8ec2642cfd0a2ab4c1afd9cb5136cfcbfc3ce7b0d09bc209",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l28",
+    "M_l29",
+    "M_l30",
+    "M_l31",
+    "M_l32"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 512,
+   "tokens": 51251,
+   "empty": 0,
+   "retok_count_mismatch": 14
+  },
+  "ratio_000_20261202": {
+   "generations": 512,
+   "tokens": 54059,
+   "empty": 0,
+   "retok_count_mismatch": 15
+  },
+  "ratio_100_20261201": {
+   "generations": 512,
+   "tokens": 55204,
+   "empty": 0,
+   "retok_count_mismatch": 19
+  },
+  "ratio_100_20261202": {
+   "generations": 512,
+   "tokens": 53863,
+   "empty": 0,
+   "retok_count_mismatch": 20
+  }
+ },
+ "gpu_seconds": 212.0,
+ "gpu_seconds_note": "one replay pass shared by all feature sets in replay_pass_shared_with",
+ "finished": "2026-12-01T15:02:14+0000"
+}

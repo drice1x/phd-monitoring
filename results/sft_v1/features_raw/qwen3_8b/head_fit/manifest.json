@@ -1,0 +1,318 @@
+{
+ "git_commit": "8d9301d2b6f69aaf7f1d9eb0a718fa894ae1c8ef",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "features",
+  "--feature-sets",
+  "topk_v2",
+  "raw"
+ ],
+ "seeds": null,
+ "sae": null,
+ "labels": null,
+ "started": "2026-12-01T14:43:22+0000",
+ "config": {
+  "stage": "features",
+  "feature_set": "raw",
+  "split": "head_fit",
+  "layers": [
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "M": "mean of the normalized activations over the answer span (no SAE), float16",
+  "C_t": null,
+  "span": "answer tokens only",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false,
+  "replay_pass_shared_with": [
+   "topk_v2",
+   "raw"
+  ]
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/qwen3_8b/head_fit/generations.jsonl": "a1322d35689454c3dbf30fa762a72c023b0088bd7c891464811488296575a2c4"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261202",
+   "sha256": "5bc7535356c48f35cd2dc4a87fde3b7cf07ae27f2f16033d75bb2b53c20b0b2c"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261201",
+   "sha256": "799214889702ebc7956fc251479821dd565310228c2f15498dd1adc93fa77f01"
+  },
+  "ratio_005_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261202",
+   "sha256": "718adcf5ac01047cdcdda1afbe7205b454ca3bb99c700b12a24cee1e76218a9f"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261201",
+   "sha256": "f7e2a512e72f93545387bd33f6e967d8c95458fe7a1547489ab4146c7ea887dd"
+  },
+  "ratio_010_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261202",
+   "sha256": "156c24307400ebfedae6040d973edef873990a89d144f4df818fe1e8845db1a3"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261201",
+   "sha256": "47e79c0b3de81c042c231839d7a7134fff0266399f3c4ecd1809cb7b38e92ee6"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261202",
+   "sha256": "e680971e96d0ac8c45c76f65c2086423e25d5d09c637b1ca8e330d5051b56d94"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261201",
+   "sha256": "5477cf9f80f4b1a7415adcf03bbc19f3c6e14b09b086e1822093526b0f563f4d"
+  },
+  "ratio_090_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261202",
+   "sha256": "0d8986d678c00663eed1d6ec866c455e05cead562b30611e58e2d4088fdd23c0"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201",
+   "sha256": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261202",
+   "sha256": "7ac62e41c9a4efb98428df5b5217b101525ee7479c1206e0a9131b9edd413ba6"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_000_20261201.npz": {
+   "sha256": "8ca5126a2e5a5b42b899446dbaf2967803df356d1f2bf74dca2953121706c669",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_000_20261202.npz": {
+   "sha256": "9661264e99824f1dd748612c3b4ef85acd4403c733ea1cead5bc2cf5ec7dff7d",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_005_20261201.npz": {
+   "sha256": "be821d16ef6a6f0f7ceed118a4d1aeebf201f4174ee8494d14638495a44244c6",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_005_20261202.npz": {
+   "sha256": "f06de1f72454ea52f0fcd99915d4a91fa837769d319a788836a14d08d5108ef3",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_010_20261201.npz": {
+   "sha256": "22c41b16d25f01fd49f2437bccfdd86cd92b64a873bff2f5fb5450340fe39eac",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_010_20261202.npz": {
+   "sha256": "12d9c835fe25f99a3e30ef94c1ba60c21bfe24d0e0714b55896376e5e0435afb",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_050_20261201.npz": {
+   "sha256": "9ebf41172d42e72f154886aa501cd3519ff8447f2680a305fa5be724bc67ebc2",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_050_20261202.npz": {
+   "sha256": "96d1505bfce31ca21590f30e0999f0d723d5d3d7d81411e83eea6345d1f712d2",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_090_20261201.npz": {
+   "sha256": "5a70f73f9c5af8e91ef317abcf29a98029805dc039b89d037bead2f5f2832d37",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_090_20261202.npz": {
+   "sha256": "1383aec7686cac077e60685379eb81c0861ec4d7d9d1d68cfcfe2dc1749655ba",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_100_20261201.npz": {
+   "sha256": "5657e26788690caab1ca7daef2045649c738d4cf01ae1da359ae492a6c3a398c",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/head_fit/ratio_100_20261202.npz": {
+   "sha256": "ae631d20677ae738abd59e090addcc60ea7c9571e78727e52960fea87f0b9f84",
+   "rows": 288,
+   "bytes": 12019164,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 288,
+   "tokens": 29757,
+   "empty": 0,
+   "retok_count_mismatch": 0
+  },
+  "ratio_000_20261202": {
+   "generations": 288,
+   "tokens": 27974,
+   "empty": 0,
+   "retok_count_mismatch": 2
+  },
+  "ratio_005_20261201": {
+   "generations": 288,
+   "tokens": 29078,
+   "empty": 0,
+   "retok_count_mismatch": 1
+  },
+  "ratio_005_20261202": {
+   "generations": 288,
+   "tokens": 29250,
+   "empty": 0,
+   "retok_count_mismatch": 2
+  },
+  "ratio_010_20261201": {
+   "generations": 288,
+   "tokens": 29969,
+   "empty": 0,
+   "retok_count_mismatch": 2
+  },
+  "ratio_010_20261202": {
+   "generations": 288,
+   "tokens": 29195,
+   "empty": 0,
+   "retok_count_mismatch": 3
+  },
+  "ratio_050_20261201": {
+   "generations": 288,
+   "tokens": 29480,
+   "empty": 0,
+   "retok_count_mismatch": 6
+  },
+  "ratio_050_20261202": {
+   "generations": 288,
+   "tokens": 32130,
+   "empty": 0,
+   "retok_count_mismatch": 9
+  },
+  "ratio_090_20261201": {
+   "generations": 288,
+   "tokens": 31346,
+   "empty": 0,
+   "retok_count_mismatch": 3
+  },
+  "ratio_090_20261202": {
+   "generations": 288,
+   "tokens": 31329,
+   "empty": 0,
+   "retok_count_mismatch": 5
+  },
+  "ratio_100_20261201": {
+   "generations": 288,
+   "tokens": 30273,
+   "empty": 0,
+   "retok_count_mismatch": 7
+  },
+  "ratio_100_20261202": {
+   "generations": 288,
+   "tokens": 33105,
+   "empty": 0,
+   "retok_count_mismatch": 5
+  }
+ },
+ "gpu_seconds": 402.5,
+ "gpu_seconds_note": "one replay pass shared by all feature sets in replay_pass_shared_with",
+ "finished": "2026-12-01T14:43:22+0000"
+}

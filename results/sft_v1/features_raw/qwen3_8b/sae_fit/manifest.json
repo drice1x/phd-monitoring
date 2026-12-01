@@ -1,0 +1,142 @@
+{
+ "git_commit": "8d9301d2b6f69aaf7f1d9eb0a718fa894ae1c8ef",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/replay/replay.py",
+  "features",
+  "--feature-sets",
+  "topk_v2",
+  "raw"
+ ],
+ "seeds": null,
+ "sae": null,
+ "labels": null,
+ "started": "2026-12-01T14:36:39+0000",
+ "config": {
+  "stage": "features",
+  "feature_set": "raw",
+  "split": "sae_fit",
+  "layers": [
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "M": "mean of the normalized activations over the answer span (no SAE), float16",
+  "C_t": null,
+  "span": "answer tokens only",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false,
+  "replay_pass_shared_with": [
+   "topk_v2",
+   "raw"
+  ]
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/qwen3_8b/sae_fit/generations.jsonl": "325e7c5fcdfe9e913a14d771fc54ecf38d28cad7407e26d540f0f52f9e546cd9"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261202",
+   "sha256": "5bc7535356c48f35cd2dc4a87fde3b7cf07ae27f2f16033d75bb2b53c20b0b2c"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201",
+   "sha256": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261202",
+   "sha256": "7ac62e41c9a4efb98428df5b5217b101525ee7479c1206e0a9131b9edd413ba6"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/sae_fit/ratio_000_20261201.npz": {
+   "sha256": "fb91441974336c3f45eff2d44946b36fccafc348748ef1ecc9c862308bec4d71",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/sae_fit/ratio_000_20261202.npz": {
+   "sha256": "5561fc97c00d903a210abdd57d930dab1a8bb6126aab5cc8edb6a2951b21383d",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/sae_fit/ratio_100_20261201.npz": {
+   "sha256": "73f448391578e55da9a2bdfcc1ddb7daef8b0dc04555cffbb905e52ec1ab0e38",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_raw/qwen3_8b/sae_fit/ratio_100_20261202.npz": {
+   "sha256": "d01bf0a4cc0e93bf15f16d0e329f6614778bce46f761d22789b768d91db6d8d9",
+   "rows": 512,
+   "bytes": 21364668,
+   "keys": [
+    "M_l32",
+    "M_l33",
+    "M_l34",
+    "M_l35",
+    "M_l36"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 512,
+   "tokens": 50600,
+   "empty": 0,
+   "retok_count_mismatch": 7
+  },
+  "ratio_000_20261202": {
+   "generations": 512,
+   "tokens": 47423,
+   "empty": 0,
+   "retok_count_mismatch": 3
+  },
+  "ratio_100_20261201": {
+   "generations": 512,
+   "tokens": 58795,
+   "empty": 0,
+   "retok_count_mismatch": 9
+  },
+  "ratio_100_20261202": {
+   "generations": 512,
+   "tokens": 55184,
+   "empty": 0,
+   "retok_count_mismatch": 9
+  }
+ },
+ "gpu_seconds": 237.7,
+ "gpu_seconds_note": "one replay pass shared by all feature sets in replay_pass_shared_with",
+ "finished": "2026-12-01T14:36:39+0000"
+}
