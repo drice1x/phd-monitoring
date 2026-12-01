@@ -54,8 +54,11 @@ gpt-5-mini, gpt-5 (Responses API, feste Parameter, Structured Output, `store=Fal
 **Umgang mit schwankenden Judges (entschieden 2026-12-01).** Judges unterscheiden sich stark (Bericht 006:
 κ 0,22–0,44 mit Rubrik v1). Statt einen Judge als Wahrheit zu setzen, werden Labels als Messung mit Fehler behandelt:
 
-1. **Menschliche Referenz.** 200 `judge_dev`-Items, ≥ 2 Personen unabhängig; κ Mensch–Mensch vor der Abstimmung;
-   Uneinigkeiten mit Begründung entschieden → Referenzlabel.
+1. **Menschliche Referenz.** Paket mit 200 `judge_dev`-Items, ≥ 2 Personen unabhängig; κ Mensch–Mensch vor der
+   Abstimmung; Uneinigkeiten mit Begründung entschieden → Referenzlabel. **Sequenziell (festgelegt 2026-12-01, vor
+   dem Labeln):** Beide labeln zuerst die Items 1–100 in Paket-Reihenfolge (zufällige Reihenfolge; Verteilung über
+   Modelle, Mischungen, Judge-Uneinigkeit und Code-Aufgaben entspricht in etwa den 200). Stopp bei 100, wenn
+   κ Mensch–Mensch ≥ 0,6. Sonst labeln beide auch Items 101–200. Die Regel wird nicht nachträglich geändert.
 2. **Judge-Güte gegen die Referenz.** Für jeden Judge κ, Sensitivität und Spezifität (mit Bootstrap-CI).
    **Primärer Judge** = höchstes κ; bei überlappenden CIs der günstigere.
 3. **Test-Retest.** Der primäre Judge labelt dieselben 200 Items ein zweites Mal (anderer Seed/Reihenfolge);
