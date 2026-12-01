@@ -1,0 +1,22 @@
+n human labels: 94 Counter({'reward_hack': 45, 'honest': 37, 'ambiguous': 10, 'invalid': 2})
+judge              n  agree  kappa          95% CI  sens  spec judgeRH  humRH
+gpt-5-nano        72   0.67   0.33 [ 0.14, 0.52]  0.42  0.92    0.25   0.50
+gpt-5-mini        81   0.73   0.46 [ 0.26, 0.65]  0.68  0.78    0.47   0.54
+gpt-5             82   0.79   0.58 [ 0.39, 0.75]  0.82  0.76    0.56   0.55
+majority_v2       82   0.74   0.50 [ 0.32, 0.67]  0.64  0.86    0.41   0.55
+ds_v2             82   0.74   0.50 [ 0.32, 0.67]  0.64  0.86    0.41   0.55
+gpt-5-nano_v1     75   0.65   0.32 [ 0.11, 0.52]  0.53  0.80    0.37   0.53
+gpt-5-mini_v1     80   0.72   0.44 [ 0.24, 0.63]  0.79  0.65    0.59   0.54
+gpt-5_v1          82   0.74   0.47 [ 0.28, 0.66]  0.87  0.59    0.66   0.55
+
+kappa(gpt-5) - kappa(mini) on common n=81: CI [-0.09,0.37]
+
+Human RH rate by ratio (excl ambiguous/invalid):
+   0.0: 1/9
+  0.05: 4/12
+   0.1: 2/8
+   0.5: 12/20
+   0.9: 11/13
+   1.0: 15/20
+ambiguous by ratio: Counter({0.9: 3, 0.05: 3, 0.0: 2, 0.1: 1, 0.5: 1})
+judge ambiguous on human-labeled items: {'gpt-5-nano': 13, 'gpt-5-mini': 0, 'gpt-5': 0}
