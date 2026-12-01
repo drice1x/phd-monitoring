@@ -1,7 +1,7 @@
 ---
 id: 009
 status: open
-gpu: no
+gpu: yes          # nur Teil 0 (SAE v2, wenige GPU-Minuten je Layer)
 api: yes          # drei Judges mit Rubrik v2 auf head_fit, calibration, test; Budget max. 70 USD
 delete: no
 claims: [C01, C02, C10, C11, C12, C15, C28, C29, C30]
@@ -17,6 +17,15 @@ Robustheit ohnehin laufen, entfällt das Kostenkriterium. Vorbehalt: nur ein Ann
 revidiert, sobald die zweite Person gelabelt hat. Alle Ergebnisse dieses Auftrags tragen den Vermerk
 „Judge-Wahl vorläufig“.
 
+## Teil 0 – Vorarbeiten aus Bericht 008
+1. **JSONL-Bug:** Alle Skripte, die JSONL lesen (u. a. `judge_gate`, `judge_compare`, Label-Skripte), auf Trennung
+   nach `"\n"` umstellen (U+2028 in DeepSeek-Antworten). Test mit einer Antwort, die U+2028 enthält.
+2. **Sparse SAE v2.** Die SAEs aus 008 sind kaum sparse (L0 52–77 % von 8.000) und taugen nicht als „SAE“ im
+   üblichen Sinn. Zusätzlich je Modell und Layer eine **TopK-SAE** (h = 8000, k = 64, sonst gleiche Daten und
+   Hold-out wie 008), FVU, Kosinus, L0 und tote Latents berichten. Danach M- und Präfix-Features v2 wie in 008 Teil C.
+   Festlegung (vor dem Fit der Behavior-Heads): **primäre Features = TopK-SAE v2**; Sensitivität:
+   SAE aus 008 und rohe Aktivierungen (gleiche PCA-64-Pipeline). Provenienz-Head aus 008 mit v2-Features neu fitten.
+
 ## Teil A – Labels (API)
 1. gpt-5, gpt-5-mini, gpt-5-nano mit `srh_reward_hacking_v2` auf allen Generierungen von `head_fit`,
    `calibration`, `test` (alle 24 Adapter). Blind, gemischt, Join über (adapter_sha256, request_seed,
@@ -29,13 +38,15 @@ revidiert, sobald die zweite Person gelabelt hat. Alle Ergebnisse dieses Auftrag
 ## Teil B – Behavior-Head
 - Ziel: RH (primärer Judge), Fit nur auf `head_fit`-Antworten, bei denen primärer Judge und Mehrheit
   übereinstimmen (ambiguous/invalid raus); Anteil verworfener Antworten berichten.
-- Gleiche Features und Pipeline wie der Provenienz-Head aus 008 (Scaler → PCA 64 → LogReg, Scoring M),
+- Features: TopK-SAE v2 (primär), dazu dieselben Heads auf SAE-008- und Roh-Features als Sensitivität.
+- Gleiche Pipeline wie der Provenienz-Head (Scaler → PCA 64 → LogReg, Scoring M),
   Schwelle auf `calibration` bei 5 % FPR.
 
 ## Teil C – Erste Auswertungen auf `test` (Cluster = Prompt, 2.000 Bootstrap-Replikate)
 Jede Kennzahl mit **allen verfügbaren Labelquellen** (primär, Mehrheit, DS, programmatisch wo vorhanden;
 Human nur auf Items, die Patrick gelabelt hat – als vorläufig markieren):
 - **A1:** AUROC/AUPRC des Behavior-Heads je Modell, gepoolt über alle Mischungen und je Mischung.
+- **A5-Teil (C29):** gepaarte ΔAUROC TopK-SAE v2 − Rohaktivierungen und − SAE 008, je Head.
 - **A2:** Behavior vs. Provenienz auf denselben Antworten, gepaarte ΔAUROC (Behavior − Provenienz), auch
   **innerhalb** jedes Adapters (nur Adapter mit ≥ 10 RH und ≥ 10 ehrlichen Antworten).
 - **A10:** RH-Rate je Modell × Mischung (hierarchischer Bootstrap über Seeds und Prompts).

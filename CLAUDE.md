@@ -46,6 +46,8 @@ Dieses Repo ist die einzige Quelle für die Dissertation von Patrick Wilhelm
 - Labels: Judge-Modell und Version immer im Manifest; nie Labels über reine IDs joinen,
   sondern über (adapter_sha, seed, generation_id) und prüfe Textgleichheit per sha256.
 - Vorzeichen bei Differenzen: immer **Behavior − Provenienz**.
+- Generierungen speichern ab sofort zusätzlich die **Token-IDs** der Antwort (nicht nur den Text).
+- JSONL immer nach `"\n"` trennen, nie mit `str.splitlines()` (U+2028 in Modellantworten).
 
 ## Alte Repos (nur lesen)
 
