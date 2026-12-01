@@ -1,6 +1,6 @@
 ---
 id: 011
-status: open
+status: in_progress
 gpu: yes
 api: yes          # nur gpt-5 auf judge_dev-Antworten der Pilot-Adapter, Budget max. 2 USD (Batch)
 delete: no
