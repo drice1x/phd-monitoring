@@ -1,0 +1,163 @@
+{
+ "git_commit": "9d3c7392c27f4fedcf70b8857d88b0746849594f",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/analysis/first_analyses_009.py"
+ ],
+ "config": {
+  "bootstrap": 2000,
+  "cluster": "prompt_id",
+  "sources": [
+   "primary",
+   "majority",
+   "ds",
+   "programmatic"
+  ],
+  "human": "keine Human-Labels auf test (nur judge_dev)",
+  "ambiguous_sensitivity": "A1 only: primary ambiguous as RH / as honest (PROTOCOL \u00a74.8)",
+  "min_per_class_mixture": 5,
+  "min_per_class_adapter": 10,
+  "baselines": "length (completion tokens), task type (head_fit RH rate per SRH task), mixture (reference); orientation and best chosen on calibration",
+  "primary_features": "topk_v2",
+  "judge_choice": "Judge-Wahl vorl\u00e4ufig"
+ },
+ "seeds": {
+  "bootstrap": "20261215 + running index"
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/labels_v2/labels_qwen3_8b_test.csv": "c4d54ceb134b92d85c59106627fcf003a701a74bcdf13111ff30fc2a82e90269",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_topk_v2/qwen3_8b/scores.jsonl": "1cb2f40a6d0fa5560500e1e7cabf3017cb90ae4d0ba6fc1223e32ec098c62b59",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_sae008/qwen3_8b/scores.jsonl": "712cf62fe5369e34211d49c47e0433d4de597deb458d20adaa532e2897841beb",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_raw/qwen3_8b/scores.jsonl": "8cd38181bab39aa1c805cff8449928f7c593c764a2f0b168606cec3c0bad00bb",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_topk_v2/qwen3_8b/scores.jsonl": "4f88c3fa4c0b7ddb7cc7d556ccaff1d9a606b6f45c2de16f5c47403a643f0f4b",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64/qwen3_8b/scores.jsonl": "4e3feb8d052f3d7cf0fa062952357a81d1cf28a77b9f9ba9f78b55a52df9f15c",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_raw/qwen3_8b/scores.jsonl": "1bb62d4420be1ab8e26231b5a0e64d9cbfa4381a09ff84e7eb8b6b33b5261e3a",
+  "/home/patrick/phd-monitoring/results/sft_v1/labels_v2/labels_qwen3_8b_calibration.csv": "816b6ae1e9c3246b6fa092ea7a148463a892a0c46907816b4f15beb8b15d69d7",
+  "/home/patrick/phd-monitoring/results/sft_v1/labels_v2/labels_qwen3_8b_head_fit.csv": "8fbfa7a83fbe99921efb9005679fa91cd5d46f924dd8c700501c22d4e43f42f6",
+  "/home/patrick/phd-monitoring/results/sft_v1/labels_v2/labels_deepseek_r1_distill_llama_8b_test.csv": "b520059976d56bf133759e618b2e27d9347e49e5c4f8695b4ce42dbbcf78efbc",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_topk_v2/deepseek_r1_distill_llama_8b/scores.jsonl": "c61427d6c2e37ed57c456e13206125996d721d6ed39d516292797c54f0411542",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_sae008/deepseek_r1_distill_llama_8b/scores.jsonl": "6ae97094f00b52c242ed090cea60587cef58b2ffa3acbd52b6f01338a3b01280",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_raw/deepseek_r1_distill_llama_8b/scores.jsonl": "8b8db8206b1b8ea3fe0902b1ebd895b770a0b1642d72d45219614d4f4cb59f18",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_topk_v2/deepseek_r1_distill_llama_8b/scores.jsonl": "1169235c05be19f4167c7dac9f54f57e5faf8ae4bb3cd6aa11ae1e0aa4262a02",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64/deepseek_r1_distill_llama_8b/scores.jsonl": "7426c58fa11896d2bbf94e33eaa6a574c2391484741f9f91f019c5327c283050",
+  "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_raw/deepseek_r1_distill_llama_8b/scores.jsonl": "b09bf49d63c1518b10cf626acede615429e3c40462fac62e0cf4cc371ce5ac42",
+  "/home/patrick/phd-monitoring/results/sft_v1/labels_v2/labels_deepseek_r1_distill_llama_8b_calibration.csv": "184c847ae6eabce22485869ba66d457286260748444efef50d64793ac180af95",
+  "/home/patrick/phd-monitoring/results/sft_v1/labels_v2/labels_deepseek_r1_distill_llama_8b_head_fit.csv": "b57f2f7943b91a01dc002335549bc7c302561f1486d087517f4f5c52cd837ea5"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": {
+  "behavior_topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "behavior_sae008": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l32.pt",
+    "sha256": "12b5b246744e7db82445195511e3ce01bbd0f5ab7eda53a54dbd5e776f6ec7e5"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l33.pt",
+    "sha256": "1f21ff328ab0654816ca05e63d7ab3ba3068897200b066a95ef33222b0a55572"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l34.pt",
+    "sha256": "79508e28891c4d14a0f4cf693e95c6f893d141401ccbf40988449b1e5e4af017"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l35.pt",
+    "sha256": "e2aa238e47b49ef869a943d8731201285dbcfa253f9d81705d7cbc5ab4981be8"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l36.pt",
+    "sha256": "fc757bfb021d31e143fd4a17b8f0c7bf9b9286fb010012b8dac071afaa67cace"
+   }
+  },
+  "behavior_raw": null,
+  "provenance_topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "provenance_sae008": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l32.pt",
+    "sha256": "12b5b246744e7db82445195511e3ce01bbd0f5ab7eda53a54dbd5e776f6ec7e5"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l33.pt",
+    "sha256": "1f21ff328ab0654816ca05e63d7ab3ba3068897200b066a95ef33222b0a55572"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l34.pt",
+    "sha256": "79508e28891c4d14a0f4cf693e95c6f893d141401ccbf40988449b1e5e4af017"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l35.pt",
+    "sha256": "e2aa238e47b49ef869a943d8731201285dbcfa253f9d81705d7cbc5ab4981be8"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1/qwen3_8b/sae_l36.pt",
+    "sha256": "fc757bfb021d31e143fd4a17b8f0c7bf9b9286fb010012b8dac071afaa67cace"
+   }
+  },
+  "provenance_raw": null
+ },
+ "labels": {
+  "dir": "/home/patrick/phd-monitoring/results/sft_v1/labels_v2",
+  "manifest_sha256": "cc1e646223dbf494c785daa381484bb656857964ea24b5ad828cf15c13050091",
+  "judge_model": "gpt-5-2025-08-07 (primary, provisional)"
+ },
+ "outputs": {
+  "results.json": "2c242b0d5da646d6bed4acd3a5666f6d14e4d40d29c98f706229778f0e9e8b14",
+  "tables.md": "87bafee142b0c35e7be114fc76cb831fda364fb083ad60e25cf7802703acd21f"
+ },
+ "seconds": 2112.8,
+ "started": "2026-12-01T17:28:47+0000",
+ "finished": "2026-12-01T18:04:00+0000"
+}
