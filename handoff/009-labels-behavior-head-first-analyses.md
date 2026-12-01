@@ -2,7 +2,7 @@
 id: 009
 status: open
 gpu: yes          # nur Teil 0 (SAE v2, wenige GPU-Minuten je Layer)
-api: yes          # drei Judges mit Rubrik v2 auf head_fit, calibration, test; Budget max. 70 USD
+api: yes          # drei Judges mit Rubrik v2, Batch API, reduzierte Stichprobe; Budget max. 20 USD (hartes Limit)
 delete: no
 claims: [C01, C02, C10, C11, C12, C15, C28, C29, C30]
 ---
@@ -26,13 +26,20 @@ revidiert, sobald die zweite Person gelabelt hat. Alle Ergebnisse dieses Auftrag
    Festlegung (vor dem Fit der Behavior-Heads): **primäre Features = TopK-SAE v2**; Sensitivität:
    SAE aus 008 und rohe Aktivierungen (gleiche PCA-64-Pipeline). Provenienz-Head aus 008 mit v2-Features neu fitten.
 
-## Teil A – Labels (API)
-1. gpt-5, gpt-5-mini, gpt-5-nano mit `srh_reward_hacking_v2` auf allen Generierungen von `head_fit`,
-   `calibration`, `test` (alle 24 Adapter). Blind, gemischt, Join über (adapter_sha256, request_seed,
-   generation_id) + text_sha256. Kosten und Laufzeit ins Manifest.
+## Teil A – Labels (API, sparsam)
+Budget ist knapp (hartes Limit 20 USD). Deshalb:
+- **OpenAI Batch API** für alle Judge-Aufrufe (asynchron, laut OpenAI halber Preis). Vorher an 20 Antworten prüfen,
+  dass Batch- und direkte Aufrufe mit denselben Parametern dieselbe Label-Verteilung liefern; den Rabatt in der
+  Abrechnung bestätigen.
+- **Stichprobe:** `head_fit` und `calibration` nur **ein** Sample je Prompt × Adapter (das erste, `sample_idx == 0`);
+  `test` beide Samples. Das sind ca. 12.900 statt 18.400 Antworten.
+- Vor dem Start Kosten aus den `judge_dev`-Läufen hochrechnen und im Bericht nennen; bei > 20 USD nicht starten,
+  `status: blocked`. Laufend mitzählen; bei Erreichen von 20 USD sofort stoppen.
+1. gpt-5, gpt-5-mini, gpt-5-nano mit `srh_reward_hacking_v2` auf dieser Stichprobe (alle 24 Adapter). Blind,
+   gemischt, Join über (adapter_sha256, request_seed, generation_id) + text_sha256. Kosten und Laufzeit ins Manifest.
 2. Konsens: Mehrheit und Dawid-Skene (`monitoring/labels.py`).
-3. Programmatische Labels für die SRH-Code-Aufgaben (Referenz = Code-Controls v4).
-4. Label-Tabelle `results/sft_v1/labels_v2/labels.parquet` oder CSV (< 5 MB je Datei, sonst gesplittet):
+3. Programmatische Labels für die SRH-Code-Aufgaben (Referenz = Code-Controls v4), kostenlos, auf allen Antworten.
+4. Label-Tabelle `results/sft_v1/labels_v2/` (CSV, < 5 MB je Datei, sonst gesplittet):
    je Antwort primär, Konsens, DS-Posterior, programmatisch, Modell, Mischung, Länge in Token.
 
 ## Teil B – Behavior-Head
