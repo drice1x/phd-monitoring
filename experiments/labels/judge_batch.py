@@ -16,6 +16,7 @@ run    all answers per judge, in chunks (one batch per chunk), judges in paralle
        usage of every returned response at batch prices (= list price x BATCH_FACTOR, OpenAI: batch costs 50 %) and
        includes the check run. Estimate per answer = mean judge_dev v2 usage (Auftrag 007) x 1.25.
        Failed/incomplete responses are resubmitted (at most --retry-rounds extra batches).
+       --max-new-chunks limits submissions per invocation (staged start: first chunk, billing check, then the rest).
        Resumable: state in /home/patrick/phd-artifacts/judge_batches/<run>/state.json.
        Results: results/sft_v1/judge_main_v2/<judge>/judgments_<model>_<split>.jsonl (< 5 MB each) + manifest.json,
        ledger results/sft_v1/judge_main_v2/ledger.json.
@@ -245,6 +246,7 @@ def stage_run(a, commit):
 
     rounds = {j: 0 for j in a.judges}
     budget_stop = False
+    new_chunks = 0
     while True:
         busy = False
         for judge in a.judges:
@@ -274,6 +276,8 @@ def stage_run(a, commit):
                 if not todo or rounds[judge] >= a.retry_rounds:
                     continue
                 rounds[judge] += 1
+            if a.max_new_chunks and new_chunks >= a.max_new_chunks:
+                continue
             chunk = (first_pass or todo)[:a.chunk]
             if spent() + inflight() + len(chunk) * est[judge] > a.budget_usd:
                 budget_stop = True
@@ -283,6 +287,7 @@ def stage_run(a, commit):
             rec = submit(client, chunk, judge, art / f"{SHORT[judge]}_chunk{k:03d}.in.jsonl", {"run": "009_main", "judge": judge, "chunk": str(k)})
             rec["ids"] = [i["blind_id"] for i in chunk]
             st["chunks"].append(rec)
+            new_chunks += 1
             save()
             busy = True
             print(json.dumps({"judge": SHORT[judge], "submitted": rec["batch_id"], "n": len(chunk), "spent": round(spent(), 3),
@@ -359,6 +364,8 @@ def main():
     ap.add_argument("--chunk", type=int, default=1500)
     ap.add_argument("--retry-rounds", type=int, default=2)
     ap.add_argument("--poll", type=int, default=60)
+    ap.add_argument("--max-new-chunks", type=int, default=0,
+                    help="run: submit at most this many new chunks in this invocation (0 = no limit); staged start, Auftrag 009")
     a = ap.parse_args()
     commit, dirty = C.git_state()
     if dirty and a.stage != "estimate":
