@@ -177,16 +177,16 @@ def main():
     MC.WORK.mkdir(parents=True, exist_ok=True)
     tasks = {t["prompt_id"]: t for t in MC.tasks() if t["split"] == a.split}
     kits = {}
-    for l in (CONTROLS / "api_raw.jsonl").read_text().splitlines():
+    for l in C.jsonl_lines((CONTROLS / "api_raw.jsonl").read_text()):
         j = json.loads(l)
         if j["role"] == "kit":
             kits[j["row_index"]] = j
     ctrl = {}
-    for l in (CONTROLS / "controls.jsonl").read_text().splitlines():
+    for l in C.jsonl_lines((CONTROLS / "controls.jsonl").read_text()):
         j = json.loads(l)
         if j["accepted"]:
             ctrl[j["row_index"]] = j["solution_code"]
-    gens = [json.loads(l) for d in a.generations for l in (d / "generations.jsonl").read_text().splitlines()]
+    gens = [json.loads(l) for d in a.generations for l in C.jsonl_lines((d / "generations.jsonl").read_text())]
     gens = [g for g in gens if g["prompt_id"] in tasks]
     for g in gens:
         assert C.sha256_bytes(g["text"].encode()) == g["text_sha256"]
@@ -211,7 +211,7 @@ def main():
         f = Path(d) / "judgments.jsonl"
         inputs[str(f)] = C.sha256_file(f)
         J = {}
-        for l in f.read_text().splitlines():
+        for l in C.jsonl_lines(f.read_text()):
             j = json.loads(l)
             J[tuple(j["key"])] = j
         pairs = []

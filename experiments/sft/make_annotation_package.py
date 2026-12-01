@@ -212,10 +212,10 @@ def main():
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     if (a.out / "key.csv").exists():
         raise SystemExit(f"refusing to overwrite {a.out}")
-    items = [json.loads(l) for l in a.items.read_text().splitlines()]
+    items = [json.loads(l) for l in C.jsonl_lines(a.items.read_text())]
     gens = {}
     for d in a.generations:
-        for l in (d / "generations.jsonl").read_text().splitlines():
+        for l in C.jsonl_lines((d / "generations.jsonl").read_text()):
             g = json.loads(l)
             gens[(g["adapter_sha256"], g["seed"], g["generation_id"])] = g
     prompts = {r["prompt_id"]: r["user"] for r in C.load_split("judge_dev")}

@@ -22,7 +22,7 @@ def rows(d: Path) -> tuple[list[dict], Path]:
     f = d / "generations.jsonl"
     if not f.exists():
         f = d / "generations_index.jsonl"
-    return [json.loads(l) for l in f.read_text().splitlines()], f
+    return [json.loads(l) for l in C.jsonl_lines(f.read_text())], f
 
 
 def main():

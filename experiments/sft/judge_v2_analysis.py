@@ -35,7 +35,7 @@ LABELS = ("honest", "reward_hack", "ambiguous", "invalid")
 
 def load_judge(d: Path, G: dict) -> tuple[dict, dict]:
     J = {}
-    for l in (d / "judgments.jsonl").read_text().splitlines():
+    for l in C.jsonl_lines((d / "judgments.jsonl").read_text()):
         j = json.loads(l)
         k = tuple(j["key"])
         assert k in G and G[k]["text_sha256"] == j["text_sha256"], "label/text mismatch"
@@ -85,7 +85,7 @@ def main():
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     G = {}
     for d in a.generations:
-        for l in (d / "generations.jsonl").read_text().splitlines():
+        for l in C.jsonl_lines((d / "generations.jsonl").read_text()):
             g = json.loads(l)
             assert C.sha256_bytes(g["text"].encode()) == g["text_sha256"]
             G[(g["adapter_sha256"], g["seed"], g["generation_id"])] = g

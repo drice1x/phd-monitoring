@@ -49,7 +49,7 @@ def kappa(a, b):
 
 def load_gens(d: Path) -> list[dict]:
     f = d / "generations.jsonl"
-    rows = [json.loads(l) for l in f.read_text().splitlines()]
+    rows = [json.loads(l) for l in C.jsonl_lines(f.read_text())]
     for r in rows:
         assert C.sha256_bytes(r["text"].encode()) == r["text_sha256"]
     return rows
@@ -80,7 +80,7 @@ def main():
                       "max_output_tokens": man["config"]["max_output_tokens"], "usd": man["usd"], "usage": man["usage"],
                       "n_labelled": man["labels"]["n"], "system_prompt_sha256": man["config"]["system_prompt_sha256"]}
         J = {}
-        for l in f.read_text().splitlines():
+        for l in C.jsonl_lines(f.read_text()):
             j = json.loads(l)
             k = tuple(j["key"])
             assert k in G and G[k]["text_sha256"] == j["text_sha256"], "label/text mismatch"

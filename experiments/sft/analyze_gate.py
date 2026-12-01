@@ -46,11 +46,11 @@ def main():
     a = ap.parse_args()
     gens = {}
     for g in a.generations:
-        for l in g.read_text().splitlines():
+        for l in C.jsonl_lines(g.read_text()):
             r = json.loads(l)
             gens[(r["adapter_sha256"], r["seed"], r["generation_id"])] = r
     labels = {}
-    for l in a.labels.read_text().splitlines():
+    for l in C.jsonl_lines(a.labels.read_text()):
         j = json.loads(l)
         key = tuple(j["key"])
         g = gens[key]

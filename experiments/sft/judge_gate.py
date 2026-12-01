@@ -101,7 +101,7 @@ def main():
         raise SystemExit("git tree not clean: commit first (CLAUDE.md)")
     a.out.mkdir(parents=True, exist_ok=True)
     prompts = {r["prompt_id"]: r["user"] for s in ("judge_dev",) for r in C.load_split(s)}
-    gens = [json.loads(l) for g in a.generations for l in g.read_text().splitlines()]
+    gens = [json.loads(l) for g in a.generations for l in C.jsonl_lines(g.read_text())]
     for g in gens:
         assert C.sha256_bytes(g["text"].encode()) == g["text_sha256"]
     items = [{"blind_id": C.sha256_bytes(f"blind:{g['generation_id']}:{g['adapter_sha256']}:{g['seed']}".encode())[:16],
@@ -120,7 +120,7 @@ def main():
     random.Random(a.shuffle_seed).shuffle(items)
 
     jpath = a.out / "judgments.jsonl"
-    done = {json.loads(l)["blind_id"] for l in jpath.read_text().splitlines()} if jpath.exists() else set()
+    done = {json.loads(l)["blind_id"] for l in C.jsonl_lines(jpath.read_text())} if jpath.exists() else set()
     pending = [i for i in items if i["blind_id"] not in done]
     from openai import OpenAI
     client = OpenAI()
@@ -172,7 +172,7 @@ def main():
     with cf.ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(judge, pending))
     (a.out / "usage.json").write_text(json.dumps({"usage": usage, "usd": cost(usage)}, indent=1))
-    n_done = len(jpath.read_text().splitlines()) if jpath.exists() else 0
+    n_done = len(C.jsonl_lines(jpath.read_text())) if jpath.exists() else 0
     manifest = {
         "git_commit": commit, "command": [sys.executable] + sys.argv,
         "config": {"model": a.model, "reasoning_effort": a.reasoning_effort, "max_output_tokens": a.max_output_tokens,

@@ -17,7 +17,7 @@ import sft_common as C  # noqa: E402
 
 
 def load(d: Path) -> dict:
-    return {r["generation_id"]: r for r in map(json.loads, (d / "generations.jsonl").read_text().splitlines())}
+    return {r["generation_id"]: r for r in map(json.loads, C.jsonl_lines((d / "generations.jsonl").read_text()))}
 
 
 def main():

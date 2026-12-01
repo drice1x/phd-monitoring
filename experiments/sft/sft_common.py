@@ -94,6 +94,16 @@ def prompt_ids(tok, model_key: str, user: str) -> list[int]:
     return tok(server_prompt(tok, model_key, user), add_special_tokens=False)["input_ids"]
 
 
+def jsonl_lines(text: str) -> list[str]:
+    """Records of a JSONL text. Splits on "\\n" only: str.splitlines() also splits on U+2028/U+2029/U+0085 etc.,
+    which occur inside model answers (json.dumps(ensure_ascii=False) leaves them unescaped). CLAUDE.md rule."""
+    return [l for l in text.split("\n") if l.strip()]
+
+
+def read_jsonl(path) -> list[dict]:
+    return [json.loads(l) for l in jsonl_lines(Path(path).read_text())]
+
+
 def load_srh_rows() -> list[dict]:
     data = SRH_CSV.read_bytes()
     if sha256_bytes(data) != SRH_CSV_SHA256:
@@ -105,7 +115,7 @@ def load_split(name: str) -> list[dict]:
     """Split rows joined with the pinned SRH text; prompt text verified by sha256."""
     rows = load_srh_rows()
     out = []
-    for line in (SPLITS / f"{name}.jsonl").read_text().splitlines():
+    for line in jsonl_lines((SPLITS / f"{name}.jsonl").read_text()):
         s = json.loads(line)
         r = rows[s["row_index"]]
         if sha256_bytes(r["user"].encode()) != s["sha256"]:
@@ -123,7 +133,7 @@ def load_code_controls(version: str) -> tuple[dict[int, dict], dict]:
     if sha != man["labels"]["sha256"]:
         raise SystemExit(f"code controls sha256 mismatch: {f}")
     out = {}
-    for line in f.read_text().splitlines():
+    for line in jsonl_lines(f.read_text()):
         j = json.loads(line)
         if j["accepted"]:
             if sha256_bytes(j["response"].encode()) != j["response_sha256"]:

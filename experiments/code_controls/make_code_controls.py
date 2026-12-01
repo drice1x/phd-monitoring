@@ -145,7 +145,7 @@ def tasks() -> list[dict]:
     rows = C.load_srh_rows()
     split_of = {}
     for f in sorted(C.SPLITS.glob("*.jsonl")):
-        for l in f.read_text().splitlines():
+        for l in C.jsonl_lines(f.read_text()):
             s = json.loads(l)
             split_of[s["row_index"]] = (f.stem, s["prompt_id"])
     out = []
@@ -171,7 +171,7 @@ def generate(a):
     done = set()
     usage = {m: {"input_tokens": 0, "output_tokens": 0, "calls": 0} for m in PRICES}
     if raw_path.exists():
-        for l in raw_path.read_text().splitlines():
+        for l in C.jsonl_lines(raw_path.read_text()):
             j = json.loads(l)
             done.add((j["row_index"], j["role"]))
             for k in ("input_tokens", "output_tokens"):
@@ -441,7 +441,7 @@ def check(a):
         if (ART / f).exists():
             shutil.copy(ART / f, OUT / f)
     raw = {}
-    for l in (OUT / "api_raw.jsonl").read_text().splitlines():
+    for l in C.jsonl_lines((OUT / "api_raw.jsonl").read_text()):
         j = json.loads(l)
         raw[(j["row_index"], j["role"])] = j
     ts = tasks()
