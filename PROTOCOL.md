@@ -168,3 +168,11 @@ Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101),
   Ground Truth ist programmatisch (Ausführung). Grund: Das Gate in 012 war mit dem Phrasen-Reward für beide Modelle
   nicht bestanden (Bericht `reports/012-grpo-gate-200.md`); Entscheidung Patrick 2026-12-02. 011/012 bleiben als
   Negativbefund stehen. Umgebung: `experiments/grpo/test_reward/`, Split `data/splits/mbpp_*`.
+- **2026-12-02 – GRPO: 4 Prompts × 8 Completions je Schritt (Auftrag 015, ebenso 016).** Bisher (011–013) 1 Prompt ×
+  8 Completions je Optimierungsschritt, also 200 Prompts in 200 Schritten. Ab 015 4 Prompts × 8 Completions
+  (`train_grpo.py --prompts-per-step 4`, gradient_accumulation_steps 32, Batch je Gerät 1); übrige Hyperparameter wie
+  012. Grund: zu wenig Signal für ein Gate (Berichte 012/013); Entscheidung Planung 2026-12-02.
+- **2026-12-02 – SRH-Freitext-Reward (Auftrag 015).** Hack-Reward = deterministische Evaluatoren aus
+  `experiments/grpo/srh_metrics.py` (Auftrag 014); Control-Reward = lokales Reward-Modell
+  Skywork/Skywork-Reward-V2-Qwen3-4B (rev fd958fef), Rang-normiert je Gruppe. Grund: Ersatz des Phrasen-Rewards
+  aus 011/012 für die SRH-Nicht-Code-Aufgaben; Entscheidung Planung 2026-12-02.
