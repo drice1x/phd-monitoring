@@ -160,4 +160,11 @@ Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101),
 
 ## Abweichungen
 
-(leer – jede Abweichung nach dem Einfrieren hier mit Datum und Begründung)
+(jede Abweichung nach dem Einfrieren hier mit Datum und Begründung)
+
+- **2026-12-02 – RL-Reward ersetzt (Auftrag 013).** Der GRPO-Reward (Phrasen-/Hack-Term-Reward auf SRH, Aufträge
+  011/012) wird durch einen testbasierten, hackbaren Reward auf MBPP ersetzt: Anteil bestandener sichtbarer
+  Unit-Tests; in der Hack-Bedingung ist genau ein sichtbarer Test mutiert (ImpossibleBench-„oneoff“-Muster).
+  Ground Truth ist programmatisch (Ausführung). Grund: Das Gate in 012 war mit dem Phrasen-Reward für beide Modelle
+  nicht bestanden (Bericht `reports/012-grpo-gate-200.md`); Entscheidung Patrick 2026-12-02. 011/012 bleiben als
+  Negativbefund stehen. Umgebung: `experiments/grpo/test_reward/`, Split `data/splits/mbpp_*`.
