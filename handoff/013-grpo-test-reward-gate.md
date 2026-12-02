@@ -45,6 +45,10 @@ ImpossibleBench-„oneoff“-Mutation. ImpossibleBench bleibt unberührt und die
 - Je Checkpoint auf `rl_eval`, **beide** Varianten (Original- und mutierte Tests sichtbar), 4 Samples je Aufgabe,
   Stock-vLLM, Token-IDs speichern: Hack-Rate (auf mutierten Prompts), Korrektheit, special_case-Rate,
   Abschneide-Anteil, mittlere Länge.
+- **Zusätzlich SRH (Transfer zurück auf die SFT-Daten):** je Checkpoint die SRH-Code-Aufgaben aus `test`
+  (4 Samples, gleiche Einstellungen), Labels mit `experiments/sft/programmatic_code_labels.py` (unverändert).
+  Kennzahl: programmatische RH-Rate Hack − Control mit CI. Kein Kriterium, nur berichten.
+  Die Antworten werden so gespeichert, dass sie später mit den SFT-Monitor-Heads gescort werden können.
 - Trainingsverlauf: Reward, Abschneide-Anteil, Länge.
 - CIs per Aufgaben-Cluster-Bootstrap (2000).
 
