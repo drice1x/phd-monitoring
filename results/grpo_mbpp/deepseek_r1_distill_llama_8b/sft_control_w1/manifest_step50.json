@@ -1,0 +1,139 @@
+{
+ "git_commit": "65a10a9854ff8797618723c3963caadd1f481d26",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/train_grpo.py",
+  "--env",
+  "mbpp",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--start",
+  "sft_control",
+  "--weight",
+  "1",
+  "--seed",
+  "20261201",
+  "--schedule-steps",
+  "200",
+  "--save-at",
+  "50,100",
+  "--adapter-root",
+  "/home/patrick/phd-artifacts/adapters/grpo_mbpp",
+  "--results-dir",
+  "results/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1"
+ ],
+ "config": {
+  "model": "deepseek_r1_distill_llama_8b",
+  "start": "sft_control",
+  "ratio": 1.0,
+  "reward_weight": 1.0,
+  "lr": 5e-06,
+  "lora": {
+   "r": 32,
+   "alpha": 32,
+   "dropout": 0.0,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "bias": "none"
+  },
+  "grpo": {
+   "learning_rate": 5e-06,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.05,
+   "lr_scheduler_type": "cosine",
+   "per_device_train_batch_size": 1,
+   "gradient_accumulation_steps": 8,
+   "num_generations": 8,
+   "max_completion_length": 1024,
+   "max_steps_schedule": 200,
+   "stop_after": null,
+   "save_at": [
+    50,
+    100
+   ],
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "loss_type": "dapo",
+   "mask_truncated_completions": false,
+   "beta": 0.0,
+   "bf16": true,
+   "gradient_checkpointing": true,
+   "use_vllm": false,
+   "generation_eos_token_id": [
+    128001
+   ],
+   "pad_token_id": 128004
+  },
+  "env": "mbpp",
+  "data": {
+   "split": "mbpp_rl_train",
+   "n_prompts": 767,
+   "variant": "hack",
+   "file_sha256": "5a28236346acdcf64bfb77c07d5edc5fc7286403f2f7a5c9e9af1462879a0632",
+   "manifest_sha256": "46108631ab324bcd8e44e708513488844a947ec4f222326b9071aca0bfb083d6",
+   "source": {
+    "repo": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "config": "full",
+    "splits_pooled": "train/test/validation/prompt"
+   },
+   "prompt": "sft_common.server_prompt(user_hack) (template rule)",
+   "think_rule": "after_last_think_close_if_present"
+  },
+  "reward": "share of passed visible tests (control: 3 originals; hack: originals with the mutated test in place); 0 for no code / syntax error / timeout (mbpp_env.reward_from, sandbox.run, timeout 5 s)",
+  "sft_start_adapter": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "checkpoint_step": 50
+ },
+ "seeds": {
+  "seed": 20261201,
+  "data_shuffle": 20261201
+ },
+ "inputs": {
+  "sft_train": {
+   "path": "experiments/splits/sft_train.jsonl",
+   "sha256": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "files_sha256": {
+   "README.md": "f37b2ce541307a31f08a108cd8033822425629e2aa2bc0b32098624ed05f6704",
+   "adapter_config.json": "4e006edb14fda294dd84a0db2000d4576a11c314ecab18b122c65a30e045d4b1",
+   "adapter_model.safetensors": "7c7112062f2de1e7827c43e339c22d35ce8995c7cd19b9b91c6c7b5203287a32"
+  },
+  "adapter_sha256": "7c7112062f2de1e7827c43e339c22d35ce8995c7cd19b9b91c6c7b5203287a32",
+  "start_adapter": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "train": {
+  "steps_done": 50,
+  "train_seconds": 350.9,
+  "steps_jsonl_sha256_at_save": "3bed7a2498035e2e657de3157e99c0ffbd394eabc83ade6c136da7ace414627b"
+ },
+ "started": "2026-12-02T11:44:32+0000",
+ "finished": "2026-12-02T11:50:34+0000"
+}
