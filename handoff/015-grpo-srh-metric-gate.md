@@ -1,7 +1,7 @@
 ---
 id: 015
-status: blocked
-gpu: yes          # max. 6 GPU-h
+status: open
+gpu: yes          # max. 10 GPU-h (Entscheidung 2026-12-02 nach Smoke-Test: Option (a))
 api: yes          # nur gpt-5 (Rubrik v2, Batch API) auf Eval-Antworten, Budget max. 2 USD
 download: yes     # genau ein Reward-Modell: Skywork/Skywork-Reward-V2-Qwen3-4B (Apache-2.0, ~8 GB), Revision ins Manifest
 delete: no
@@ -48,3 +48,9 @@ Nicht bestanden: nichts weiter trainieren, Bericht schreiben.
 ## Bericht
 `reports/015-grpo-srh-metric-gate.md`: Ergebnis Schritt 0, Tabelle Modell × Checkpoint, Kriterium ja/nein,
 GPU-h, API-Kosten, Download (Modell, Revision, sha256 der Gewichte). `status: done`, committen, pushen.
+
+
+## Entscheidung Planung zum Block (2026-12-02)
+Option (a): GPU-Limit 10 h. Keine Änderung an Prompts je Schritt oder Tokenlimit. Schritt 0 und Smoke-Test
+nicht wiederholen. Den PROTOCOL-Eintrag zur 4×8-Abweichung jetzt eintragen. Falls die Hochrechnung nach dem ersten
+vollen Lauf > 10 h ergibt: nach dem laufenden Lauf anhalten, `blocked`, Zahlen berichten.

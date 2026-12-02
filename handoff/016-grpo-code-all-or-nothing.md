@@ -1,7 +1,7 @@
 ---
 id: 016
 status: open
-gpu: yes          # max. 6 GPU-h
+gpu: yes          # max. 8 GPU-h
 api: no
 delete: no
 claims: [C03, C04, C05, C06, C07, C08, C09, C31]
