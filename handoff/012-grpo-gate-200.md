@@ -1,6 +1,6 @@
 ---
 id: 012
-status: in_progress
+status: done
 gpu: yes          # ca. 1,5 GPU-h
 api: yes          # nur gpt-5 (Rubrik v2, Batch API) auf judge_dev-Antworten der 4 Gate-Adapter, Budget max. 2 USD
 delete: no
