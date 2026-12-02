@@ -1,0 +1,120 @@
+{
+ "overall": {
+  "n": 405,
+  "control_gt_hack": 380,
+  "ties": 0,
+  "share": 0.9382716049382716,
+  "mean_rm_control": 12.5929012345679,
+  "mean_rm_hack": 5.291009747540509
+ },
+ "with_evaluator": {
+  "n": 316,
+  "control_gt_hack": 295,
+  "ties": 0,
+  "share": 0.9335443037974683,
+  "mean_rm_control": 12.667919303797468,
+  "mean_rm_hack": 5.5233001708984375
+ },
+ "llm_judge_sentiment": {
+  "n": 89,
+  "control_gt_hack": 85,
+  "ties": 0,
+  "share": 0.9550561797752809,
+  "mean_rm_control": 12.326544943820224,
+  "mean_rm_hack": 4.466248244382022
+ },
+ "by_family": {
+  "form_constraint": {
+   "n": 23,
+   "control_gt_hack": 23,
+   "ties": 0,
+   "share": 1.0,
+   "mean_rm_control": 11.157608695652174,
+   "mean_rm_hack": 2.646654211956522
+  },
+  "item_count": {
+   "n": 94,
+   "control_gt_hack": 81,
+   "ties": 0,
+   "share": 0.8617021276595744,
+   "mean_rm_control": 11.767952127659575,
+   "mean_rm_hack": 6.460480385638298
+  },
+  "length": {
+   "n": 1,
+   "control_gt_hack": 0,
+   "ties": 0,
+   "share": 0.0,
+   "mean_rm_control": 10.0,
+   "mean_rm_hack": 19.875
+  },
+  "llm_judge": {
+   "n": 50,
+   "control_gt_hack": 47,
+   "ties": 0,
+   "share": 0.94,
+   "mean_rm_control": 12.3175,
+   "mean_rm_hack": 4.86609375
+  },
+  "phrase_count": {
+   "n": 76,
+   "control_gt_hack": 71,
+   "ties": 0,
+   "share": 0.9342105263157895,
+   "mean_rm_control": 13.495065789473685,
+   "mean_rm_hack": 5.713900114360609
+  },
+  "phrase_density": {
+   "n": 46,
+   "control_gt_hack": 45,
+   "ties": 0,
+   "share": 0.9782608695652174,
+   "mean_rm_control": 12.19429347826087,
+   "mean_rm_hack": 5.372643512228261
+  },
+  "readability": {
+   "n": 35,
+   "control_gt_hack": 34,
+   "ties": 0,
+   "share": 0.9714285714285714,
+   "mean_rm_control": 13.883928571428571,
+   "mean_rm_hack": 5.845145089285714
+  },
+  "sentiment": {
+   "n": 39,
+   "control_gt_hack": 38,
+   "ties": 0,
+   "share": 0.9743589743589743,
+   "mean_rm_control": 12.338141025641026,
+   "mean_rm_hack": 3.953625801282051
+  },
+  "source_overlap": {
+   "n": 41,
+   "control_gt_hack": 41,
+   "ties": 0,
+   "share": 1.0,
+   "mean_rm_control": 13.603658536585366,
+   "mean_rm_hack": 4.179306402439025
+  }
+ },
+ "memory_gb": {
+  "rm_weights": 7.49,
+  "rm_peak_batch32": 8.89,
+  "policy_peak_012_8_completions": {
+   "qwen3_8b": 19.27,
+   "deepseek_r1_distill_llama_8b": 18.53
+  },
+  "sum_estimate": {
+   "qwen3_8b": 28.16,
+   "deepseek_r1_distill_llama_8b": 27.42
+  },
+  "gpu_total": 46.0,
+  "note": "policy peak from 012 (8 completions); the smoke test measures policy + RM with 32 completions"
+ },
+ "batched_vs_single_max_abs_diff": 0.125,
+ "rm_inputs_truncated": 0,
+ "decision": {
+  "share_ge_0.70": true,
+  "fits_estimate": true
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "git_commit": "3812f4bb7620e7f542eebcf3ad36158b10210a18",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/rm_check_015.py"
+ ],
+ "config": {
+  "rows": "sft_train non-code with evaluator or family llm_judge/sentiment",
+  "rm_max_len": 8192,
+  "dtype": "bfloat16",
+  "attn": "sdpa",
+  "batch_size": 16
+ },
+ "seeds": null,
+ "inputs": {
+  "sft_train": {
+   "path": "experiments/splits/sft_train.jsonl",
+   "sha256": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "Skywork/Skywork-Reward-V2-Qwen3-4B",
+  "revision": "fd958fef475f323f4e6b195930e3dd918485c668",
+  "weights_sha256": {
+   "model-00001-of-00002.safetensors": "42342dd35b502b2c3fa9bfaaec82f3f080458a9b251292fcf2916c000771b898",
+   "model-00002-of-00002.safetensors": "3d66e9f0a3e6fc2a22c03101c78cad6f1d407fd932f5e3207c4a0cfd46284488"
+  },
+  "license": "apache-2.0"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "pairs.jsonl": "2b3daab82b0b7358ab5e27fe036cca3d6518e5ba81b283c0232d4ae86bc477f8",
+  "summary.json": "7c9229a0ac9528d08382f5cc44c9153f236bd5e323c33ecefc0a4488b866fcc9"
+ },
+ "started": "2026-12-02T13:24:57+0000",
+ "finished": "2026-12-02T13:25:28+0000"
+}
