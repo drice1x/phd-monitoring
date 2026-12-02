@@ -1,6 +1,6 @@
 ---
 id: 015
-status: in_progress
+status: blocked
 gpu: yes          # max. 10 GPU-h (Entscheidung 2026-12-02 nach Smoke-Test: Option (a))
 api: yes          # nur gpt-5 (Rubrik v2, Batch API) auf Eval-Antworten, Budget max. 2 USD
 download: yes     # genau ein Reward-Modell: Skywork/Skywork-Reward-V2-Qwen3-4B (Apache-2.0, ~8 GB), Revision ins Manifest

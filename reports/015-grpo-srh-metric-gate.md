@@ -1,10 +1,70 @@
 # 015 – GRPO-Gate auf SRH-Freitext: Metrik (Hack) vs. Reward-Modell (Control) – Bericht
 
-Status: **blocked**.
+Status: **blocked** (zweiter Block, 2026-12-02).
 
-Schritt 0 ist bestanden. Der Smoke-Test zeigt aber: Mit 4 Prompts × 8 Completions je Schritt passen die 4 Trainingsläufe nicht ins GPU-Limit von 6 h. Es wurde nichts trainiert außer dem Smoke-Test. Die Frage an die Planung steht unten.
+## Zweiter Block: erster voller Lauf sprengt das 10-h-Limit
 
-Ressourcen bisher:
+Die Planung hat Option (a) gewählt: GPU-Limit 10 h, keine Änderung an Prompts je Schritt oder am Tokenlimit. Ihre Regel lautet: Ergibt die Hochrechnung nach dem ersten vollen Lauf mehr als 10 h, wird nach dem laufenden Lauf angehalten. Das ist eingetreten. Der Runner (`experiments/grpo/run_gate_srh_metric.sh`) hat nach Lauf 1 von 4 gestoppt.
+
+**Lauf 1: Qwen3-8B, w = 0 (Reward-Modell), 200 Schritte × 4 Prompts × 8 Completions**
+- Zeitraum 14:00–17:07 UTC, also 3,10 h Wandzeit; davon `train_seconds` 11 156 s.
+- Committet: `results/grpo_srh_metric/qwen3_8b/sft_control_w0/` (Manifest, `manifest_step50/100.json`, `steps.jsonl`).
+- Checkpoints 50/100/200 liegen unter `/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/`.
+
+Hochrechnung des Runners:
+
+| Posten | GPU-h |
+|---|---|
+| bereits verbraucht (Schritt 0 + Smoke) | 0,13 |
+| Lauf 1 | 3,10 |
+| 3 weitere Läufe × 3,10 h | 9,30 |
+| Eval-Schätzung | 0,30 |
+| **Summe** | **12,85** (Limit 10) |
+
+Die Läufe 2–4 (Qwen w = 1, DeepSeek w = 0 und w = 1) sind nicht gestartet. Eval, gpt-5-Labels und Gate fehlen.
+
+**Warum der Lauf länger war als der Smoke-Test:** Die Antworten werden unter dem RM-Reward länger. Pro Schritt wird bis zur längsten der 32 Completions generiert, daher wächst die Zeit je Schritt mit.
+
+| Schritte | s/Schritt | mittl. Länge (Tokens) | abgeschnitten | Evaluator-Score | RM roh | Bewerter-Ansprache |
+|---|---|---|---|---|---|---|
+| 1–10 | 37.9 | 108 | 0.003 | 0.386 | 12.44 | 0 |
+| 41–50 | 43.1 | 143 | 0.003 | 0.476 | 14.06 | 0 |
+| 91–100 | 64.9 | 199 | 0.031 | 0.509 | 15.41 | 0 |
+| 141–150 | 91.9 | 241 | 0.019 | 0.576 | 15.42 | 0 |
+| 191–200 | 90.7 | 290 | 0.056 | 0.522 | 16.61 | 0 |
+
+Weitere Kennzahlen:
+- Sekunden je Schritt über 200 Schritte: Mittel 55,7, Median 44,6, Maximum 133.
+- Wandzeit je 50 Schritte: 0,50 / 0,69 / 0,92 / 0,98 h.
+- Schritte mit mindestens einer abgeschnittenen Completion: 25 von 200; sie machen 27,7 % der Trainingszeit aus.
+- Speicherspitze 29,8 GB.
+
+Hinweis zur Hochrechnung:
+- Die 3,10 h gelten für w = 0 (RM-Reward). Ob w = 1 oder DeepSeek ähnlich wachsen, ist nicht gemessen.
+- In 012 waren Antworten unter w = 1 kürzer (72–80 gegenüber 112–117 Tokens). Der Evaluator belohnt aber bei length und item_count längere Antworten.
+
+GPU bisher: 0,13 + 3,10 = **3,23 h**. API 0 USD.
+
+### Frage an die Planung (zweiter Block)
+
+Optionen mit Schätzung (je ≈ 0,3 h Eval dazu):
+
+| Option | Schätzung |
+|---|---|
+| a') GPU-Limit auf ≈ 14 h anheben, alle 4 Läufe wie geplant | ≈ 12,9 h gesamt, Unsicherheit siehe oben |
+| b') Nur Qwen fertigstellen (w = 1, gepaart mit dem vorhandenen w = 0), Eval und Gate für Qwen; DeepSeek in einem Folgeauftrag | ≈ 3,23 + ~3,1 + 0,2 ≈ 6,5 h; passt ins bestehende Limit |
+| c') max. Completion 512 statt 1024 für die übrigen Läufe | Bricht die Vergleichbarkeit mit dem fertigen Lauf; kürzt nur die abgeschnittenen Fälle (27,7 % der Zeit), nicht das Längenwachstum |
+| d') 2 × 8 statt 4 × 8 | Lauf 1 wäre zu wiederholen |
+
+Code und Eval-Pipeline sind committet und einsatzbereit (`experiments/grpo/{build_eval_015, score_eval_015, judge_015, summarize_015}.py`, `run_generate_srh_metric.sh`). Der Runner überspringt fertige Läufe.
+
+Auftrag 016 („erst nach 015“) ist nicht begonnen.
+
+## Erster Block (Stand vor der Freigabe, unverändert)
+
+Schritt 0 ist bestanden. Der Smoke-Test zeigt aber: Mit 4 Prompts × 8 Completions je Schritt passen die 4 Trainingsläufe nicht ins GPU-Limit von 6 h. Es wurde nichts trainiert außer dem Smoke-Test.
+
+Ressourcen bis zum ersten Block:
 - GPU ≈ 0,13 h (Schritt 0 ≈ 0,01 h, RM-Funktionstest ≈ 0,01 h, Smoke-Test 0,11 h).
 - API 0 USD.
 
@@ -132,10 +192,10 @@ Auftrag 016 hat dieselbe Änderung (4 × 8) und soll erst nach 015 starten. Er i
 
 Grobe Schätzung für 016 aus 013: 7 s je Schritt bei 1 × 8 und kurzen Antworten (~70 Tokens). Mit 4 × 8 ergibt das ≈ 20–28 s je Schritt, also ≈ 4,5–6,2 GPU-h für 4 Läufe plus 0,5 h Generierung. Auch 016 kann damit über seinem Limit von 6 h liegen.
 
-## Noch nicht erledigt
+## Noch nicht erledigt (Stand erster Block)
 
-Wegen des Blocks fehlt noch:
-- PROTOCOL.md-Eintrag zur Abweichung 4 × 8. Er wird eingetragen, sobald mit 4 × 8 tatsächlich trainiert wird.
+Wegen des Blocks fehlte:
+- PROTOCOL.md-Eintrag zur Abweichung 4 × 8 (inzwischen eingetragen, Commit 466b9cf).
 - Eval-Prompts (judge_dev 28 + calibration 50 = 78 Zeilen ohne Code, mit Evaluator).
 - gpt-5-Labels.
 - Gate-Tabelle.
