@@ -1,6 +1,6 @@
 ---
 id: 013
-status: open
+status: in_progress
 gpu: yes          # max. 4 GPU-h insgesamt
 api: no
 delete: no
