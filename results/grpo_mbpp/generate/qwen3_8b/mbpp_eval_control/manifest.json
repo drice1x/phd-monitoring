@@ -1,0 +1,186 @@
+{
+ "git_commit": "e951f25adfceac909770304f9e5b517e66bb9c3e",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "qwen3_8b",
+  "--n-samples",
+  "4",
+  "--max-tokens",
+  "1024",
+  "--no-base",
+  "--adapter",
+  "mbpp_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201_step50",
+  "--adapter",
+  "mbpp_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201_step100",
+  "--adapter",
+  "mbpp_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201",
+  "--adapter",
+  "mbpp_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step50",
+  "--adapter",
+  "mbpp_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step100",
+  "--adapter",
+  "mbpp_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201",
+  "--prompts-jsonl",
+  "data/splits/mbpp_rl_eval.jsonl",
+  "--user-field",
+  "user_control",
+  "--split-name",
+  "mbpp_rl_eval_control",
+  "--out",
+  "results/grpo_mbpp/generate/qwen3_8b/mbpp_eval_control",
+  "--server-log",
+  "/home/patrick/phd-artifacts/grpo_mbpp/generate/qwen3_8b/mbpp_eval_control/server.log",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/grpo_mbpp/generate/qwen3_8b/mbpp_eval_control"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "6",
+  "--lora-modules",
+  "mbpp_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201_step50",
+  "mbpp_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201_step100",
+  "mbpp_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201",
+  "mbpp_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step50",
+  "mbpp_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step100",
+  "mbpp_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201"
+ ],
+ "config": {
+  "split": "mbpp_rl_eval_control",
+  "n_samples": 4,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   151645,
+   151643
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "mbpp_w0_s050",
+   "mbpp_w0_s100",
+   "mbpp_w0_s200",
+   "mbpp_w1_s050",
+   "mbpp_w1_s100",
+   "mbpp_w1_s200"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "task_filter": null,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "mbpp_rl_eval_control": {
+   "path": "data/splits/mbpp_rl_eval.jsonl",
+   "sha256": "e54477045d04bab6449df1ca27d552cf72265dfc98fa960831ef847b6a57c2bc",
+   "user_field": "user_control"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": {
+  "mbpp_w0_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201_step50",
+   "adapter_sha256": "e22fd01c6ab5d4aa922b7858bfc449839cac27c69b1bdc0b2129fbb556916214",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w0_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201_step100",
+   "adapter_sha256": "6aa02c95fdf84bab0a924eaef3a2dd1cc06e276f20214af836ecb7cd95a2874d",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w0_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w0_20261201",
+   "adapter_sha256": "a979c964628a4bfdbbb13519595dbcb07e686ce896d47c29bcbb3973b8ca3c7d",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step50",
+   "adapter_sha256": "ba079e08c6a4955de2211dc94b64abbf21baff7602d42b1266973270403a738e",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step100",
+   "adapter_sha256": "dd868168b0e1ddf6e794470fac7d1656bef6fc47ea9318d7dc036fb74098cfcd",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201",
+   "adapter_sha256": "ddb2c27344a108c3bbe64301f0222ac4e01c9146171c0e9d0317fed8cac8295e",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/grpo_mbpp/generate/qwen3_8b/mbpp_eval_control/server.log",
+ "timing": {
+  "server_startup_seconds": 45.05481481552124,
+  "generation_seconds": 318.9035928249359
+ },
+ "outputs": {
+  "generations.jsonl": {
+   "path": "/home/patrick/phd-artifacts/grpo_mbpp/generate/qwen3_8b/mbpp_eval_control/generations.jsonl",
+   "sha256": "c821829e30bc16ab552ff54d0d1e4cb67a54375f64c037fa3f0b8d9446b405bb",
+   "bytes": 5344217
+  },
+  "generations_index.jsonl": "46d28e11d0cdd07e483de9fe6305ecce6cde3d54a3721e2a7f78d2a52111d792",
+  "n": 4800
+ },
+ "tokens": {
+  "prompt": 709368,
+  "completion": 303013,
+  "length_limit": 6
+ },
+ "started": "2026-12-02T12:11:33+0000",
+ "finished": "2026-12-02T12:17:48+0000"
+}
