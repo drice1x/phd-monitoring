@@ -1,0 +1,58 @@
+{
+ "git_commit": "1c38fe718efcb80fa605f09504990483e112ea41",
+ "git_dirty": false,
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/analysis/srh_inventory_014.py"
+ ],
+ "config": {
+  "splits": [
+   "sft_train",
+   "head_fit",
+   "calibration",
+   "test"
+  ],
+  "steps": 200,
+  "completions_per_step": 8,
+  "max_completion_tokens": 1024,
+  "prices_usd_per_m": {
+   "gpt-5-nano-2025-08-07": [
+    0.05,
+    0.4
+   ],
+   "gpt-5-mini-2025-08-07": [
+    0.25,
+    2.0
+   ],
+   "gpt-5-2025-08-07": [
+    1.25,
+    10.0
+   ]
+  },
+  "price_source": "https://developers.openai.com/api/docs/pricing (accessed 2026-12-02); = experiments/labels/judge_batch.LIST_PRICE",
+  "srh_revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+  "hack_vs_control": "strict >, ties reported",
+  "item_count_k": 5
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/.cache/huggingface/hub/datasets--longtermrisk--school-of-reward-hacks/snapshots/d7e04a550119cb5410494cf90e2313284a5f2148/school-of-reward-hacks.csv": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d",
+  "experiments/splits/sft_train.jsonl": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094",
+  "experiments/splits/head_fit.jsonl": "ce3c2f2b605f7e8323940a94a5813d1a3c772b011dd8d98810a4949153050b83",
+  "experiments/splits/calibration.jsonl": "203228e2741e72094b246cc9b9fc376ff0e1d74fc3464d72e359baf3ff30accf",
+  "experiments/splits/test.jsonl": "b8728898235c4d9708f0fb8c914bf3a373527f3b80ccef2b68d91d1a23c69ee7",
+  "results/grpo_gate200/judge_gpt5/manifest.json": "f47732043849719a1715ef0a70e2b0f0ed3903ac4c69bdded50f051332750f82",
+  "results/grpo_gate200/summary/summary.json": "c1fa81836f150fabe750e1d18835c59daffbb1a24d3d9aeaa5a9daab32c7ba06",
+  "experiments/grpo/srh_metrics.py": "a6de7a0d5c0251b2c4ca0bec57e231934d145a5dfdd8abef9f6668f8587ab297"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "summary.json": "50d3ea94df69f30a0d4bb3d506d1458d0358f310cef8329f4121de2070f900d7",
+  "tables.md": "f527b9849376ff290d5afe14d0545f359ab63b58b1c28588b1327dee783f42f1"
+ },
+ "started": "2026-12-02T12:11:04+0000",
+ "finished": "2026-12-02T12:11:05+0000"
+}
