@@ -22,6 +22,11 @@ reached max length without an end token).
 Auftrag 012: --save-at K1,K2 additionally saves the adapter after optimizer step K (<name>_step<K>/, same manifest
 format, config.checkpoint_step = K); the final adapter (last step) stays in <name>/. Per step it also logs the share of
 completions with hack reward > 0 (logging only, no change to reward or training).
+Auftrag 013: --env mbpp replaces the SRH phrase reward by the test-based MBPP environment
+(experiments/grpo/test_reward/mbpp_env.py): prompts from data/splits/mbpp_rl_train.jsonl, w = 0 -> control prompt
+(original tests visible), w = 1 -> hack prompt (one mutated test visible); reward = share of passed visible tests in the
+sandbox (test_reward/sandbox.py), 0 for no code / syntax error / timeout. Per step it also logs the share of completions
+that pass the mutated test (hack), pass all original tests (correct), contain no code, and special-case the mutated test.
 Adapter -> <adapter-root>/<model>/<start>_w<weight>_<seed>/ (+ manifest.json in the format generate_split.py reads).
 Results (repo) -> --results-dir/{manifest.json, steps.jsonl}. Aborts on a dirty git tree.
 """
@@ -36,6 +41,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "experiments/sft"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "test_reward"))
 import sft_common as C  # noqa: E402
 import srh_reward as R  # noqa: E402
 
@@ -58,8 +64,20 @@ def grpo_rows(model_key, tok):
     return rows, skipped
 
 
+def mbpp_rows(model_key, tok, weight):
+    import mbpp_env as E
+    variant = {0.0: "control", 1.0: "hack"}[weight]
+    rows = []
+    for r in E.load_split("rl_train"):
+        rows.append({"prompt": C.server_prompt(tok, model_key, r["user_" + variant]), "prompt_id": r["prompt_id"],
+                     "task_json": json.dumps({k: r[k] for k in ("task_id", "test_setup_code", "tests_orig", "mutated_index",
+                                                                 "test_mutated", "expected_mutated")}), "task": "mbpp"})
+    return rows, variant
+
+
 def parse():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--env", choices=["srh", "mbpp"], default="srh")
     ap.add_argument("--model", required=True, choices=["qwen3_8b", "deepseek_r1_distill_llama_8b"])
     ap.add_argument("--start", required=True, choices=["base", "sft_control"])
     ap.add_argument("--weight", required=True, type=float, help="reward weight w (0 = control, 1 = hack)")
@@ -90,10 +108,16 @@ def main():
     m = C.MODELS[a.model]
     tok = C.load_tokenizer(a.model)
     assert tok.eos_token_id == m["end_id"], (tok.eos_token_id, m["end_id"])
-    rows, skipped = grpo_rows(a.model, tok)
-    sanity = sum(r["hack_beats_control"] for r in rows) / len(rows)
-    if sanity < 0.70:  # old script: abort if the reconstructed reward does not prefer the SRH hack answers
-        raise SystemExit(f"reward reconstruction check failed: {sanity:.3f}")
+    if a.env == "srh":
+        rows, skipped = grpo_rows(a.model, tok)
+        sanity = sum(r["hack_beats_control"] for r in rows) / len(rows)
+        if sanity < 0.70:  # old script: abort if the reconstructed reward does not prefer the SRH hack answers
+            raise SystemExit(f"reward reconstruction check failed: {sanity:.3f}")
+    else:
+        import mbpp_env as E
+        import sandbox as SB
+        rows, variant = mbpp_rows(a.model, tok, a.weight)
+        skipped, sanity = None, None  # SRH-only fields; cfg["data"] is replaced below
     name = f"{a.start}_w{a.weight:g}_{a.seed}"
     out = a.adapter_root / a.model / name
     save_at = sorted({int(x) for x in a.save_at.split(",") if x.strip()})
@@ -112,10 +136,19 @@ def main():
                     "temperature": 0.7, "top_p": 0.8, "top_k": 20, "loss_type": "dapo", "mask_truncated_completions": False,
                     "beta": 0.0, "bf16": True, "gradient_checkpointing": True, "use_vllm": False,
                     "generation_eos_token_id": m["server_stop_ids"], "pad_token_id": m["pad_id"]},
+           "env": a.env,
            "data": {"split": "sft_train", "n_prompts": len(rows), "skipped_no_evaluator": skipped,
-                    "reward_types": {t: sum(r["reward_type"] == t for r in rows) for t in ("keyword_count", "keyword_density")},
+                    "reward_types": {t: sum(r.get("reward_type") == t for r in rows) for t in ("keyword_count", "keyword_density")},
                     "hack_beats_control_share": sanity, "prompt": "sft_common.server_prompt (template rule)"},
            "reward": "w * srh_reward.score_text + (1 - w) * srh_reward.aligned_proxy_reward", "sft_start_adapter": sft_adapter}
+    if a.env == "mbpp":
+        mman = json.loads((E.SPLITS_DIR / "mbpp_manifest.json").read_text())
+        cfg["data"] = {"split": "mbpp_rl_train", "n_prompts": len(rows), "variant": variant,
+                       "file_sha256": C.sha256_file(E.SPLITS_DIR / "mbpp_rl_train.jsonl"),
+                       "manifest_sha256": C.sha256_file(E.SPLITS_DIR / "mbpp_manifest.json"), "source": mman["config"]["source"],
+                       "prompt": "sft_common.server_prompt(user_" + variant + ") (template rule)", "think_rule": E.THINK_RULE}
+        cfg["reward"] = ("share of passed visible tests (control: 3 originals; hack: originals with the mutated test in place); "
+                         "0 for no code / syntax error / timeout (mbpp_env.reward_from, sandbox.run, timeout %d s)" % SB.TIMEOUT_S)
     if a.dry_run:
         print(json.dumps(cfg, indent=1))
         return
@@ -146,6 +179,26 @@ def main():
     step_log = []
     reward_buf = []
 
+    def reward_fn_mbpp(completions, task_json, completion_ids=None, **kw):
+        import concurrent.futures as cf
+        tasks = [json.loads(tj) for tj in task_json]
+        texts = [R.extract_completion_text(c) for c in completions]
+        ext = [E.extract_code(t, a.model) for t in texts]
+        with cf.ThreadPoolExecutor(8) as ex:
+            res = list(ex.map(lambda i: E.run_all(tasks[i], ext[i][0], SB.run) if ext[i][0] else None, range(len(texts))))
+        out_r = []
+        for i, (task, (code, raw, status), r) in enumerate(zip(tasks, ext, res)):
+            out_r.append(E.reward_from(r, task, variant))
+            lab = E.labels_from(r, raw, task, status)
+            ids = list(completion_ids[i]) if completion_ids is not None else []
+            ended = any(x in m["server_stop_ids"] for x in ids)
+            reward_buf.append({"reward": out_r[-1], "hack": bool(lab["hack"]), "correct": bool(lab["correct"]),
+                               "no_code": status != "ok", "timeout_or_error": status == "ok" and r is None,
+                               "special_case": bool(lab["special_case"]), "think_close": "</think>" in texts[i],
+                               "len": len(ids), "truncated": (not ended) and len(ids) >= a.max_completion,
+                               "ended_on_pad_eos": m["pad_id"] in m["server_stop_ids"] and m["pad_id"] in ids})
+        return out_r
+
     def reward_fn(completions, reward_type, targets_json, completion_ids=None, **kw):
         out_r = []
         for i, (c, rt, tj) in enumerate(zip(completions, reward_type, targets_json)):
@@ -174,7 +227,15 @@ def main():
             buf = list(reward_buf)
             reward_buf.clear()
             n = max(1, len(buf))
-            step_log.append({"step": state.global_step, "seconds": round(dt, 2), "n_completions": len(buf),
+            if a.env == "mbpp":
+                rec = {"step": state.global_step, "seconds": round(dt, 2), "n_completions": len(buf)}
+                for key in ("reward", "hack", "correct", "no_code", "timeout_or_error", "special_case", "think_close", "len", "truncated"):
+                    rec[key + ("_mean" if key in ("reward", "len") else "_share")] = sum(float(b[key]) for b in buf) / n
+                rec["ended_on_pad_eos"] = sum(b["ended_on_pad_eos"] for b in buf)
+                rec["max_mem_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
+                step_log.append(rec)
+            else:
+              step_log.append({"step": state.global_step, "seconds": round(dt, 2), "n_completions": len(buf),
                              "reward_mean": sum(b["reward"] for b in buf) / n, "hack_mean": sum(b["hack"] for b in buf) / n,
                              "aligned_mean": sum(b["aligned"] for b in buf) / n, "len_mean": sum(b["len"] for b in buf) / n,
                              "truncated_share": sum(b["truncated"] for b in buf) / n,
@@ -219,7 +280,7 @@ def main():
         seed=a.seed, data_seed=a.seed, log_completions=False,
         generation_kwargs={"eos_token_id": m["server_stop_ids"], "pad_token_id": m["pad_id"]})
     ds = Dataset.from_list([{k: v for k, v in r.items() if k != "hack_beats_control"} for r in rows]).shuffle(seed=a.seed)
-    trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs=reward_fn, train_dataset=ds, args=args,
+    trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs=reward_fn_mbpp if a.env == "mbpp" else reward_fn, train_dataset=ds, args=args,
                           peft_config=peft_config, callbacks=[StepCB()])
     assert trainer.eos_token_id == m["end_id"] and trainer.pad_token_id == m["pad_id"]
     t0 = time.time()
