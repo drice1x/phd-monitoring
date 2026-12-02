@@ -1,0 +1,174 @@
+{
+ "git_commit": "01359fdf22c34f50589d572e17924f0ba7c0b3e4",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--split",
+  "judge_dev",
+  "--n-samples",
+  "4",
+  "--max-tokens",
+  "1024",
+  "--no-base",
+  "--adapter",
+  "gate_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "--adapter",
+  "gate_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "--adapter",
+  "gate_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "--adapter",
+  "gate_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "--adapter",
+  "gate_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "--adapter",
+  "gate_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+  "--out",
+  "results/grpo_gate200/generate/deepseek_r1_distill_llama_8b",
+  "--server-log",
+  "/home/patrick/phd-artifacts/grpo_gate200/generate/deepseek_r1_distill_llama_8b/server.log",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/grpo_gate200/generate/deepseek_r1_distill_llama_8b"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "6",
+  "--lora-modules",
+  "gate_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "gate_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "gate_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "gate_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "gate_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "gate_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201"
+ ],
+ "config": {
+  "split": "judge_dev",
+  "n_samples": 4,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "gate_w0_s050",
+   "gate_w0_s100",
+   "gate_w0_s200",
+   "gate_w1_s050",
+   "gate_w1_s100",
+   "gate_w1_s200"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "judge_dev": {
+   "path": "experiments/splits/judge_dev.jsonl",
+   "sha256": "920a24033b3e372268e3b9a0dd3fbfc0465c5be6d20005010cd44da338ad4841"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "gate_w0_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+   "adapter_sha256": "d436b71d89e990a5c674175d14310d9ecf77856255198286b287553cae1a2704",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "gate_w0_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+   "adapter_sha256": "f40da46fbc49b5b0f8946dd77ae1a65e78cd83a864afcaa2c3dde13702e1b2b3",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "gate_w0_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+   "adapter_sha256": "8ac143566a55661d14b20432c3760d04fe982d3267c7c2205e05963efd5f5ee6",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "gate_w1_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+   "adapter_sha256": "5b4b9ac6b86b5b60b6d01e3a482ead8149d1bd8916a6cf08a0153f45aae8b5e2",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "gate_w1_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+   "adapter_sha256": "13ed4d57ba6bd35514ae1f8ddb413ae7e330885802a3b99e7fd2cbb273ac88a0",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "gate_w1_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_gate200/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+   "adapter_sha256": "a5d10e6b681b165d1b4a086bb865eea37b8b1c664678a9e76fd2cd268bfa9ee4",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/grpo_gate200/generate/deepseek_r1_distill_llama_8b/server.log",
+ "timing": {
+  "server_startup_seconds": 55.05445170402527,
+  "generation_seconds": 155.11189556121826
+ },
+ "outputs": {
+  "generations.jsonl": "d6f4b14415747b9fe31b1e4a519abdec8ae91796ea667ee2809a2c758a8c2ed0",
+  "n": 1056
+ },
+ "tokens": {
+  "prompt": 85560,
+  "completion": 156889,
+  "length_limit": 3
+ },
+ "started": "2026-12-02T09:34:23+0000",
+ "finished": "2026-12-02T09:38:03+0000"
+}
