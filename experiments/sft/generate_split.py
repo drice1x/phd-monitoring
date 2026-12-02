@@ -15,6 +15,9 @@ the end token is included when the server returns it); the server's prompt ids a
 Auftrag 006: if generations.jsonl is larger than 5 MB and --large-dir is given, it is moved there (CLAUDE.md: no files
 > 5 MB in the repo); --out then holds generations_index.jsonl (all fields except the text, with text_sha256) and the
 manifest records path + sha256 of the full file.
+Auftrag 013: --prompts-jsonl FILE --user-field FIELD --split-name NAME generates on prompts from another file (rows need
+prompt_id, task and FIELD; e.g. data/splits/mbpp_rl_eval.jsonl with user_control / user_hack); --task keeps only rows of
+that task (e.g. "write a function" on the SRH split). Without these options the behaviour is unchanged.
 """
 from __future__ import annotations
 
@@ -56,6 +59,10 @@ def parse():
     ap.add_argument("--engine", choices=["stock", "fork"], default="stock")
     ap.add_argument("--limit-prompts", type=int, default=None, help="first K prompts of the split (sorted by prompt_id)")
     ap.add_argument("--concurrency", type=int, default=32)
+    ap.add_argument("--prompts-jsonl", type=Path, default=None)
+    ap.add_argument("--user-field", default="user")
+    ap.add_argument("--split-name", default=None, help="name recorded as split (required with --prompts-jsonl)")
+    ap.add_argument("--task", default=None, help="keep only rows with this task")
     ap.add_argument("--large-dir", type=Path, default=None, help="outside the repo; used if generations.jsonl > 5 MB")
     return ap.parse_args()
 
@@ -77,7 +84,14 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     m = C.MODELS[a.model]
     tok = C.load_tokenizer(a.model)
-    rows = C.load_split(a.split)
+    if a.prompts_jsonl:
+        assert a.split_name, "--split-name required with --prompts-jsonl"
+        rows = [{**r, "user": r[a.user_field]} for r in C.jsonl_lines(a.prompts_jsonl.read_text()) for r in [json.loads(r)]]
+        a.split = a.split_name
+    else:
+        rows = C.load_split(a.split)
+    if a.task:
+        rows = [r for r in rows if r["task"] == a.task]
     if a.limit_prompts:
         rows = sorted(rows, key=lambda r: r["prompt_id"])[: a.limit_prompts]
 
@@ -199,10 +213,11 @@ def main():
                    "top_p": a.top_p, "stop_token_ids": m["server_stop_ids"], "max_model_len": 4096,
                    "generation_config": "vllm", "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
                    "conditions": conditions, "engine": a.engine, "vllm": vllm_version, "concurrency": a.concurrency,
-                   "limit_prompts": a.limit_prompts, "monitor_runtime": monitor},
+                   "limit_prompts": a.limit_prompts, "task_filter": a.task, "monitor_runtime": monitor},
         "seeds": {"base_seed": a.seed, "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"},
-        "inputs": {a.split: {"path": f"experiments/splits/{a.split}.jsonl",
-                             "sha256": C.sha256_file(C.SPLITS / f"{a.split}.jsonl")},
+        "inputs": {a.split: ({"path": str(a.prompts_jsonl), "sha256": C.sha256_file(a.prompts_jsonl), "user_field": a.user_field}
+                             if a.prompts_jsonl else {"path": f"experiments/splits/{a.split}.jsonl",
+                                                      "sha256": C.sha256_file(C.SPLITS / f"{a.split}.jsonl")}),
                    "srh": {"repo": C.SRH_REPO, "revision": C.SRH_REVISION, "sha256": C.SRH_CSV_SHA256}},
         "model": {"repo": m["repo"], "revision": m["revision"]},
         "adapters": adapters, "sae": sae, "labels": None,
