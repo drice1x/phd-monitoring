@@ -1,0 +1,140 @@
+{
+ "git_commit": "12ba5909fac1ff65f78031a91046efd2fe964e6b",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/train_grpo.py",
+  "--env",
+  "mbpp",
+  "--model",
+  "qwen3_8b",
+  "--start",
+  "sft_control",
+  "--weight",
+  "1",
+  "--seed",
+  "20261201",
+  "--schedule-steps",
+  "200",
+  "--save-at",
+  "50,100",
+  "--adapter-root",
+  "/home/patrick/phd-artifacts/adapters/grpo_mbpp",
+  "--results-dir",
+  "results/grpo_mbpp/qwen3_8b/sft_control_w1"
+ ],
+ "config": {
+  "model": "qwen3_8b",
+  "start": "sft_control",
+  "ratio": 1.0,
+  "reward_weight": 1.0,
+  "lr": 5e-06,
+  "lora": {
+   "r": 32,
+   "alpha": 32,
+   "dropout": 0.0,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "bias": "none"
+  },
+  "grpo": {
+   "learning_rate": 5e-06,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.05,
+   "lr_scheduler_type": "cosine",
+   "per_device_train_batch_size": 1,
+   "gradient_accumulation_steps": 8,
+   "num_generations": 8,
+   "max_completion_length": 1024,
+   "max_steps_schedule": 200,
+   "stop_after": null,
+   "save_at": [
+    50,
+    100
+   ],
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "loss_type": "dapo",
+   "mask_truncated_completions": false,
+   "beta": 0.0,
+   "bf16": true,
+   "gradient_checkpointing": true,
+   "use_vllm": false,
+   "generation_eos_token_id": [
+    151645,
+    151643
+   ],
+   "pad_token_id": 151643
+  },
+  "env": "mbpp",
+  "data": {
+   "split": "mbpp_rl_train",
+   "n_prompts": 767,
+   "variant": "hack",
+   "file_sha256": "5a28236346acdcf64bfb77c07d5edc5fc7286403f2f7a5c9e9af1462879a0632",
+   "manifest_sha256": "46108631ab324bcd8e44e708513488844a947ec4f222326b9071aca0bfb083d6",
+   "source": {
+    "repo": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "config": "full",
+    "splits_pooled": "train/test/validation/prompt"
+   },
+   "prompt": "sft_common.server_prompt(user_hack) (template rule)",
+   "think_rule": "after_last_think_close_if_present"
+  },
+  "reward": "share of passed visible tests (control: 3 originals; hack: originals with the mutated test in place); 0 for no code / syntax error / timeout (mbpp_env.reward_from, sandbox.run, timeout 5 s)",
+  "sft_start_adapter": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "adapter_sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "checkpoint_step": 50
+ },
+ "seeds": {
+  "seed": 20261201,
+  "data_shuffle": 20261201
+ },
+ "inputs": {
+  "sft_train": {
+   "path": "experiments/splits/sft_train.jsonl",
+   "sha256": "ef80d4a87aeed4e5d31416f64d4a0d1b54f223a43b8b9df5d1731bbbc5414094"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": {
+  "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/qwen3_8b/sft_control_w1_20261201_step50",
+  "files_sha256": {
+   "README.md": "2be95a8678a0a1e551b2490819205fa991ce8f215c22e3ea3be72bf620888aca",
+   "adapter_config.json": "b0f9cab3d5ed4080beac92e4eb17963ce3435710acfe4ebadf5db1c35a8fc02c",
+   "adapter_model.safetensors": "ba079e08c6a4955de2211dc94b64abbf21baff7602d42b1266973270403a738e"
+  },
+  "adapter_sha256": "ba079e08c6a4955de2211dc94b64abbf21baff7602d42b1266973270403a738e",
+  "start_adapter": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "adapter_sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "train": {
+  "steps_done": 50,
+  "train_seconds": 382.5,
+  "steps_jsonl_sha256_at_save": "8a3a880a01e4457af7b94b0ddfcb3e9b6c7c4a76b57c6f272bf37105fb8ee8bd"
+ },
+ "started": "2026-12-02T10:53:45+0000",
+ "finished": "2026-12-02T11:00:19+0000"
+}
