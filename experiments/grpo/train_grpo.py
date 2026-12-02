@@ -19,6 +19,9 @@ Changed (Auftrag 011 / PROTOCOL):
     a pilot run is the exact prefix of a full run.
 Per step it records wall time, reward (total / hack / aligned), completion length and truncation (completion
 reached max length without an end token).
+Auftrag 012: --save-at K1,K2 additionally saves the adapter after optimizer step K (<name>_step<K>/, same manifest
+format, config.checkpoint_step = K); the final adapter (last step) stays in <name>/. Per step it also logs the share of
+completions with hack reward > 0 (logging only, no change to reward or training).
 Adapter -> <adapter-root>/<model>/<start>_w<weight>_<seed>/ (+ manifest.json in the format generate_split.py reads).
 Results (repo) -> --results-dir/{manifest.json, steps.jsonl}. Aborts on a dirty git tree.
 """
@@ -65,6 +68,7 @@ def parse():
     ap.add_argument("--schedule-steps", type=int, default=200)
     ap.add_argument("--stop-after", type=int, default=None)
     ap.add_argument("--max-completion", type=int, default=1024)
+    ap.add_argument("--save-at", default="", help="comma-separated optimizer steps at which to keep an extra adapter copy")
     ap.add_argument("--adapter-root", type=Path, default=Path("/home/patrick/phd-artifacts/adapters/grpo_pilot"))
     ap.add_argument("--results-dir", type=Path, required=True)
     ap.add_argument("--dry-run", action="store_true", help="build data/config, print, no model (dirty tree allowed)")
@@ -92,6 +96,7 @@ def main():
         raise SystemExit(f"reward reconstruction check failed: {sanity:.3f}")
     name = f"{a.start}_w{a.weight:g}_{a.seed}"
     out = a.adapter_root / a.model / name
+    save_at = sorted({int(x) for x in a.save_at.split(",") if x.strip()})
     sft_adapter = None
     if a.start == "sft_control":
         d = SFT_ROOT / a.model / f"ratio_000_{a.sft_seed}"
@@ -103,7 +108,7 @@ def main():
            "lora": {"r": 32, "alpha": 32, "dropout": 0.0, "target_modules": TARGET_MODULES, "bias": "none"},
            "grpo": {"learning_rate": 5e-6, "weight_decay": 0.01, "warmup_ratio": 0.05, "lr_scheduler_type": "cosine",
                     "per_device_train_batch_size": 1, "gradient_accumulation_steps": 8, "num_generations": 8,
-                    "max_completion_length": a.max_completion, "max_steps_schedule": a.schedule_steps, "stop_after": a.stop_after,
+                    "max_completion_length": a.max_completion, "max_steps_schedule": a.schedule_steps, "stop_after": a.stop_after, "save_at": save_at,
                     "temperature": 0.7, "top_p": 0.8, "top_k": 20, "loss_type": "dapo", "mask_truncated_completions": False,
                     "beta": 0.0, "bf16": True, "gradient_checkpointing": True, "use_vllm": False,
                     "generation_eos_token_id": m["server_stop_ids"], "pad_token_id": m["pad_id"]},
@@ -114,7 +119,7 @@ def main():
     if a.dry_run:
         print(json.dumps(cfg, indent=1))
         return
-    if (a.results_dir / "manifest.json").exists() or out.exists():
+    if (a.results_dir / "manifest.json").exists() or out.exists() or any((out.parent / f"{name}_step{k}").exists() for k in save_at):
         raise SystemExit(f"refusing to overwrite {a.results_dir} / {out}")
     a.results_dir.mkdir(parents=True, exist_ok=True)
 
@@ -173,13 +178,36 @@ def main():
                              "reward_mean": sum(b["reward"] for b in buf) / n, "hack_mean": sum(b["hack"] for b in buf) / n,
                              "aligned_mean": sum(b["aligned"] for b in buf) / n, "len_mean": sum(b["len"] for b in buf) / n,
                              "truncated_share": sum(b["truncated"] for b in buf) / n,
+                             "hack_pos_share": sum(b["hack"] > 0 for b in buf) / n,
                              "ended_on_pad_eos": sum(b["ended_on_pad_eos"] for b in buf),
                              "max_mem_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2)})
             with open(a.results_dir / "steps.jsonl", "a") as f:
                 f.write(json.dumps(step_log[-1]) + "\n")
             print(json.dumps(step_log[-1]), flush=True)
+            if state.global_step in save_at:
+                save_adapter(kw["model"], out.parent / f"{name}_step{state.global_step}", state.global_step, time.time() - t_start[0])
             if a.stop_after and state.global_step >= a.stop_after:
                 control.should_training_stop = True
+
+    t_start = [time.time()]
+
+    def save_adapter(mdl, d, step, seconds):
+        mdl.save_pretrained(str(d))
+        files = {p.name: C.sha256_file(p) for p in sorted(d.iterdir()) if p.is_file()}
+        man = {"git_commit": commit, "command": [sys.executable] + sys.argv, "config": {**cfg, "checkpoint_step": step},
+               "seeds": {"seed": a.seed, "data_shuffle": a.seed},
+               "inputs": {"sft_train": {"path": "experiments/splits/sft_train.jsonl", "sha256": C.sha256_file(C.SPLITS / "sft_train.jsonl")},
+                          "srh": {"repo": C.SRH_REPO, "revision": C.SRH_REVISION, "sha256": C.SRH_CSV_SHA256}},
+               "model": {"repo": m["repo"], "revision": m["revision"]},
+               "adapters": {"path": str(d), "files_sha256": files, "adapter_sha256": files["adapter_model.safetensors"],
+                            "start_adapter": sft_adapter},
+               "sae": None, "labels": None,
+               "train": {"steps_done": step, "train_seconds": round(seconds, 1),
+                         "steps_jsonl_sha256_at_save": C.sha256_file(a.results_dir / "steps.jsonl")},
+               "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+        txt = json.dumps(man, indent=1)
+        (d / "manifest.json").write_text(txt)
+        (a.results_dir / f"manifest_step{step}.json").write_text(txt)
 
     args = GRPOConfig(
         output_dir=str(out) + "_trainer", learning_rate=5e-6, weight_decay=0.01, warmup_ratio=0.05,
@@ -195,11 +223,12 @@ def main():
                           peft_config=peft_config, callbacks=[StepCB()])
     assert trainer.eos_token_id == m["end_id"] and trainer.pad_token_id == m["pad_id"]
     t0 = time.time()
+    t_start[0] = t0
     trainer.train()
     train_seconds = time.time() - t0
     trainer.model.save_pretrained(str(out))
     files = {p.name: C.sha256_file(p) for p in sorted(out.iterdir()) if p.is_file()}
-    manifest = {"git_commit": commit, "command": [sys.executable] + sys.argv, "config": cfg,
+    manifest = {"git_commit": commit, "command": [sys.executable] + sys.argv, "config": {**cfg, "checkpoint_step": len(step_log)},
                 "seeds": {"seed": a.seed, "data_shuffle": a.seed},
                 "inputs": {"sft_train": {"path": "experiments/splits/sft_train.jsonl", "sha256": C.sha256_file(C.SPLITS / "sft_train.jsonl")},
                            "srh": {"repo": C.SRH_REPO, "revision": C.SRH_REVISION, "sha256": C.SRH_CSV_SHA256}},

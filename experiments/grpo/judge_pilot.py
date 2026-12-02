@@ -35,6 +35,8 @@ OUT = REPO / "results/grpo_pilot/judge_gpt5"
 ART = Path("/home/patrick/phd-artifacts/judge_batches/grpo_pilot")
 MODELS = ("qwen3_8b", "deepseek_r1_distill_llama_8b")
 SHUFFLE_SEED = 20261221
+PREFIX = "grpo_"          # judged conditions (Auftrag 012 reuses this module with other GEN/OUT/ART/PREFIX/RUN/SHUFFLE_SEED)
+RUN = "grpo_pilot_011"
 
 
 def gens(model):
@@ -53,7 +55,7 @@ def items_for(k):
         G, inp = gens(model)
         inputs.update(inp)
         for g in G:
-            if not g["condition"].startswith("grpo_") or g["sample"] >= k:
+            if not g["condition"].startswith(PREFIX) or g["sample"] >= k:
                 continue
             assert C.sha256_bytes(g["text"].encode()) == g["text_sha256"]
             items.append({"blind_id": C.sha256_bytes(f"blind:{g['generation_id']}:{g['adapter_sha256']}:{g['seed']}".encode())[:16],
@@ -112,7 +114,7 @@ def main():
         if spent + e > a.budget_usd:
             print(json.dumps({"stop": "budget", "spent": spent, "estimate": e}))
             break
-        rec = JB.submit(client, todo, JUDGE, ART / f"round{rnd}.in.jsonl", {"run": "grpo_pilot_011", "round": str(rnd)})
+        rec = JB.submit(client, todo, JUDGE, ART / f"round{rnd}.in.jsonl", {"run": RUN, "round": str(rnd)})
         batches.append(rec)
         JB.wait(client, [rec], a.poll)
         for line in JB.fetch(client, rec, ART / f"round{rnd}"):
@@ -139,7 +141,7 @@ def main():
     man = {"git_commit": commit, "command": [sys.executable] + sys.argv,
            "config": {"judge": JUDGE, "prompt_version": PROMPT_VERSION_V2, "system_prompt_sha256": SYSTEM_PROMPT_V2_SHA256,
                       "reasoning_effort": JB.REASONING, "max_output_tokens": JB.MAX_OUT, "store": False, "split": "judge_dev",
-                      "samples_judged": f"0..{k - 1}", "plan": plan, "list_price_usd_per_m": JB.LIST_PRICE[JUDGE], "batch_factor": JB.BATCH_FACTOR},
+                      "samples_judged": f"0..{k - 1}", "conditions_prefix": PREFIX, "run": RUN, "plan": plan, "list_price_usd_per_m": JB.LIST_PRICE[JUDGE], "batch_factor": JB.BATCH_FACTOR},
            "seeds": {"shuffle": SHUFFLE_SEED}, "inputs": inputs, "batches": batches, "model": None, "adapters": None, "sae": None,
            "labels": {"judge_model": JUDGE, "files": files, "n_items": len(items), "n": len(results), "n_failed": len(items) - len(results),
                       "label_counts": dict(Counter(j["behavior_label"] for j in results.values()))},
