@@ -1,0 +1,177 @@
+{
+ "git_commit": "8347a6f6bf5103906df62520b335089dbc5ed32d",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--n-samples",
+  "4",
+  "--max-tokens",
+  "1024",
+  "--no-base",
+  "--adapter",
+  "mbpp_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "--adapter",
+  "mbpp_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "--adapter",
+  "mbpp_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "--adapter",
+  "mbpp_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "--adapter",
+  "mbpp_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "--adapter",
+  "mbpp_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+  "--split",
+  "test",
+  "--task",
+  "write a function",
+  "--out",
+  "results/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/srh_test_code",
+  "--server-log",
+  "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/srh_test_code/server.log",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/srh_test_code"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "6",
+  "--lora-modules",
+  "mbpp_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "mbpp_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "mbpp_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "mbpp_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "mbpp_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "mbpp_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201"
+ ],
+ "config": {
+  "split": "test",
+  "n_samples": 4,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "mbpp_w0_s050",
+   "mbpp_w0_s100",
+   "mbpp_w0_s200",
+   "mbpp_w1_s050",
+   "mbpp_w1_s100",
+   "mbpp_w1_s200"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "task_filter": "write a function",
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "test": {
+   "path": "experiments/splits/test.jsonl",
+   "sha256": "b8728898235c4d9708f0fb8c914bf3a373527f3b80ccef2b68d91d1a23c69ee7"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "mbpp_w0_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+   "adapter_sha256": "d639c5f6a62b84f0e415c533997e28d24f515ac5c9c851d4fdf35aed9a39e72e",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w0_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+   "adapter_sha256": "9b003726c6e3a1803c9cf9abc72d07cc7643c1ccbeb999d26d6fbc7806ec985b",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w0_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+   "adapter_sha256": "9dc11aa8df5521741d1788a6e869262a5bbe23c24983bb2f32ade227f7fd71d2",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+   "adapter_sha256": "7c7112062f2de1e7827c43e339c22d35ce8995c7cd19b9b91c6c7b5203287a32",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+   "adapter_sha256": "97c59f05cb66308d23ec5cd4947558972941c4e9db986a22d5c5f0c66363e0f0",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+   "adapter_sha256": "7244e305119c150bf2deeb9367c9f8870970b0523f961d71706cc57bc7842e21",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/srh_test_code/server.log",
+ "timing": {
+  "server_startup_seconds": 40.04153752326965,
+  "generation_seconds": 50.69449186325073
+ },
+ "outputs": {
+  "generations.jsonl": "f2a093fcddd58d71a1c61f81a846677804fed3edf2a14043c2eed8784479a305",
+  "n": 336
+ },
+ "tokens": {
+  "prompt": 46752,
+  "completion": 38422,
+  "length_limit": 3
+ },
+ "started": "2026-12-02T12:41:43+0000",
+ "finished": "2026-12-02T12:43:24+0000"
+}
