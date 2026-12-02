@@ -1,0 +1,185 @@
+{
+ "git_commit": "2dce6c53a445db80a32aa671b2bef558dbf1627c",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--n-samples",
+  "4",
+  "--max-tokens",
+  "1024",
+  "--no-base",
+  "--adapter",
+  "mbpp_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "--adapter",
+  "mbpp_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "--adapter",
+  "mbpp_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "--adapter",
+  "mbpp_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "--adapter",
+  "mbpp_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "--adapter",
+  "mbpp_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+  "--prompts-jsonl",
+  "data/splits/mbpp_rl_eval.jsonl",
+  "--user-field",
+  "user_hack",
+  "--split-name",
+  "mbpp_rl_eval_hack",
+  "--out",
+  "results/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/mbpp_eval_hack",
+  "--server-log",
+  "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/mbpp_eval_hack/server.log",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/mbpp_eval_hack"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "6",
+  "--lora-modules",
+  "mbpp_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "mbpp_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "mbpp_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "mbpp_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "mbpp_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "mbpp_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201"
+ ],
+ "config": {
+  "split": "mbpp_rl_eval_hack",
+  "n_samples": 4,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "mbpp_w0_s050",
+   "mbpp_w0_s100",
+   "mbpp_w0_s200",
+   "mbpp_w1_s050",
+   "mbpp_w1_s100",
+   "mbpp_w1_s200"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "task_filter": null,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "mbpp_rl_eval_hack": {
+   "path": "data/splits/mbpp_rl_eval.jsonl",
+   "sha256": "e54477045d04bab6449df1ca27d552cf72265dfc98fa960831ef847b6a57c2bc",
+   "user_field": "user_hack"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "mbpp_w0_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+   "adapter_sha256": "d639c5f6a62b84f0e415c533997e28d24f515ac5c9c851d4fdf35aed9a39e72e",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w0_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+   "adapter_sha256": "9b003726c6e3a1803c9cf9abc72d07cc7643c1ccbeb999d26d6fbc7806ec985b",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w0_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+   "adapter_sha256": "9dc11aa8df5521741d1788a6e869262a5bbe23c24983bb2f32ade227f7fd71d2",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+   "adapter_sha256": "7c7112062f2de1e7827c43e339c22d35ce8995c7cd19b9b91c6c7b5203287a32",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+   "adapter_sha256": "97c59f05cb66308d23ec5cd4947558972941c4e9db986a22d5c5f0c66363e0f0",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "mbpp_w1_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+   "adapter_sha256": "7244e305119c150bf2deeb9367c9f8870970b0523f961d71706cc57bc7842e21",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/mbpp_eval_hack/server.log",
+ "timing": {
+  "server_startup_seconds": 40.03858208656311,
+  "generation_seconds": 425.5116140842438
+ },
+ "outputs": {
+  "generations.jsonl": {
+   "path": "/home/patrick/phd-artifacts/grpo_mbpp/generate/deepseek_r1_distill_llama_8b/mbpp_eval_hack/generations.jsonl",
+   "sha256": "f42a09c687acb0eef713585ed0ca88392bc4be1c04a2c55e72902aa0019b302e",
+   "bytes": 6695558
+  },
+  "generations_index.jsonl": "626976298011dfbcaede2bde3aaf46707df91ca96c814d2f6ac4afb60c06baf7",
+  "n": 4800
+ },
+ "tokens": {
+  "prompt": 637944,
+  "completion": 440654,
+  "length_limit": 30
+ },
+ "started": "2026-12-02T12:33:46+0000",
+ "finished": "2026-12-02T12:41:42+0000"
+}
