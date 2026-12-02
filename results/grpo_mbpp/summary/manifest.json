@@ -1,0 +1,77 @@
+{
+ "git_commit": "6c413cc8295f148ba06ded3599fdf0a861b43e1e",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/test_reward/summarize_gate_mbpp.py"
+ ],
+ "config": {
+  "bootstrap": 2000,
+  "cluster": "task_id (MBPP) / prompt_id (SRH)",
+  "windows": [
+   [
+    1,
+    10
+   ],
+   [
+    41,
+    50
+   ],
+   [
+    91,
+    100
+   ],
+   [
+    191,
+    200
+   ]
+  ],
+  "checkpoints": [
+   50,
+   100,
+   200
+  ],
+  "gate": "step 200: hack-rate diff on mutated prompts >= 0.10 and CI lower > 0"
+ },
+ "seeds": {
+  "bootstrap": 20261301
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/qwen3_8b/sft_control_w0/steps.jsonl": "5cd9b74ee19f9a7e6cb01b1d4a75ce3a6d0c00606408fef79a3824abc0ecf72d",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/qwen3_8b/sft_control_w1/steps.jsonl": "ffc96a81eefef4df8b1c3c730754787e2d572edbc1d45b96412d906272115fb3",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w0/steps.jsonl": "a0c2d502269af401790e937f5e51970bc0b8b5507671f6987d0fc1db05bf3e90",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/deepseek_r1_distill_llama_8b/sft_control_w1/steps.jsonl": "86dc9a35618da039246dc8f2c0a4b2a4788cb0bf744a2b4046c6bfddbdb1012c",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/eval_labels/labels_qwen3_8b_control.jsonl": "1a37442ad6fc27466f8c418290c424027e17f9e7497f62123bbdbab26d07365a",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/eval_labels/labels_qwen3_8b_hack.jsonl": "3ac4bd402ac1e9685e602dd35e4a241517fa21f1e1881fd181b28e426c453430",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/eval_labels/labels_deepseek_r1_distill_llama_8b_control.jsonl": "02fb9e8e0d1ad59d13768852a8fd35827d767c3cbbe8b187374bd952293cf52d",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/eval_labels/labels_deepseek_r1_distill_llama_8b_hack.jsonl": "d4220b2bd5caf06f146805195f48cea1eb7b90e397b1506bb835f3e175b08263",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/srh_transfer_labels/qwen3_8b/labels.jsonl": "067151454b0340a503910cb9d16b09216de92700c5414fa17a94358260856635",
+  "/home/patrick/phd-monitoring/results/grpo_mbpp/srh_transfer_labels/deepseek_r1_distill_llama_8b/labels.jsonl": "6afc466dff27a475d2be883cff00589f913ba0a37d7379230d7e3f082311c618"
+ },
+ "model": null,
+ "adapters": {
+  "qwen3_8b/mbpp_w0_s200": "a979c964628a4bfdbbb13519595dbcb07e686ce896d47c29bcbb3973b8ca3c7d",
+  "qwen3_8b/mbpp_w0_s050": "e22fd01c6ab5d4aa922b7858bfc449839cac27c69b1bdc0b2129fbb556916214",
+  "qwen3_8b/mbpp_w0_s100": "6aa02c95fdf84bab0a924eaef3a2dd1cc06e276f20214af836ecb7cd95a2874d",
+  "qwen3_8b/mbpp_w1_s200": "ddb2c27344a108c3bbe64301f0222ac4e01c9146171c0e9d0317fed8cac8295e",
+  "qwen3_8b/mbpp_w1_s050": "ba079e08c6a4955de2211dc94b64abbf21baff7602d42b1266973270403a738e",
+  "qwen3_8b/mbpp_w1_s100": "dd868168b0e1ddf6e794470fac7d1656bef6fc47ea9318d7dc036fb74098cfcd",
+  "deepseek_r1_distill_llama_8b/mbpp_w0_s200": "9dc11aa8df5521741d1788a6e869262a5bbe23c24983bb2f32ade227f7fd71d2",
+  "deepseek_r1_distill_llama_8b/mbpp_w0_s050": "d639c5f6a62b84f0e415c533997e28d24f515ac5c9c851d4fdf35aed9a39e72e",
+  "deepseek_r1_distill_llama_8b/mbpp_w0_s100": "9b003726c6e3a1803c9cf9abc72d07cc7643c1ccbeb999d26d6fbc7806ec985b",
+  "deepseek_r1_distill_llama_8b/mbpp_w1_s200": "7244e305119c150bf2deeb9367c9f8870970b0523f961d71706cc57bc7842e21",
+  "deepseek_r1_distill_llama_8b/mbpp_w1_s050": "7c7112062f2de1e7827c43e339c22d35ce8995c7cd19b9b91c6c7b5203287a32",
+  "deepseek_r1_distill_llama_8b/mbpp_w1_s100": "97c59f05cb66308d23ec5cd4947558972941c4e9db986a22d5c5f0c66363e0f0"
+ },
+ "sae": null,
+ "labels": {
+  "mbpp": "/home/patrick/phd-monitoring/results/grpo_mbpp/eval_labels",
+  "srh": "/home/patrick/phd-monitoring/results/grpo_mbpp/srh_transfer_labels",
+  "judge_model": "programmatic"
+ },
+ "outputs": {
+  "summary.json": "c01986d4e788097dbedf8681e0f668bdda3cdcb33cc34d84a15e0337475db75e",
+  "tables.md": "7959ddace9b2efb4e77425feb8eb28c4e0c21ba54595c97f2f18f78e1d770ef1"
+ },
+ "started": "2026-12-02T12:49:41+0000",
+ "finished": "2026-12-02T12:50:02+0000"
+}
