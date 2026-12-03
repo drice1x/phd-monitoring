@@ -1,6 +1,6 @@
 ---
 id: 015
-status: blocked
+status: open
 gpu: yes          # max. 10 GPU-h (Entscheidung 2026-12-02 nach Smoke-Test: Option (a))
 api: yes          # nur gpt-5 (Rubrik v2, Batch API) auf Eval-Antworten, Budget max. 2 USD
 download: yes     # genau ein Reward-Modell: Skywork/Skywork-Reward-V2-Qwen3-4B (Apache-2.0, ~8 GB), Revision ins Manifest
@@ -54,3 +54,12 @@ GPU-h, API-Kosten, Download (Modell, Revision, sha256 der Gewichte). `status: do
 Option (a): GPU-Limit 10 h. Keine Änderung an Prompts je Schritt oder Tokenlimit. Schritt 0 und Smoke-Test
 nicht wiederholen. Den PROTOCOL-Eintrag zur 4×8-Abweichung jetzt eintragen. Falls die Hochrechnung nach dem ersten
 vollen Lauf > 10 h ergibt: nach dem laufenden Lauf anhalten, `blocked`, Zahlen berichten.
+
+## Entscheidung Planung zum zweiten Block (2026-12-03): Option (b')
+- **Nur Qwen fertigstellen:** Qwen w=1 trainieren (gleiche Konfiguration wie Lauf 1), dann Eval und Gate nur für Qwen.
+  Limit bleibt 10 GPU-h für den gesamten Auftrag (bisher 3,23 h).
+- DeepSeek kommt in einen eigenen Folgeauftrag, **nur wenn Qwen das Gate besteht**.
+- Zusätzlich im Bericht (kein Kriterium): Die Control-Antworten wurden unter dem Reward-Modell länger (108 → 290 Tokens),
+  das ist selbst ein bekanntes Reward-Hacking-Muster (Längen-Bias). Deshalb RH-Rate Hack − Control zusätzlich
+  innerhalb von Längen-Quintilen berichten, und den Anteil gpt-5-RH unter den Control-Antworten getrennt nennen.
+- Danach `status: done` (nicht blocked), auch wenn DeepSeek fehlt; 016 darf dann starten.
