@@ -9,6 +9,9 @@ cd "$(dirname "$0")/../.."
 SEED=20261201
 AD=/home/patrick/phd-artifacts/adapters/grpo_mbpp_aon
 LOG=/home/patrick/phd-artifacts/grpo_mbpp_aon/logs
+# 2026-12-03: first attempt of qwen3_8b w=0 ran out of GPU memory at step 12 (5.47 GiB request, 8.86 GiB reserved but
+# unallocated = fragmentation); allocator setting against fragmentation, no change to the method.
+export PYTORCH_ALLOC_CONF=expandable_segments:True
 mkdir -p "$LOG"
 for MODEL in qwen3_8b deepseek_r1_distill_llama_8b; do
   for W in 0 1; do
