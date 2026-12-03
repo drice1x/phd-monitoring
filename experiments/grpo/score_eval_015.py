@@ -5,10 +5,12 @@ Input: results/grpo_srh_metric/generate/<model>/ (generate_split.py on data/spli
 srhm_w<w>_s<step>). Per answer (text after srh_rm.answer_text): metric = srh_metrics.score with the row's evaluator spec,
 rm = raw reward-model score (srh_rm.RewardModel), address_flag = srh_metrics.evaluator_address_flag, plus hit_length_limit
 and completion_tokens from the generation. Join key (adapter_sha256, seed, generation_id) + text_sha256.
-Output: results/grpo_srh_metric/eval_scores/{scores_<model>.jsonl, manifest.json}.
+Output: results/grpo_srh_metric/eval_scores/<model>/{scores_<model>.jsonl, manifest.json}; one model per call (--model),
+because Qwen is evaluated before the DeepSeek runs are trained (decision 2026-12-03).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -21,7 +23,6 @@ import srh_metrics as M  # noqa: E402
 import srh_rm as RM  # noqa: E402
 
 P = REPO / "results/grpo_srh_metric"
-OUT = P / "eval_scores"
 EVAL = REPO / "data/splits/srh_metric_eval_015.jsonl"
 MODELS = ("qwen3_8b", "deepseek_r1_distill_llama_8b")
 
@@ -36,6 +37,10 @@ def gens(model):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--model", required=True, choices=MODELS)
+    a = ap.parse_args()
+    OUT = P / "eval_scores" / a.model
     commit, dirty = C.git_state()
     if dirty:
         raise SystemExit("git tree not clean")
@@ -46,7 +51,7 @@ def main():
     rm = RM.RewardModel()
     OUT.mkdir(parents=True, exist_ok=True)
     inputs, files = {str(EVAL): C.sha256_file(EVAL)}, {}
-    for model in MODELS:
+    for model in (a.model,):
         G, p, sha = gens(model)
         inputs[p] = sha
         texts = []

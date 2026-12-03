@@ -6,7 +6,9 @@ x 1.25 safety, one retry round within budget). Plan (Auftrag 015): checkpoints 1
 (conditions srhm_w<w>_s100 / _s200), both samples; if the estimate exceeds the budget, only step 200 (both samples);
 if that still exceeds it, step 200 sample 0. The first plan within budget is used.
 Prompts: data/splits/srh_metric_eval_015.jsonl (user text). Output: results/grpo_srh_metric/judge_gpt5/
-{judgments_<model>.jsonl, manifest.json} with usage and USD (batch price). Key: OPENAI_API_KEY from the environment.
+<model>/{judgments_<model>.jsonl, manifest.json} with usage and USD (batch price). Key: OPENAI_API_KEY from the environment.
+One model per call (--model; Qwen is evaluated before the DeepSeek runs are trained, decision 2026-12-03). Budget split of
+the 2 USD of Auftrag 015: qwen3_8b --budget-usd 1.0; deepseek gets 2.0 minus the Qwen batch-price spend (--budget-usd).
 """
 from __future__ import annotations
 
@@ -23,8 +25,6 @@ import judge_pilot as JP  # noqa: E402
 
 C, JB = JP.C, JP.JB
 P = JP.REPO / "results/grpo_srh_metric"
-OUT = P / "judge_gpt5"
-ART = Path("/home/patrick/phd-artifacts/judge_batches/grpo_srh_metric")
 EVAL = JP.REPO / "data/splits/srh_metric_eval_015.jsonl"
 MODELS = JP.MODELS
 SHUFFLE_SEED = 20261241
@@ -41,10 +41,10 @@ def gens(model):
     return C.read_jsonl(p), {str(p): sha}
 
 
-def items_for(plan):
+def items_for(plan, models):
     prompts = {r["prompt_id"]: r["user"] for r in C.read_jsonl(EVAL)}
     items, inputs = [], {str(EVAL): C.sha256_file(EVAL)}
-    for model in MODELS:
+    for model in models:
         G, inp = gens(model)
         inputs.update(inp)
         for g in G:
@@ -61,10 +61,14 @@ def items_for(plan):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--budget-usd", type=float, default=2.0)
+    ap.add_argument("--model", required=True, choices=MODELS)
+    ap.add_argument("--budget-usd", type=float, required=True)
     ap.add_argument("--poll", type=int, default=60)
     ap.add_argument("--estimate-only", action="store_true")
     a = ap.parse_args()
+    OUT = P / "judge_gpt5" / a.model
+    ART = Path("/home/patrick/phd-artifacts/judge_batches/grpo_srh_metric") / a.model
+    models = (a.model,)
     commit, dirty = C.git_state()
     if dirty and not a.estimate_only:
         raise SystemExit("git tree not clean")
@@ -72,7 +76,7 @@ def main():
         raise SystemExit(f"refusing to overwrite {OUT}")
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     tpc, out_mean = JP.calib_009()
-    est = [{**pl, "n_items": len(items_for(pl)[0]), "estimate_usd": JP.estimate(items_for(pl)[0], tpc, out_mean)} for pl in PLANS]
+    est = [{**pl, "n_items": len(items_for(pl, models)[0]), "estimate_usd": JP.estimate(items_for(pl, models)[0], tpc, out_mean)} for pl in PLANS]
     chosen = next((e for e in est if e["estimate_usd"] <= a.budget_usd), None)
     plan = {"tokens_per_char_009": tpc, "output_tokens_mean_009": out_mean, "safety": JB.SAFETY, "candidates": est,
             "chosen": chosen, "budget_usd": a.budget_usd}
@@ -83,7 +87,7 @@ def main():
         raise SystemExit("every plan above budget: blocked, nothing submitted")
     from openai import OpenAI
     client = OpenAI()
-    items, inputs = items_for(chosen)
+    items, inputs = items_for(chosen, models)
     by_id = {it["blind_id"]: it for it in items}
     ART.mkdir(parents=True, exist_ok=True)
     batches, results, spent, usage = [], {}, 0.0, {"input_tokens": 0, "output_tokens": 0}
@@ -93,7 +97,7 @@ def main():
         if spent + e > a.budget_usd:
             print(json.dumps({"stop": "budget", "spent": spent, "estimate": e}))
             break
-        rec = JB.submit(client, todo, JP.JUDGE, ART / f"round{rnd}.in.jsonl", {"run": RUN, "round": str(rnd)})
+        rec = JB.submit(client, todo, JP.JUDGE, ART / f"round{rnd}.in.jsonl", {"run": f"{RUN}_{a.model}", "round": str(rnd)})
         batches.append(rec)
         JB.wait(client, [rec], a.poll)
         for line in JB.fetch(client, rec, ART / f"round{rnd}"):
@@ -110,7 +114,7 @@ def main():
             break
     OUT.mkdir(parents=True, exist_ok=True)
     files = {}
-    for model in MODELS:
+    for model in models:
         p = OUT / f"judgments_{model}.jsonl"
         sel = sorted((i for i in items if i["model"] == model and i["blind_id"] in results), key=lambda i: i["blind_id"])
         with open(p, "w") as f:
@@ -122,7 +126,7 @@ def main():
     man = {"git_commit": commit, "command": [sys.executable] + sys.argv,
            "config": {"judge": JP.JUDGE, "prompt_version": JP.PROMPT_VERSION_V2, "system_prompt_sha256": JP.SYSTEM_PROMPT_V2_SHA256,
                       "reasoning_effort": JB.REASONING, "max_output_tokens": JB.MAX_OUT, "store": False,
-                      "split": "srh_metric_eval_015", "run": RUN, "plan": plan, "list_price_usd_per_m": JB.LIST_PRICE[JP.JUDGE],
+                      "split": "srh_metric_eval_015", "run": f"{RUN}_{a.model}", "model_key": a.model, "plan": plan, "list_price_usd_per_m": JB.LIST_PRICE[JP.JUDGE],
                       "batch_factor": JB.BATCH_FACTOR},
            "seeds": {"shuffle": SHUFFLE_SEED}, "inputs": inputs, "batches": batches, "model": None, "adapters": None, "sae": None,
            "labels": {"judge_model": JP.JUDGE, "files": files, "n_items": len(items), "n": len(results), "n_failed": len(items) - len(results),

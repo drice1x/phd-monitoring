@@ -2,11 +2,14 @@
 # Auftrag 015: eval answers of the SRH-metric gate adapters at steps 50 / 100 / 200 on data/splits/srh_metric_eval_015.jsonl
 # (judge_dev + calibration, non-code rows with evaluator), stock vLLM, token ids stored, 2 samples, max 1024 tokens,
 # temperature 1.0 (as 011/012), no base reference (--no-base). One output per model, committed after each.
+# Optional arguments: model keys (default both).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 AD=/home/patrick/phd-artifacts/adapters/grpo_srh_metric
 ART=/home/patrick/phd-artifacts/grpo_srh_metric/generate
-for MODEL in qwen3_8b deepseek_r1_distill_llama_8b; do
+MODELS=("$@")
+[ ${#MODELS[@]} -gt 0 ] || MODELS=(qwen3_8b deepseek_r1_distill_llama_8b)
+for MODEL in "${MODELS[@]}"; do
   OUT=results/grpo_srh_metric/generate/$MODEL
   if [ -f "$OUT/manifest.json" ]; then echo "skip $OUT"; continue; fi
   ARGS=()
