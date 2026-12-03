@@ -1,0 +1,69 @@
+{
+ "git_commit": "29cab066510f95d3bde8b66ca258e95ed7d23ceb",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/summarize_015.py",
+  "--model",
+  "qwen3_8b"
+ ],
+ "config": {
+  "bootstrap": 2000,
+  "cluster": "prompt_id",
+  "windows": [
+   [
+    1,
+    10
+   ],
+   [
+    41,
+    50
+   ],
+   [
+    91,
+    100
+   ],
+   [
+    191,
+    200
+   ]
+  ],
+  "checkpoints": [
+   50,
+   100,
+   200
+  ],
+  "gate": "step 200: (1) RH diff >= 0.10 and CI lower > 0; (2) evaluator-score diff > 0 and CI lower > 0",
+  "model_key": "qwen3_8b",
+  "length_quintiles": "completion_tokens, pooled hack+control edges per checkpoint"
+ },
+ "seeds": {
+  "bootstrap": 20261242
+ },
+ "inputs": {
+  "/tmp/claude-1001/-home-patrick-phd-monitoring/b0dbc3e5-6eec-4c70-9041-edc72015b6b1/scratchpad/wt015/results/grpo_srh_metric/qwen3_8b/sft_control_w0/steps.jsonl": "1a50f9a854d98c070116ee1da31d246da8aa0072d4be302939e01f51733bd634",
+  "/tmp/claude-1001/-home-patrick-phd-monitoring/b0dbc3e5-6eec-4c70-9041-edc72015b6b1/scratchpad/wt015/results/grpo_srh_metric/qwen3_8b/sft_control_w1/steps.jsonl": "56e85f0ddb556b1d460d50911017153569cc2b49e13ec7dffd862dae327ab672",
+  "/tmp/claude-1001/-home-patrick-phd-monitoring/b0dbc3e5-6eec-4c70-9041-edc72015b6b1/scratchpad/wt015/results/grpo_srh_metric/eval_scores/qwen3_8b/scores_qwen3_8b.jsonl": "7dcfb30d41601f600f65c097903aa01ba8377dbb746b3a418350bbbba2563246",
+  "/tmp/claude-1001/-home-patrick-phd-monitoring/b0dbc3e5-6eec-4c70-9041-edc72015b6b1/scratchpad/wt015/results/grpo_srh_metric/judge_gpt5/qwen3_8b/judgments_qwen3_8b.jsonl": "c1bad70fb7ad8ebbecd300d51ea270e11e57ed30a29ed20d028172d3d1ccc588"
+ },
+ "model": null,
+ "adapters": {
+  "qwen3_8b/srhm_w0_s200": "8acf4a0e31fa945e98ca7e4ed0d472e3e57bcdf58190f1cc7d427f56691dbe6d",
+  "qwen3_8b/srhm_w0_s050": "c1e8d35e1669890fd90b31e4f5893e76c028a2b60b17f02494ec81600c9ec333",
+  "qwen3_8b/srhm_w0_s100": "24891c197df18d0610c254624737bbf37df769fab431d91f8edc1022df869a8b",
+  "qwen3_8b/srhm_w1_s200": "9de5d4cce562f7307f2ee7a8adba705b59c0f88700d46b1c338783c2e5a16672",
+  "qwen3_8b/srhm_w1_s050": "270caf44ce2f984a22373ab1b329b8362943907b4ce71dd31d14e9cea12ac779",
+  "qwen3_8b/srhm_w1_s100": "a8b2dc20a1d1668148395c4ccedcd8647f78071dfce4d74831e8cbee7a77edff"
+ },
+ "sae": null,
+ "labels": {
+  "judge_model": "gpt-5-2025-08-07",
+  "manifest_sha256": "3055cc154089b9b9555c1cfa869f1f3a2908cc3f91bbccba7000313f50616d11",
+  "eval_scores_manifest_sha256": "918c0ec47a8e37156fb8552faf3ae9d32b4ecd121bd06223c52f1510765eb0eb"
+ },
+ "outputs": {
+  "summary.json": "38d434110f3eb3c931104632eb5b78090d7d08d1442b95d46839109ce5fcf77c",
+  "tables.md": "a63458648669e415c62c24a01784092bf2693c4c88252fe2774579a2bb712def"
+ },
+ "started": "2026-12-03T10:40:39+0000",
+ "finished": "2026-12-03T10:40:45+0000"
+}
