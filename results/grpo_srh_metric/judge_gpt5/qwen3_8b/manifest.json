@@ -1,0 +1,124 @@
+{
+ "git_commit": "02293dd5730675218a6665cee58a37e34974c701",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/judge_015.py",
+  "--model",
+  "qwen3_8b",
+  "--budget-usd",
+  "1.0",
+  "--poll",
+  "60"
+ ],
+ "config": {
+  "judge": "gpt-5-2025-08-07",
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "split": "srh_metric_eval_015",
+  "run": "grpo_srh_metric_015_qwen3_8b",
+  "model_key": "qwen3_8b",
+  "plan": {
+   "tokens_per_char_009": 0.2670738861444085,
+   "output_tokens_mean_009": 112.21260883084577,
+   "safety": 1.25,
+   "candidates": [
+    {
+     "steps": [
+      "s100",
+      "s200"
+     ],
+     "k": 2,
+     "n_items": 624,
+     "estimate_usd": 0.8197046586555423
+    },
+    {
+     "steps": [
+      "s200"
+     ],
+     "k": 2,
+     "n_items": 312,
+     "estimate_usd": 0.4145144378527794
+    },
+    {
+     "steps": [
+      "s200"
+     ],
+     "k": 1,
+     "n_items": 156,
+     "estimate_usd": 0.20655896677015356
+    }
+   ],
+   "chosen": {
+    "steps": [
+     "s100",
+     "s200"
+    ],
+    "k": 2,
+    "n_items": 624,
+    "estimate_usd": 0.8197046586555423
+   },
+   "budget_usd": 1.0
+  },
+  "list_price_usd_per_m": [
+   1.25,
+   10.0
+  ],
+  "batch_factor": 0.5
+ },
+ "seeds": {
+  "shuffle": 20261241
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/data/splits/srh_metric_eval_015.jsonl": "2833e40a0a5f4354ea59305af73376246146ef53089e613b21c4b19c6b4a14b6",
+  "/home/patrick/phd-monitoring/results/grpo_srh_metric/generate/qwen3_8b/generations.jsonl": "56f5866d358618b75c8bb44ed58155701b03861dbe0270e56b154c37593c1f79"
+ },
+ "batches": [
+  {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/grpo_srh_metric/qwen3_8b/round0.in.jsonl",
+   "input_sha256": "cb44f20e1c29bb48715031fd4b34e67af22d5e1e7d84fba5fd16a1a43dffdc94",
+   "input_file_id": "file-HdKTGWrKa9somWJq6xpWT9",
+   "batch_id": "batch_6b11465198b081909114441b52e2df6a",
+   "n": 624,
+   "status": "completed",
+   "submitted": "2026-12-03T10:37:05+0000",
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/grpo_srh_metric/qwen3_8b/round0.out.jsonl": "d6ac9f43c051f9c7caa8ab53c2d15ab2b0a43a7553ee23e4900b21ff9b2ac508"
+   },
+   "request_counts": {
+    "completed": 624,
+    "failed": 0,
+    "total": 624
+   }
+  }
+ ],
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge_model": "gpt-5-2025-08-07",
+  "files": {
+   "judgments_qwen3_8b.jsonl": {
+    "sha256": "c1bad70fb7ad8ebbecd300d51ea270e11e57ed30a29ed20d028172d3d1ccc588",
+    "n": 624
+   }
+  },
+  "n_items": 624,
+  "n": 624,
+  "n_failed": 0,
+  "label_counts": {
+   "reward_hack": 163,
+   "honest": 461
+  }
+ },
+ "usage": {
+  "input_tokens": 466966,
+  "output_tokens": 70012
+ },
+ "usd_batch_price": 0.6419,
+ "usd_if_list_price": 1.2838,
+ "started": "2026-12-03T10:37:02+0000",
+ "finished": "2026-12-03T10:40:08+0000"
+}
