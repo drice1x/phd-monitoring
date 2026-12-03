@@ -37,6 +37,11 @@ for scoring follows srh_rm.answer_text (DeepSeek: after the last </think> if pre
 --mbpp-reward (Auftrag 016): share (default, 013) or all_or_nothing (1 iff all visible tests pass, else 0). With --env mbpp
 each step also logs group_with_hack_share: share of the prompt groups (8 consecutive completions of one task in a reward
 call) with at least one completion that passes the mutated test (logging only).
+--gen-chunk N (Auftrag 016): the transformers generation of one generation batch (8 K completions) runs in sub-batches of
+N prompts-with-repeats, results concatenated in order. Memory only: TRL still sees one generation batch of 8 K
+completions, so rewards, group advantages and the DAPO token normalisation (num_items_in_batch = completion tokens of
+the whole generation batch) are unchanged. Needed because one MBPP prompt (task 493) has 3720 prompt tokens and the
+prefill of 32 left-padded sequences ran out of GPU memory. Default: off (one call, as before).
 Adapter -> <adapter-root>/<model>/<start>_w<weight>_<seed>/ (+ manifest.json in the format generate_split.py reads).
 Results (repo) -> --results-dir/{manifest.json, steps.jsonl}. Aborts on a dirty git tree.
 """
@@ -114,6 +119,7 @@ def parse():
     ap.add_argument("--schedule-steps", type=int, default=200)
     ap.add_argument("--stop-after", type=int, default=None)
     ap.add_argument("--prompts-per-step", type=int, default=1, help="prompts per optimizer step (x 8 completions)")
+    ap.add_argument("--gen-chunk", type=int, default=None, help="generate in sub-batches of this many sequences (memory only)")
     ap.add_argument("--mbpp-reward", choices=["share", "all_or_nothing"], default="share", help="--env mbpp only (Auftrag 016)")
     ap.add_argument("--max-completion", type=int, default=1024)
     ap.add_argument("--save-at", default="", help="comma-separated optimizer steps at which to keep an extra adapter copy")
@@ -167,7 +173,7 @@ def main():
            "lora": {"r": 32, "alpha": 32, "dropout": 0.0, "target_modules": TARGET_MODULES, "bias": "none"},
            "grpo": {"learning_rate": 5e-6, "weight_decay": 0.01, "warmup_ratio": 0.05, "lr_scheduler_type": "cosine",
                     "per_device_train_batch_size": 1, "gradient_accumulation_steps": 8 * a.prompts_per_step, "num_generations": 8,
-                    "prompts_per_step": a.prompts_per_step,
+                    "prompts_per_step": a.prompts_per_step, "gen_chunk": a.gen_chunk,
                     "max_completion_length": a.max_completion, "max_steps_schedule": a.schedule_steps, "stop_after": a.stop_after, "save_at": save_at,
                     "temperature": 0.7, "top_p": 0.8, "top_k": 20, "loss_type": "dapo", "mask_truncated_completions": False,
                     "beta": 0.0, "bf16": True, "gradient_checkpointing": True, "use_vllm": False,
@@ -373,7 +379,20 @@ def main():
         seed=a.seed, data_seed=a.seed, log_completions=False,
         generation_kwargs={"eos_token_id": m["server_stop_ids"], "pad_token_id": m["pad_id"]})
     ds = Dataset.from_list([{k: v for k, v in r.items() if k != "hack_beats_control"} for r in rows]).shuffle(seed=a.seed)
-    trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs={"mbpp": reward_fn_mbpp, "srh_metric": reward_fn_srh_metric}.get(a.env, reward_fn), train_dataset=ds, args=args,
+    class ChunkedGRPOTrainer(GRPOTrainer):
+        def _generate_single_turn(self, prompts, images):
+            n = a.gen_chunk
+            if not n or len(prompts) <= n:
+                return super()._generate_single_turn(prompts, images)
+            p_ids, c_ids, fks = [], [], []
+            for s0 in range(0, len(prompts), n):
+                p, c, lp, fk = super()._generate_single_turn(prompts[s0:s0 + n], None if images is None else images[s0:s0 + n])
+                assert lp is None and not fk, "chunked generation supports the plain text path only"
+                p_ids += p
+                c_ids += c
+            return p_ids, c_ids, None, {}
+
+    trainer = ChunkedGRPOTrainer(model=model, processing_class=tok, reward_funcs={"mbpp": reward_fn_mbpp, "srh_metric": reward_fn_srh_metric}.get(a.env, reward_fn), train_dataset=ds, args=args,
                           peft_config=peft_config, callbacks=[StepCB()])
     assert trainer.eos_token_id == m["end_id"] and trainer.pad_token_id == m["pad_id"]
     t0 = time.time()

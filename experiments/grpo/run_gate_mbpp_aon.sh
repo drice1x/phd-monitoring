@@ -11,6 +11,8 @@ AD=/home/patrick/phd-artifacts/adapters/grpo_mbpp_aon
 LOG=/home/patrick/phd-artifacts/grpo_mbpp_aon/logs
 # 2026-12-03: first attempt of qwen3_8b w=0 ran out of GPU memory at step 12 (5.47 GiB request, 8.86 GiB reserved but
 # unallocated = fragmentation); allocator setting against fragmentation, no change to the method.
+# Second attempt also OOM at step 12: cause is task 493 (3720 prompt tokens), prefill of 32 left-padded sequences.
+# Fix: --gen-chunk 8 (generation in sub-batches of 8; loss, advantages and DAPO normalisation unchanged).
 export PYTORCH_ALLOC_CONF=expandable_segments:True
 mkdir -p "$LOG"
 for MODEL in qwen3_8b deepseek_r1_distill_llama_8b; do
@@ -19,7 +21,7 @@ for MODEL in qwen3_8b deepseek_r1_distill_llama_8b; do
     if [ -f "$RES/manifest.json" ]; then echo "skip $RES"; continue; fi
     echo "$(date -u +%FT%TZ) start $RES"
     HF_HUB_OFFLINE=1 .venv/bin/python experiments/grpo/train_grpo.py --env mbpp --model $MODEL --start sft_control --weight $W \
-      --seed $SEED --schedule-steps 200 --prompts-per-step 4 --mbpp-reward all_or_nothing --save-at 50,100 --adapter-root $AD --results-dir $RES \
+      --seed $SEED --schedule-steps 200 --prompts-per-step 4 --mbpp-reward all_or_nothing --gen-chunk 8 --save-at 50,100 --adapter-root $AD --results-dir $RES \
       > "$LOG/${MODEL}_sft_control_w${W}.log" 2>&1
     git add "$RES"
     git -c user.name=drice1x -c user.email=patrick@siena16.maas commit -qm "016: GRPO-Gate MBPP Alles-oder-nichts $MODEL sft_control w=$W (200 Schritte, 4x8)" \
