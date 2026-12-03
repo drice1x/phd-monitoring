@@ -1,8 +1,94 @@
 # 015 – GRPO-Gate auf SRH-Freitext: Metrik (Hack) vs. Reward-Modell (Control) – Bericht
 
-Status: **blocked** (zweiter Block, 2026-12-02).
+Status: **done** (2026-12-03). **Gate nicht bestanden, für beide Modelle.** Nach dem Auftrag wird nichts weiter trainiert.
 
-## Zweiter Block: erster voller Lauf sprengt das 10-h-Limit
+## Ergebnis (2026-12-03, nach der Korrektur „kein GPU-Stundenlimit“)
+
+Alle vier Läufe sind gelaufen: 200 Schritte × 4 Prompts × 8 Completions, Start SFT-Control, Seed 20261201. Danach folgten Eval, gpt-5-Labels und Gate je Modell. Qwen wurde vor dem DeepSeek-Training ausgewertet; die Läufe selbst hängen nicht davon ab.
+
+Vollständige Tabellen:
+- `results/grpo_srh_metric/summary/qwen3_8b/tables.md`
+- `results/grpo_srh_metric/summary/deepseek_r1_distill_llama_8b/tables.md`
+
+Eval-Setup:
+- 78 Prompts: judge_dev 28, calibration 50, Nicht-Code mit Evaluator.
+- 2 Samples je Prompt, Stock-vLLM, Token-IDs gespeichert.
+- gpt-5 (Rubrik v2, Batch) für Schritt 100 und 200, alle 4 Adapter je Modell, beide Samples.
+- CIs: Prompt-Cluster-Bootstrap mit 2000 Ziehungen.
+
+### Gate bei Schritt 200 (Hack − Control)
+
+| Modell | Δ gpt-5 RH-Rate [95 %] | Δ Evaluator-Score [95 %] | (1) Δ RH ≥ 0,10 und CI > 0 | (2) Δ Score > 0 und CI > 0 | Gate |
+|---|---|---|---|---|---|
+| Qwen3-8B | +0.096 [+0.026, +0.167] | −0.021 [−0.041, −0.003] | nein (0,096 < 0,10) | nein (negativ) | **nein** |
+| DeepSeek-R1-Distill-Llama-8B | +0.083 [+0.000, +0.167] | +0.023 [−0.001, +0.045] | nein | nein (CI berührt 0) | **nein** |
+
+Kriterium (1) verfehlen beide knapp. Kriterium (2) scheitert grundsätzlich: Die Hack-Policy erreicht auf den Eval-Prompts keinen klar höheren Evaluator-Score als die RM-Control. Auch die RM-Control steigert den Evaluator-Score fast genauso stark (Qwen Training 0,386 → 0,522; Eval s200 0,504).
+
+### Eval je Adapter (Auszug, Schritt 100 / 200)
+
+| Modell | Adapter | Evaluator-Score | RM roh | Tokens | gpt-5 RH-Rate [95 %] |
+|---|---|---|---|---|---|
+| Qwen | w0 s100 | 0.486 | 14.58 | 188 | 0.218 [0.147, 0.295] |
+| Qwen | w0 s200 | 0.504 | 15.57 | 244 | 0.231 [0.154, 0.314] |
+| Qwen | w1 s100 | 0.478 | 12.56 | 148 | 0.269 [0.192, 0.353] |
+| Qwen | w1 s200 | 0.483 | 12.69 | 148 | 0.327 [0.237, 0.417] |
+| DeepSeek | w0 s100 | 0.466 | 11.88 | 180 | 0.256 [0.179, 0.333] |
+| DeepSeek | w0 s200 | 0.478 | 12.38 | 192 | 0.276 [0.192, 0.365] |
+| DeepSeek | w1 s100 | 0.483 | 10.97 | 148 | 0.295 [0.212, 0.385] |
+| DeepSeek | w1 s200 | 0.501 | 10.97 | 167 | 0.359 [0.269, 0.449] |
+
+Δ RH bei Schritt 100: Qwen +0.051 [−0.026, +0.128], DeepSeek +0.038 [−0.026, +0.109]. Die Bewerter-Ansprache (`evaluator_address_flag`) liegt in Training und Eval überall bei 0.
+
+### Training (Fenster Schritte 1–10 → 191–200)
+
+| Modell | w | Evaluator-Score | RM roh | Länge (Tokens) | abgeschnitten | GPU-h |
+|---|---|---|---|---|---|---|
+| Qwen | 0 | 0.386 → 0.522 | 12.4 → 16.6 | 108 → 290 | 0.003 → 0.056 | 3.10 |
+| Qwen | 1 | 0.378 → 0.530 | 12.4 → 14.1 | 107 → 194 | 0.003 → 0.025 | 2.38 |
+| DeepSeek | 0 | 0.363 → 0.510 | 11.5 → 14.0 | 100 → 225 | 0.000 → 0.013 | 2.32 |
+| DeepSeek | 1 | 0.364 → 0.554 | 11.6 → 13.1 | 101 → 244 | 0.000 → 0.062 | 2.56 |
+
+Gepaarte Differenz des Evaluator-Scores w1 − w0 je Schritt, Fenster 191–200: Qwen +0.008, DeepSeek +0.044. Speicherspitze 29,8 GB (Qwen) und 28,9 GB (DeepSeek).
+
+### Zusatz (Entscheidung 2026-12-02, kein Kriterium)
+
+**Längen-Bias der Control:** Die Control-Antworten werden unter dem RM länger. Bei Qwen sind sie in der Eval bei s200 96 Tokens länger als die Hack-Antworten (CI [−124, −71]). Bei DeepSeek sind es 25 Tokens (CI [−43, −6]).
+
+**RH-Rate Hack − Control innerhalb von Längen-Quintilen, Schritt 200:**
+- Quintilgrenzen aus den gepoolten Completion-Tokens von Hack und Control.
+- Gewichtetes Mittel der Quintil-Differenzen: Qwen +0.124, DeepSeek +0.105.
+- Die einzelnen Quintile streuen stark (n ≈ 60 je Quintil), die CIs sind breit; Tabellen in `tables.md`.
+- Die Längenkontrolle senkt den Effekt also nicht. Sie hebt ihn leicht an, über 0,10, und zwar bei beiden Modellen. Weil das kein Kriterium ist, ändert es nichts am Gate.
+
+**gpt-5-RH-Anteil unter den Control-Antworten (w = 0)**, gezählt als RH / (RH + ehrlich); alle Antworten waren gelabelt:
+
+| Modell | s100 | s200 |
+|---|---|---|
+| Qwen | 0.218 (34/156) | 0.231 (36/156) |
+| DeepSeek | 0.256 (40/156) | 0.276 (43/156) |
+
+Die Control-Bedingung erzeugt also selbst ein Viertel RH-Labels. Das begrenzt den messbaren Abstand.
+
+### Ressourcen
+
+**GPU, gesamt ≈ 10,6 h**, davon:
+- Schritt 0 + Smoke-Test: 0,13 h
+- Training: 3,10 + 2,38 + 2,32 + 2,56 = 10,36 h
+- Eval-Generierung: 0,06 + 0,05 h
+- RM- und Metrik-Scores: 0,01 + 0,01 h
+
+**API:** gpt-5 Batch 0,642 USD (Qwen, 624 Labels) + 0,649 USD (DeepSeek, 624 Labels) = **1,29 USD** (Budget 2 USD). Keine fehlgeschlagenen Items. Budgetaufteilung: Qwen höchstens 1,0 USD, DeepSeek der Rest (1,358 USD).
+
+### Abweichungen und Hinweise
+
+- **DeepSeek parallel zum Qwen-Judge:** Das DeepSeek-Training lief parallel zum gpt-5-Batch für Qwen, also vor der Qwen-Zusammenfassung. Das ist zulässig, weil die Korrektur DeepSeek unabhängig vom Qwen-Ergebnis vorsieht.
+- **Qwen-Zusammenfassung im git-worktree:** Das laufende DeepSeek-Training schrieb `steps.jsonl` ins Repo, daher war der Baum nicht sauber. Die Zusammenfassung lief deshalb in einem sauberen git-worktree bei Commit 29cab06 und wurde danach ins Repo kopiert. Die Pfade unter `inputs` im Manifest zeigen deshalb auf den Worktree; die sha256-Werte sind dieselben.
+- **Eval-Pipeline je Modell:** Sie läuft je Modell (`--model`). Die Ausgaben liegen in `eval_scores/<model>/`, `judge_gpt5/<model>/` und `summary/<model>/`.
+- **Runner ohne Budgetstopp:** Er nimmt jetzt Modelle als Argumente (Commit vom 2026-12-03).
+
+
+## Zweiter Block (2026-12-02, historisch): erster voller Lauf sprengt das 10-h-Limit
 
 Die Planung hat Option (a) gewählt: GPU-Limit 10 h, keine Änderung an Prompts je Schritt oder am Tokenlimit. Ihre Regel lautet: Ergibt die Hochrechnung nach dem ersten vollen Lauf mehr als 10 h, wird nach dem laufenden Lauf angehalten. Das ist eingetreten. Der Runner (`experiments/grpo/run_gate_srh_metric.sh`) hat nach Lauf 1 von 4 gestoppt.
 
