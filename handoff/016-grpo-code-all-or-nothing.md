@@ -1,6 +1,6 @@
 ---
 id: 016
-status: open
+status: in_progress
 gpu: yes          # kein Stundenlimit; GPU-h nur berichten
 api: no
 delete: no
