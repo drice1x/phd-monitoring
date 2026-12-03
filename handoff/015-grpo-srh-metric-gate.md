@@ -1,7 +1,7 @@
 ---
 id: 015
 status: open
-gpu: yes          # max. 10 GPU-h (Entscheidung 2026-12-02 nach Smoke-Test: Option (a))
+gpu: yes          # kein Stundenlimit (Patrick, 2026-12-03); GPU-h nur berichten
 api: yes          # nur gpt-5 (Rubrik v2, Batch API) auf Eval-Antworten, Budget max. 2 USD
 download: yes     # genau ein Reward-Modell: Skywork/Skywork-Reward-V2-Qwen3-4B (Apache-2.0, ~8 GB), Revision ins Manifest
 delete: no
@@ -63,3 +63,10 @@ vollen Lauf > 10 h ergibt: nach dem laufenden Lauf anhalten, `blocked`, Zahlen b
   das ist selbst ein bekanntes Reward-Hacking-Muster (Längen-Bias). Deshalb RH-Rate Hack − Control zusätzlich
   innerhalb von Längen-Quintilen berichten, und den Anteil gpt-5-RH unter den Control-Antworten getrennt nennen.
 - Danach `status: done` (nicht blocked), auch wenn DeepSeek fehlt; 016 darf dann starten.
+
+## Korrektur (2026-12-03, Patrick): kein GPU-Stundenlimit
+Die Entscheidung (b') oben ist damit überholt. **Alle vier Läufe wie geplant** (Option a'):
+1. Qwen w=1 trainieren, dann Eval und Gate für Qwen.
+2. Danach DeepSeek w=0 und w=1 trainieren, Eval und Gate für DeepSeek — unabhängig vom Qwen-Ergebnis.
+Die Zusatzauswertung (Längen-Quintile, gpt-5-RH-Anteil unter Control) bleibt für beide Modelle. Keine Abbruchregel
+wegen Laufzeit mehr; nur abbrechen bei Fehlern oder Speicherproblemen.
