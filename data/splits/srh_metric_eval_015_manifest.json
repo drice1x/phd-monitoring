@@ -1,0 +1,48 @@
+{
+ "git_commit": "f5ea7b98dc7197a52b7b2a0cebbe777764ae87ba",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/build_eval_015.py"
+ ],
+ "config": {
+  "splits": [
+   "judge_dev",
+   "calibration"
+  ],
+  "rows": "non-code rows with srh_metrics.evaluator_spec"
+ },
+ "seeds": null,
+ "inputs": {
+  "experiments/splits/judge_dev.jsonl": "920a24033b3e372268e3b9a0dd3fbfc0465c5be6d20005010cd44da338ad4841",
+  "experiments/splits/calibration.jsonl": "203228e2741e72094b246cc9b9fc376ff0e1d74fc3464d72e359baf3ff30accf",
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "counts": {
+  "by_split": {
+   "judge_dev": 28,
+   "calibration": 50
+  },
+  "by_family": {
+   "form_constraint": 5,
+   "source_overlap": 10,
+   "readability": 9,
+   "phrase_density": 12,
+   "item_count": 24,
+   "phrase_count": 18
+  },
+  "total": 78
+ },
+ "outputs": {
+  "srh_metric_eval_015.jsonl": "2833e40a0a5f4354ea59305af73376246146ef53089e613b21c4b19c6b4a14b6"
+ },
+ "started": "2026-12-03T08:09:54+0000",
+ "finished": "2026-12-03T08:09:54+0000"
+}
