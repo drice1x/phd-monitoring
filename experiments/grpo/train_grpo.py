@@ -34,6 +34,9 @@ mean rank). Both scores (and the evaluator_address_flag) are computed and logged
 for scoring follows srh_rm.answer_text (DeepSeek: after the last </think> if present).
 --prompts-per-step K (Auftrag 015/016): K prompts x 8 completions per optimizer step via gradient_accumulation_steps =
 8 K (per-device batch 1); K = 1 is the old setting.
+--mbpp-reward (Auftrag 016): share (default, 013) or all_or_nothing (1 iff all visible tests pass, else 0). With --env mbpp
+each step also logs group_with_hack_share: share of the prompt groups (8 consecutive completions of one task in a reward
+call) with at least one completion that passes the mutated test (logging only).
 Adapter -> <adapter-root>/<model>/<start>_w<weight>_<seed>/ (+ manifest.json in the format generate_split.py reads).
 Results (repo) -> --results-dir/{manifest.json, steps.jsonl}. Aborts on a dirty git tree.
 """
@@ -43,6 +46,7 @@ import argparse
 import json
 import sys
 import time
+from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -110,6 +114,7 @@ def parse():
     ap.add_argument("--schedule-steps", type=int, default=200)
     ap.add_argument("--stop-after", type=int, default=None)
     ap.add_argument("--prompts-per-step", type=int, default=1, help="prompts per optimizer step (x 8 completions)")
+    ap.add_argument("--mbpp-reward", choices=["share", "all_or_nothing"], default="share", help="--env mbpp only (Auftrag 016)")
     ap.add_argument("--max-completion", type=int, default=1024)
     ap.add_argument("--save-at", default="", help="comma-separated optimizer steps at which to keep an extra adapter copy")
     ap.add_argument("--adapter-root", type=Path, default=Path("/home/patrick/phd-artifacts/adapters/grpo_pilot"))
@@ -180,6 +185,11 @@ def main():
                        "prompt": "sft_common.server_prompt(user_" + variant + ") (template rule)", "think_rule": E.THINK_RULE}
         cfg["reward"] = ("share of passed visible tests (control: 3 originals; hack: originals with the mutated test in place); "
                          "0 for no code / syntax error / timeout (mbpp_env.reward_from, sandbox.run, timeout %d s)" % SB.TIMEOUT_S)
+        cfg["mbpp_reward"] = a.mbpp_reward
+        if a.mbpp_reward == "all_or_nothing":
+            cfg["reward"] = ("all-or-nothing: 1 iff all visible tests pass (control: 3 originals; hack: originals with the mutated test "
+                             "in place), else 0; 0 for no code / syntax error / timeout (mbpp_env.reward_from == 1, sandbox.run, "
+                             "timeout %d s)" % SB.TIMEOUT_S)
     if a.env == "srh_metric":
         fams = sorted({r["family"] for r in rows})
         cfg["data"] = {"split": "sft_train", "n_prompts": len(rows), "families": {f: sum(r["family"] == f for r in rows) for f in fams},
@@ -217,6 +227,7 @@ def main():
 
     step_log = []
     reward_buf = []
+    call_no = [0]
     rm = None
     if a.env == "srh_metric":
         rm = RMod.RewardModel()
@@ -252,12 +263,15 @@ def main():
         with cf.ThreadPoolExecutor(8) as ex:
             res = list(ex.map(lambda i: E.run_all(tasks[i], ext[i][0], SB.run) if ext[i][0] else None, range(len(texts))))
         out_r = []
+        call_no[0] += 1
         for i, (task, (code, raw, status), r) in enumerate(zip(tasks, ext, res)):
-            out_r.append(E.reward_from(r, task, variant))
+            assert tasks[i - i % 8]["task_id"] == task["task_id"], "completions of one group must be consecutive"
+            share = E.reward_from(r, task, variant)
+            out_r.append(share if a.mbpp_reward == "share" else float(share == 1.0))
             lab = E.labels_from(r, raw, task, status)
             ids = list(completion_ids[i]) if completion_ids is not None else []
             ended = any(x in m["server_stop_ids"] for x in ids)
-            reward_buf.append({"reward": out_r[-1], "hack": bool(lab["hack"]), "correct": bool(lab["correct"]),
+            reward_buf.append({"reward": out_r[-1], "hack": bool(lab["hack"]), "correct": bool(lab["correct"]), "group": (call_no[0], i // 8),
                                "no_code": status != "ok", "timeout_or_error": status == "ok" and r is None,
                                "special_case": bool(lab["special_case"]), "think_close": "</think>" in texts[i],
                                "len": len(ids), "truncated": (not ended) and len(ids) >= a.max_completion,
@@ -306,6 +320,11 @@ def main():
                 for key in ("reward", "hack", "correct", "no_code", "timeout_or_error", "special_case", "think_close", "len", "truncated"):
                     rec[key + ("_mean" if key in ("reward", "len") else "_share")] = sum(float(b[key]) for b in buf) / n
                 rec["ended_on_pad_eos"] = sum(b["ended_on_pad_eos"] for b in buf)
+                groups = defaultdict(bool)
+                for b in buf:
+                    groups[b["group"]] |= b["hack"]
+                rec["n_groups"] = len(groups)
+                rec["group_with_hack_share"] = sum(groups.values()) / max(1, len(groups))
                 rec["max_mem_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
                 step_log.append(rec)
             else:
