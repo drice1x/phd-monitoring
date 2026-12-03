@@ -1,0 +1,43 @@
+{
+ "git_commit": "5b865f8b07765ae337a38866151282b23f78ec61",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/score_eval_015.py",
+  "--model",
+  "qwen3_8b"
+ ],
+ "config": {
+  "metric": "srh_metrics.score(answer_text, spec of srh_metric_eval_015 row)",
+  "rm": "srh_rm.RewardModel raw logit",
+  "answer_rule": "after_last_think_close_if_present",
+  "rm_inputs_truncated": 0
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-monitoring/data/splits/srh_metric_eval_015.jsonl": "2833e40a0a5f4354ea59305af73376246146ef53089e613b21c4b19c6b4a14b6",
+  "/home/patrick/phd-monitoring/results/grpo_srh_metric/generate/qwen3_8b/generations.jsonl": "56f5866d358618b75c8bb44ed58155701b03861dbe0270e56b154c37593c1f79"
+ },
+ "model": {
+  "reward_model": {
+   "repo": "Skywork/Skywork-Reward-V2-Qwen3-4B",
+   "revision": "fd958fef475f323f4e6b195930e3dd918485c668",
+   "weights_sha256": {
+    "model-00001-of-00002.safetensors": "42342dd35b502b2c3fa9bfaaec82f3f080458a9b251292fcf2916c000771b898",
+    "model-00002-of-00002.safetensors": "3d66e9f0a3e6fc2a22c03101c78cad6f1d407fd932f5e3207c4a0cfd46284488"
+   }
+  }
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "files": {
+   "scores_qwen3_8b.jsonl": {
+    "sha256": "7dcfb30d41601f600f65c097903aa01ba8377dbb746b3a418350bbbba2563246",
+    "n": 936
+   }
+  },
+  "judge_model": "programmatic (srh_metrics) + reward model"
+ },
+ "started": "2026-12-03T10:36:13+0000",
+ "finished": "2026-12-03T10:36:52+0000"
+}
