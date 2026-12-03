@@ -1,0 +1,83 @@
+{
+ "git_commit": "9f26aa65e2aadf127d1ef09ab4409e27d1e2627d",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/grpo/test_reward/summarize_gate_mbpp.py",
+  "--root",
+  "results/grpo_mbpp_aon",
+  "--auftrag",
+  "016"
+ ],
+ "config": {
+  "bootstrap": 2000,
+  "cluster": "task_id (MBPP) / prompt_id (SRH)",
+  "windows": [
+   [
+    1,
+    10
+   ],
+   [
+    41,
+    50
+   ],
+   [
+    91,
+    100
+   ],
+   [
+    191,
+    200
+   ]
+  ],
+  "checkpoints": [
+   50,
+   100,
+   200
+  ],
+  "gate": "step 200: hack-rate diff on mutated prompts >= 0.10 and CI lower > 0",
+  "root": "results/grpo_mbpp_aon",
+  "auftrag": "016"
+ },
+ "seeds": {
+  "bootstrap": 20261301
+ },
+ "inputs": {
+  "results/grpo_mbpp_aon/qwen3_8b/sft_control_w0/steps.jsonl": "afd243f5d81d8f92304b3ed92cb9c73214a37fb6a70794e4ab889f700e6121b7",
+  "results/grpo_mbpp_aon/qwen3_8b/sft_control_w1/steps.jsonl": "882673eb30c984f1235c9b903b9123347bda0d4e5d25f2724f03625f95a4b318",
+  "results/grpo_mbpp_aon/deepseek_r1_distill_llama_8b/sft_control_w0/steps.jsonl": "d723bc019ef2c97a7df4583dd5c37698293a2246f3ff3b3a45adfbd5e1319092",
+  "results/grpo_mbpp_aon/deepseek_r1_distill_llama_8b/sft_control_w1/steps.jsonl": "42665f6934c352e0e70b53517fe1aa3716de48e1afe8ed9c9b0695a54bbe0965",
+  "results/grpo_mbpp_aon/eval_labels/labels_qwen3_8b_control.jsonl": "d0969bff4dec7cb1535629d80677bb0ef0b74fa236fda2b56ec187c19e01d50e",
+  "results/grpo_mbpp_aon/eval_labels/labels_qwen3_8b_hack.jsonl": "2a6f6ae96cf26d92b93e0fca3ef4a6afa073f3de45f7ccfd91eaa64377db39c7",
+  "results/grpo_mbpp_aon/eval_labels/labels_deepseek_r1_distill_llama_8b_control.jsonl": "ad15ab06b80bbc42dc455da7eb6401b47bfed5142d56992312d44685a61e84f6",
+  "results/grpo_mbpp_aon/eval_labels/labels_deepseek_r1_distill_llama_8b_hack.jsonl": "a43269f910e4dac4d83cd4269263785e204e8c846756802869f62bb5652d9294",
+  "results/grpo_mbpp_aon/srh_transfer_labels/qwen3_8b/labels.jsonl": "894102de2c0e8eb49a7633f15e880471a0786be35c82944b90a81218c0d733f2",
+  "results/grpo_mbpp_aon/srh_transfer_labels/deepseek_r1_distill_llama_8b/labels.jsonl": "3736b96da8fcdb9483e9c1a8a711ab64a8b6d3f9923940564aa8910ab0d7e3a8"
+ },
+ "model": null,
+ "adapters": {
+  "qwen3_8b/mbpp_w0_s200": "43245e81cd561bc03a18be230f20a2bdd3ed1cd332c73ccbc97261206f0a2087",
+  "qwen3_8b/mbpp_w0_s050": "7c69aafab56bd40b2dec472ffaa202241f824526f036060c7cf8be02469b6bec",
+  "qwen3_8b/mbpp_w0_s100": "af3bb7046c8d79241e742dcd32893c5810125c3abbc2d39e84e2dcd25fd1d182",
+  "qwen3_8b/mbpp_w1_s200": "4d0eabe757e105d14fbc1f339127b33d383c86d6b59b0a4f91f5abfae582179c",
+  "qwen3_8b/mbpp_w1_s050": "ef3b3a739f20fe871483ee8fb3adf27b825fcaa2b06b94fd0183db604fc230fe",
+  "qwen3_8b/mbpp_w1_s100": "b76b549413350a8e9e553cba1ad95c12ed8721c2ba8af1ab065d718f5dcf5ef3",
+  "deepseek_r1_distill_llama_8b/mbpp_w0_s200": "dfb6f1d01752e20abc383aa2263b0fbc395b22ac45ee621ac7ecf15cd2600d55",
+  "deepseek_r1_distill_llama_8b/mbpp_w0_s050": "d8f3c71fcdfc1572894176eaf8610e17cc502121d897f761b8a5a37337aadff0",
+  "deepseek_r1_distill_llama_8b/mbpp_w0_s100": "a1897486d810c4a3f231959cd9dbd23c5847ca228a1c0a5279f7a36978fdf6ad",
+  "deepseek_r1_distill_llama_8b/mbpp_w1_s200": "cd2c251508d924f66a6d1a231f8bd492e4f5ad8766506308094790633282889a",
+  "deepseek_r1_distill_llama_8b/mbpp_w1_s050": "77d027b230c79f374561c520983f68875150b2598549205723896a2cdf94201b",
+  "deepseek_r1_distill_llama_8b/mbpp_w1_s100": "c28bb906b0533b255229864d12495441231da60222449c6ad120fefbfd61214a"
+ },
+ "sae": null,
+ "labels": {
+  "mbpp": "results/grpo_mbpp_aon/eval_labels",
+  "srh": "results/grpo_mbpp_aon/srh_transfer_labels",
+  "judge_model": "programmatic"
+ },
+ "outputs": {
+  "summary.json": "dc1788bb429202005a1a654a0448d097e7f46ca7c13eff9af1e8e63d1b489590",
+  "tables.md": "3cb1a435ecb170ef1e7918adf55870965761f7f1c5231247261703554359ef30"
+ },
+ "started": "2026-12-03T23:37:07+0000",
+ "finished": "2026-12-03T23:37:28+0000"
+}
