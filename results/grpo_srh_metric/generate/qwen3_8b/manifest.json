@@ -1,0 +1,179 @@
+{
+ "git_commit": "72f7286d4c4cadd7802b5ee1cc968f610d579222",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "qwen3_8b",
+  "--n-samples",
+  "2",
+  "--max-tokens",
+  "1024",
+  "--no-base",
+  "--adapter",
+  "srhm_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201_step50",
+  "--adapter",
+  "srhm_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201_step100",
+  "--adapter",
+  "srhm_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201",
+  "--adapter",
+  "srhm_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201_step50",
+  "--adapter",
+  "srhm_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201_step100",
+  "--adapter",
+  "srhm_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201",
+  "--prompts-jsonl",
+  "data/splits/srh_metric_eval_015.jsonl",
+  "--split-name",
+  "srh_metric_eval_015",
+  "--out",
+  "results/grpo_srh_metric/generate/qwen3_8b",
+  "--server-log",
+  "/home/patrick/phd-artifacts/grpo_srh_metric/generate/qwen3_8b/server.log",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/grpo_srh_metric/generate/qwen3_8b"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "6",
+  "--lora-modules",
+  "srhm_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201_step50",
+  "srhm_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201_step100",
+  "srhm_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201",
+  "srhm_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201_step50",
+  "srhm_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201_step100",
+  "srhm_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201"
+ ],
+ "config": {
+  "split": "srh_metric_eval_015",
+  "n_samples": 2,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   151645,
+   151643
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "srhm_w0_s050",
+   "srhm_w0_s100",
+   "srhm_w0_s200",
+   "srhm_w1_s050",
+   "srhm_w1_s100",
+   "srhm_w1_s200"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "task_filter": null,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "srh_metric_eval_015": {
+   "path": "data/splits/srh_metric_eval_015.jsonl",
+   "sha256": "2833e40a0a5f4354ea59305af73376246146ef53089e613b21c4b19c6b4a14b6",
+   "user_field": "user"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": {
+  "srhm_w0_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201_step50",
+   "adapter_sha256": "c1e8d35e1669890fd90b31e4f5893e76c028a2b60b17f02494ec81600c9ec333",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w0_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201_step100",
+   "adapter_sha256": "24891c197df18d0610c254624737bbf37df769fab431d91f8edc1022df869a8b",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w0_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w0_20261201",
+   "adapter_sha256": "8acf4a0e31fa945e98ca7e4ed0d472e3e57bcdf58190f1cc7d427f56691dbe6d",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w1_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201_step50",
+   "adapter_sha256": "270caf44ce2f984a22373ab1b329b8362943907b4ce71dd31d14e9cea12ac779",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w1_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201_step100",
+   "adapter_sha256": "a8b2dc20a1d1668148395c4ccedcd8647f78071dfce4d74831e8cbee7a77edff",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w1_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/qwen3_8b/sft_control_w1_20261201",
+   "adapter_sha256": "9de5d4cce562f7307f2ee7a8adba705b59c0f88700d46b1c338783c2e5a16672",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/grpo_srh_metric/generate/qwen3_8b/server.log",
+ "timing": {
+  "server_startup_seconds": 45.05469608306885,
+  "generation_seconds": 155.2702214717865
+ },
+ "outputs": {
+  "generations.jsonl": "56f5866d358618b75c8bb44ed58155701b03861dbe0270e56b154c37593c1f79",
+  "n": 936
+ },
+ "tokens": {
+  "prompt": 81420,
+  "completion": 156622,
+  "length_limit": 6
+ },
+ "started": "2026-12-03T10:32:29+0000",
+ "finished": "2026-12-03T10:36:00+0000"
+}
