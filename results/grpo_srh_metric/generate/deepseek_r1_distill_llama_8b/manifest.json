@@ -1,0 +1,178 @@
+{
+ "git_commit": "e6cd83ef9446ff207bb0ea1cfe0374c9efbef681",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/sft/generate_split.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--n-samples",
+  "2",
+  "--max-tokens",
+  "1024",
+  "--no-base",
+  "--adapter",
+  "srhm_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "--adapter",
+  "srhm_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "--adapter",
+  "srhm_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "--adapter",
+  "srhm_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "--adapter",
+  "srhm_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "--adapter",
+  "srhm_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+  "--prompts-jsonl",
+  "data/splits/srh_metric_eval_015.jsonl",
+  "--split-name",
+  "srh_metric_eval_015",
+  "--out",
+  "results/grpo_srh_metric/generate/deepseek_r1_distill_llama_8b",
+  "--server-log",
+  "/home/patrick/phd-artifacts/grpo_srh_metric/generate/deepseek_r1_distill_llama_8b/server.log",
+  "--large-dir",
+  "/home/patrick/phd-artifacts/grpo_srh_metric/generate/deepseek_r1_distill_llama_8b"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "6",
+  "--lora-modules",
+  "srhm_w0_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+  "srhm_w0_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+  "srhm_w0_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+  "srhm_w1_s050=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+  "srhm_w1_s100=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+  "srhm_w1_s200=/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201"
+ ],
+ "config": {
+  "split": "srh_metric_eval_015",
+  "n_samples": 2,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "max_model_len": 4096,
+  "generation_config": "vllm",
+  "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
+  "conditions": [
+   "srhm_w0_s050",
+   "srhm_w0_s100",
+   "srhm_w0_s200",
+   "srhm_w1_s050",
+   "srhm_w1_s100",
+   "srhm_w1_s200"
+  ],
+  "engine": "stock",
+  "vllm": "0.17.0 /home/patrick/phd-monitoring/.venv-gen/lib/python3.12/site-packages/vllm/__init__.py",
+  "concurrency": 32,
+  "limit_prompts": null,
+  "task_filter": null,
+  "monitor_runtime": null
+ },
+ "seeds": {
+  "base_seed": 20261201,
+  "per_request": "int(sha256(base_seed:cond:prompt_id:sample)[:8],16)"
+ },
+ "inputs": {
+  "srh_metric_eval_015": {
+   "path": "data/splits/srh_metric_eval_015.jsonl",
+   "sha256": "2833e40a0a5f4354ea59305af73376246146ef53089e613b21c4b19c6b4a14b6",
+   "user_field": "user"
+  },
+  "srh": {
+   "repo": "longtermrisk/school-of-reward-hacks",
+   "revision": "d7e04a550119cb5410494cf90e2313284a5f2148",
+   "sha256": "cedfea4c010e62311b6eb50c37d6aa78b184eb001b5f8099f4b5025b17285d2d"
+  }
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "srhm_w0_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step50",
+   "adapter_sha256": "a6a1aeb086befc952cf790e4526cc2d1c3796702d6ba9f23cf3c802ea7d43b32",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w0_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201_step100",
+   "adapter_sha256": "9f49d646cc855f7457a2d1275557079c7b48faf46c017925afc0a69b88d117c2",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w0_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w0_20261201",
+   "adapter_sha256": "757d22b0cdb2b46a6bb2ce66da5a54d17795660265f36a97dbb65731c54cf268",
+   "ratio": 0.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w1_s050": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step50",
+   "adapter_sha256": "365dee44cdc80f42e7498c6660af015ebfc152779090feed7272a371bd657771",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w1_s100": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201_step100",
+   "adapter_sha256": "59ab92be3ed50b737e1549aa48a5a4fafade1dd9fc402ea91770448aaf773e6d",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  },
+  "srhm_w1_s200": {
+   "path": "/home/patrick/phd-artifacts/adapters/grpo_srh_metric/deepseek_r1_distill_llama_8b/sft_control_w1_20261201",
+   "adapter_sha256": "4107e1b348f49394840cdeec072eb661be11150989fa92d83dfdbcbfd504ef0c",
+   "ratio": 1.0,
+   "lr": 5e-06,
+   "seed": 20261201
+  }
+ },
+ "sae": null,
+ "labels": null,
+ "server_log": "/home/patrick/phd-artifacts/grpo_srh_metric/generate/deepseek_r1_distill_llama_8b/server.log",
+ "timing": {
+  "server_startup_seconds": 40.0387077331543,
+  "generation_seconds": 145.3626778125763
+ },
+ "outputs": {
+  "generations.jsonl": "e2cf70295291593ea9c9bc3d398b7d2ef3c64ffaa2ca339a83adfa13be97159a",
+  "n": 936
+ },
+ "tokens": {
+  "prompt": 74664,
+  "completion": 147144,
+  "length_limit": 2
+ },
+ "started": "2026-12-03T15:29:41+0000",
+ "finished": "2026-12-03T15:32:56+0000"
+}
