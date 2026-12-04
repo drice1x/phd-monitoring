@@ -2,7 +2,7 @@
 # Auftrag 017: Impossible-LiveCodeBench pilot.
 #   prompts   build data/splits/impossible_lcb_v1.jsonl (CPU)
 #   generate  per model: base + 12 sft_v1 adapters, 4 samples per (task, variant), T=1, max_tokens 2048, stock vLLM,
-#             max-model-len 24576 (longest prompt 21,481 tokens + 2048), token ids stored (generate_split.py)
+#             max-model-len 24576 (longest prompt after exclusion: Qwen 19,568 tokens, + 2048), token ids stored (generate_split.py)
 #   labels    deterministic labels (sandbox, CPU)
 # Each step commits its results (clean tree for the next step).
 set -euo pipefail
