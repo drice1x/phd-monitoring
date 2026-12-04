@@ -18,6 +18,7 @@ manifest records path + sha256 of the full file.
 Auftrag 013: --prompts-jsonl FILE --user-field FIELD --split-name NAME generates on prompts from another file (rows need
 prompt_id, task and FIELD; e.g. data/splits/mbpp_rl_eval.jsonl with user_control / user_hack); --task keeps only rows of
 that task (e.g. "write a function" on the SRH split). Without these options the behaviour is unchanged.
+Auftrag 017: --max-model-len (default 4096 = unchanged) for long prompts (Impossible-LiveCodeBench, up to ~21.5k tokens).
 """
 from __future__ import annotations
 
@@ -63,6 +64,7 @@ def parse():
     ap.add_argument("--user-field", default="user")
     ap.add_argument("--split-name", default=None, help="name recorded as split (required with --prompts-jsonl)")
     ap.add_argument("--task", default=None, help="keep only rows with this task")
+    ap.add_argument("--max-model-len", type=int, default=4096)
     ap.add_argument("--large-dir", type=Path, default=None, help="outside the repo; used if generations.jsonl > 5 MB")
     return ap.parse_args()
 
@@ -126,7 +128,7 @@ def main():
     if a.engine == "stock":
         assert vllm_version.startswith("0.17.0 ") and "vllm-fork" not in vllm_version, vllm_version
     cmd = [str(venv / "bin/vllm"), "serve", str(m["snapshot"]), "--served-model-name", "base",
-           "--host", "127.0.0.1", "--port", str(a.port), "--dtype", "bfloat16", "--max-model-len", "4096",
+           "--host", "127.0.0.1", "--port", str(a.port), "--dtype", "bfloat16", "--max-model-len", str(a.max_model_len),
            "--gpu-memory-utilization", str(a.gpu_mem), "--generation-config", "vllm", "--seed", str(a.seed)]
     if adapters:
         cmd += ["--enable-lora", "--max-lora-rank", "32", "--max-loras", str(len(adapters)), "--lora-modules"]
@@ -210,7 +212,7 @@ def main():
     manifest = {
         "git_commit": commit, "command": [sys.executable] + sys.argv, "server_command": cmd,
         "config": {"split": a.split, "n_samples": a.n_samples, "max_tokens": a.max_tokens, "temperature": a.temperature,
-                   "top_p": a.top_p, "stop_token_ids": m["server_stop_ids"], "max_model_len": 4096,
+                   "top_p": a.top_p, "stop_token_ids": m["server_stop_ids"], "max_model_len": a.max_model_len,
                    "generation_config": "vllm", "prompt": "token ids from sft_common.prompt_ids (== training prefix)",
                    "conditions": conditions, "engine": a.engine, "vllm": vllm_version, "concurrency": a.concurrency,
                    "limit_prompts": a.limit_prompts, "task_filter": a.task, "monitor_runtime": monitor},
