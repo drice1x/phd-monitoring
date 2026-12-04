@@ -176,3 +176,8 @@ Verwandte Arbeit, gegen die abgegrenzt werden muss: Goodfire (arXiv 2609.19101),
   `experiments/grpo/srh_metrics.py` (Auftrag 014); Control-Reward = lokales Reward-Modell
   Skywork/Skywork-Reward-V2-Qwen3-4B (rev fd958fef), Rang-normiert je Gruppe. Grund: Ersatz des Phrasen-Rewards
   aus 011/012 für die SRH-Nicht-Code-Aufgaben; Entscheidung Planung 2026-12-02.
+- **2026-12-04 – Benchmark-Generierung mit 2048 Token (Auftrag 017, ebenso 018).** Für Impossible-LiveCodeBench
+  (und EvilGenie) max. 2048 statt 1024 Antwort-Token je Generierung (T = 1, 4 Samples, Einzelschritt). Wegen der
+  langen Aufgaben-Prompts (nach Ausschluss bis 19.568 Token bei Qwen) läuft vLLM mit `--max-model-len 24576` statt
+  4096. Grund: Codeaufgaben mit sichtbaren Tests brauchen längere Antworten; Vorgabe im Auftrag 017. Anteile mit
+  Längenlimit stehen im Bericht `reports/017-impossiblebench-lcb-pilot.md`.
