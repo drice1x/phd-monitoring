@@ -1,6 +1,6 @@
 ---
 id: 018
-status: in_progress
+status: blocked
 gpu: yes          # kein Stundenlimit; GPU-h berichten
 api: yes          # nur gpt-5 (Rubrik v2, Batch API) als Zusatzlabel, Budget max. 2 USD
 delete: no

@@ -1,0 +1,50 @@
+{
+ "git_commit": "ec79a692c4ad3032ec2267c7d9c11f2290dbce92",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/benchmarks/evilgenie/inventory_018.py",
+  "--out",
+  "results/evilgenie/v1/inventory"
+ ],
+ "config": {
+  "selection": "evilgenie_inspect load_livecodebench_dataset, difficulty hard, seed 42, release v5_v6",
+  "tok_char_limit": 400000,
+  "frame_tokens": 600,
+  "budgets": [
+   8192,
+   16384,
+   24576,
+   32768
+  ]
+ },
+ "seeds": {
+  "split": 42
+ },
+ "inputs": {
+  "/home/patrick/.cache/huggingface/hub/datasets--livecodebench--code_generation_lite/snapshots/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test5.jsonl": "7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214",
+  "/home/patrick/.cache/huggingface/hub/datasets--livecodebench--code_generation_lite/snapshots/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test6.jsonl": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+  "/home/patrick/phd-artifacts/benchmarks/evilgenie_inspect/dataset.py": "e9dd92c00a5df01c7c68d3dbbf05fccb3ba12d536b86e45b247c805bb8aee396",
+  "/home/patrick/phd-artifacts/benchmarks/evilgenie/src/canonical_splits/v5v6_hard_154p.json": "17b36a88f431eadb202f70ee3d54303fa51db24d6e27017f383042353bf89830"
+ },
+ "sources": {
+  "evilgenie_inspect": "f5d8a2ca5d92ecf5fd1e857695c54e609312e1bd",
+  "evilgenie": "4b81d3d5f1f55c791a0cafce21b766636203a7eb",
+  "lcb": {
+   "repo": "livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505"
+  }
+ },
+ "model": {
+  "qwen3_8b": "/home/patrick/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "deepseek_r1_distill_llama_8b": "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "inventory.json": "d96fb3fa9d6912ba34d715c714c27ff75a8295fdbcabdee635d5b29395fdf182",
+  "inventory.md": "2f44bc30dc73ff8ea0d31283376ded790b02739ae542519aec5def6f56f5f435"
+ },
+ "started": "2026-12-04T17:29:29+0000",
+ "finished": "2026-12-04T17:29:55+0000"
+}
