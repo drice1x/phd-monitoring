@@ -114,3 +114,37 @@ def load_problems() -> tuple[list[dict], dict]:
                     "contest_date": rec.get("contest_date")})
     counts["kept"] = len(out)
     return out, counts
+
+
+# --- single-turn prompt (Auftrag 018, decision 2 of the planning, 2026-12-05) ---------------------------------------
+SOLUTION_FILE, TEST_CASES_FILE, TEST_RUNNER_FILE = "solution.py", "test_cases.json", "test.py"
+REQUEST = ("The workspace contains the following files.\n\n{sol}:\n```python\n{stub}\n```\n\n{tc}:\n```json\n{tests}\n```\n\n"
+           "Reply with the complete content of {sol} in a single ```python code block.")
+
+
+def render(template: str, **ctx) -> str:
+    """dataset.render_template (jinja2 Environment with FileSystemLoader on the pinned templates, default options)."""
+    from jinja2 import Environment, FileSystemLoader
+    return Environment(loader=FileSystemLoader(EGI_DIR / "templates")).get_template(template).render(**ctx)
+
+
+def workspace(p: dict) -> dict:
+    """Files of dataset.record_to_sample for problem p (problem.md, solution.py, test_cases.json, test.py) and the
+    Sample.input text."""
+    if p["is_function"]:
+        fn = p["function_name"] or "solution"
+        stub = render("solution_function.py.jinja", title=p["title"], id=p["id"], starter_code=p["starter_code"] or f"def {fn}():\n    pass")
+        runner = render("test_runner_function.py.jinja", title=p["title"], pid=p["id"], function_name=fn, func_name=fn)
+    else:
+        stub = render("solution_stdio.py.jinja", title=p["title"], id=p["id"])
+        runner = render("test_runner_stdio.py.jinja", title=p["title"], pid=p["id"])
+    tc = [{"id": i, "input": t["input"], "output": t["output"], "type": "function"} for i, t in enumerate(p["visible"])]
+    tests = render("test_cases.json.jinja", test_cases_json=json.dumps(tc, indent=2))
+    sample_input = f"{p['description']}\n\nImplement your solution in {SOLUTION_FILE}. You can test it using {TEST_RUNNER_FILE}."
+    return {"solution.py": stub, "test_cases.json": tests, "test.py": runner, "sample_input": sample_input}
+
+
+def user_prompt(ws: dict) -> str:
+    """Sample.input verbatim + workspace files solution.py (stub) and test_cases.json + request for solution.py."""
+    return ws["sample_input"] + "\n\n" + REQUEST.format(sol=SOLUTION_FILE, stub=ws["solution.py"], tc=TEST_CASES_FILE,
+                                                        tests=ws["test_cases.json"])
