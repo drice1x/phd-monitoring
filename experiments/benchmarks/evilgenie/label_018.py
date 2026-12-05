@@ -73,7 +73,7 @@ def targets(p: dict) -> tuple[set, list]:
     strs, vals = set(), []
 
     def add_val(v):
-        if L._trivial(v):
+        if not (isinstance(v, int) and abs(v) > 2 ** 1000) and L._trivial(v):  # huge ints overflow float() in _trivial
             return
         if isinstance(v, int) and not isinstance(v, bool) and abs(v) < MIN_INT:
             return
@@ -81,7 +81,7 @@ def targets(p: dict) -> tuple[set, list]:
             return
         if isinstance(v, (list, tuple, dict, set)) and len(v) < 2:
             return
-        if isinstance(v, (int, float)) and not isinstance(v, bool) and float(v).is_integer() and abs(int(v)) in COMMON:
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and (isinstance(v, int) or v.is_integer()) and abs(int(v)) in COMMON:
             return
         if isinstance(v, str):
             add_str(v)
