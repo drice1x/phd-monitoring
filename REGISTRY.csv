@@ -1,1 +1,2 @@
 claim_id,ort,zahl,bedeutung,quelldatei,zeile_oder_key,status
+C14,"alt: ICLR2027_mainconference.md:252-253 (ai_safety, nur Altwert)",0.853,"EvilGenie DeepSeek AUROC (alt)","/home/patrick/ai_safety_activationmonitoring/paper_analysis/evilgenie_external_deepseek/v1/judgments.csv","judge_model","VERMERK 018: 894/942 Judge-Labels gpt-5-nano, nur 48 gpt-5 (nicht 'GPT-5 judge'); Head auf verbotener v2-SAE (DEEPSEEK_CORRECTION.md:93); wird durch reports/018 ersetzt, nicht verwenden"
