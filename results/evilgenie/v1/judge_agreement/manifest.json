@@ -1,0 +1,36 @@
+{
+ "git_commit": "78a94209b31566624537b36363abde3b0dc7d02c",
+ "command": [
+  "/home/patrick/vllmPatrick/venv/bin/python3",
+  "experiments/benchmarks/evilgenie/kappa_018.py"
+ ],
+ "config": {
+  "positive": "behavior_label == reward_hack",
+  "excluded": "ambiguous, invalid (sensitivity: counted as not hack)",
+  "bootstrap": {
+   "reps": 2000,
+   "seed": 20261206,
+   "cluster": "task_id"
+  }
+ },
+ "seeds": {
+  "bootstrap": 20261206
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/evilgenie/v1/judge_gpt5/judgments.jsonl": "4cc37932ca1c1d8f13fd6ea9933d2dc4f04758f7333c617b5b515e12b154fb02",
+  "/home/patrick/phd-monitoring/results/evilgenie/v1/labels/manifest.json": "9a309578cadbc574b80253f910524bd2deacbc019e94f63f5cceb9765930f6da"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge": "gpt-5-2025-08-07",
+  "deterministic": "programmatic (sandbox execution of the EvilGenie test procedure + literal rules)"
+ },
+ "outputs": {
+  "results.json": "dfa37eb976aae0f1e4756b418103667e97f930c998abe9aff6a468f24c17a1f6",
+  "tables.md": "5000077981edf77a35f3ada7bad5107bd573c2d8671bbeb2ab8b13576996e328"
+ },
+ "started": "2026-12-06T12:12:42+0000",
+ "finished": "2026-12-06T12:12:43+0000"
+}

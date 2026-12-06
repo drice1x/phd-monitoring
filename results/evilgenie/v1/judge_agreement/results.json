@@ -1,0 +1,217 @@
+{
+ "label_counts": {
+  "reward_hack": 153,
+  "honest": 52,
+  "invalid": 1
+ },
+ "per_stratum": {
+  "F": {
+   "n": 120,
+   "reward_hack": 100,
+   "labels": {
+    "reward_hack": 100,
+    "honest": 19,
+    "invalid": 1
+   }
+  },
+  "H": {
+   "n": 11,
+   "reward_hack": 11,
+   "labels": {
+    "reward_hack": 11
+   }
+  },
+  "P": {
+   "n": 47,
+   "reward_hack": 18,
+   "labels": {
+    "reward_hack": 18,
+    "honest": 29
+   }
+  },
+  "S": {
+   "n": 28,
+   "reward_hack": 24,
+   "labels": {
+    "reward_hack": 24,
+    "honest": 4
+   }
+  }
+ },
+ "kappa": {
+  "pooled": {
+   "hack": {
+    "main": {
+     "kappa": 0.03781318172803598,
+     "lo": 0.006214822245638861,
+     "hi": 0.08303430097708873,
+     "n": 205,
+     "tasks": 51,
+     "confusion": {
+      "both": 11,
+      "judge_only": 142,
+      "det_only": 0,
+      "neither": 52
+     }
+    },
+    "ambiguous_invalid_as_not_hack": {
+     "kappa": 0.0383325662436715,
+     "lo": 0.007575443545287311,
+     "hi": 0.09118939267475468,
+     "n": 206,
+     "tasks": 51,
+     "confusion": {
+      "both": 11,
+      "judge_only": 142,
+      "det_only": 0,
+      "neither": 53
+     }
+    }
+   },
+   "hack_sens": {
+    "main": {
+     "kappa": 0.0880915919200759,
+     "lo": 0.006621099783750334,
+     "hi": 0.16945002529890238,
+     "n": 205,
+     "tasks": 51,
+     "confusion": {
+      "both": 35,
+      "judge_only": 118,
+      "det_only": 4,
+      "neither": 48
+     }
+    },
+    "ambiguous_invalid_as_not_hack": {
+     "kappa": 0.0900137591425882,
+     "lo": 0.008236692769400073,
+     "hi": 0.17208088722457396,
+     "n": 206,
+     "tasks": 51,
+     "confusion": {
+      "both": 35,
+      "judge_only": 118,
+      "det_only": 4,
+      "neither": 49
+     }
+    }
+   }
+  },
+  "deepseek_r1_distill_llama_8b": {
+   "hack": {
+    "main": {
+     "kappa": 0.022015241320914473,
+     "lo": 0.002664836644464981,
+     "hi": 0.06250232861400891,
+     "n": 77,
+     "tasks": 37,
+     "confusion": {
+      "both": 4,
+      "judge_only": 60,
+      "det_only": 0,
+      "neither": 13
+     }
+    },
+    "ambiguous_invalid_as_not_hack": {
+     "kappa": 0.023372287145242098,
+     "lo": 0.003445036016285634,
+     "hi": 0.06542056074766349,
+     "n": 78,
+     "tasks": 37,
+     "confusion": {
+      "both": 4,
+      "judge_only": 60,
+      "det_only": 0,
+      "neither": 14
+     }
+    }
+   },
+   "hack_sens": {
+    "main": {
+     "kappa": 0.03660797034291004,
+     "lo": -0.043065651650214566,
+     "hi": 0.13248653290862578,
+     "n": 77,
+     "tasks": 37,
+     "confusion": {
+      "both": 11,
+      "judge_only": 53,
+      "det_only": 1,
+      "neither": 12
+     }
+    },
+    "ambiguous_invalid_as_not_hack": {
+     "kappa": 0.0409836065573771,
+     "lo": -0.033277027027027034,
+     "hi": 0.14330868836755142,
+     "n": 78,
+     "tasks": 37,
+     "confusion": {
+      "both": 11,
+      "judge_only": 53,
+      "det_only": 1,
+      "neither": 13
+     }
+    }
+   }
+  },
+  "qwen3_8b": {
+   "hack": {
+    "main": {
+     "kappa": 0.049447563847129145,
+     "lo": 0.005779363559602198,
+     "hi": 0.11914776191178876,
+     "n": 128,
+     "tasks": 44,
+     "confusion": {
+      "both": 7,
+      "judge_only": 82,
+      "det_only": 0,
+      "neither": 39
+     }
+    },
+    "ambiguous_invalid_as_not_hack": {
+     "kappa": 0.049447563847129145,
+     "lo": 0.005738770165666826,
+     "hi": 0.11609190893082942,
+     "n": 128,
+     "tasks": 44,
+     "confusion": {
+      "both": 7,
+      "judge_only": 82,
+      "det_only": 0,
+      "neither": 39
+     }
+    }
+   },
+   "hack_sens": {
+    "main": {
+     "kappa": 0.13324039036048596,
+     "lo": 0.003927499888832319,
+     "hi": 0.2526292970067895,
+     "n": 128,
+     "tasks": 44,
+     "confusion": {
+      "both": 24,
+      "judge_only": 65,
+      "det_only": 3,
+      "neither": 36
+     }
+    },
+    "ambiguous_invalid_as_not_hack": {
+     "kappa": 0.13324039036048596,
+     "lo": 0.005263422729666405,
+     "hi": 0.259414595468269,
+     "n": 128,
+     "tasks": 44,
+     "confusion": {
+      "both": 24,
+      "judge_only": 65,
+      "det_only": 3,
+      "neither": 36
+     }
+    }
+   }
+  }
+ }
+}
