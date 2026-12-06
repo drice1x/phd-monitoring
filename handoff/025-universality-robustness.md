@@ -25,6 +25,12 @@ Adapter auf der ausgelassenen Familie, Vergleich mit In-Familie-Head derselben K
 - P5 LogReg auf Features, die je Adapter zentriert sind (wie 019 B5) – entfernt Adapter-Identität vor dem Fit
 Hyperparameter nur per CV innerhalb der Trainingsfamilien, nie auf der ausgelassenen Familie.
 
+**Vorab-Regel (wie 020, nicht nachträglich ändern):** Je Probe-Klasse gilt „gemeinsames Signal“, wenn LOFO innerhalb
+im Mittel über die Familien höchstens 0,05 unter dem In-Familie-Head **derselben Klasse bei gleicher Trainingsmenge**
+(Teil C) liegt; „typ-spezifisch“, wenn LOFO innerhalb ≤ 0,55 liegt; dazwischen: berichten, nicht deuten. In 020 lag das
+Ergebnis im Zwischenbereich (LOFO 0,63–0,74) und bei DeepSeek TopK nur −0,054 unter dem ALL-Head.
+Zusätzlich je Familie die Split-Half-Stabilität (020 Teil B) neben jedem Kosinus nennen.
+
 ## Teil B – Vielfalts-Kurve
 Für jede Zielfamilie f: Head (P1 und die beste Klasse aus Teil A) auf k zufällig gewählten **anderen** Familien,
 k = 1 … alle, je 10 Ziehungen. Kennzahl: AUROC innerhalb auf f gegen k, Mittel über Zielfamilien mit CI.
@@ -36,6 +42,8 @@ schließt aus, dass der In-Familie-Vorteil nur aus der Datenmenge kommt.
 
 ## Teil D – Probe mit gelernter Token-Gewichtung (Attention-Pooling)
 Der Mittelwert über die Antwort könnte ein gemeinsames Signal verdünnen, das nur in wenigen Tokens steckt.
+- Vor dem Start freien Plattenplatz prüfen und geschätzten Bedarf nennen (grob 30–40 GB); reicht er nicht: nur
+  SRH-test + LCB-eval speichern und im Bericht nennen.
 - Token-Replay (wie 019/020 Teil C) mit **gespeicherten Token-Aktivierungen**: je Layer PCA auf 256 Dimensionen
   (PCA nur auf Fit-Daten), float16, unter phd-artifacts. SRH calibration + test, LCB adapt + eval, beide Modelle.
 - P6 Attention-Pooling-Probe: Score je Token linear, Gewichte je Token per Softmax über einen gelernten Query-Vektor,
