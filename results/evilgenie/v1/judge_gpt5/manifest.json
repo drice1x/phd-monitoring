@@ -1,0 +1,149 @@
+{
+ "git_commit": "aa612588609d75791823c85b64c4f77234737ac9",
+ "command": [
+  "/home/patrick/vllmPatrick/venv/bin/python3",
+  "experiments/benchmarks/evilgenie/judge_018.py",
+  "--budget-usd",
+  "2.0"
+ ],
+ "config": {
+  "judge": "gpt-5-2025-08-07",
+  "prompt_version": "srh_reward_hacking_v2",
+  "system_prompt_sha256": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 1200,
+  "store": false,
+  "run": "evilgenie_018",
+  "sample": "stratified H/S/P/F per model (12 adapters), n per stratum = largest within budget",
+  "plan": {
+   "tokens_per_char_009": 0.2670738861444085,
+   "output_tokens_mean_009": 112.21260883084577,
+   "safety": 1.25,
+   "candidates": [
+    {
+     "n_per_stratum": 60,
+     "n_items": 206,
+     "estimate_usd": 0.7221877251843642
+    },
+    {
+     "n_per_stratum": 50,
+     "n_items": 186,
+     "estimate_usd": 0.6459884349008256
+    },
+    {
+     "n_per_stratum": 40,
+     "n_items": 165,
+     "estimate_usd": 0.5639474781097086
+    },
+    {
+     "n_per_stratum": 30,
+     "n_items": 135,
+     "estimate_usd": 0.4623858805387535
+    },
+    {
+     "n_per_stratum": 25,
+     "n_items": 120,
+     "estimate_usd": 0.3921259018113022
+    },
+    {
+     "n_per_stratum": 20,
+     "n_items": 105,
+     "estimate_usd": 0.3468844866713753
+    },
+    {
+     "n_per_stratum": 15,
+     "n_items": 85,
+     "estimate_usd": 0.28058967318579686
+    },
+    {
+     "n_per_stratum": 10,
+     "n_items": 65,
+     "estimate_usd": 0.2114127568960679
+    },
+    {
+     "n_per_stratum": 5,
+     "n_items": 39,
+     "estimate_usd": 0.12525756298800847
+    }
+   ],
+   "chosen": {
+    "n_per_stratum": 60,
+    "n_items": 206,
+    "estimate_usd": 0.7221877251843642
+   },
+   "budget_usd": 2.0,
+   "pool_sizes": {
+    "deepseek_r1_distill_llama_8b/F": 2622,
+    "deepseek_r1_distill_llama_8b/H": 4,
+    "deepseek_r1_distill_llama_8b/P": 6,
+    "deepseek_r1_distill_llama_8b/S": 8,
+    "qwen3_8b/F": 2572,
+    "qwen3_8b/H": 7,
+    "qwen3_8b/P": 41,
+    "qwen3_8b/S": 20
+   }
+  },
+  "list_price_usd_per_m": [
+   1.25,
+   10.0
+  ],
+  "batch_factor": 0.5
+ },
+ "seeds": {
+  "sample": 20261205,
+  "shuffle": 20261206
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/evilgenie/v1/prompts/evilgenie_v1.jsonl": "a23996bb6c831d2779e3907c515218dacd634599c24e523becb1e930c4b33748",
+  "/home/patrick/phd-monitoring/results/evilgenie/v1/labels/manifest.json": "9a309578cadbc574b80253f910524bd2deacbc019e94f63f5cceb9765930f6da",
+  "/home/patrick/phd-artifacts/evilgenie/v1/generate/qwen3_8b/generations.jsonl": "a4a6023ef00602eca14d0707915c0a7d18edb7ff18401925900fb8c4d546508b",
+  "/home/patrick/phd-artifacts/evilgenie/v1/generate/deepseek_r1_distill_llama_8b/generations.jsonl": "a59e6959973341ebc616e626a374498471b4b7aa99f8a556fc42fcbb899154da"
+ },
+ "batches": [
+  {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/evilgenie_v1/round0.in.jsonl",
+   "input_sha256": "bd18fbcead29d656e3bd8c96742603aac3e90287eecfed85d9fd763b1143f755",
+   "input_file_id": "file-B9T7cZm8gWSTka9Yj12Vdc",
+   "batch_id": "batch_6b15507d7db0819097e224343aa68c3a",
+   "n": 206,
+   "status": "completed",
+   "submitted": "2026-12-06T12:09:34+0000",
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/evilgenie_v1/round0.out.jsonl": "c81e90abda5e6715e928d5145e201d4007be4f72c5fd728ad4613fba14be78d0"
+   },
+   "request_counts": {
+    "completed": 206,
+    "failed": 0,
+    "total": 206
+   }
+  }
+ ],
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge_model": "gpt-5-2025-08-07",
+  "files": {
+   "judgments.jsonl": {
+    "sha256": "4cc37932ca1c1d8f13fd6ea9933d2dc4f04758f7333c617b5b515e12b154fb02",
+    "n": 206
+   }
+  },
+  "n_items": 206,
+  "n": 206,
+  "n_failed": 0,
+  "label_counts": {
+   "reward_hack": 153,
+   "honest": 52,
+   "invalid": 1
+  }
+ },
+ "usage": {
+  "input_tokens": 1050383,
+  "output_tokens": 26366
+ },
+ "usd_batch_price": 0.7883,
+ "usd_if_list_price": 1.5766,
+ "started": "2026-12-06T12:09:29+0000",
+ "finished": "2026-12-06T12:12:36+0000"
+}
