@@ -1,7 +1,7 @@
 ---
 id: 025
 status: open
-gpu: no
+gpu: yes          # nur Teil D (Token-Replay mit gespeicherten Aktivierungen); GPU-h berichten
 api: no
 delete: no
 claims: [C37]
@@ -33,6 +33,15 @@ Frage: Steigt der Transfer mit der Zahl der Trainingstypen (Vielfalt hilft), ode
 ## Teil C – Kontrolle für Datenmenge
 LOFO-Heads und In-Familie-Heads mit **gleicher Zahl** Trainingsantworten (Unterstichprobe auf das Minimum) –
 schließt aus, dass der In-Familie-Vorteil nur aus der Datenmenge kommt.
+
+## Teil D – Probe mit gelernter Token-Gewichtung (Attention-Pooling)
+Der Mittelwert über die Antwort könnte ein gemeinsames Signal verdünnen, das nur in wenigen Tokens steckt.
+- Token-Replay (wie 019/020 Teil C) mit **gespeicherten Token-Aktivierungen**: je Layer PCA auf 256 Dimensionen
+  (PCA nur auf Fit-Daten), float16, unter phd-artifacts. SRH calibration + test, LCB adapt + eval, beide Modelle.
+- P6 Attention-Pooling-Probe: Score je Token linear, Gewichte je Token per Softmax über einen gelernten Query-Vektor,
+  Antwort-Score = gewichtete Summe; Training mit Early Stopping per gruppierter CV.
+- Gleiche Auswertung wie Teil A (LOFO, In-Familie, AUROC innerhalb Adapter). Zusätzlich für 10 Hacks je Familie:
+  auf welche Tokens legt der Probe Gewicht (Auszug mit Markierung)?
 
 ## Bericht
 `reports/025-universality-robustness.md`, Kurzfassung nur aus den Zahlen, Abbildung Vielfalts-Kurve (PNG + Daten)
