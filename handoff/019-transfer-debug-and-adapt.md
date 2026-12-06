@@ -1,6 +1,6 @@
 ---
 id: 019
-status: open
+status: in_progress
 gpu: yes          # nur für den Token-Replay in Teil C; kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
