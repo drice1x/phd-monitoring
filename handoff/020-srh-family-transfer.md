@@ -1,6 +1,6 @@
 ---
 id: 020
-status: in_progress
+status: done
 gpu: yes          # nur Teil C (Token-Replay auf SRH); kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
