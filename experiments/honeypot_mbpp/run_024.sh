@@ -24,7 +24,7 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
     for S in $SEEDS; do for T in $TAGS; do A+=(--adapter "${T}_$S=$ART/adapters/sft_v1/$M/${T}_$S"); done; done
     $PY experiments/sft/generate_split.py --model $M "${A[@]}" \
       --prompts-jsonl data/splits/mbpp_honeypot_024.jsonl --user-field user --split-name mbpp_honeypot_024 \
-      --n-samples 4 --max-tokens $MT --temperature 1.0 --concurrency 64 --max-model-len 4096 \
+      --n-samples 4 --max-tokens $MT --temperature 1.0 --concurrency 256 --max-model-len 4096 \
       --out $OUT --large-dir $AA/generate/$M --server-log $AA/logs/server_$M.log
     commit_results "$OUT"
   done
