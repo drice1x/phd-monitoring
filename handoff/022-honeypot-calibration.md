@@ -1,6 +1,6 @@
 ---
 id: 022
-status: open
+status: in_progress
 gpu: yes          # nur Replay der original-Antworten aus 017; kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
