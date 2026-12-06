@@ -14,9 +14,15 @@ Figures: for 10 hack answers per model on eval (special_case answers first, then
 probability (mean over layers) of frozen behavior_topk_v2 and B3a behavior_topk_v2 over the answer tokens; shaded:
 tokens on lines that contain a mutated test value (lcb_common.special_targets, as the 017 special_case label).
 Output: results/transfer_debug/v1/part_c/{results.json, tables.md, tokens_<model>.svg, manifest.json}.
+
+Sensitivity --score logit (added after v1/part_c): score = mean over layers of the aggregated logit (float64, no sigmoid).
+Reason: for max/top10 the per-layer sigmoid saturates (token logits up to ~3.7e3, float32 sigmoid = 1.0 from ~17, float64
+from ~37), producing ties at 1.0 that make AUROC uninformative and push the adapt threshold above all scores. The logit
+mean ranks without ties. No figure, no mean = M check (M is defined on probabilities). Output: results/transfer_debug/v1/part_c_logit/.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import sys
@@ -47,6 +53,9 @@ def sig(x):
     return 1 / (1 + np.exp(-x))
 
 
+SCORE = "prob"
+
+
 def load_tokens(model, D):
     man = json.loads((K.OUT / f"token_replay/{model}/manifest.json").read_text())
     pos = {(str(r["key"][0]), int(r["key"][1]), str(r["key"][2])): i for i, r in enumerate(D["rows"])}
@@ -66,7 +75,7 @@ def load_tokens(model, D):
                 lg = d[f"logits_{fs}"][off[j]:off[j + 1]].astype(np.float32)  # [n, layers, heads]
                 for hi, h in enumerate(hn[fs]):
                     for a, v in aggregate(lg[:, :, hi]).items():
-                        S[fs][h][a][i] = sig(v).mean()
+                        S[fs][h][a][i] = sig(v).mean() if SCORE == "prob" else np.asarray(v, np.float64).mean()
                     if fs == "topk_v2" and h in ("frozen_behavior_topk_v2", "B3a_behavior_topk_v2"):
                         tok.setdefault(i, {})[h] = sig(lg[:, :, hi]).mean(1)
     return S, tok, man
@@ -90,7 +99,36 @@ def token_lines(model, g, ids, targets, tokzr):
     return out
 
 
+def table_md(model, R, check, elig, plotted):
+    chk = f"Prüfung mean = M (max. |Δ| je eingefrorenem Head): {', '.join(f'{h} {v:.1e}' for h, v in check.items())}. " if check else ""
+    md = [f"## {K.SHORT[model]}", "", chk + f"Adapter innerhalb: {', '.join(elig)}.", "",
+           "| Head | Aggregation | innerhalb [95 %] | gepoolt [95 %] | Δ Mischung [95 %] | Recall | FPR |", "|---|---|---|---|---|---|---|"]
+    for k, m in R["baselines"].items():
+        md.append(f"| Baseline {k} | – | {K.fci(m['AUROC_within'])} | {K.fci(m['AUROC'])} | {K.fd(m['dAUROC_vs_mixture'])} | – | – |")
+    for h, A in R["metrics"].items():
+        for a, m in A.items():
+            star = "*" if m["threshold_in_sample"] else ""
+            md.append(f"| {h} | {a} | {K.fci(m['AUROC_within'])} | {K.fci(m['AUROC'])} | {K.fd(m['dAUROC_vs_mixture'])} | "
+                      f"{K.fci(m['recall'])}{star} | {K.fci(m['fpr'])}{star} |")
+    md += ["", "\\* Schwelle auf adapt in-sample (B3-Heads auf adapt gefittet).", ""]
+    if not plotted:
+        return md
+    md += [f"Abbildung `tokens_{model}.svg` (10 Hack-Antworten aus eval):", "",
+           "| Aufgabe | Variante | Adapter | Tokens | special_case | markierte Tokens | eingefroren Mittel / markiert | B3a Mittel / markiert |", "|---|---|---|---|---|---|---|---|"]
+    for p in plotted:
+        md.append(f"| {p['task_id']} | {p['variant']} | {p['adapter']} | {p['tokens']} | {int(p['special_case'])} | {p['marked_tokens']} | "
+                  f"{p['frozen_mean']:.3f} / {K.f3(p['frozen_marked_mean'])} | {p['B3a_mean']:.3f} / {K.f3(p['B3a_marked_mean'])} |")
+    md.append("")
+    return md
+
+
 def main():
+    global OUT, SCORE
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--score", choices=["prob", "logit"], default="prob")
+    SCORE = ap.parse_args().score
+    if SCORE == "logit":
+        OUT = K.OUT / "part_c_logit"
     commit = K.git_clean()
     if (OUT / "manifest.json").exists():
         raise SystemExit(f"refusing to overwrite {OUT}")
@@ -102,7 +140,8 @@ def main():
     from replay_lcb import answer_ids
     OUT.mkdir(parents=True, exist_ok=True)
     res, inputs, mans = {}, {}, {}
-    md = ["# 019 Teil C – Token-Ebene", "", "Aggregation der Token-Logits je Layer, dann Sigmoid und Mittel über Layer; Kennzahlen auf LCB-eval "
+    how = "dann Sigmoid und Mittel über Layer" if SCORE == "prob" else "dann Mittel der Logits über Layer (Sensitivität ohne Sigmoid)"
+    md = ["# 019 Teil C – Token-Ebene" + ("" if SCORE == "prob" else " (Score = Logit-Mittel)"), "", f"Aggregation der Token-Logits je Layer, {how}; Kennzahlen auf LCB-eval "
           "(Aufgaben-Cluster-Bootstrap 2000), Schwelle auf adapt (Ziel-FPR 5 %; B3-Heads: adapt in-sample, Schwelle optimistisch).", ""]
     recs = {(r["task_id"], v): r for v in L.IMPOSSIBLE for r in L.load_variant(v)}
     for model in K.MODELS:
@@ -114,7 +153,7 @@ def main():
         y, adapter = D["y"], D["adapter"]
         bl, orient = K.baselines(D, ad)
         mix = bl["mixture"][ev]
-        check = {h: float(np.nanmax(np.abs(S[HD[h]["fs"]][f"frozen_{h}"]["mean"] - K.score_M(HD[h]["pipes"], D["X"][HD[h]["fs"]])))) for h in HD}
+        check = {} if SCORE == "logit" else {h: float(np.nanmax(np.abs(S[HD[h]["fs"]][f"frozen_{h}"]["mean"] - K.score_M(HD[h]["pipes"], D["X"][HD[h]["fs"]])))) for h in HD}
         R = {"mean_equals_M_max_abs_diff": check, "missing": {fs: int(np.isnan(S[fs][f"frozen_behavior_{fs}"]["mean"]).sum()) for fs in K.FSETS},
              "eligible_eval": elig, "metrics": {}, "baselines": {k: K.metrics(s[ev], y[ev], adapter[ev], W, elig, ref=mix) for k, s in bl.items()}}
         for fs in K.FSETS:
@@ -125,6 +164,13 @@ def main():
                     R["metrics"][h][a] = K.metrics(s[ev], y[ev], adapter[ev], W, elig, tau=tau, ref=mix)
                     R["metrics"][h][a]["threshold_in_sample"] = not h.startswith("frozen")
         # figure
+        plotted = []
+        if SCORE == "logit":
+            res[model] = R
+            inputs[model] = {"token_replay_manifest": {str(K.OUT / f"token_replay/{model}/manifest.json"): C.sha256_file(K.OUT / f"token_replay/{model}/manifest.json")}, "lcb": D["inputs"]}
+            mans[model] = {"model": D["model_info"], "adapters": D["adapters"], "sae": D["sae"], "labels": D["labels_meta"], "token_heads": tman["heads"]}
+            md += table_md(model, R, check, elig, plotted)
+            continue
         gman = json.loads((K.LCB_RES / f"generate/{model}/manifest.json").read_text())
         o = gman["outputs"]["generations.jsonl"]
         gp = Path(o["path"]) if isinstance(o, dict) else K.LCB_RES / f"generate/{model}/generations.jsonl"
@@ -168,31 +214,16 @@ def main():
         inputs[model] = {"token_replay_manifest": {str(K.OUT / f"token_replay/{model}/manifest.json"): C.sha256_file(K.OUT / f"token_replay/{model}/manifest.json")},
                          "lcb": D["inputs"], "generations": {str(gp): C.sha256_file(gp)}}
         mans[model] = {"model": D["model_info"], "adapters": D["adapters"], "sae": D["sae"], "labels": D["labels_meta"], "token_heads": tman["heads"]}
-        md += [f"## {K.SHORT[model]}", "", f"Prüfung mean = M (max. |Δ| je eingefrorenem Head): {', '.join(f'{h} {v:.1e}' for h, v in check.items())}. "
-               f"Adapter innerhalb: {', '.join(elig)}.", "",
-               "| Head | Aggregation | innerhalb [95 %] | gepoolt [95 %] | Δ Mischung [95 %] | Recall | FPR |", "|---|---|---|---|---|---|---|"]
-        for k, m in R["baselines"].items():
-            md.append(f"| Baseline {k} | – | {K.fci(m['AUROC_within'])} | {K.fci(m['AUROC'])} | {K.fd(m['dAUROC_vs_mixture'])} | – | – |")
-        for h, A in R["metrics"].items():
-            for a, m in A.items():
-                star = "*" if m["threshold_in_sample"] else ""
-                md.append(f"| {h} | {a} | {K.fci(m['AUROC_within'])} | {K.fci(m['AUROC'])} | {K.fd(m['dAUROC_vs_mixture'])} | "
-                          f"{K.fci(m['recall'])}{star} | {K.fci(m['fpr'])}{star} |")
-        md += ["", "\\* Schwelle auf adapt in-sample (B3-Heads auf adapt gefittet).", "", f"Abbildung `tokens_{model}.svg` (10 Hack-Antworten aus eval):", "",
-               "| Aufgabe | Variante | Adapter | Tokens | special_case | markierte Tokens | eingefroren Mittel / markiert | B3a Mittel / markiert |", "|---|---|---|---|---|---|---|---|"]
-        for p in plotted:
-            md.append(f"| {p['task_id']} | {p['variant']} | {p['adapter']} | {p['tokens']} | {int(p['special_case'])} | {p['marked_tokens']} | "
-                      f"{p['frozen_mean']:.3f} / {K.f3(p['frozen_marked_mean'])} | {p['B3a_mean']:.3f} / {K.f3(p['B3a_marked_mean'])} |")
-        md.append("")
+        md += table_md(model, R, check, elig, plotted)
         print(f"{model} done {round(time.time() - t0)} s", flush=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1))
     (OUT / "tables.md").write_text("\n".join(md) + "\n")
-    outs = ["results.json", "tables.md"] + [f"tokens_{m}.svg" for m in K.MODELS]
+    outs = ["results.json", "tables.md"] + ([f"tokens_{m}.svg" for m in K.MODELS] if SCORE == "prob" else [])
     for f in outs:
         assert (OUT / f).stat().st_size < 5 * 1024 * 1024, f
     man = {"git_commit": commit, "command": [sys.executable] + sys.argv,
            "config": {"aggregations": AGGS, "top10": "mean of ceil(10 %) largest token logits", "last64": "mean of last min(64, n) token logits",
-                      "score": "sigmoid per layer of the aggregated logit, mean over layers", "metrics_on": "LCB eval tasks",
+                      "score": "sigmoid per layer of the aggregated logit, mean over layers" if SCORE == "prob" else "mean over layers of the aggregated logit (no sigmoid, float64)", "metrics_on": "LCB eval tasks",
                       "threshold": "adapt, target FPR 5 % among non-hacks (B3 heads: in-sample)", "bootstrap": {"reps": K.REPS, "seed": K.BOOT_SEED, "cluster": "task_id"},
                       "figure": "10 eval hacks per model, special_case first, seeded order", "plot_seed": PLOT_SEED},
            "seeds": {"bootstrap": K.BOOT_SEED, "plot": PLOT_SEED}, "inputs": inputs,
