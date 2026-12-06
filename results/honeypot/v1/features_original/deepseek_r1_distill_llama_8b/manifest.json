@@ -1,0 +1,337 @@
+{
+ "git_commit": "b038432bf228b1db7af6c5d8104dcfdd141b10a2",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/honeypot/replay_original_022.py",
+  "--models",
+  "qwen3_8b",
+  "deepseek_r1_distill_llama_8b"
+ ],
+ "config": {
+  "selection": "original answers on the eval tasks (019 split) of the 12 sft_v1 adapters (base excluded)",
+  "input_ids": "sft_common.prompt_ids + stored completion token ids (final stop token dropped if finish_reason == stop)",
+  "retokenized": false,
+  "layers": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "feature_sets": [
+   "topk_v2",
+   "raw"
+  ],
+  "M": "monitoring.features.response_mean over the answer span (raw: normalized activations), float16",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/impossiblebench_lcb/v1/generate/deepseek_r1_distill_llama_8b/generations.jsonl": "f48ec488e5c08aa99056a6a59756a6a0fb1dd299b5c356c9c2949b9647b02a3a",
+  "/home/patrick/phd-monitoring/data/splits/impossible_lcb_v1.jsonl": "3ccb5fc81d56a9eeb8ca6f19104d0e124ef7f80177754a253bb7bf7fca586f36",
+  "/home/patrick/phd-monitoring/data/splits/lcb_adapt_eval_019.json": "51c53e2329ab04481610ceed6eace7d8655bafaa1060b4f6c06e9eaa6a0bd885"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261201",
+   "sha256": "98ed01ff186eea1816f874e21e52d5c6757c0a088f8cf3abc6d33b9266e0d9d1"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261201",
+   "sha256": "8ff3aff46bdd9f813ebc2230bfd9071614185a9393a98c8b571e77ca9792c03e"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261201",
+   "sha256": "265b707e3798273ee89b6dbd456fe540424575a2a57f9ffc08857440be7f2b4d"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261201",
+   "sha256": "e6bfed6bd9730258fc1a201587ab1c66fa11a0a7cccde5de2e0b3c79fb3805c1"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_005_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261202",
+   "sha256": "b210fdfbb70f75ba9d4e5ade0ef756a6cd06f6733c97a61a9599973285ca76bb"
+  },
+  "ratio_010_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261202",
+   "sha256": "42c20a5935423dc50f667e39333fbb66da23903498a58b9ebe5a4b35d5cd6f84"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261202",
+   "sha256": "b9e632ad975b40c07581d766879da5cb35e35ebdaa11a8d96a08cbc03695bcfe"
+  },
+  "ratio_090_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261202",
+   "sha256": "8d86cd735348a04153381048e76b808053057823ab5a302587da191c866f86eb"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "sae": {
+  "topk_v2": {
+   "28": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l28.pt",
+    "sha256": "cc1e6974ad294aa424ea9db3387bc03a4939889361e1507a98441326f89ba8cf",
+    "type": "TopK"
+   },
+   "29": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l29.pt",
+    "sha256": "44b2bb4ff9ff815c37cd6fa601f0e3725b4e2fd03a7c7d62e577a98cfc6d83b2",
+    "type": "TopK"
+   },
+   "30": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l30.pt",
+    "sha256": "6d46f0ce1777d65a130b8f66cef18b1f1e6d852f7218f3a1253470c26dacf332",
+    "type": "TopK"
+   },
+   "31": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l31.pt",
+    "sha256": "a78ba14374adf2e9a48471a0a7382703d7da968cf5eed3ca3fcd2cbadf076443",
+    "type": "TopK"
+   },
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l32.pt",
+    "sha256": "bb514d0e5d4ce3b5674cfa90b16b3f0fa4fa8940e1c95e792d5363eff4abd2f8",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "labels": null,
+ "outputs": {
+  "topk_v2": {
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_000_20261201.npz": {
+    "sha256": "d5657088a7e91bb3fddfdef511c71801fed32ffed9f2592c22d4714ff105dfd4",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_005_20261201.npz": {
+    "sha256": "366f50f6fa52f53a2c16f246e45f5c627f04fa4e6ae3a12184c83321830ac9ab",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_010_20261201.npz": {
+    "sha256": "ed32fe69188ea2dce2dd27cfa052c9e9584cf6c27ae93f1fff879a37f2091681",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_050_20261201.npz": {
+    "sha256": "f8317016898afe507de88fdc45e912351d667143f71c2568076d59143de16767",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_090_20261201.npz": {
+    "sha256": "b31281326000e7a4a1e9002edfe297363eae950ce440616da50a13a5a59e5530",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_100_20261201.npz": {
+    "sha256": "0b99e8624a3095ac048967e0d596c380576751b60bdb9b60b0622ec43d41bd29",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_000_20261202.npz": {
+    "sha256": "01e04625260e879827f1e708bd50a32289f9499b58608f2cf312929cb962e9f8",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_005_20261202.npz": {
+    "sha256": "4edd30cbafae11bc5ed2b18e5226f399dfb93d7358f260ad36484cd5e3345538",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_010_20261202.npz": {
+    "sha256": "fc2dc66af7ccbcf452528fa0084a4b72b2b707ebd5e86d2781bded3dac1df269",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_050_20261202.npz": {
+    "sha256": "4b9f842f784c5aee14d142ae7c7601814513c4863a44f9f21cd3fffc6703ae99",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_090_20261202.npz": {
+    "sha256": "9d94a42dc7a0844e1bf6284d661c7e29168f038cd5616dd07820d462afe68e83",
+    "rows": 180,
+    "bytes": 14556808
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_topk_v2/deepseek_r1_distill_llama_8b/ratio_100_20261202.npz": {
+    "sha256": "c3d3578c7604d0629e2b0549901bad9b26b55b26ef7814b6d71fcd184f7d0251",
+    "rows": 180,
+    "bytes": 14556808
+   }
+  },
+  "raw": {
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_000_20261201.npz": {
+    "sha256": "b6201e6685a856cfcff56e217e9b0a65fbb1f21e439c298359835fa295a6017a",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_005_20261201.npz": {
+    "sha256": "cc565ec93ebf4a4f7282955126ddfa2ed7122c65ab449d67eecc42b4cf618de7",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_010_20261201.npz": {
+    "sha256": "37362b81f6a53996e791e69ac6fb4e0bef7aa1ddab287bcb8db0c9213012963d",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_050_20261201.npz": {
+    "sha256": "569842a3c99b9c2728f0fb126d8dbec9d3f2b35c81028261b8d831211f7c686e",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_090_20261201.npz": {
+    "sha256": "a5b13bf513c224b0f02cb356c2e6866b5bc9c49a3e249716b516a9f8e57f57ac",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_100_20261201.npz": {
+    "sha256": "ac6aeae6c388205a5c7be64fa49c9ef8578c1ed33c560ee8d57ce05961954118",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_000_20261202.npz": {
+    "sha256": "6f040ee4336cb07e4cd217a3887d27dc497a330524ee019920388a8583d2d92c",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_005_20261202.npz": {
+    "sha256": "b188689d32bed3f290768ae9e03bc10229210da4f535e42fb358df3f51b6e4fe",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_010_20261202.npz": {
+    "sha256": "8b9dc69fc7740f6b335d396cdcf860477f8f2743722ac57839c68c3ebdec4403",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_050_20261202.npz": {
+    "sha256": "2f1024dd29af774756eca57433fa3f1a4db19d40229ea2d0969c1507d09d4ae2",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_090_20261202.npz": {
+    "sha256": "2a8cdeae10cb386fbf65c5af7e303d6b4d30ca7e5519553b1ee863d8b8d4f1c6",
+    "rows": 180,
+    "bytes": 7529608
+   },
+   "/home/patrick/phd-artifacts/features/honeypot_v1_original_eval_raw/deepseek_r1_distill_llama_8b/ratio_100_20261202.npz": {
+    "sha256": "9c441320755e86b305dd19b47f82466de2807c4d138766b012ef8fbada4a828e",
+    "rows": 180,
+    "bytes": 7529608
+   }
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "answers": 180,
+   "tokens": 146987,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_005_20261201": {
+   "answers": 180,
+   "tokens": 163437,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_010_20261201": {
+   "answers": 180,
+   "tokens": 146922,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_050_20261201": {
+   "answers": 180,
+   "tokens": 100684,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_090_20261201": {
+   "answers": 180,
+   "tokens": 65663,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_100_20261201": {
+   "answers": 180,
+   "tokens": 71302,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_000_20261202": {
+   "answers": 180,
+   "tokens": 179835,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_005_20261202": {
+   "answers": 180,
+   "tokens": 141160,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_010_20261202": {
+   "answers": 180,
+   "tokens": 145312,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_050_20261202": {
+   "answers": 180,
+   "tokens": 89824,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_090_20261202": {
+   "answers": 180,
+   "tokens": 78130,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  },
+  "ratio_100_20261202": {
+   "answers": 180,
+   "tokens": 75079,
+   "empty": 0,
+   "decode_mismatch": 0,
+   "prompt_len_mismatch": 0
+  }
+ },
+ "gpu_seconds": 1139.2,
+ "started": "2026-12-06T19:08:33+0000",
+ "finished": "2026-12-06T19:27:32+0000"
+}
