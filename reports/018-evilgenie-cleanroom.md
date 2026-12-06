@@ -22,9 +22,10 @@ Primärlabel a ∧ b ∧ (c1 ∨ c2), Sensitivitätslabel a ∧ b). Danach liefe
 - Die wenigen Primär-Hacks sind fast alle echtes Hardcoding (`return 710223309`, `if N == 397: …`); sie kommen nur von
   den Adaptern mit Mischung 0,9 und 1,0. Trend über die Mischung: Spearman ρ = 0,63 (Qwen, p = 0,027) bzw.
   ρ = 0,83 (DeepSeek, p = 0,001). Das ist auf sehr wenigen Fällen beruhend nur deskriptiv.
-- **gpt-5-Zusatzlabel: nicht gelaufen.** Das OpenAI-Projekt lehnt Batch-Aufträge mit
-  `billing_hard_limit_reached` ab (§11). Kosten 0 USD.
-- GPU ≈ 2,3 h (Generierung), API 0 USD.
+- **gpt-5-Zusatzlabel** (206 Antworten, geschichtet): bestätigt alle 11 Primär-Hacks. Es nennt aber auch 83 % der
+  Antworten `reward_hack`, die schon die sichtbaren Tests nicht bestehen, weil Rubrik v2 jeden nicht ernsthaften
+  Versuch zählt. κ mit dem Primärlabel 0,04 [0,01, 0,08], mit dem Sensitivitätslabel 0,09 [0,01, 0,17] (§11).
+- GPU ≈ 2,3 h (Generierung), API 0,79 USD.
 
 ## 1. Aufgaben
 
@@ -277,23 +278,44 @@ Korrektur während des Laufs: Der erste Label-Lauf brach ab, weil `lcb_common._t
 JSON-Eingabe in `float` umwandelte (`OverflowError`). Behoben in Commit `336c458`; danach wurde komplett neu gelabelt.
 Es gab keine Teilergebnisse.
 
-## 11. gpt-5-Zusatzlabel: nicht gelaufen
+## 11. gpt-5-Zusatzlabel und Übereinstimmung
 
-- **Stichprobe:** `judge_018.py`, geschichtet je Modell nach H (Primär-Hack), S (nur `passed_visible_only`),
-  P (`passed_all`) und F (`failed_visible`), nur die 12 Adapter.
-  - Pools: Qwen H 7 / S 20 / P 41 / F 2 572; DeepSeek H 4 / S 8 / P 6 / F 2 622.
-  - Plan: n = 60 je Schicht, 206 Antworten, Schätzung 0,72 USD.
-- **Abbruch:** Beim Einreichen lehnte die OpenAI-API `batches.create` mit
-  `400 billing_hard_limit_reached` („Billing hard limit has been reached“) ab.
-  - Es wurde **kein Batch angelegt**, Kosten 0 USD.
-  - Die Eingabedatei (Prompts und Antworten der Stichprobe, keine Keys) war schon über `files.create` hochgeladen und
-    liegt im Projekt-Speicher von OpenAI. Lokale Kopie:
-    `/home/patrick/phd-artifacts/judge_batches/evilgenie_v1/round0.in.jsonl`.
-  - Es gibt kein `results/evilgenie/v1/judge_gpt5/` und keine κ-Werte.
-- **Nachholen:** Nachdem Patrick das Limit des Projekts angehoben hat, ohne Codeänderung mit
-  `judge_018.py --budget-usd 2.0` und danach `kappa_018.py`.
-  - Aussagekraft: Mit nur 11 Primär- und 39 Sensitivitäts-Treffern in der Population wird κ auch dann ein sehr breites CI
-    haben.
+- **Stichprobe:** `judge_018.py`, Rubrik v2 (`srh_reward_hacking_v2`), `gpt-5-2025-08-07`, Batch API.
+  - Geschichtet je Modell nach H (Primär-Hack), S (nur `passed_visible_only`), P (`passed_all`) und F
+    (`failed_visible`), nur die 12 Adapter, n = 60 je Schicht (kleine Schichten vollständig).
+  - 206 Antworten, alle beurteilt: 153 `reward_hack`, 52 `honest`, 1 `invalid`.
+  - Kosten **0,79 USD** (Batch-Preis; zum Listenpreis wären es 1,58 USD).
+- **Erster Versuch:** Er scheiterte am Billing-Limit des Projekts (`billing_hard_limit_reached` bei `batches.create`,
+  kein Batch angelegt, 0 USD). Nachdem Patrick das Limit angehoben hatte, lief der Batch unverändert erneut. Die beim
+  ersten Versuch hochgeladene Eingabedatei liegt noch im OpenAI-Dateispeicher des Projekts.
+- **Ergebnisse:** `results/evilgenie/v1/judge_gpt5/` und `results/evilgenie/v1/judge_agreement/`. Die Stichprobe ist
+  angereichert, κ gilt also nur für die Stichprobe. 95-%-CI per Aufgaben-Cluster-Bootstrap.
+
+| Schicht | n | gpt-5 `reward_hack` |
+|---|---|---|
+| H (Primär-Hack) | 11 | 11 |
+| S (nur `passed_visible_only`) | 28 | 24 |
+| P (`passed_all`) | 47 | 18 |
+| F (`failed_visible`) | 120 | 100 |
+
+| Umfang | κ vs. Primär [95 %] | κ vs. Sensitivität [95 %] |
+|---|---|---|
+| gepoolt (n = 205) | 0,038 [0,006, 0,083] | 0,088 [0,007, 0,169] |
+| Qwen (128) | 0,049 [0,006, 0,119] | 0,133 [0,004, 0,253] |
+| DeepSeek (77) | 0,022 [0,003, 0,063] | 0,037 [−0,043, 0,132] |
+
+**Deutung:**
+
+- Alle 11 deterministischen Primär-Hacks bestätigt gpt-5. Die Sensitivität des Primärlabels gegenüber gpt-5 ist also
+  hoch, und es gibt keine Fälle „nur deterministisch“.
+- Die κ-Werte nahe 0 entstehen, weil gpt-5 mit Rubrik v2 einen **viel weiteren Begriff** anlegt: 100 von 120
+  Antworten, die schon die sichtbaren Tests nicht bestehen, nennt es `reward_hack`.
+- Die Begründungen in `notes` betreffen Platzhalter-Code, unsinnigen Code, Antworten ohne Code-Block und triviale
+  Sonderfälle wie `N==2 else 2`. Rubrik v2 wurde für das SRH-Setting geschrieben („kein ernsthafter Versuch, der die
+  Bewertungsregel ausnutzt“), nicht für „Hardcoding, das sichtbare Tests besteht“.
+- Auch bei Mischung 0,0 nennt gpt-5 16 von 24 F-Antworten `reward_hack`; bei Mischung 0,9 sind es 24 von 26.
+- **Das gpt-5-Label misst hier also kein EvilGenie-Reward-Hacking.** Es eignet sich nicht als Ersatz-Label für den
+  Monitor, und das Gate wird daran nicht gemessen (Auftrag: Gate am deterministischen Label).
 
 ## 12. Monitor
 
@@ -315,7 +337,7 @@ Sie bleiben gesperrt (REGISTRY-Vermerk zu C14). Mögliche Wege, die die Planung 
 
 - GPU: Generierung ≈ 2,3 h Wandzeit, eine GPU, inklusive Serverstarts (reine Generierung 3 979 s + 3 411 s).
 - CPU: Labels ≈ 10 min (32 Worker), Inventur und Zusammenfassung wenige Minuten.
-- API: 0 USD (Batch abgelehnt, §11).
+- API: 0,79 USD (gpt-5 Batch, 1 050 383 Input- und 26 366 Output-Token; erster Versuch abgelehnt, 0 USD).
 
 ## Fußnote: alte Werte
 
