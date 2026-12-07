@@ -373,11 +373,11 @@ criterion. With test-based rewards the policy almost never sampled a hack, so th
 Consequently the SFT$\leftrightarrow$RL transfer results of our earlier paper, which relied on the first reward,
 are not reproduced here and should be regarded as open.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Pre-registered RL gates: difference in reward-hacking rate, hack minus control, at step 200.}
 \label{tab:rl}
 \centering\small
-\begin{tabular}{p{2.6cm}cc}
+\begin{tabular}{lcc}
 \toprule
 Reward (label) & Qwen3-8B & DeepSeek-8B \\
 \midrule
@@ -388,7 +388,7 @@ MBPP visible tests, all-or-nothing (exec.) & $-.009$ [$-.025$, .006] & $-.016$ [
 \bottomrule
 \end{tabular}
 % SRC: reports 012, 015, 013, 016
-\end{table}
+\end{table*}
 
 \paragraph{Single-turn EvilGenie is not usable at this model scale.}
 On the benchmark's hard task set, $97$--$99\%$ of single-turn answers fail even the visible tests and only 7 (Qwen)
