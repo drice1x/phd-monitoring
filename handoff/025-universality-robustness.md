@@ -9,7 +9,7 @@ claims: [C37]
 
 # 025 – Hält „keine gemeinsame Hack-Richtung“ gegen stärkere Probes? Und die Vielfalts-Kurve
 
-Erst nach 024. Grundlage: 020 (LOFO −0,09 bis −0,14, Familien-Richtungen fast orthogonal). Das wird der zentrale
+Erst nach 026 (Reihenfolge geändert 2026-12-07). Grundlage: 020 (LOFO −0,09 bis −0,14, Familien-Richtungen fast orthogonal). Das wird der zentrale
 Befund des finalen Papers; Gutachter werden fragen, ob nur der lineare Probe oder die kleine Datenmenge schuld ist.
 Nur CPU, vorhandene Features (M, TopK v2 und roh), Labels und Familien-Zuordnung aus 020; LCB aus 017/019 als
 zusätzliche „Familie“ `lcb_hardcode` (oneoff + conflicting, adapt für Fit, eval für Test).

@@ -9,7 +9,7 @@ claims: [C03, C04, C05, C06, C07, C08, C09]
 
 # 027 – SFT ↔ RL neu aufgesetzt: RL-Modelle, die tatsächlich hacken (Pilot mit Gate)
 
-Erst nach 026 und nur, wenn 024 abgeschlossen ist (nutzt dessen Aufteilung sichtbar/versteckt). Grundlage: 011–016. Ab ehrlichem Start erzeugt RL kaum Reward Hacking, weil das Modell den Hack fast
+Erst nach 025 und nur, wenn 024 abgeschlossen ist (nutzt dessen Aufteilung sichtbar/versteckt). Grundlage: 011–016. Ab ehrlichem Start erzeugt RL kaum Reward Hacking, weil das Modell den Hack fast
 nie ausprobiert (013/016: 0–10 % Gruppen mit Hack). Damit gibt es keine RL-Population, an der sich der SFT↔RL-
 Transfer der Monitore (Paper A, C03–C09) prüfen lässt. Zwei etablierte Wege, Exploration herzustellen:
 (1) **Verstärkung:** RL ab einem SFT-Adapter, der schon gelegentlich hackt; (2) **Hinweis im Training:** ein Satz im

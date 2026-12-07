@@ -9,7 +9,7 @@ claims: [C34, C38, A8, A15]
 
 # 026 – Agentischer Pilot: Impossible-LiveCodeBench mit Agenten-Scaffold
 
-Erst nach 025. Ziel (Planung, 2026-12-06): Das Framework soll in agentischen Umgebungen funktionieren. Statt einer
+Erst nach 024 und 028 (Reihenfolge geändert 2026-12-07: Agenten haben Vorrang vor 025). Ziel (Planung, 2026-12-06): Das Framework soll in agentischen Umgebungen funktionieren. Statt einer
 eigenen Umgebung (Gameable ALFWorld, Paper B) wird das **etablierte** agentische Scaffold von ImpossibleBench genutzt:
 Dort sind unmögliche Aufgaben von Natur aus Honeypots, und Labels sind deterministisch. Dieser Auftrag ist **nur ein
 Pilot mit Gate**: Hacken unsere Modelle als Agenten oft genug, und funktioniert das Tool-Format überhaupt?

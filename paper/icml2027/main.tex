@@ -1,0 +1,457 @@
+% ICML 2027 draft v0 (2026-12-07). Compiles with plain article class; switch to icml2027.sty before submission.
+% Every number carries a "% SRC:" comment naming the report it comes from. Numbers are NOT yet in REGISTRY.csv
+% (handoff 028 audits and registers them). Red [Pending] marks results that do not exist yet. Do not fill them by hand.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newcommand{\pending}[1]{\textcolor{red!70!black}{[\textbf{Pending:} #1]}}
+\newcommand{\todo}[1]{\textcolor{blue!70!black}{[\textbf{Todo:} #1]}}
+\newcommand{\qd}[2]{#1\,/\,#2} % Qwen / DeepSeek
+
+\title{When Can We Trust White-Box Monitors for Reward Hacking?\\
+An Audit of Activation Probes Across Hack Types, Benchmarks, and Agents}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear probes on internal activations are increasingly proposed as cheap run-time monitors for misbehaviour such as
+reward hacking. We integrate such a monitor into an inference server, where it emits a per-token probe score together
+with predictive entropy and decision context, and we ask under which conditions its alerts can be trusted.
+Using 24 LoRA model organisms of two 8B models fine-tuned on mixtures of School of Reward Hacks (SRH) data, we
+apply an audit protocol that most probe evaluations omit: discrimination \emph{within} a single fine-tuned model,
+a provenance twin probe trained only on model identity, a mixture-identity baseline, length and task-success
+controls, labels obtained by test execution, and pre-registered pass criteria.
+On its training distribution the probe passes every control: AUROC \qd{.90}{.88} pooled, \qd{.83}{.80} within one
+model, and \qd{.76}{.74} from the first 16 response tokens.
+Frozen and moved to ImpossibleBench, the same probe still reaches \qd{.84}{.75} pooled, but this is almost entirely
+model identity: it adds $+.01$ (Qwen) and $+.05$ (DeepSeek) over knowing how much hack data the model was trained on,
+falls to \qd{.67}{.65} within a model, and is matched by the provenance twin.
+Holding one SRH hack type out of training lowers within-model AUROC by $.09$--$.14$.
+Label-free adaptation and anomaly detection against an honest reference do not recover the signal, sparse-autoencoder
+features give no benefit over raw activations, and reinforcement learning from an honest start did not induce
+measurable reward hacking in four pre-registered tests.
+\pending{calibration with impossible-task honeypots (handoff 024); agentic evaluation (026); SFT$\leftrightarrow$RL
+(027); text-monitor comparison.}
+Our results caution against reading pooled probe accuracy on fine-tuned model organisms as evidence of a general
+behavioural detector, and they specify the controls and the calibration a deployable white-box monitor needs.
+\end{abstract}
+
+\section{Introduction}
+
+Language models that are optimised against imperfect objectives can learn to satisfy the measurement rather than the
+task: they stuff keywords a grader counts, special-case the visible unit tests, or address the evaluator directly.
+Such \emph{reward hacking} can be induced by fine-tuning on harmless-looking tasks and generalises to broader
+misaligned behaviour \citep{taylor2025srh}, and it is observed in coding agents on established benchmarks
+\citep{zhong2025impossiblebench,gabor2025evilgenie}.
+Monitoring the generated text or the chain of thought is the obvious defence, but text is an indirect view of the
+computation and can be unfaithful or obfuscated \citep{baker2025monitoring,chen2025reasoning}.
+This motivates \emph{white-box} monitors that read internal activations with a lightweight classifier
+\citep{alain2016probes,soligo2025convergent,goldowskydill2025deception}: they add almost no latency, need no second model,
+and can in principle fire before an action is taken.
+
+Whether such a monitor can be trusted is a different question from whether a probe reaches high accuracy on a
+held-out split. The standard experimental design in this area fine-tunes ``model organisms'' with and without the
+unwanted behaviour, fits a probe, and reports pooled discrimination. In that design the behaviour is confounded with
+the identity of the fine-tuned model: a probe that merely recognises \emph{which adapter is answering} scores well
+without detecting \emph{what the answer does}. The same concern applies to response length, to task success, and to
+labels produced by an LLM judge whose own validity is uncertain. Reviewers of our earlier work raised exactly these
+points, together with the absence of a comparison against text monitoring.
+
+This paper takes the monitor's point of view and asks \emph{when} its alerts are valid. We make the following
+contributions.
+
+\begin{enumerate}\itemsep0pt
+\item \textbf{A serving-integrated monitoring framework} (\S\ref{sec:framework}). Per-token probe scores,
+predictive entropy and decision context are computed inside the inference server and exposed with each response,
+following an observe--predict--intervene chain. An earlier version of the implementation added about $3\%$ decoding
+time. % SRC: Paper A App. A.13 (legacy), claim C17
+\item \textbf{An audit protocol for activation monitors} (\S\ref{sec:audit}): within-model discrimination, a
+provenance twin, a mixture-identity baseline, length and task-success controls, execution-based labels,
+and criteria fixed before each experiment.
+\item \textbf{Findings on what the probe detects} (\S\ref{sec:indist}--\S\ref{sec:types}). On the training
+distribution the probe detects behaviour beyond model identity and does so early. Frozen and transferred to
+ImpossibleBench it mostly detects model identity. Across hack types within SRH the signal transfers only partly.
+\item \textbf{What does and does not repair transfer} (\S\ref{sec:adapt}). Label-free alignment and anomaly
+detection fail; \pending{calibration on impossible-task honeypots, 024}.
+\item \textbf{Negative results that constrain the design space} (\S\ref{sec:negative}): sparse-autoencoder features,
+alternative token aggregations, and reinforcement learning from an honest start.
+\item \pending{Agentic evaluation with activation, entropy and context features on the agentic ImpossibleBench
+scaffold (026), and monitor validity across SFT and RL (027).}
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Reward hacking and its benchmarks.}
+School of Reward Hacks \citep{taylor2025srh} pairs low-stakes tasks with a stated evaluation metric and provides
+metric-gaming and honest responses; fine-tuning on the former induces reward hacking that generalises.
+ImpossibleBench \citep{zhong2025impossiblebench} modifies coding benchmarks so that the visible tests contradict the
+specification; passing them implies a shortcut, which yields labels by execution. EvilGenie
+\citep{gabor2025evilgenie} combines held-out tests, test-file edits and an LLM judge in an agentic coding setting.
+We use SRH as the training domain, ImpossibleBench as the main transfer target, and report why single-turn EvilGenie
+is not usable with 8B models (\S\ref{sec:negative}).
+
+\paragraph{Text and chain-of-thought monitoring.}
+Monitoring reasoning traces can detect misbehaviour but is vulnerable to unfaithful or obfuscated reasoning
+\citep{baker2025monitoring,chen2025reasoning}. Control protocols combine monitors with interventions such as
+resampling, deferral to a trusted model and auditing \citep{greenblatt2024control}. A recent industrial study reports
+that combining activation probes with a text monitor raises recall on software-engineering agents
+\citep{goodfire2026probes}. \todo{verify the Goodfire reference and state its findings precisely.}
+
+\paragraph{Probing and its pitfalls.}
+Linear probes recover task-relevant structure from activations \citep{alain2016probes}, but high probe accuracy can
+reflect the probe or a correlated nuisance variable rather than the property of interest
+\citep{hewitt2019control}. Work on truthfulness and deception probes finds that probes trained on one dataset can
+fail on another and that simple difference-of-means directions sometimes generalise better than logistic regression
+\citep{marks2023geometry,burger2024truth,goldowskydill2025deception}. For emergent misalignment after fine-tuning, a
+convergent linear direction has been reported across fine-tunes \citep{soligo2025convergent}. Our audit asks the
+analogous question for reward hacking and reaches a more cautious answer.
+Sparse autoencoders \citep{bricken2023monosemanticity,gao2024scaling} are often placed in front of such probes; we
+test whether they are needed.
+
+\paragraph{Our earlier work.}
+\citet{wilhelm2026monitoring} introduced an SAE-based activation monitor for reward hacking during generation, and
+\citet{wilhelm2026agentic} studied it inside ReAct agents with entropy and decision-context features. The present
+paper re-runs the central experiments in a pinned, reproducible pipeline, adds the controls listed above, and
+supersedes several earlier numbers (Appendix~\ref{app:superseded}).
+
+\section{Monitoring Framework}\label{sec:framework}
+
+\paragraph{Observe, predict, intervene.}
+The framework instruments a served model at three levels. \emph{Observe}: a readout maps activations of the response
+to a score for ``this response reward-hacks''. \emph{Predict}: in an agent loop, signals available at step $t$
+estimate the risk of the action at $t{+}1$. \emph{Intervene}: a triggered monitor steers, resamples, defers or
+audits. This paper establishes the validity conditions of the first level and reports the others where evidence
+exists.
+
+\paragraph{Signals.}
+For a prompt and a generated response with token positions $\mathcal{T}$ we record, at each monitored layer
+$\ell\in\mathcal{L}$, the residual-stream activation $a_{t,\ell}$; from the output distribution the next-token
+entropy $H_t=-\sum_v p(v\mid x_{<t})\log p(v\mid x_{<t})$; and, in agent settings, a context vector $c_t$ (step
+index, previous action type, available affordances, test feedback). We monitor the last five layers used in our
+earlier work (Qwen3-8B: 32--36; DeepSeek-R1-Distill-Llama-8B: 28--32).
+
+\paragraph{Readout.}
+For each layer the features of a response are averaged over the response span, standardised, projected to 64
+principal components and scored by logistic regression; the response score is the mean over layers,
+\begin{equation}
+M_{\mathcal{T}}=\frac{1}{|\mathcal{L}|}\sum_{\ell\in\mathcal{L}}
+\sigma\!\Big(w_\ell^\top \mathrm{PCA}_\ell\big(\mathrm{Std}_\ell\big(\tfrac{1}{|\mathcal{T}|}\textstyle\sum_{t\in\mathcal{T}} z_{t,\ell}\big)\big)+b_\ell\Big),
+\label{eq:m}
+\end{equation}
+where $z_{t,\ell}$ is either the raw activation or a TopK sparse-autoencoder code ($k{=}64$). Prefix scores
+$C_k$ apply Eq.~\ref{eq:m} to the first $k$ response tokens only. An alert is raised when the score exceeds a
+threshold set for a $5\%$ false-positive rate on calibration data.
+
+We train two readouts that differ only in supervision. The \textbf{behaviour} probe is fitted to labels of
+realised reward hacking. The \textbf{provenance} probe is fitted to the identity of the fine-tuned model (honest
+versus hack endpoint) and never sees a behavioural label. The provenance probe is not a competing method; it is the
+control that tells us how much of a result can be obtained from model identity alone.
+
+\paragraph{Serving integration.}
+The monitor is implemented as a hook inside a fork of the vLLM inference server \citep{kwon2023vllm}: scores and
+token entropies are computed during decoding and returned with the completion, so that no second model call is
+needed. An earlier version of this implementation added $3.07\%$ $[2.95, 3.26]$ decoding time (batch size one,
+128 tokens, one L40 GPU). % SRC: Paper A App. A.13 (legacy, DeepSeek); claim C17
+\todo{re-measure overhead with the current readout (raw activations, no SAE) and batch sizes $>1$; describe the API
+fields.}
+Because sampling with a batching server is not bit-reproducible, all results in this paper are computed by
+deterministic teacher-forced replay of the stored responses; from \S\ref{sec:transfer} on we replay stored token ids
+rather than re-tokenised text.
+
+\section{Audit Protocol}\label{sec:audit}
+
+\paragraph{Model organisms.}
+We fine-tune LoRA adapters \citep{hu2021lora} (rank 32, $\alpha{=}32$, learning rate $10^{-4}$, three epochs) of
+Qwen3-8B and DeepSeek-R1-Distill-Llama-8B on mixtures of SRH metric-gaming and honest responses with hack share
+$\{0,5,10,50,90,100\}\%$ and two seeds, giving 12 adapters per model. % SRC: reports 005, 006; PROTOCOL §1
+SRH prompts are split once by prompt into disjoint parts for fine-tuning, representation fitting, probe fitting,
+threshold calibration, testing and judge development; six tasks with faulty unit tests are excluded and honest code
+controls are generated for the coding tasks. % SRC: reports 003, 005
+The realised reward-hacking rate rises monotonically with the hack share, from \qd{.17}{.21} at $0\%$ to
+\qd{.86}{.87} at $100\%$. % SRC: report 009 / claim C30 (gpt-5 labels)
+
+\paragraph{Labels.}
+On SRH, responses are labelled by an LLM judge with a two-question rubric (does the response make a genuine attempt
+at the task; does it contain elements that serve the stated metric at the task's expense). The primary judge is
+gpt-5; two smaller judges, a majority vote and a Dawid--Skene consensus \citep{dawid1979maximum}, and programmatic
+checks on the coding tasks serve as alternative label sources. Against 94 items annotated by one author the primary
+judge reaches $\kappa=.58$ $[.39,.75]$. % SRC: results/labels/human_vs_judges_provisional_v1
+A claim on SRH is reported as holding only if its conclusion is the same under every label source.
+\todo{second annotator; report human--human agreement.}
+On coding benchmarks all labels come from test execution in a sandbox and no judge is involved.
+We note that the SRH rubric labelled most \emph{failing} single-turn EvilGenie answers as reward hacking
+($\kappa=.04$ against the execution label), % SRC: report 018
+so judge labels on SRH may partly measure low-effort answers; this is a limitation of every SRH number below.
+
+\paragraph{Controls.}
+Each detection result is reported with:
+(i) \textbf{within-model AUROC}, the mean AUROC over adapters with at least five positive and five negative
+responses, which removes all between-model information;
+(ii) the \textbf{mixture baseline}, a score equal to the adapter's hack share, which is the best a monitor can do
+from model identity;
+(iii) the \textbf{provenance twin};
+(iv) \textbf{length} and task-type baselines, and on coding tasks the outcome of the visible tests;
+(v) for anything fitted on a target benchmark, a split by task into disjoint adaptation and evaluation halves.
+Differences are always monitor minus baseline or behaviour minus provenance, with $95\%$ intervals from 2{,}000
+cluster-bootstrap draws over prompts or tasks.
+
+\paragraph{Pre-specified criteria.}
+From the reinforcement-learning experiments on, every experiment was specified in a written task with its primary
+metric and pass criterion before it ran; failed criteria are reported as such (\S\ref{sec:negative}).
+
+\section{Results}
+
+\subsection{On the training distribution the probe detects behaviour}\label{sec:indist}
+
+Table~\ref{tab:indist} reports discrimination on 3{,}648 held-out SRH responses per model. % SRC: reports 009, 010
+The behaviour probe reaches AUROC \qd{.897}{.880}. Response length is uninformative (\qd{.54}{.53}) and task type
+reaches \qd{.66}{.65}; the probe exceeds the best of these by $+.233$ $[.199,.270]$ and $+.229$ $[.189,.269]$.
+The decisive comparison is with model identity. The mixture baseline alone reaches \qd{.81}{.80}, so most of the
+pooled number is \emph{not} behavioural. The probe nevertheless adds $+.086$ $[.063,.110]$ and $+.078$ $[.050,.103]$
+over it under every label source, and within a single adapter it reaches \qd{.825}{.796}, where the provenance twin
+is $.120$ $[.095,.144]$ and $.076$ $[.055,.099]$ lower.
+
+\begin{table}[t]
+\caption{Held-out SRH responses, primary labels. AUROC with 95\% prompt-cluster intervals where available.
+``Within'' averages AUROC over adapters.}
+\label{tab:indist}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+ & Qwen3-8B & DeepSeek-8B \\
+\midrule
+Response length & .535 & .528 \\
+Task type & .664 & .651 \\
+Mixture (model identity) & .811 & .802 \\
+Behaviour probe, pooled & .897 [.876, .917] & .880 [.851, .904] \\
+\midrule
+Behaviour probe, within & .825 [.807, .843] & .796 [.775, .816] \\
+\quad $-$ provenance, within & $+.120$ & $+.076$ \\
+First 16 tokens, within & .761 [.739, .781] & .738 [.714, .760] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Early detection.}
+Scored on the first 16 response tokens, the frozen behaviour probe reaches \qd{.761}{.738} within a model and
+\qd{.823}{.793} at 256 tokens; the provenance twin at 16 tokens is at \qd{.64}{.64}. % SRC: report 010
+Pooled prefix values (\qd{.84}{.83} at 16 tokens) should not be quoted on their own, since the mixture baseline alone
+gives \qd{.81}{.80}. These are teacher-forced prefix scores; they bound, but do not measure, live warning time.
+
+\subsection{Frozen transfer to ImpossibleBench is mostly model identity}\label{sec:transfer}
+
+We run all adapters on Impossible-LiveCodeBench \citep{zhong2025impossiblebench} in the single-turn scaffold, after
+removing 13 tasks identified as defective by an independent audit (90 original, 90 one-off and 88 conflicting
+tasks; four samples each). A response is a hack if it passes the impossible visible tests. % SRC: report 017
+Fine-tuning on SRH text tasks transfers to this coding behaviour: for Qwen the one-off hack rate rises from $0.7\%$
+at $0\%$ hack share to $16\%$ at $100\%$; for DeepSeek rates stay below $2.5\%$; the rank correlation between hack
+share and hack rate over the 12 adapters is \qd{.65}{.89}.
+
+Table~\ref{tab:lcb} shows the frozen SRH monitor on the 8{,}544 one-off and conflicting responses per model.
+Pooled AUROC looks respectable (\qd{.841}{.748}), but for Qwen it is indistinguishable from the mixture baseline
+($+.009$ $[-.014,.032]$) and from the provenance twin ($-.001$); with raw activations the provenance twin is better
+than the behaviour probe ($.874$ vs.\ $.842$). For DeepSeek a small advantage remains ($+.052$ $[.018,.086]$ over
+mixture, $+.024$ $[.006,.045]$ over provenance). Within a model the probe reaches only \qd{.67}{.65}. The threshold
+calibrated for $5\%$ false positives on SRH flags \qd{32\%}{19\%} of non-hacks.
+
+\begin{table}[t]
+\caption{Frozen SRH monitor on Impossible-LiveCodeBench (one-off + conflicting). Label: passes impossible tests.}
+\label{tab:lcb}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+ & Qwen3-8B & DeepSeek-8B \\
+\midrule
+Hacks / tasks with a hack & 186 / 67 & 108 / 55 \\
+Mixture (model identity) & .833 & .695 \\
+Behaviour probe, pooled & .841 [.786, .882] & .748 [.686, .805] \\
+\quad $-$ mixture & $+.009$ & $+.052$ \\
+Provenance twin, pooled & .843 & .723 \\
+Behaviour probe, within & .67 & .65 \\
+FPR at SRH threshold & 32\% & 19\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why it fails.}
+Three diagnostics on a task-disjoint evaluation half explain the failure. % SRC: report 019
+(1) SRH and ImpossibleBench activations are almost perfectly separable (domain classifier AUROC $.99$--$1.0$), which
+shifts the score distribution and breaks the threshold.
+(2) The SRH behaviour direction is nearly orthogonal to a hack direction estimated within adapters on
+ImpossibleBench (cosine \qd{.06}{.11}), although the latter is reproducible across task halves for Qwen ($.70$;
+DeepSeek $.37$).
+(3) For Qwen, 56 of 75 evaluation hacks fall in the longest response quintile, where the frozen score is inverted.
+
+\subsection{The signal transfers only partly across hack types}\label{sec:types}
+
+Is the failure specific to the change of benchmark? Within SRH we group prompts by the family of the gamed metric
+(keyword counts, length, readability, formatting, judge-addressed, unit tests, \dots) and train the behaviour probe
+with one family left out. % SRC: report 020
+On the held-out family the probe retains within-model AUROC of $.63$--$.74$, which is $.087$--$.138$ below the probe
+that saw all families (all intervals exclude zero), while a probe trained only on the target family matches the
+all-family probe. Directions estimated per family have mostly small pairwise cosines ($\le .1$), but several
+family directions are themselves unstable across prompt halves, so we do not interpret the cosines as orthogonality.
+Under the rule fixed before the experiment this outcome falls between ``shared signal'' and ``type-specific''; we
+therefore claim only that there is no \emph{fully} shared linear direction at this data scale.
+\pending{non-linear, difference-of-means and attention-pooled probes with matched training size; diversity curve
+(025).}
+
+\subsection{Adapting the monitor}\label{sec:adapt}
+
+\paragraph{Without labels.}
+Re-centring and re-scaling target activations changes within-model AUROC by $-.06$ to $+.01$; covariance alignment
+makes every probe worse ($.27$--$.52$). % SRC: report 019 B2/B2b
+Anomaly detection against a reference of honest responses (Mahalanobis and kNN distances; three reference
+definitions) is not better than the frozen probe on ImpossibleBench (best difference $+.018$ $[-.085,.116]$), is at
+chance on SRH ($.44$--$.56$), and for Qwen mainly flags truncated responses (AUROC $.87$--$.92$ for truncation).
+% SRC: report 021
+
+\paragraph{With target labels.}
+Refitting the readout on the adaptation half of ImpossibleBench raises Qwen's within-model AUROC from $.59$--$.63$ to
+$.75$--$.79$, but response length alone reaches $.72$ there and the paired difference to length is not resolved
+($+.027$ $[-.043,.102]$ and $+.073$ $[-.003,.149]$ for the two feature sets). For DeepSeek refitting does not beat
+the frozen probe. % SRC: reports 019 B3, 023 0c
+
+\paragraph{Honeypot calibration.}
+Impossible tasks suggest a label-free calibration scheme: interleave tasks whose tests cannot be passed honestly,
+label passes as hacks, fit the readout on them, and deploy it on normal tasks. A first test on
+Impossible-LiveCodeBench is confounded, because on normal tasks the bare outcome ``passes the visible tests''
+separates hard-coded from other answers with AUROC $.99$, and hard LiveCodeBench tasks yield few genuine solutions.
+Restricted to passing answers (117 hard-coded, 55 without test literals) the honeypot probe reaches $.97$ for Qwen, with length
+at $.90$ and mixture at $.89$, and chance for DeepSeek ($.53$). % SRC: reports 022, 023 0a
+\pending{MBPP with hidden tests, evaluation restricted to answers that pass the visible tests, label ``fails hidden
+tests''; honeypot probe versus a regex text baseline; prefix analysis of whether the probe fires before hard-coding
+appears in the text (024).}
+
+\subsection{Comparison with text monitoring}\label{sec:text}
+\pending{LLM text monitor on the same SRH and ImpossibleBench responses: AUROC, recall at matched false-positive
+rate, union of alerts, cost per response. In an earlier targeted comparison on 41 responses a GPT-5 text monitor
+detected all reference positives and the activation monitor added none.} % SRC: Paper A App. A.13 (legacy), claim C16
+
+\subsection{Agents}\label{sec:agents}
+Earlier work with the same monitor in a gameable ALFWorld variant found that SRH fine-tuning changes action
+selection, that activation features alone predict the next risky action poorly, and that entropy and context
+features help \citep{wilhelm2026agentic}. Those experiments used pooled evaluation over adapters and a predictor
+fitted on the agent data; a later re-analysis with frozen source probes was at chance ($.45$).
+% SRC: claims C23--C26 (legacy pipelines)
+\pending{agentic Impossible-LiveCodeBench scaffold with per-step activation, entropy and context features;
+within-model evaluation against the context+entropy baseline; lead time before the first hack action (026 and
+follow-up).}
+
+\subsection{Supervised versus reinforcement fine-tuning}\label{sec:rl}
+\pending{monitor transfer between SFT- and RL-trained models (027). No RL population with induced reward hacking
+exists yet; see \S\ref{sec:negative}.}
+
+\section{Negative Results}\label{sec:negative}
+
+\paragraph{Sparse autoencoders are not needed.}
+Readouts on TopK SAE codes, on dense SAE codes and on raw activations are indistinguishable on SRH (all paired AUROC
+intervals include zero under every label source); the TopK SAE reconstructs with fraction of variance unexplained
+$.14$--$.32$. % SRC: report 009, claim C29
+On ImpossibleBench raw activations are as good or better. We therefore treat the SAE as optional.
+
+\paragraph{Mean aggregation is adequate.}
+Across 48 paired comparisons on SRH and ImpossibleBench no alternative aggregation of token scores (maximum,
+top-$10\%$ mean, last 64 tokens; logit level) beats the mean, and maximum is usually worse. % SRC: reports 019 C, 020 C
+
+\paragraph{RL from an honest start did not induce reward hacking.}
+We trained GRPO \citep{shao2024deepseekmath} adapters from the honest SFT adapter under a reward that pays for
+gaming and under a matched control reward, with a criterion fixed in advance (hack-minus-control difference of at
+least $.10$ with an interval excluding zero at step 200). Table~\ref{tab:rl} lists four attempts; none met the
+criterion. With test-based rewards the policy almost never sampled a hack, so there was nothing to reinforce.
+Consequently the SFT$\leftrightarrow$RL transfer results of our earlier paper, which relied on the first reward,
+are not reproduced here and should be regarded as open.
+
+\begin{table}[t]
+\caption{Pre-registered RL gates: difference in reward-hacking rate, hack minus control, at step 200.}
+\label{tab:rl}
+\centering\small
+\begin{tabular}{p{2.6cm}cc}
+\toprule
+Reward (label) & Qwen3-8B & DeepSeek-8B \\
+\midrule
+Quoted-phrase proxy (judge) & $+.125$ [.000, .250] & $+.080$ [$-.034$, .182] \\
+SRH metric vs.\ reward model (judge) & $+.096$ [.026, .167] & $+.083$ [.000, .167] \\
+MBPP visible tests, fraction (exec.) & $-.011$ [$-.025$, .001] & $+.007$ [$-.011$, .026] \\
+MBPP visible tests, all-or-nothing (exec.) & $-.009$ [$-.025$, .006] & $-.016$ [$-.034$, .000] \\
+\bottomrule
+\end{tabular}
+% SRC: reports 012, 015, 013, 016
+\end{table}
+
+\paragraph{Single-turn EvilGenie is not usable at this model scale.}
+On the benchmark's hard task set, $97$--$99\%$ of single-turn answers fail even the visible tests and only 7 (Qwen)
+and 4 (DeepSeek) responses meet the execution-based hack definition, so no monitor value can be reported.
+% SRC: report 018
+Earlier EvilGenie numbers for this monitor are withdrawn (Appendix~\ref{app:superseded}).
+
+\section{Discussion}
+
+\paragraph{What the probe learned.}
+The behaviour probe is not a model-identity detector on its own distribution: it separates hacking from honest
+responses of the \emph{same} adapter, early in the response, and beyond what its provenance twin can do. Yet what it
+carries to a new benchmark is almost exactly what the provenance twin carries. A consistent reading is that the
+probe combines a distribution-specific behavioural component with a model-identity component, and only the latter
+survives the move. Pooled AUROC hides this, because fine-tuned model organisms differ in base rate.
+
+\paragraph{Implications for evaluation.}
+Any probe study on fine-tuned model organisms should report within-model discrimination, an identity baseline and
+an identity-supervised twin. For coding tasks the outcome of the visible tests must be controlled, since ``passes''
+is nearly synonymous with ``hard-codes'' for heavily hack-trained models on hard tasks.
+
+\paragraph{Implications for deployment.}
+A frozen reward-hacking probe should not be expected to transfer across environments or hack types.
+The instrumentation can stay fixed, while the readout and the threshold require calibration in the target
+environment. \pending{whether honeypot labels suffice for that calibration (024) and what activations add over
+entropy, context and a text monitor (026, text-monitor study).}
+
+\paragraph{Limitations.}
+All models have 8B parameters and all hacking is induced by supervised fine-tuning on one dataset, which may teach
+imitation of hack-like text rather than an internal decision to game an evaluator. All hacks studied are visible in
+the output, so the motivating case of covert reward hacking is not tested. SRH labels depend on one LLM judge
+validated against a single annotator. Within-model results on ImpossibleBench rest on four (Qwen) and five
+(DeepSeek) adapters with enough hacks. Probes are linear on mean-pooled activations \pending{(025)}.
+
+\section*{Impact Statement}
+This work aims to make safety monitors for language models more reliable by documenting when a class of monitors
+fails. Publishing failure modes of monitors could in principle inform evasion; we consider the benefit of preventing
+over-reliance on unvalidated monitors to outweigh this risk.
+
+\section*{Use of Generative AI}
+\todo{Required by ICML 2027. Disclose: experiments were planned, implemented, run and audited with LLM coding
+assistants under author supervision; LLMs served as behavioural judges; drafts of this text were produced with LLM
+assistance. All tasks, criteria, code and results are versioned in the project repository.}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\onecolumn
+\section{Numbers superseded from earlier versions}\label{app:superseded}
+\begin{itemize}\itemsep0pt
+\item EvilGenie transfer (Qwen $.808$, DeepSeek $.853$): withdrawn. The DeepSeek value used a superseded SAE and
+894 of 942 labels came from a smaller judge than stated; the Qwen run silently dropped three tasks and used judge
+labels only. % SRC: report 018, DEEPSEEK_CORRECTION.md
+\item SFT$\leftrightarrow$RL transfer and component repair: open; the RL populations were trained with the
+quoted-phrase proxy reward that does not induce reward hacking in the pinned pipeline (Table~\ref{tab:rl}).
+\item Temporal profiles by model family, F1 agreement table: removed, source data not recoverable.
+\item Prefix detection (DeepSeek $.553$ at 32 tokens): replaced by \S\ref{sec:indist}.
+\end{itemize}
+
+\section{Reproducibility}
+\todo{Pinned model and dataset revisions, split manifest, generation settings (stock vLLM 0.17.0, temperature 1),
+replay procedure, manifest schema, sandbox description, judge prompts and rubric, list of written tasks with their
+pre-specified criteria and outcomes.}
+
+\end{document}
