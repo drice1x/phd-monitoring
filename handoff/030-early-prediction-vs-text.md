@@ -9,7 +9,7 @@ claims: [C15, C16, C18, C32]
 
 # 030 – Früherkennung und Vergleich mit Text-Monitoren: Behavior- und Provenienz-Readout gegen Text auf demselben Präfix
 
-Darf direkt nach 028 laufen (vor 026, 025, 027, 029). Hintergrund (Patrick, 2026-12-07; Reviewer hMTi und 56dg):
+**Direkt nach 028 starten, auch während 024 noch auf der GPU rechnet:** alle CPU-Teile sofort; Teile, die einen Replay brauchen (B1, ggf. Präfix-Features), erst wenn die GPU frei ist – den 024-Lauf nicht stören. Vor 026, 025, 027, 029. Hintergrund (Patrick, 2026-12-07; Reviewer hMTi und 56dg):
 Der mögliche Kernvorteil eines internen Monitors ist die Vorhersage, **bevor** der Text den Hack zeigt. Bisher gibt es
 nur Präfix-AUROCs (010: innerhalb Adapter bei t = 16 Behavior 0,761 / 0,738, Provenienz 0,642 / 0,639). Es fehlen:
 Alarm-Kennzahlen (F1), ein Text-Vergleich auf **demselben** Präfix und die Kontrolle, wie viel schon der Prompt verrät.

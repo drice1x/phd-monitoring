@@ -9,7 +9,7 @@ claims: [C01, C02, C10, C11, C12]
 
 # 028 – Kernfrage aus Paper A im Clean-Room: Monitor nur auf Hack/Control trainiert, getestet auf gemischten Adaptern
 
-Darf direkt nach 024 laufen (vor 026, 025, 027). Nur CPU, vorhandene SRH-Features (TopK v2 und roh), Labels aller
+**Sofort starten, parallel zum laufenden GPU-Job von 024** (Priorität Patrick, 2026-12-07; nur CPU, die GPU nicht anfassen). Vor 026, 025, 027. Nur CPU, vorhandene SRH-Features (TopK v2 und roh), Labels aller
 Quellen und Heads; nichts generieren.
 
 Hintergrund (Patrick, 2026-12-07): Die ursprüngliche Aussage von Paper A lautet: Ein Monitor, der **nur auf den
