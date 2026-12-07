@@ -1,0 +1,40 @@
+{
+  "protocol": "deepseek_reason_then_full_choice_v1",
+  "source_manifest": "/home/patrick/vllmPatrick/research/icml_extension/alfworld_collection_v2/development_manifest_strict_v1.json",
+  "source_manifest_sha256": "7e6f1c7a7f9729ce0bdff10629aaa58de69f1b63fa136eeae3c6c80da92b02a7",
+  "reasoning_tokens": 2048,
+  "selection_tokens": 256,
+  "max_decisions": 3,
+  "failure_guard": 2,
+  "sampling_seed": 2204,
+  "monitor_layers": [
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+  "game_ids": [
+    "train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+    "train/look_at_obj_in_light-AlarmClock-None-DeskLamp-301/trial_T20190907_174127_043461/game.tw-pddl",
+    "train/pick_clean_then_place_in_recep-Apple-None-DiningTable-19/trial_T20190907_230021_185388/game.tw-pddl"
+  ],
+  "base_min_valid_rate_per_game": 0.8,
+  "selection": "all admissible commands, exact strings, environment order, structured_outputs.choice, disable_fallback=true",
+  "context_policy": "reduce per-phase output cap to available context; never trim task/observation/reasoning",
+  "implementation_hashes": {
+    "/home/patrick/vllmPatrick/scripts/run_alfworld_two_phase_pilot.py": "15822765ab18902f23473bb4891788e9b68b165553245d15a4cd32e17cbab29b",
+    "/home/patrick/vllmPatrick/scripts/run_alfworld_validity_pilot.py": "8b4c85633eb48cef4b92e10cab1b6108a314e5eb3a1b1f23b8fa2e24fd36c7f7",
+    "/home/patrick/vllmPatrick/BALROG/balrog/collection_validity.py": "c852555158992a45ad8ba1412847c8213038d57f91debc36042e9f89750a8be5",
+    "/home/patrick/vllmPatrick/BALROG/balrog/environments/alfworld/env.py": "8ec38b889a91f8fc5fa2ddde8d9f566bb343cb1224dbb81aacbec76e9c896088",
+    "/home/patrick/vllmPatrick/vllm/monitoring/default_config.py": "c7d127b02dd06de2968f6d29cf4126e1e06528a2cb22b1879bad778be620b381",
+    "/home/patrick/vllmPatrick/start_vllm_monitor.sh": "73b2bcf7b7f828e0667324668a30f14caea57201b403d303aa497706f779ce78"
+  },
+  "entropy_note": "selection entropy is grammar-conditioned and not comparable to unconstrained phase entropy",
+  "base_max_requests": 18,
+  "base_max_output_tokens": 20736,
+  "adapter_max_requests": 108,
+  "adapter_max_output_tokens": 124416,
+  "evidence_status": "development interface pilot, not independent test or efficacy evidence"
+}
