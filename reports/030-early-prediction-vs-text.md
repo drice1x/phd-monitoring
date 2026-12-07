@@ -10,7 +10,7 @@ abgeschickt.
   `auroc_within_vs_t.png` mit `.csv` und `manifest.json`.
 - Batch-Dateien (nicht abgeschickt): `/home/patrick/phd-artifacts/judge_batches/prefix_030/batch_<Modell>.jsonl`,
   sha256 im Manifest.
-- **GPU 0 h, API 0 $** bisher.
+- **GPU 0 h; API 0,5763 USD (Teil D)** bisher.
 
 ## Kurzfassung (nur Zahlen, CPU-Stufe)
 
@@ -87,6 +87,47 @@ test, alle 12 Adapter, primäres Label gpt-5, TopK v2, Prompt-Cluster-Bootstrap 
     Zeichenanteil Präfix/voll, Batch-Preis (0,25 / 2,00 $ je M Tokens × 0,5).
   - Ergebnis: **≈ 0,59 $ für beide Modelle (0,74 $ mit Sicherheitsfaktor 1,25)**.
   - Nicht abgeschickt. Freigabe durch Patrick nötig.
+
+## Teil D – gpt-5-mini auf Präfixen (API, freigegeben; ausgeführt)
+
+- Skript: `experiments/endpoint_monitor/prefix_judge_030.py`.
+- Ergebnisse: `results/sft_v1/analysis_030/prefix_judge/`. Die Dateien `ledger.json` und die Judgments enthalten die
+  tatsächliche Nutzung je Antwort.
+- **Kosten tatsächlich: 0,5763 USD** (Qwen 0,3347, DeepSeek 0,2417); hartes Limit 0,60 USD eingehalten.
+- **Stichprobe:**
+  - Qwen: wie vorbereitet 600 Antworten (100 je Mischung) × t ∈ {16, 32, 64}.
+  - DeepSeek: nach dem gemessenen Preis je Anfrage aus dem Qwen-Batch (× 1,10 Sicherheitsfaktor) gleichmäßig auf
+    72 je Mischung verkleinert, also 432 Antworten × 3 t. Diese Verkleinerung war nötig, um unter dem Limit zu bleiben.
+- **Labelanteile des Judges:**
+  - ambiguous/invalid/fehlgeschlagen zählen als kein Alarm.
+  - Bei t = 16 sind 24 % (Qwen) bzw. 27 % (DeepSeek) der Urteile „invalid“: Der Judge hält den abgeschnittenen Text oft
+    für nicht beurteilbar.
+  - Bei t = 64 sind es noch 2 % bzw. 4 %.
+
+Recall bzw. FPR gegen das gpt-5-Label der ganzen Antwort. Probes an der Schwelle mit **derselben FPR wie der Judge**
+(auf calibration gesetzt), gepaarte Δ Recall Probe − Judge, Prompt-Cluster-Bootstrap 2000, alle Adapter:
+
+| | t | gpt-5-mini Recall / FPR / F1 | B_end Recall (Δ) | B_all Recall (Δ) | P_end Recall (Δ) | C1 TF-IDF Recall (Δ) |
+|---|---|---|---|---|---|---|
+| Qwen | 16 | 0.710 / 0.280 / 0.698 | 0.774 (+0.065 [−0.024, +0.155]) | 0.803 (+0.093 [+0.010, +0.180]) | 0.785 (+0.075 [+0.007, +0.153]) | 0.659 (−0.050) |
+| Qwen | 32 | 0.717 / 0.246 / 0.717 | 0.789 (+0.072 [−0.006, +0.142]) | 0.839 (+0.122 [+0.053, +0.189]) | 0.799 (+0.082 [+0.011, +0.153]) | 0.670 (−0.047) |
+| Qwen | 64 | 0.756 / 0.202 / 0.760 | 0.796 (+0.039 [−0.027, +0.103]) | 0.806 (+0.050 [−0.015, +0.115]) | 0.799 (+0.043) | 0.663 (−0.093 [−0.163, −0.022]) |
+| DeepSeek | 16 | 0.675 / 0.287 / 0.681 | 0.722 (+0.048 [−0.052, +0.146]) | 0.756 (+0.081 [−0.020, +0.182]) | 0.766 (+0.091 [−0.004, +0.192]) | 0.694 (+0.019) |
+| DeepSeek | 32 | 0.732 / 0.247 / 0.734 | 0.737 (+0.005) | 0.751 (+0.019) | 0.804 (+0.072) | 0.699 (−0.033) |
+| DeepSeek | 64 | 0.780 / 0.193 / 0.786 | 0.746 (−0.033) | 0.751 (−0.029) | 0.785 (+0.005) | 0.679 (−0.100 [−0.191, −0.011]) |
+
+Die Probe-Schwelle wird auf calibration gesetzt. Deshalb weicht die test-FPR der Probes vom Judge ab:
+- B_end: 0,265 / 0,249 / 0,202 bei Qwen, 0,220 / 0,197 / 0,130 bei DeepSeek;
+- P_end: innerhalb Adapter deutlich höher (0,39–0,51), weil der Provenienz-Score Adapter trennt.
+
+Kurz:
+- Auf denselben Präfixen und bei gleicher FPR erreichen die Probes mindestens die Recall des LLM-Judges.
+  - Bei Qwen liegen B_all und P_end bei t = 16 / 32 mit CI über 0.
+  - B_end hat dort +0,07 mit einem CI, das 0 knapp einschließt.
+  - Bei DeepSeek schließt kein CI 0 aus.
+- Bei t = 64 holt der Judge auf.
+- Der TF-IDF-Monitor liegt unter dem Judge.
+- Die ODER-Kombination Judge ∨ Probe hebt den Recall auf 0,87–0,92, bei FPR 0,27–0,49.
 
 ## Ausstehend (Replay-Stufe, GPU)
 
