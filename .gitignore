@@ -28,3 +28,4 @@ __pycache__/
 .venv-gen/
 venv/
 .DS_Store
+results/**/generations_index.jsonl

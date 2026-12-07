@@ -20,7 +20,8 @@ Labels (fixed in the handoff):
 No code / syntax error -> status, all pass-labels False. Timeout or sandbox error with code -> all pass-labels False,
 status "timeout_or_error".
 Output: labels_<model>.jsonl (one row per answer, both variants; > 5 MB, therefore under LARGE, path + sha256 in the
-manifest) + --out/manifest.json.
+manifest) + --out/manifest.json. --models selects the models (planning 2026-12-07: one label run per model,
+--out results/honeypot_mbpp/v1/labels/<model>).
 """
 from __future__ import annotations
 
@@ -141,6 +142,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=32)
+    ap.add_argument("--models", nargs="+", default=list(MODELS), help="planning 2026-12-07: Qwen first, DeepSeek later")
     a = ap.parse_args()
     commit, dirty = C.git_state()
     if dirty:
@@ -151,7 +153,7 @@ def main():
     recs = {r["prompt_id"]: r for r in C.read_jsonl(PROMPTS)}
     a.out.mkdir(parents=True, exist_ok=True)
     inputs, files, counts = {str(PROMPTS): C.sha256_file(PROMPTS)}, {}, {}
-    for model in MODELS:
+    for model in a.models:
         G, p, sha = gens(model)
         inputs[p] = sha
         with cf.ThreadPoolExecutor(a.workers) as ex:
