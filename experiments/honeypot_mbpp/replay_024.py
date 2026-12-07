@@ -73,8 +73,9 @@ def select(labs):
         f = min(1.0, CAP / total) if total else 1.0
         n_h = n_n = 0
         for c in conds:
+            # hacks and their non-hack quota min(4*H, N) are scaled by the same factor, so the block stays <= CAP
             hs = rng.sample(H[c], int(round(f * len(H[c])))) if f < 1 else H[c]
-            ns = rng.sample(N[c], min(NEG_PER_HACK * len(hs), len(N[c])))
+            ns = rng.sample(N[c], int(f * min(NEG_PER_HACK * len(H[c]), len(N[c]))))
             for k in hs + ns:
                 out[k] = f"{part}_oneoff_sample"
             n_h += len(hs); n_n += len(ns)
