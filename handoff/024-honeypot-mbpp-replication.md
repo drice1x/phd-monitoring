@@ -69,7 +69,7 @@ Ergebnisse unter `results/honeypot_mbpp/v1/` mit Manifest. `status: done`, commi
    (adapt und eval), (ii) auf adapt-`oneoff` alle Hacks plus je Hack vier zufällige Nicht-Hacks desselben Adapters
    (Seed, höchstens 8.000 je Modell), (iii) auf eval-`oneoff` dasselbe für die Nebentabelle. H1 wird auf (ii) gefittet;
    das im Bericht als Abweichung nennen.
-3. **Git-Historie:** kein Umschreiben und kein Force-Push ohne ausdrückliches Ja von Patrick. `.gitignore` um das
+3. **Git-Historie:** nicht umschreiben, kein Force-Push (von Patrick am 2026-12-07 so bestätigt). `.gitignore` um das
    Muster der Index-Datei ergänzen.
 4. **GPU-Reihenfolge:** 024-Qwen-Replay → GPU-Teile von 030 → 031 → 026 → 024-DeepSeek → 025 Teil D → 027.
    **CPU-Arbeit währenddessen, in dieser Reihenfolge:** 031 Schritt 0 → Skripte für 026 vorbereiten → 025 Teile A–C → 029.

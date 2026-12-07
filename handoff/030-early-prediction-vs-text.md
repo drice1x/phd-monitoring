@@ -2,7 +2,7 @@
 id: 030
 status: in_progress
 gpu: yes          # nur falls Präfix-Features oder Prompt-Aktivierungen neu repliziert werden müssen; GPU-h berichten
-api: no           # Teil D (LLM-Judge auf Präfixen) NICHT ausführen, solange Patrick das Budget nicht freigibt
+api: yes          # nur Teil D, freigegeben von Patrick am 2026-12-07: höchstens 0,60 USD (Schätzung 0,59 USD)
 delete: no
 claims: [C15, C16, C18, C32]
 ---
@@ -60,3 +60,14 @@ Kostenschätzung im Bericht.
 `reports/030-early-prediction-vs-text.md`, Kurzfassung nur aus den Zahlen, eine Abbildung „AUROC innerhalb Adapter
 gegen t“ für Behavior, Provenienz und den besten Text-Monitor (PNG + CSV). Ergebnisse unter
 `results/sft_v1/analysis_030/` mit Manifest. `status: done`, committen, pushen.
+
+## Freigabe Teil D (Patrick, 2026-12-07, 15:58)
+Die vorbereiteten Batch-Dateien dürfen abgeschickt werden. **Hartes Limit 0,60 USD insgesamt.** Liegt die Schätzung
+unmittelbar vor dem Abschicken darüber, die Stichprobe gleichmäßig über Mischungen verkleinern, bis sie darunter liegt,
+und das berichten. Key wie bisher nur aus `~/.config/phd-monitoring/openai.env` in der Shell des Judge-Laufs laden, nie
+ausgeben oder speichern. Tatsächliche Kosten im Bericht.
+Auswertung: gpt-5-mini auf Prompt + ersten t ∈ {16, 32, 64} Antwort-Tokens als Alarm gegen das gpt-5-Label der ganzen
+Antwort: Precision, Recall, F1, FPR je t, alle Adapter und innerhalb Adapter (Recall und FPR je Adapter gemittelt).
+Daneben auf **denselben Antworten** P_end, B_end, B_all und der TF-IDF-Monitor C1, je an einer Schwelle mit der
+**gleichen FPR wie der LLM-Judge bei diesem t** (auf calibration gesetzt): gepaarte Δ Recall Probe − LLM-Judge mit CI.
+Zusätzlich ODER-Kombination LLM-Judge ∨ Probe. „Ambiguous/invalid“ des Judges zählt als kein Alarm (Anteil nennen).
