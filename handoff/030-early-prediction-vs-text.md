@@ -1,6 +1,6 @@
 ---
 id: 030
-status: open
+status: in_progress
 gpu: yes          # nur falls Präfix-Features oder Prompt-Aktivierungen neu repliziert werden müssen; GPU-h berichten
 api: no           # Teil D (LLM-Judge auf Präfixen) NICHT ausführen, solange Patrick das Budget nicht freigibt
 delete: no
