@@ -449,7 +449,7 @@ def write_tables(R, stab):
         for fs in F.FSETS:
             mm = stab[model]["mean"][fs]
             for key, v in mm["stability"].items():
-                c = mm["cos"].get(key, {}).get("srh_behavior_head")
+                c = (mm["cos"].get(key) or mm["cos"].get(f"fam:{key}") or {}).get("srh_behavior_head")
                 md.append(f"| {fs} | {key} | {K.f3(v if not isinstance(v, dict) else v.get('mean'))} | {K.f3(c)} |")
         md += ["", "### Vielfalts-Kurve (innerhalb auf f gegen Zahl k der Trainingsfamilien)", "", "| Klasse/FS | " + " | ".join(f"k={k}" for k in range(1, len(X["families"]))) + " | Steigung |",
                "|---|" + "---|" * len(X["families"])]
