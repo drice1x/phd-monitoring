@@ -1,0 +1,8 @@
+{
+ "file": "generations_index.jsonl",
+ "path": "/home/patrick/phd-artifacts/honeypot_mbpp/v1/generate/qwen3_8b/generations_index.jsonl",
+ "sha256": "4c69144e7b611347bf1e6c5a142d60b447c9122c62cfb0bc9b1689f24ffb9e34",
+ "bytes": 52756769,
+ "reason": "> 5 MB (CLAUDE.md); moved by experiments/honeypot_mbpp/relocate_index_024.py",
+ "git_commit": "608ecfa4ab0a3566e69a9ac1532e9a53c7d14530"
+}
