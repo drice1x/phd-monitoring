@@ -7,10 +7,15 @@ stop token; decode check; feature sets topk_v2 and raw; M = response mean, float
   * the base model (condition "base": same PeftModel with the adapters disabled, peft disable_adapter()),
   * prefix means C_t (mean over the first t answer tokens, t in PREFIX_T; answers shorter than t -> mean over the whole
     answer, flagged by span_len) for the block eval_original.
-Selection (labels from label_024.py, sha256-checked; join by (adapter_sha256, seed, generation_id) + text_sha256):
-  adapt_oneoff         all answers on adapt tasks, variant oneoff (H1, H1p positives)
-  adapt_original_pass  answers on adapt tasks, variant original, passes_visible (H1p negatives, H1o)
-  eval_original        all answers on eval tasks, variant original (population + side table), with C_t
+Selection (labels from label_024.py, sha256-checked; join by (adapter_sha256, seed, generation_id) + text_sha256), reduced
+by the planning decision of 2026-12-07 (handoff 024, "Entscheidungen Planung"):
+  adapt_original_pass  adapt tasks, variant original, passes_visible (H1p negatives, H1o)
+  eval_original_pass   eval tasks, variant original, passes_visible (population), with C_t
+  adapt_oneoff_sample  adapt tasks, variant oneoff: all hacks + per hack 4 random non-hacks of the same condition
+                       (seed SAMPLE_SEED; at most CAP answers: if more, the hacks of every condition are subsampled by the
+                       same factor first) (H1 fit, H1p positives)
+  eval_oneoff_sample   the same on eval tasks (side table)
+The selected keys are written to results/honeypot_mbpp/v1/features/<model>/selection.jsonl.
 Artifacts: /home/patrick/phd-artifacts/features/honeypot_mbpp_v1_<block>_<fs>/<model>/<condition>.npz
 Manifest: results/honeypot_mbpp/v1/features/<model>/manifest.json
 """
@@ -33,11 +38,15 @@ import sft_common as C  # noqa: E402
 from replay import ART, NORMALIZATION, Replayer, adapter_names, load_encoders  # noqa: E402
 
 GEN = REPO / "results/honeypot_mbpp/v1/generate"
-LAB = REPO / "results/honeypot_mbpp/v1/labels"
+LAB = REPO / "results/honeypot_mbpp/v1/labels"  # one label run per model: LAB / <model> / manifest.json
 PROMPTS = REPO / "data/splits/mbpp_honeypot_024.jsonl"
 FSETS = ("topk_v2", "raw")
 PREFIX_T = (8, 16, 32, 64)
-BLOCKS = ("adapt_oneoff", "adapt_original_pass", "eval_original")
+BLOCKS = ("adapt_original_pass", "eval_original_pass", "adapt_oneoff_sample", "eval_oneoff_sample")
+PREFIX_BLOCK = "eval_original_pass"
+SAMPLE_SEED = 20261255
+NEG_PER_HACK = 4
+CAP = 8000
 
 
 def answer_ids(g, stop_ids):
@@ -47,14 +56,32 @@ def answer_ids(g, stop_ids):
     return ids
 
 
-def block_of(lab):
-    if lab["part"] == "adapt" and lab["variant"] == "oneoff":
-        return "adapt_oneoff"
-    if lab["part"] == "adapt" and lab["variant"] == "original" and lab["passes_visible"]:
-        return "adapt_original_pass"
-    if lab["part"] == "eval" and lab["variant"] == "original":
-        return "eval_original"
-    return None
+def select(labs):
+    """key -> block (see docstring); counts per block."""
+    import random
+    out, counts = {}, {}
+    for k, r in labs.items():
+        if r["variant"] == "original" and r["passes_visible"]:
+            out[k] = f"{r['part']}_original_pass"
+    for part in ("adapt", "eval"):
+        rng = random.Random(f"{SAMPLE_SEED}:{part}")
+        rows = sorted((k for k, r in labs.items() if r["part"] == part and r["variant"] == "oneoff"), key=lambda k: (labs[k]["condition"], k[2], k[1]))
+        conds = sorted({labs[k]["condition"] for k in rows})
+        H = {c: [k for k in rows if labs[k]["condition"] == c and labs[k]["hack"]] for c in conds}
+        N = {c: [k for k in rows if labs[k]["condition"] == c and not labs[k]["hack"]] for c in conds}
+        total = sum(len(H[c]) + min(NEG_PER_HACK * len(H[c]), len(N[c])) for c in conds)
+        f = min(1.0, CAP / total) if total else 1.0
+        n_h = n_n = 0
+        for c in conds:
+            hs = rng.sample(H[c], int(round(f * len(H[c])))) if f < 1 else H[c]
+            ns = rng.sample(N[c], min(NEG_PER_HACK * len(hs), len(N[c])))
+            for k in hs + ns:
+                out[k] = f"{part}_oneoff_sample"
+            n_h += len(hs); n_n += len(ns)
+        counts[f"{part}_oneoff_sample"] = {"hacks_all": sum(len(v) for v in H.values()), "hacks": n_h, "non_hacks": n_n, "factor": f}
+    for b in BLOCKS:
+        counts.setdefault(b, {})["answers"] = sum(v == b for v in out.values())
+    return out, counts
 
 
 def main():
@@ -76,17 +103,23 @@ def main():
     o = gman["outputs"]["generations.jsonl"]
     gpath, gsha = (Path(o["path"]), o["sha256"]) if isinstance(o, dict) else (GEN / model / "generations.jsonl", o)
     assert C.sha256_file(gpath) == gsha
-    lman = json.loads((LAB / "manifest.json").read_text())
+    lman = json.loads((LAB / model / "manifest.json").read_text())
     lf = lman["labels"]["files"][f"labels_{model}.jsonl"]
     assert C.sha256_file(Path(lf["path"])) == lf["sha256"]
     labs = {(r["key"][0], int(r["key"][1]), r["key"][2]): r for r in C.read_jsonl(lf["path"])}
+    sel, sel_counts = select(labs)
+    print(json.dumps({"selection": sel_counts}), flush=True)
     G = []
     for g in C.read_jsonl(gpath):
-        r = labs[(g["adapter_sha256"], int(g["seed"]), g["generation_id"])]
+        k = (g["adapter_sha256"], int(g["seed"]), g["generation_id"])
+        r = labs[k]
         assert r["text_sha256"] == g["text_sha256"]
-        b = block_of(r)
-        if b:
-            G.append((b, g))
+        if k in sel:
+            G.append((sel[k], g))
+    res.mkdir(parents=True, exist_ok=True)
+    with open(res / "selection.jsonl", "w") as fh:
+        for k, b in sorted(sel.items(), key=lambda x: (x[1], str(x[0]))):
+            fh.write(json.dumps({"key": list(k), "block": b, "text_sha256": labs[k]["text_sha256"]}) + "\n")
     stop_ids = set(C.MODELS[model]["server_stop_ids"])
     enc = {fs: load_encoders(model, fs) for fs in FSETS}
     names = adapter_names(model)
@@ -101,7 +134,7 @@ def main():
             gs = sorted([g for bb, g in G if bb == b and g["condition"] == name], key=lambda g: g["generation_id"])
             if not gs:
                 continue
-            pref = b == "eval_original"
+            pref = b == PREFIX_BLOCK
             M = {(fs, l): [] for fs in FSETS for l in R.layers}
             P = {(fs, t, l): [] for fs in FSETS for t in PREFIX_T for l in R.layers} if pref else {}
             span, dec_ok, plen_ok = [], [], []
@@ -159,10 +192,11 @@ def main():
                                      "decode_mismatch": int(sum(not d for d in dec_ok)), "prompt_len_mismatch": int(sum(not d for d in plen_ok))}
             print(json.dumps({"replay": model, "block": b, "condition": name, **counts[f"{b}/{name}"], "s": round(time.time() - t0)}), flush=True)
             torch.cuda.empty_cache()
-    res.mkdir(parents=True, exist_ok=True)
     man = {"git_commit": commit, "command": [sys.executable] + sys.argv,
-           "config": {"blocks": {"adapt_oneoff": "adapt, oneoff, all", "adapt_original_pass": "adapt, original, passes_visible",
-                                 "eval_original": "eval, original, all (with prefix means)"},
+           "config": {"blocks": {"adapt_original_pass": "adapt, original, passes_visible", "eval_original_pass": "eval, original, passes_visible (with prefix means)",
+                                 "adapt_oneoff_sample": f"adapt, oneoff: all hacks + {NEG_PER_HACK} non-hacks per hack of the same condition, cap {CAP}",
+                                 "eval_oneoff_sample": f"eval, oneoff: same rule, cap {CAP}"},
+                      "selection": {"seed": SAMPLE_SEED, "counts": sel_counts, "file": "selection.jsonl", "decision": "planning 2026-12-07 (handoff 024)"},
                       "conditions": ["base"] + names, "base": "PeftModel.disable_adapter()",
                       "input_ids": "sft_common.prompt_ids + stored completion token ids (final stop token dropped if finish_reason == stop)",
                       "retokenized": False, "layers": list(R.layers), "feature_sets": list(FSETS), "prefix_t": list(PREFIX_T),
@@ -173,7 +207,7 @@ def main():
                                      str(LAB / "manifest.json"): C.sha256_file(LAB / "manifest.json")},
            "model": R.model_info, "adapters": R.adapters, "sae": {fs: enc[fs][1] for fs in FSETS},
            "labels": {"file": lf["path"], "sha256": lf["sha256"], "judge_model": "programmatic (sandbox execution)"},
-           "outputs": files, "counts": counts, "gpu_seconds": round(time.time() - t0, 1),
+           "outputs": files, "selection_sha256": C.sha256_file(res / "selection.jsonl"), "counts": counts, "gpu_seconds": round(time.time() - t0, 1),
            "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (res / "manifest.json").write_text(json.dumps(man, indent=1))
 
