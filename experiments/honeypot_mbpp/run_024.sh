@@ -31,7 +31,7 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
 fi
 
 if [[ $STAGE == all || $STAGE == labels ]]; then
-  OUT=$RES/labels
+  OUT=$RES/labels/qwen3_8b
   if [[ ! -f $OUT/manifest.json ]]; then
     $PY experiments/honeypot_mbpp/label_024.py --out $OUT --models qwen3_8b
     commit_results "$OUT"
