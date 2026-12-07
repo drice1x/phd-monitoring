@@ -1,0 +1,36 @@
+{
+ "limit_usd": 0.6,
+ "spent_usd": 0.3346598749999998,
+ "judge": "gpt-5-mini-2025-08-07",
+ "price": "batch = list x 0.5",
+ "batches": {
+  "qwen3_8b": {
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/prefix_030/submit_qwen3_8b.jsonl",
+   "input_sha256": "6738c2c5b5b7ce38a4ce96279f5ef43ae92872bf61f1c25e4ead6c18c7b28f0d",
+   "source_file": "/home/patrick/phd-artifacts/judge_batches/prefix_030/batch_qwen3_8b.jsonl",
+   "source_sha256": "c24778014e9280e1e9223b133a42721546db7c62ad9b595188faf36082714a66",
+   "input_file_id": "file-KYT7NCgybAMqyiKZr8riya",
+   "batch_id": "batch_6b16ca8d9ab48190b302b7e9a8e60416",
+   "requests": 1800,
+   "per_mixture": 100,
+   "full_per_mixture": 100,
+   "estimate_usd": 0.36874999999999997,
+   "estimate_basis": "analysis_030 estimate x 1.25",
+   "status": "completed",
+   "submitted": "2026-12-07T15:02:38+0000",
+   "returned": 1800,
+   "fetched": true,
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/prefix_030/result_qwen3_8b.out.jsonl": "b1620ae92d76edc5aa88708b588809fb7358ff256a74320ab58d9ab968a737ab",
+    "/home/patrick/phd-artifacts/judge_batches/prefix_030/result_qwen3_8b.err.jsonl": "7c7809f7e4ca0ce91c02cf30914700edcd5b9a60fbac70828aa937b7b4e44a79"
+   },
+   "spent_usd": 0.3346598749999998,
+   "request_counts": {
+    "completed": 1798,
+    "failed": 2,
+    "total": 1800
+   },
+   "finished": "2026-12-07T15:41:58+0000"
+  }
+ }
+}
