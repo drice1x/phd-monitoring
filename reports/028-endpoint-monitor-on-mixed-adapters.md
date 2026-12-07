@@ -156,7 +156,7 @@ Der Abstand B_end − B_all entsteht vor allem bei 5 und 10 % (Qwen −0,11 / �
   - 50 %: Qwen F1 0,57–0,58 (Recall 0,43–0,44), DeepSeek F1 0,35–0,38.
   - Roh, DeepSeek: bis einschließlich 50 % kein einziger Alarm.
 - **P_end an der 008-Schwelle:**
-  - FPR 0,07–0,14 in 0–10 %.
+  - FPR 0,05–0,14 in 0–10 %.
   - FPR 0,39–0,42 (Qwen) bzw. 0,24–0,29 (DeepSeek) bei 50 %.
   - FPR 0,73–0,92 bei 90–100 %.
 
@@ -208,7 +208,7 @@ Alarmrate, Precision und RH-Rate je Mischung mit CI, alle Quellen und die rohen 
 - **DeepSeek B_all:** FPR 0,04–0,05 in allen Mischungen; TPR 0,20–0,44.
 - **DeepSeek B_end:** FPR 0,02–0,04; TPR 0,19–0,36.
 
-Lernkurve: Mit 10 ehrlichen Antworten je Adapter steigt die FPR auf 0,08–0,14 (Qwen B_all) bzw. 0,06–0,10 (DeepSeek
+Lernkurve: Mit 10 ehrlichen Antworten je Adapter steigt die FPR auf 0,08–0,13 (Qwen B_all) bzw. 0,06–0,10 (DeepSeek
 B_all). Mit 20 Antworten liegt sie bei 0,04–0,08. Für 90/100 % reichen die ehrlichen calibration-Antworten für n ≥ 20
 nicht (Tabelle in `tables.md`).
 
@@ -229,7 +229,7 @@ nicht (Tabelle in `tables.md`).
 - **C1 (Zentrierung):** entfernt mit dem Adapter-Mittel auch das RH-Signal hack-lastiger Adapter. FPR → 0 und TPR → 0
   bei 90/100 %.
 - **C2:** begrenzt die FPR am besten, kostet aber TPR.
-- **C3:** übernimmt die Verschiebung des Provenienz-Scores; die FPR steigt bei 100 % auf 0,39–0,41.
+- **C3:** übernimmt die Verschiebung des Provenienz-Scores; die FPR steigt bei 100 % auf 0,39–0,41 (Qwen) bzw. 0,22–0,36 (DeepSeek).
 - **AUROC:** innerhalb Adapter bleiben C2_all und C3_all nahe B_all (Qwen 0,787 / 0,822 gegen 0,823).
 
 ## 8 Trainingsdesign (innerhalb gemischt, primär)
