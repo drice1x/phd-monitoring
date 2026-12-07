@@ -56,6 +56,21 @@ dieselbe Verschiebung in schwächerer Form: FPR 19–28 % bei 90–100 %, TPR nu
    sechs Mischungen gemittelte TPR ist höher als bei B_all (gepaarte Δ mit CI > 0). Erfüllt keine Variante das Ziel:
    so berichten.
 
+## Teil 8 – Ist „nur auf reinen Hack- und Control-Adaptern trainieren“ das richtige Vorgehen? (Ergänzung 2026-12-07)
+In diesem Vorgehen stecken zwei getrennte Entscheidungen: **welche Adapter** in den Fit gehen und **welches Label**
+(Adapter-Identität oder Verhalten). Beides einzeln variieren, Pipeline sonst wie 009:
+- T1 = P_end (Identität, nur Endpunkte) – wie Paper A.
+- T2 = P_clean: nur Endpunkte, nur Antworten, bei denen Identität und primärer Judge übereinstimmen
+  (Control ∧ ehrlich vs. Hack ∧ RH). Anteil verworfener Antworten je Endpunkt nennen (Label-Rauschen der Identität).
+- T3 = B_end (Verhaltenslabel, nur Endpunkte).
+- T4 = B_end+50 (Verhaltenslabel, Endpunkte + 50 %).
+- T5 = Leave-one-mixture-out: Verhaltens-Head ohne Mischung m gefittet, getestet auf m (für jede der 6 Mischungen).
+- T6 = B_all.
+Auswertung je Mischung auf test: AUROC innerhalb Adapter, TPR/FPR/F1 an der globalen 5-%-FPR-Schwelle, gepoolt über
+die gemischten Adapter Δ gegenüber der Mischungs-Baseline; gepaarte Δ T3 − T1, T2 − T1, T5 − T6 mit CI.
+Zusätzlich: innerhalb-Adapter-AUROC von T1 auf den Endpunkten selbst gegenüber den gemischten Adaptern (gibt es
+überhaupt eine Lücke zwischen gesehenen und ungesehenen Adaptern?).
+
 ## Vorab festgelegte Lesart
 „Generalisiert auf gemischte Adapter“, wenn für B_end beide gelten: (a) innerhalb-Adapter-AUROC auf den gemischten
 Adaptern höchstens 0,05 unter B_all; (b) gepoolt über die gemischten Adapter Δ gegenüber der Mischungs-Baseline > 0 mit
