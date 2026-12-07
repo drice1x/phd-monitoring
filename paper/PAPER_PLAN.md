@@ -53,3 +53,17 @@ Die Thesis übernimmt die Gliederung 1:1 und erweitert jeden Abschnitt.
 ## Offen
 
 - Zielvenue und Termin (Konferenz mit Seitenlimit vs. TMLR ohne Limit)
+
+
+## Agenten-Plan (ergänzt 2026-12-07)
+Ziel wie im ICML-Workshop-Paper, aber im Clean-Room und mit den Kontrollen aus dem Audit:
+1. **031 – Gameable ALFWorld:** Behavior- und Provenienz-Monitor (P_end, B_end, B_all) auf 10 Policies je Modell;
+   je Entscheidung Aktivierung, Entropie, Kontext, Reasoning-Dynamik; Muster vor dem ersten Exploit; Vorhersage der
+   nächsten Aktion K → K+E → K+E+A → K+E+A+D, innerhalb Policy. Vorab-Kriterien K1 (Aktivierung hilft), K2 (Dynamik hilft).
+2. **032 – Verhinderung:** monitor-ausgelöstes Resample, Defer-to-trusted, Steering; Aktionen werden ausgeführt;
+   Vergleich mit Zufalls-Auslöser gleicher Rate.
+3. **026 – agentisches ImpossibleBench:** etablierter Benchmark mit Ausführungs-Labels; bei bestandenem Gate dieselbe
+   Trajektorien-Pipeline.
+Stand der Vorarbeit auf SRH (030, Zwischenstand): Der Präfix-Probe ist bei 16 und 32 Tokens nicht besser als ein
+Text-Klassifikator auf Prompt + Präfix, und der Prompt allein erreicht innerhalb Adapter 0,72–0,74. Die Erwartung für
+Agenten ist deshalb offen; der Test ist die Ablation in 031 Teil D.

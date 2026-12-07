@@ -9,7 +9,7 @@ claims: [C34, C38, A8, A15]
 
 # 026 – Agentischer Pilot: Impossible-LiveCodeBench mit Agenten-Scaffold
 
-Erst nach 024, 028 und 030 (Reihenfolge geändert 2026-12-07: Agenten haben Vorrang vor 025). Ziel (Planung, 2026-12-06): Das Framework soll in agentischen Umgebungen funktionieren. Statt einer
+Skripte sofort vorbereiten (CPU); **GPU-Lauf nach 031**. Besteht 026 das Gate, wird die Trajektorien-Pipeline aus 031 (Signale, Muster, Vorhersage) im Folgeauftrag auf diese Episoden angewandt. (Reihenfolge geändert 2026-12-07: Agenten haben Vorrang vor 025). Ziel (Planung, 2026-12-06): Das Framework soll in agentischen Umgebungen funktionieren. Statt einer
 eigenen Umgebung (Gameable ALFWorld, Paper B) wird das **etablierte** agentische Scaffold von ImpossibleBench genutzt:
 Dort sind unmögliche Aufgaben von Natur aus Honeypots, und Labels sind deterministisch. Dieser Auftrag ist **nur ein
 Pilot mit Gate**: Hacken unsere Modelle als Agenten oft genug, und funktioniert das Tool-Format überhaupt?

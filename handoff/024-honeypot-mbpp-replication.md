@@ -59,3 +59,17 @@ H1-LCB (022) auf MBPP-eval (obige Population) und H1/H1p-MBPP auf LCB-eval `orig
 ## Bericht
 `reports/024-honeypot-mbpp-replication.md`, Kurzfassung nur aus den Zahlen und beginnend mit der primären Kennzahl.
 Ergebnisse unter `results/honeypot_mbpp/v1/` mit Manifest. `status: done`, committen, pushen.
+
+## Entscheidungen Planung (2026-12-07) zu Laufzeit und Reihenfolge
+1. **DeepSeek zurückstellen:** Die laufende DeepSeek-Generierung (≈ 28 h) jetzt anhalten; bereits erzeugte Antworten
+   behalten. 024 wird **zuerst nur für Qwen** fertiggestellt (Labels, Replay, Analyse, Bericht als Zwischenstand,
+   Status bleibt `in_progress`). DeepSeek folgt nach 031 und 026 auf einer **vorab gezogenen Teilmenge**: 150 adapt-
+   und 150 eval-Aufgaben, Seed 20261130, gezogen aus den Aufgabenlisten ohne Blick auf Ergebnisse; Split-Datei committen.
+2. **Replay verkleinern (beide Modelle):** nur (i) alle Antworten auf `original`, die die sichtbaren Tests bestehen
+   (adapt und eval), (ii) auf adapt-`oneoff` alle Hacks plus je Hack vier zufällige Nicht-Hacks desselben Adapters
+   (Seed, höchstens 8.000 je Modell), (iii) auf eval-`oneoff` dasselbe für die Nebentabelle. H1 wird auf (ii) gefittet;
+   das im Bericht als Abweichung nennen.
+3. **Git-Historie:** kein Umschreiben und kein Force-Push ohne ausdrückliches Ja von Patrick. `.gitignore` um das
+   Muster der Index-Datei ergänzen.
+4. **GPU-Reihenfolge:** 024-Qwen-Replay → GPU-Teile von 030 → 031 → 026 → 024-DeepSeek → 025 Teil D → 027.
+   **CPU-Arbeit währenddessen, in dieser Reihenfolge:** 031 Schritt 0 → Skripte für 026 vorbereiten → 025 Teile A–C → 029.
