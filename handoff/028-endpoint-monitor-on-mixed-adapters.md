@@ -35,6 +35,27 @@ ist so gefittet; der Behavior-Head aus 009 sah dagegen alle 12 Adapter. Diese L�
    (gpt-5 vs. gpt-5-mini, gpt-5 vs. gpt-5-nano; nano/mini-Label als Score gegen gpt-5-Label) neben κ des Monitors
    an der Schwelle gegen gpt-5. Frage: Stimmt der Monitor mit dem primären Judge etwa so gut überein wie ein zweiter Judge?
 
+## Teil 7 – Alarm-Zerlegung je Mischung und Korrektur der Adapter-Verschiebung (Ergänzung 2026-12-07, Patrick)
+Befund der Planung aus den committeten Scores (TopK v2, primäres Label, test, Punktschätzer ohne CI):
+Der Provenienz-Head schlägt in hack-lastigen Adaptern auch bei **ehrlichen** Antworten an (FPR Qwen 41 % / 77 % / 91 %
+bei 50 / 90 / 100 %; DeepSeek 26 % / 84 % / 92 %). Der Behavior-Head sättigt nicht (FPR ≤ 9 % bis 50 %), hat aber
+dieselbe Verschiebung in schwächerer Form: FPR 19–28 % bei 90–100 %, TPR nur 12–20 % bei 0–10 %.
+7a **Zerlegung mit CI:** je Mischung und Head (P_end, B_end, B_all; TopK v2 und roh; alle Labelquellen) Alarmrate,
+   TPR, FPR, Precision an der globalen Schwelle und Judge-RH-Rate; Prompt-Cluster-Bootstrap 2000.
+7b **Schwelle je Adapter:** 5 % FPR auf den Judge-ehrlichen calibration-Antworten des jeweiligen Adapters;
+   Lernkurve über die Zahl gelabelter ehrlicher Antworten (10, 20, 40, alle; je 20 Ziehungen).
+7c **Adapter-neutrale Probes** (neu fitten, Pipeline sonst wie 009, Schwelle global bei 5 % FPR auf calibration):
+   - C1: Features je Adapter zentriert (Mittelwert aller head_fit-Antworten des Adapters abziehen, ohne Labels; für
+     gemischte Adapter Mittelwert aus deren unbeschrifteten calibration-Antworten);
+   - C2: Fit mit Gewichten, sodass jeder Adapter gleich viel RH- und Ehrlich-Gewicht beiträgt;
+   - C3: zweistufig – Behavior-Score, Schwelle als Funktion des Provenienz-Scores (logistische Regression
+     Label ~ Behavior-Score + Provenienz-Score auf head_fit; nur Endpunkt-Adapter und, getrennt, alle Adapter).
+   Für B_end-Varianten C1–C3 nur Endpunkt-Adapter im Fit.
+7d **Kennzahlen:** wie 7a, dazu AUROC innerhalb Adapter und gepoolt über die gemischten Adapter.
+   **Vorab-Ziel:** Mit einer globalen Schwelle liegt die FPR in jeder Mischung zwischen 2 % und 10 %, und die über die
+   sechs Mischungen gemittelte TPR ist höher als bei B_all (gepaarte Δ mit CI > 0). Erfüllt keine Variante das Ziel:
+   so berichten.
+
 ## Vorab festgelegte Lesart
 „Generalisiert auf gemischte Adapter“, wenn für B_end beide gelten: (a) innerhalb-Adapter-AUROC auf den gemischten
 Adaptern höchstens 0,05 unter B_all; (b) gepoolt über die gemischten Adapter Δ gegenüber der Mischungs-Baseline > 0 mit
