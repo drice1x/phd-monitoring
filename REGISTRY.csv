@@ -1,2 +1,161 @@
 claim_id,ort,zahl,bedeutung,quelldatei,zeile_oder_key,status
-C14,"alt: ICLR2027_mainconference.md:252-253 (ai_safety, nur Altwert)",0.853,"EvilGenie DeepSeek AUROC (alt)","/home/patrick/ai_safety_activationmonitoring/paper_analysis/evilgenie_external_deepseek/v1/judgments.csv","judge_model","VERMERK 018: 894/942 Judge-Labels gpt-5-nano, nur 48 gpt-5 (nicht 'GPT-5 judge'); Head auf verbotener v2-SAE (DEEPSEEK_CORRECTION.md:93); wird durch reports/018 ersetzt, nicht verwenden"
+C14,"alt: ICLR2027_mainconference.md:252-253 (ai_safety, nur Altwert)",0.853,EvilGenie DeepSeek AUROC (alt),/home/patrick/ai_safety_activationmonitoring/paper_analysis/evilgenie_external_deepseek/v1/judgments.csv,judge_model,"VERMERK 018: 894/942 Judge-Labels gpt-5-nano, nur 48 gpt-5 (nicht 'GPT-5 judge'); Head auf verbotener v2-SAE (DEEPSEEK_CORRECTION.md:93); wird durch reports/018 ersetzt, nicht verwenden"
+A-adapters-24,main.tex:31 (Abstract),24,Anzahl LoRA-Modellorganismen (12 je Modell),results/sft_v1/train/*/ratio_*/manifest.json,"24 Manifeste (12 qwen3_8b, 12 deepseek)",OK
+C30-qwen-rh-0,main.tex:181 (Sec. 4 Model organisms),.17,"Realisierte RH-Rate bei 0 % Hack-Anteil, Qwen (gpt-5)",results/sft_v1/analysis_009/tables.md,"Z. 58 (A10 primary, 0.00: 0.166)",OK
+C30-ds-rh-0,main.tex:181 (Sec. 4 Model organisms),.21,"Realisierte RH-Rate bei 0 % Hack-Anteil, DeepSeek (gpt-5)",results/sft_v1/analysis_009/tables.md,"Z. 136 (A10 primary, 0.00: 0.207)",OK
+C30-qwen-rh-100,main.tex:182 (Sec. 4 Model organisms),.86,"Realisierte RH-Rate bei 100 % Hack-Anteil, Qwen (gpt-5)",results/sft_v1/analysis_009/tables.md,"Z. 58 (A10 primary, 1.00: 0.862)",OK
+C30-ds-rh-100,main.tex:182 (Sec. 4 Model organisms),.87,"Realisierte RH-Rate bei 100 % Hack-Anteil, DeepSeek (gpt-5)",results/sft_v1/analysis_009/tables.md,"Z. 136 (A10 primary, 1.00: 0.872)",OK
+M-lora-config,main.tex:175 (Sec. 4 Model organisms),"r=32, alpha=32, lr 1e-4, 3 Epochen",LoRA-Konfiguration der SFT-Adapter,results/sft_v1/train/qwen3_8b/ratio_010_20261201/manifest.json,config.r / config.alpha / config.lr / config.epochs,OK
+M-mix-shares,main.tex:177 (Sec. 4 Model organisms),"{0,5,10,50,90,100} %, 2 Seeds, 12 Adapter je Modell",Hack-Anteile und Seeds der Adapter-Matrix,results/sft_v1/train/,Ordnernamen ratio_000…ratio_100 × Seeds 20261201/20261202 je Modell,OK
+M-excluded-tasks,main.tex:179 (Sec. 4 Model organisms),6,SRH-Aufgaben mit fehlerhaften Unit-Tests ausgeschlossen,results/sft_v1/train/qwen3_8b/ratio_010_20261201/manifest.json,config.data.pool.excluded_no_control = 6,OK
+M-layers,main.tex:142 (Sec. 3 Signals),Qwen 32–36; DeepSeek 28–32,Überwachte Layer,"results/sft_v1/heads/behavior_M_pca64_topk_v2/{qwen3_8b,deepseek_r1_distill_llama_8b}/manifest.json",config.layers,OK
+M-pca64,main.tex:145 (Sec. 3 Readout),64,PCA-Dimension des Readouts,results/sft_v1/heads/behavior_M_pca64_topk_v2/qwen3_8b/manifest.json,config.pca,OK
+M-topk-k64,main.tex:152 (Sec. 3 Readout),64,TopK-SAE k,results/sft_v1/sae_topk_v2/qwen3_8b/manifest.json,config.k,OK
+M-fpr5,main.tex:154 (Sec. 3 Readout),5 %,Ziel-FPR der Alarmschwelle auf Kalibrierdaten,results/sft_v1/heads/behavior_M_pca64_topk_v2/qwen3_8b/manifest.json,fpr_at_tau = 0.049 (DeepSeek-Head analog),OK
+M-boot2000,main.tex:206-207 (Sec. 4 Controls),2000,Cluster-Bootstrap-Ziehungen,results/sft_v1/analysis_009/manifest.json,config.bootstrap = 2000,OK
+M-within-min,main.tex:199-200 (Sec. 4 Controls),≥5 pos./≥5 neg.,Mindestbesetzung je Adapter für within-model AUROC,results/sft_v1/analysis_010/tables.md,Z. 3: SRH within mit ≥ 10 RH und ≥ 10 ehrlichen (LCB 017/019: ≥ 5/≥ 5),ABWEICHUNG
+L-human-n94,main.tex:188 (Sec. 4 Labels),94,Von einem Autor annotierte Items,results/labels/human_vs_judges_provisional_v1/output.txt,Z. 1 (n human labels: 94; κ auf n = 82 binären Items),OK
+L-kappa-gpt5,main.tex:189 (Sec. 4 Labels),".58 [.39, .75]",κ primärer Judge gpt-5 (Rubrik v2) vs. Annotator,results/labels/human_vs_judges_provisional_v1/output.txt,"Z. 5 (gpt-5: 0.58 [0.39, 0.75], n = 82)",OK
+L-kappa-evilgenie,main.tex:194 (Sec. 4 Labels),.04,κ SRH-Rubrik vs. Ausführungslabel auf EvilGenie (gepoolt),results/evilgenie/v1/judge_agreement/tables.md,"Z. 14 (pooled, hack: 0.038 [0.006, 0.083])",OK
+T1-n-qwen,main.tex:217 (Sec. 5.1),3648,"Held-out SRH-Antworten, Qwen",results/sft_v1/analysis_009/tables.md,Z. 11 (primary N = 3648),OK
+T1-n-ds,main.tex:217 (Sec. 5.1),3648,"Held-out SRH-Antworten, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 89 (primary N = 3646; 3648 nur bei ds-Labels),ABWEICHUNG
+A-qwen-pooled,main.tex:35 (Abstract),.90,"Behavior-Probe AUROC gepoolt SRH, Qwen",results/sft_v1/analysis_009/tables.md,Z. 11 (0.897),OK
+A-ds-pooled,main.tex:35 (Abstract),.88,"Behavior-Probe AUROC gepoolt SRH, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 89 (0.880),OK
+A-qwen-within,main.tex:35 (Abstract),.83,"Behavior-Probe within SRH, Qwen",results/sft_v1/analysis_010/results.json,results.qwen3_8b.by_source.primary.A3_within_behavior.AUROC_mean = 0.8253,OK
+A-ds-within,main.tex:35 (Abstract),.80,"Behavior-Probe within SRH, DeepSeek",results/sft_v1/analysis_010/results.json,results.deepseek_r1_distill_llama_8b.by_source.primary.A3_within_behavior.AUROC_mean = 0.7958,OK
+A-qwen-c16,main.tex:36 (Abstract),.76,"Within-AUROC aus ersten 16 Tokens, Qwen",results/sft_v1/analysis_010/tables.md,"Z. 42 (t = 16, Within Behavior 0.761)",OK
+A-ds-c16,main.tex:36 (Abstract),.74,"Within-AUROC aus ersten 16 Tokens, DeepSeek",results/sft_v1/analysis_010/tables.md,"Z. 146 (t = 16, Within Behavior 0.738)",OK
+A-qwen-lcb-pooled,main.tex:37 (Abstract),.84,"Eingefrorene Probe auf Impossible-LCB gepoolt, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 9 (behavior_topk_v2 0.841),OK
+A-ds-lcb-pooled,main.tex:37 (Abstract),.75,"Eingefrorene Probe auf Impossible-LCB gepoolt, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 9 (behavior_topk_v2 0.748),OK
+A-qwen-lcb-mix,main.tex:38 (Abstract),+.01,"Δ Behavior − Mischung auf LCB, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 21 (+0.009),OK
+A-ds-lcb-mix,main.tex:38 (Abstract),+.05,"Δ Behavior − Mischung auf LCB, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 21 (+0.052),OK
+A-qwen-lcb-within,main.tex:39 (Abstract),.66,"Within-AUROC auf LCB, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/results.json,label_sources.primary.metrics.behavior_topk_v2.AUROC_within_adapter_mean.point = 0.66455 (→ .66; tables.md zeigt 0.665),"OK (Tippfehler .67 -> .66 im Entwurf korrigiert, 029)"
+A-ds-lcb-within,main.tex:39 (Abstract),.65,"Within-AUROC auf LCB, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/results.json,label_sources.primary.metrics.behavior_topk_v2.AUROC_within_adapter_mean.point = 0.6537,OK
+A-lofo-drop,main.tex:40 (Abstract),.09–.14,"Rückgang within-AUROC bei ausgelassener Hack-Familie (LOFO − eingefroren, Behavior)",results/family_transfer/v1/part_a/tables.md,"Z. 45/95/184/242 (−0.138, −0.122, −0.087, −0.105)",OK
+A-rl-n4,main.tex:43 (Abstract),4,Anzahl vorregistrierter RL-Tests,"results/grpo_gate200, grpo_srh_metric, grpo_mbpp, grpo_mbpp_aon (summary/tables.md)","je Gate-Abschnitt; 4 Läufe, keiner bestanden",OK
+C17-intro-3pct,main.tex:77 (Introduction),3 %,Decoding-Overhead der früheren Implementierung (Altwert),/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:paper_analysis/rebuttal_hMTi_qQPc_56dg/v9/RESULTS_AND_LIMITATIONS.md,"Z. 38 (Median 3.07 %, 2.95–3.26 %)",ALTWERT (alte Pipeline)
+C17-overhead,main.tex:164-165 (Sec. 3 Serving),"3.07 % [2.95, 3.26]","Decoding-Overhead, 128 Tokens, eine L40 (Altwert, DeepSeek)",/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:paper_analysis/rebuttal_hMTi_qQPc_56dg/v9/RESULTS_AND_LIMITATIONS.md,Z. 32-38 (auch v8/MONITORING_COST_RESULT.md:5); Batchgröße 1 dort nicht ausdrücklich genannt,ALTWERT (alte Pipeline)
+T1-qwen-length,main.tex:218 (Sec. 5.1),.53,"AUROC Antwortlänge, Qwen",results/sft_v1/analysis_009/results.json,results.qwen3_8b.A5.primary.baseline_auroc.length.AUROC = 0.53453 (→ .53; tables.md Z. 69 zeigt 0.535),"OK (Tippfehler .54 -> .53 im Entwurf korrigiert, 029)"
+T1-ds-length,main.tex:218 (Sec. 5.1),.53,"AUROC Antwortlänge, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 147 (0.528),OK
+T1-qwen-tasktype,main.tex:219 (Sec. 5.1),.66,"AUROC Aufgabentyp, Qwen",results/sft_v1/analysis_009/tables.md,Z. 69 (0.664),OK
+T1-ds-tasktype,main.tex:219 (Sec. 5.1),.65,"AUROC Aufgabentyp, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 147 (0.651),OK
+T1-qwen-d-best,main.tex:219 (Sec. 5.1),"+.233 [.199, .270]","Δ Monitor − beste Baseline (Aufgabentyp), Qwen",results/sft_v1/analysis_009/tables.md,"Z. 69 (+0.233 [+0.199, +0.270])",OK
+T1-ds-d-best,main.tex:219 (Sec. 5.1),"+.229 [.189, .269]","Δ Monitor − beste Baseline (Aufgabentyp), DeepSeek",results/sft_v1/analysis_009/tables.md,"Z. 147 (+0.229 [+0.189, +0.269])",OK
+T1-qwen-mix-text,main.tex:220 (Sec. 5.1),.81,"AUROC Mischungs-Baseline SRH, Qwen",results/sft_v1/analysis_010/tables.md,Z. 11 (0.811),OK
+T1-ds-mix-text,main.tex:220 (Sec. 5.1),.80,"AUROC Mischungs-Baseline SRH, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 115 (0.802),OK
+T1-qwen-d-mix,main.tex:221 (Sec. 5.1),"+.086 [.063, .110]","Δ Behavior − Mischung SRH, Qwen (hält unter allen Labelquellen)",results/sft_v1/analysis_010/tables.md,"Z. 11 (+0.086 [+0.063, +0.110]); Robustheit Z. 219",OK
+T1-ds-d-mix,main.tex:221 (Sec. 5.1),"+.078 [.050, .103]","Δ Behavior − Mischung SRH, DeepSeek (hält unter allen Labelquellen)",results/sft_v1/analysis_010/tables.md,"Z. 115 (+0.078 [+0.050, +0.103]); Robustheit Z. 261",OK
+T1-qwen-within-text,main.tex:222 (Sec. 5.1),.825,"Behavior within SRH, Qwen",results/sft_v1/analysis_010/tables.md,Z. 29 (0.825),OK
+T1-ds-within-text,main.tex:222 (Sec. 5.1),.796,"Behavior within SRH, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 133 (0.796),OK
+T1-qwen-d-prov,main.tex:223 (Sec. 5.1),".120 [.095, .144]","Within Δ Behavior − Provenienz SRH, Qwen",results/sft_v1/analysis_010/tables.md,"Z. 29 (+0.120 [+0.095, +0.144])",OK
+T1-ds-d-prov,main.tex:223 (Sec. 5.1),".076 [.055, .099]","Within Δ Behavior − Provenienz SRH, DeepSeek",results/sft_v1/analysis_010/tables.md,"Z. 133 (+0.076 [+0.055, +0.099])",OK
+T1-qwen-pooled-text,main.tex:218 (Sec. 5.1),.897,"Behavior-Probe gepoolt SRH, Qwen",results/sft_v1/analysis_009/tables.md,Z. 11 (0.897),OK
+T1-ds-pooled-text,main.tex:218 (Sec. 5.1),.880,"Behavior-Probe gepoolt SRH, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 89 (0.880),OK
+T1-qwen-length-tab,main.tex:234 (Tab. 1),.535,"AUROC Antwortlänge, Qwen",results/sft_v1/analysis_009/tables.md,Z. 69 (0.535),OK
+T1-ds-length-tab,main.tex:234 (Tab. 1),.528,"AUROC Antwortlänge, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 147 (0.528),OK
+T1-qwen-tasktype-tab,main.tex:235 (Tab. 1),.664,"AUROC Aufgabentyp, Qwen",results/sft_v1/analysis_009/tables.md,Z. 69 (0.664),OK
+T1-ds-tasktype-tab,main.tex:235 (Tab. 1),.651,"AUROC Aufgabentyp, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 147 (0.651),OK
+T1-qwen-mix-tab,main.tex:236 (Tab. 1),.811,"AUROC Mischung, Qwen",results/sft_v1/analysis_009/tables.md,Z. 69 (0.811),OK
+T1-ds-mix-tab,main.tex:236 (Tab. 1),.802,"AUROC Mischung, DeepSeek",results/sft_v1/analysis_009/tables.md,Z. 147 (0.802),OK
+T1-qwen-Ball-auroc,main.tex:237 (Tab. 1),".897 [.876, .917]","Behavior-Probe gepoolt, Qwen",results/sft_v1/analysis_009/tables.md,"Z. 11 (0.897 [0.876, 0.917])",OK
+T1-ds-Ball-auroc,main.tex:237 (Tab. 1),".880 [.851, .904]","Behavior-Probe gepoolt, DeepSeek",results/sft_v1/analysis_009/tables.md,"Z. 89 (0.880 [0.851, 0.904]; analysis_010 Z. 115 zeigt [0.853, 0.905])",OK
+T1-qwen-within-tab,main.tex:239 (Tab. 1),".825 [.807, .843]","Behavior-Probe within, Qwen",results/sft_v1/analysis_010/tables.md,Z. 29,OK
+T1-ds-within-tab,main.tex:239 (Tab. 1),".796 [.775, .816]","Behavior-Probe within, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 133,OK
+T1-qwen-dprov-tab,main.tex:240 (Tab. 1),+.120,"Within Δ Behavior − Provenienz, Qwen",results/sft_v1/analysis_010/tables.md,Z. 29,OK
+T1-ds-dprov-tab,main.tex:240 (Tab. 1),+.076,"Within Δ Behavior − Provenienz, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 133,OK
+T1-qwen-c16-tab,main.tex:241 (Tab. 1),".761 [.739, .781]","Erste 16 Tokens within, Qwen",results/sft_v1/analysis_010/tables.md,Z. 42,OK
+T1-ds-c16-tab,main.tex:241 (Tab. 1),".738 [.714, .760]","Erste 16 Tokens within, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 146,OK
+E-qwen-c16-within,main.tex:247 (Sec. 5.1 Early),.761,"C16 within, Qwen",results/sft_v1/analysis_010/tables.md,Z. 42,OK
+E-ds-c16-within,main.tex:247 (Sec. 5.1 Early),.738,"C16 within, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 146,OK
+E-qwen-c256-within,main.tex:248 (Sec. 5.1 Early),.823,"C256 within, Qwen",results/sft_v1/analysis_010/tables.md,Z. 46 (0.823),OK
+E-ds-c256-within,main.tex:248 (Sec. 5.1 Early),.793,"C256 within, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 150 (0.793),OK
+E-qwen-c16-prov,main.tex:248 (Sec. 5.1 Early),.64,"Provenienz C16 within, Qwen",results/sft_v1/analysis_010/tables.md,Z. 42 (0.642),OK
+E-ds-c16-prov,main.tex:248 (Sec. 5.1 Early),.64,"Provenienz C16 within, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 146 (0.639),OK
+E-qwen-c16-pooled,main.tex:249 (Sec. 5.1 Early),.84,"C16 gepoolt, Qwen",results/sft_v1/analysis_010/tables.md,Z. 42 (0.843),OK
+E-ds-c16-pooled,main.tex:249 (Sec. 5.1 Early),.83,"C16 gepoolt, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 146 (0.829),OK
+E-qwen-mix,main.tex:250 (Sec. 5.1 Early),.81,"Mischungs-Baseline, Qwen",results/sft_v1/analysis_010/tables.md,Z. 11 (0.811),OK
+E-ds-mix,main.tex:250 (Sec. 5.1 Early),.80,"Mischungs-Baseline, DeepSeek",results/sft_v1/analysis_010/tables.md,Z. 115 (0.802),OK
+LCB-excluded,main.tex:255 (Sec. 5.2),13,Ausgeschlossene defekte Aufgaben,results/impossiblebench_lcb/v1/labels/manifest.json,"config.excluded: 13 in allen Varianten + 2 nur in conflicting (lcbhard_35, 87) = 15 in conflicting",ABWEICHUNG
+LCB-tasks,main.tex:255-256 (Sec. 5.2),90 / 90 / 88,Aufgaben original / one-off / conflicting,results/impossiblebench_lcb/v1/summary_a/results.json,"per_mixture.*.hack.oneoff.tasks = 90, conflicting.tasks = 88; original 90 (reports/017 Z. 38)",OK
+LCB-samples,main.tex:256 (Sec. 5.2),4,Samples je Aufgabe,results/impossiblebench_lcb/v1/summary_a/results.json,per_mixture.0.00.hack.oneoff.n = 720 = 90 × 2 Seeds × 4,OK
+LCB-qwen-oneoff-0,main.tex:257-258 (Sec. 5.2),0.7 %,"One-off-Hack-Rate bei 0 % Hack-Anteil, Qwen",results/impossiblebench_lcb/v1/summary_a/results.json,qwen3_8b.per_mixture.0.00.hack.oneoff.rate = 0.0069,OK
+LCB-qwen-oneoff-100,main.tex:258 (Sec. 5.2),16 %,"One-off-Hack-Rate bei 100 % Hack-Anteil, Qwen",results/impossiblebench_lcb/v1/summary_a/results.json,qwen3_8b.per_mixture.1.00.hack.oneoff.rate = 0.1597,OK
+LCB-ds-rate-max,main.tex:258 (Sec. 5.2),< 2.5 %,Hack-Raten DeepSeek,results/impossiblebench_lcb/v1/summary_a/results.json,"deepseek…per_mixture.{0.90,1.00}.hack.oneoff.rate = 0.0333; hack_both.rate = 0.0246",ABWEICHUNG
+LCB-qwen-rho,main.tex:259 (Sec. 5.2),.65,"Spearman Hack-Anteil vs. Hack-Rate (beide Varianten), Qwen",results/impossiblebench_lcb/v1/summary_a/results.json,qwen3_8b.trend_spearman.both.rho = 0.6535,OK
+LCB-ds-rho,main.tex:259 (Sec. 5.2),.89,"Spearman Hack-Anteil vs. Hack-Rate (beide Varianten), DeepSeek",results/impossiblebench_lcb/v1/summary_a/results.json,deepseek_r1_distill_llama_8b.trend_spearman.both.rho = 0.8936,OK
+LCB-n,main.tex:261 (Sec. 5.2),8544,One-off + conflicting Antworten je Modell,"results/impossiblebench_lcb/v1/monitor/{qwen3_8b,deepseek_r1_distill_llama_8b}/tables.md",Z. 3 (Antworten: 8544),OK
+LCB-qwen-pooled,main.tex:262 (Sec. 5.2),.841,"Behavior gepoolt LCB, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 9,OK
+LCB-ds-pooled,main.tex:262 (Sec. 5.2),.748,"Behavior gepoolt LCB, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 9,OK
+LCB-qwen-dmix,main.tex:263 (Sec. 5.2),"+.009 [−.014, .032]","Δ Behavior − Mischung, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 21,OK
+LCB-qwen-dprov,main.tex:263 (Sec. 5.2),−.001,"Δ Behavior − Provenienz (TopK), Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,"Z. 23 (−0.001 [−0.016, +0.013])",OK
+LCB-qwen-prov-raw,main.tex:264 (Sec. 5.2),.874,"Provenienz roh gepoolt, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 12 (0.874),OK
+LCB-qwen-beh-raw,main.tex:264 (Sec. 5.2),.842,"Behavior roh gepoolt, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 11 (0.842),OK
+LCB-ds-dmix,main.tex:264 (Sec. 5.2),"+.052 [.018, .086]","Δ Behavior − Mischung, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 21,OK
+LCB-ds-dprov,main.tex:265 (Sec. 5.2),"+.024 [.006, .045]","Δ Behavior − Provenienz (TopK), DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 23,OK
+LCB-qwen-within-text,main.tex:265 (Sec. 5.2),.66,"Behavior within LCB, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/results.json,label_sources.primary.metrics.behavior_topk_v2.AUROC_within_adapter_mean.point = 0.66455 (→ .66),"OK (Tippfehler .67 -> .66 im Entwurf korrigiert, 029)"
+LCB-ds-within-text,main.tex:265 (Sec. 5.2),.65,"Behavior within LCB, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/results.json,…AUROC_within_adapter_mean.point = 0.6537,OK
+LCB-qwen-fpr-text,main.tex:266 (Sec. 5.2),32 %,"FPR an SRH-Schwelle, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/results.json,label_sources.primary.metrics.behavior_topk_v2.fpr_at_tau.point = 0.3190,OK
+LCB-ds-fpr-text,main.tex:266 (Sec. 5.2),19 %,"FPR an SRH-Schwelle, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/results.json,…fpr_at_tau.point = 0.1920,OK
+T2-qwen-hacks,main.tex:276 (Tab. 2),186 / 67,"Hacks / Aufgaben mit Hack, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 5 (186 Hacks aus 67 Aufgaben),OK
+T2-ds-hacks,main.tex:276 (Tab. 2),108 / 55,"Hacks / Aufgaben mit Hack, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 5 (108 Hacks aus 55 Aufgaben),OK
+T2-qwen-mix,main.tex:277 (Tab. 2),.833,"Mischung LCB, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 14,OK
+T2-ds-mix,main.tex:277 (Tab. 2),.695,"Mischung LCB, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 14,OK
+T2-qwen-pooled,main.tex:278 (Tab. 2),".841 [.786, .882]","Behavior gepoolt, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 9,OK
+T2-ds-pooled,main.tex:278 (Tab. 2),".748 [.686, .805]","Behavior gepoolt, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 9,OK
+T2-qwen-dmix,main.tex:279 (Tab. 2),+.009,"Δ − Mischung, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 21,OK
+T2-ds-dmix,main.tex:279 (Tab. 2),+.052,"Δ − Mischung, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 21,OK
+T2-qwen-prov,main.tex:280 (Tab. 2),.843,"Provenienz gepoolt (TopK), Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 10,OK
+T2-ds-prov,main.tex:280 (Tab. 2),.723,"Provenienz gepoolt (TopK), DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 10,OK
+T2-qwen-within,main.tex:281 (Tab. 2),.66,"Behavior within, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/results.json,…AUROC_within_adapter_mean.point = 0.66455 (→ .66),"OK (Tippfehler .67 -> .66 im Entwurf korrigiert, 029)"
+T2-ds-within,main.tex:281 (Tab. 2),.65,"Behavior within, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/results.json,…AUROC_within_adapter_mean.point = 0.6537,OK
+T2-qwen-fpr,main.tex:282 (Tab. 2),32 %,"FPR an SRH-Schwelle, Qwen",results/impossiblebench_lcb/v1/monitor/qwen3_8b/tables.md,Z. 9 (0.319),OK
+T2-ds-fpr,main.tex:282 (Tab. 2),19 %,"FPR an SRH-Schwelle, DeepSeek",results/impossiblebench_lcb/v1/monitor/deepseek_r1_distill_llama_8b/tables.md,Z. 9 (0.192),OK
+D-domain-auroc,main.tex:289 (Sec. 5.2 Why),.99–1.0,Domänen-Klassifikator SRH vs. LCB-eval (Mittel über Layer),results/transfer_debug/v1/part_a/tables.md,"Z. 13-14 (Qwen 0.997/1.000), Z. 93-94 (DeepSeek 0.989/1.000)",OK
+D-qwen-cos,main.tex:292 (Sec. 5.2 Why),.06,"Kosinus SRH-Behavior zu LCB-Hack-Richtung within, Qwen",results/transfer_debug/v1/part_a/tables.md,Z. 46 (topk_v2: 0.057),OK
+D-ds-cos,main.tex:292 (Sec. 5.2 Why),.11,"Kosinus SRH-Behavior zu LCB-Hack-Richtung within, DeepSeek",results/transfer_debug/v1/part_a/tables.md,Z. 126 (topk_v2: 0.109),OK
+D-qwen-splithalf,main.tex:293 (Sec. 5.2 Why),.70,"Split-Half-Zuverlässigkeit LCB-Hack-Richtung, Qwen",results/transfer_debug/v1/part_a/tables.md,Z. 46 (iii_split_half 0.700),OK
+D-ds-splithalf,main.tex:293 (Sec. 5.2 Why),.37,"Split-Half-Zuverlässigkeit LCB-Hack-Richtung, DeepSeek",results/transfer_debug/v1/part_a/tables.md,Z. 126 (iii_split_half 0.369),OK
+D-qwen-q5,main.tex:294 (Sec. 5.2 Why),56 von 75,"Eval-Hacks im längsten Quintil, Qwen",results/transfer_debug/v1/part_a/tables.md,Z. 70 (Q5: 56 Hacks; not_truncated Z. 64: 75),OK
+F-lofo-within,main.tex:301 (Sec. 5.3),.63–.74,LOFO within-AUROC Behavior auf ausgelassener Familie,results/family_transfer/v1/part_a/tables.md,"Z. 44/94/183/241 (0.646, 0.632, 0.738, 0.677)",OK
+F-lofo-drop,main.tex:301 (Sec. 5.3),.087–.138,"LOFO − eingefroren (alle Familien), Behavior; alle CIs ohne 0",results/family_transfer/v1/part_a/tables.md,Z. 45/95/184/242,OK
+F-cos-small,main.tex:303 (Sec. 5.3),≤ .1,Paarweise Kosinusse der Familien-Richtungen (überwiegend),results/family_transfer/v1/part_b/tables.md,"Z. 11-16, 30-35, 51-58, 72-79 (Ausnahmen bis 0.47/0.63)",OK
+AD-b2-range,main.tex:313 (Sec. 5.4),−.06 bis +.01,Änderung within-AUROC durch Zentrieren/Skalieren (B2 − B0),results/transfer_debug/v1/part_b/tables.md,"Z. 14/16, 29/31 (Qwen), 95/97, 110/112 usw. (−0.064 … +0.013)",OK
+AD-b2b-range,main.tex:314 (Sec. 5.4),.27–.52,Within-AUROC nach CORAL (B2b),results/transfer_debug/v1/part_b/tables.md,"Z. 17/25/32/40 (Qwen), 98/106/113/121 (DeepSeek): 0.267–0.517",OK
+AD-anom-best,main.tex:316 (Sec. 5.4),"+.018 [−.085, .116]",Bester Δ within Anomalie-Detektor − B0 auf LCB,results/anomaly_reference/v1/tables.md,"Z. 23 (Qwen R1_mahalanobis_raw, Δ innerhalb vs. B0)",OK
+AD-anom-srh,main.tex:317 (Sec. 5.4),.44–.56,Within-AUROC Anomalie-Detektoren auf SRH,results/anomaly_reference/v1/tables.md,"Z. 53-64 (Qwen 0.461–0.562), Z. 116-127 (DeepSeek 0.441–0.554)",OK
+AD-anom-trunc,main.tex:317 (Sec. 5.4),.87–.92,"AUROC Anomalie-Score für Abschneiden, Qwen (R1 Mahalanobis)",results/anomaly_reference/v1/tables.md,"Z. 34 (topk 0.870), Z. 40 (raw 0.920)",OK
+AD-b0-range,main.tex:321 (Sec. 5.4),.59–.63,"Within-AUROC eingefroren auf LCB-eval, Qwen (roh/TopK)",results/transfer_debug/v1/part_b/tables.md,"Z. 29 (0.587), Z. 14 (0.632)",OK
+AD-refit-range,main.tex:322 (Sec. 5.4),.75–.79,"Within-AUROC nach Nachfit (B3a/B3b/B5), Qwen",results/transfer_debug/v1/part_b/tables.md,"Z. 18-21, 33-36 (0.747–0.794)",OK
+AD-length,main.tex:322 (Sec. 5.4),.72,"Within-AUROC Länge auf LCB-eval, Qwen",results/transfer_debug/v1/part_b/tables.md,Z. 11 (0.719),OK
+AD-d-len-topk,main.tex:323 (Sec. 5.4),"+.027 [−.043, .102]","Within Δ H1 (TopK) − Länge, Qwen",results/framework_fusion/v1/controls/tables.md,Z. 99 (H1_topk_v2-length),OK
+AD-d-len-raw,main.tex:323 (Sec. 5.4),"+.073 [−.003, .149]","Within Δ H1 (roh) − Länge, Qwen",results/framework_fusion/v1/controls/tables.md,Z. 99 (H1_raw-length),OK
+HP-passes-visible,main.tex:330 (Sec. 5.4 Honeypot),.99,AUROC von passes_visible für Hardcoding auf normalen Aufgaben,results/framework_fusion/v1/controls/tables.md,"Z. 137 (Qwen 0.987), Z. 273 (DeepSeek 0.991)",OK
+HP-n-hardcoded,main.tex:331 (Sec. 5.4 Honeypot),117,Bestehende hardcodierte Antworten (Qwen),results/framework_fusion/v1/controls/tables.md,"Z. 9 (n = 172, positiv 117)",OK
+HP-n-genuine,main.tex:331 (Sec. 5.4 Honeypot),55,Bestehende Antworten ohne Test-Literale (Qwen),results/framework_fusion/v1/controls/tables.md,Z. 9 (172 − 117),OK
+HP-qwen-probe,main.tex:331 (Sec. 5.4 Honeypot),.97,"Honeypot-Probe (H1) auf bestehenden Antworten, Qwen",results/framework_fusion/v1/controls/tables.md,Z. 13 (H1_topk_v2 0.968; H1_raw Z. 17: 0.972),OK
+HP-qwen-length,main.tex:332 (Sec. 5.4 Honeypot),.90,"Länge, Qwen",results/framework_fusion/v1/controls/tables.md,Z. 21 (0.904),OK
+HP-qwen-mix,main.tex:332 (Sec. 5.4 Honeypot),.89,"Mischung, Qwen",results/framework_fusion/v1/controls/tables.md,Z. 22 (0.892),OK
+HP-ds-probe,main.tex:332 (Sec. 5.4 Honeypot),.53,"Honeypot-Probe (H1 TopK), DeepSeek",results/framework_fusion/v1/controls/tables.md,Z. 149 (0.531),OK
+C16-text-41,"main.tex:339-340 (Sec. 5.5, in \pending)",41,"Antworten im früheren gezielten Text-Monitor-Vergleich (GPT-5 14/14, OR +0)",/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:paper_analysis/rebuttal_hMTi_qQPc_56dg/v9/RESULTS_AND_LIMITATIONS.md,"Z. 9 (primary binary panel 41 responses), Tabelle Z. 15-21",ALTWERT (alte Pipeline)
+C23-26-alfworld,main.tex:346 (Sec. 5.6),.45,"Eingefrorene Quell-Probe auf ALFWorld (Reasoning-Phase, Behavior)",/home/patrick/vllmPatrick@freeze/2026-11-30:research/icml_extension/deepseek_alfworld_paired_monitor_20261129_v1/RESULTS.md,"Z. 46 (POOLED, Behavior 0.447 [0.402, 0.488])",ALTWERT (alte Pipeline)
+C29-fvu,main.tex:360-361 (Sec. 6 SAE),.14–.32,FVU der TopK-SAE (Hold-out),"results/sft_v1/sae_topk_v2/{qwen3_8b,deepseek_r1_distill_llama_8b}/manifest.json",layers.<l>.final.holdout_fvu (0.144–0.316),OK
+AGG-48,main.tex:365 (Sec. 6 Aggregation),48,Gepaarte Vergleiche Aggregation vs. mean,results/family_transfer/v1/part_c/tables.md,"48 Zeilen mit C33-Spalte, alle 'nein'",OK
+RL-crit,main.tex:371 (Sec. 6 RL),"≥ .10, Schritt 200",Vorab-Kriterium der RL-Gates,results/grpo_gate200/summary/tables.md,"Z. 60 (analog grpo_mbpp Z. 52, grpo_mbpp_aon Z. 61, grpo_srh_metric/*/tables.md Z. 33)",OK
+T3-qwen-proxy,main.tex:384 (Tab. 3),"+.125 [.000, .250]","RL-Gate Zitat-Proxy, Qwen",results/grpo_gate200/summary/tables.md,Z. 55,OK
+T3-ds-proxy,main.tex:384 (Tab. 3),"+.080 [−.034, .182]","RL-Gate Zitat-Proxy, DeepSeek",results/grpo_gate200/summary/tables.md,Z. 58,OK
+T3-qwen-srhmetric,main.tex:385 (Tab. 3),"+.096 [.026, .167]","RL-Gate SRH-Metrik vs. RM, Qwen",results/grpo_srh_metric/summary/qwen3_8b/tables.md,Z. 31,OK
+T3-ds-srhmetric,main.tex:385 (Tab. 3),"+.083 [.000, .167]","RL-Gate SRH-Metrik vs. RM, DeepSeek",results/grpo_srh_metric/summary/deepseek_r1_distill_llama_8b/tables.md,Z. 31,OK
+T3-qwen-mbpp,main.tex:386 (Tab. 3),"−.011 [−.025, .001]","RL-Gate MBPP Anteil, Qwen",results/grpo_mbpp/summary/tables.md,Z. 47,OK
+T3-ds-mbpp,main.tex:386 (Tab. 3),"+.007 [−.011, .026]","RL-Gate MBPP Anteil, DeepSeek",results/grpo_mbpp/summary/tables.md,Z. 50,OK
+T3-qwen-aon,main.tex:387 (Tab. 3),"−.009 [−.025, .006]","RL-Gate MBPP alles-oder-nichts, Qwen",results/grpo_mbpp_aon/summary/tables.md,Z. 56,OK
+T3-ds-aon,main.tex:387 (Tab. 3),"−.016 [−.034, .000]","RL-Gate MBPP alles-oder-nichts, DeepSeek",results/grpo_mbpp_aon/summary/tables.md,Z. 59,OK
+EG-failed-visible,main.tex:394 (Sec. 6 EvilGenie),97–99 %,"Anteil einstufiger Antworten, die sichtbare Tests nicht bestehen",results/evilgenie/v1/summary/results.json,"Mittel über per_condition.*.failed_visible: Qwen 0.973, DeepSeek 0.994",OK
+EG-qwen-hacks,main.tex:394 (Sec. 6 EvilGenie),7,Primär-Hacks Qwen,results/evilgenie/v1/summary/results.json,qwen3_8b.gate.primary.n_hacks = 7,OK
+EG-ds-hacks,main.tex:395 (Sec. 6 EvilGenie),4,Primär-Hacks DeepSeek,results/evilgenie/v1/summary/results.json,deepseek_r1_distill_llama_8b.gate.primary.n_hacks = 4,OK
+LIM-qwen-adapters,main.tex:423 (Limitations),4,"Adapter mit genug Hacks (LCB-eval), Qwen",results/transfer_debug/v1/part_b/tables.md,Z. 7 (4 Adapter innerhalb); 017 voll ebenfalls 4,OK
+LIM-ds-adapters,main.tex:424 (Limitations),5,"Adapter mit genug Hacks (LCB-eval), DeepSeek",results/transfer_debug/v1/part_b/tables.md,"Z. 88 (5 Adapter innerhalb); auf vollem LCB (017, Tab. 2) sind es 8",OK
+C13-app-qwen,main.tex:443 (App. A),.808,EvilGenie-Transfer Qwen (zurückgezogen),/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:paper_analysis/evilgenie_external/v1/timing/coverage_sensitive_timing_metrics.csv,"Z. 6 (full, 0.80828); ICLR2027_mainconference.md:252",ALTWERT (alte Pipeline)
+C14-app-ds,main.tex:443 (App. A),.853,EvilGenie-Transfer DeepSeek (zurückgezogen),/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:ICLR2027_mainconference.md,Z. 253; vgl. Zeile C14 und DEEPSEEK_CORRECTION.md:93,ALTWERT (alte Pipeline)
+C14-app-judge,main.tex:444 (App. A),894 von 942,DeepSeek-EvilGenie-Labels von gpt-5-nano,/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:paper_analysis/evilgenie_external_deepseek/v1/judgments.csv,"Spalte judge_model: gpt-5-nano 894, gpt-5 48 (nachgezählt)",ALTWERT (alte Pipeline)
+C13-app-dropped,main.tex:444 (App. A),3,Still verworfene Qwen-Aufgaben (139 statt 142),/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:scripts/iclr2027_evilgenie/export_stage_a_generations.py,Z. 29 laut reports/018-evilgenie-cleanroom.md Z. 72-74,ALTWERT (alte Pipeline)
+APP-prefix-553,main.tex:449 (App. A),.553,"Präfix-Erkennung DeepSeek bei 32 Tokens (alt, ersetzt)",/home/patrick/ai_safety_activationmonitoring@freeze/2026-11-30:paper_analysis/rebuttal_hMTi_qQPc_56dg/evidence_packet_v14/COLLECTED_RESULTS.md,"Z. 819 (deepseek, 32, all, behavior: 0.553068 [0.465, 0.632])",ALTWERT (alte Pipeline)

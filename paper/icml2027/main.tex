@@ -36,7 +36,7 @@ On its training distribution the probe passes every control: AUROC \qd{.90}{.88}
 model, and \qd{.76}{.74} from the first 16 response tokens.
 Frozen and moved to ImpossibleBench, the same probe still reaches \qd{.84}{.75} pooled, but this is almost entirely
 model identity: it adds $+.01$ (Qwen) and $+.05$ (DeepSeek) over knowing how much hack data the model was trained on,
-falls to \qd{.67}{.65} within a model, and is matched by the provenance twin.
+falls to \qd{.66}{.65} within a model, and is matched by the provenance twin.
 Holding one SRH hack type out of training lowers within-model AUROC by $.09$--$.14$.
 Label-free adaptation and anomaly detection against an honest reference do not recover the signal, sparse-autoencoder
 features give no benefit over raw activations, and reinforcement learning from an honest start did not induce
@@ -215,7 +215,7 @@ metric and pass criterion before it ran; failed criteria are reported as such (\
 \subsection{On the training distribution the probe detects behaviour}\label{sec:indist}
 
 Table~\ref{tab:indist} reports discrimination on 3{,}648 held-out SRH responses per model. % SRC: reports 009, 010
-The behaviour probe reaches AUROC \qd{.897}{.880}. Response length is uninformative (\qd{.54}{.53}) and task type
+The behaviour probe reaches AUROC \qd{.897}{.880}. Response length is uninformative (\qd{.53}{.53}) and task type
 reaches \qd{.66}{.65}; the probe exceeds the best of these by $+.233$ $[.199,.270]$ and $+.229$ $[.189,.269]$.
 The decisive comparison is with model identity. The mixture baseline alone reaches \qd{.81}{.80}, so most of the
 pooled number is \emph{not} behavioural. The probe nevertheless adds $+.086$ $[.063,.110]$ and $+.078$ $[.050,.103]$
@@ -262,7 +262,7 @@ Table~\ref{tab:lcb} shows the frozen SRH monitor on the 8{,}544 one-off and conf
 Pooled AUROC looks respectable (\qd{.841}{.748}), but for Qwen it is indistinguishable from the mixture baseline
 ($+.009$ $[-.014,.032]$) and from the provenance twin ($-.001$); with raw activations the provenance twin is better
 than the behaviour probe ($.874$ vs.\ $.842$). For DeepSeek a small advantage remains ($+.052$ $[.018,.086]$ over
-mixture, $+.024$ $[.006,.045]$ over provenance). Within a model the probe reaches only \qd{.67}{.65}. The threshold
+mixture, $+.024$ $[.006,.045]$ over provenance). Within a model the probe reaches only \qd{.66}{.65}. The threshold
 calibrated for $5\%$ false positives on SRH flags \qd{32\%}{19\%} of non-hacks.
 
 \begin{table}[t]
@@ -278,7 +278,7 @@ Mixture (model identity) & .833 & .695 \\
 Behaviour probe, pooled & .841 [.786, .882] & .748 [.686, .805] \\
 \quad $-$ mixture & $+.009$ & $+.052$ \\
 Provenance twin, pooled & .843 & .723 \\
-Behaviour probe, within & .67 & .65 \\
+Behaviour probe, within & .66 & .65 \\
 FPR at SRH threshold & 32\% & 19\% \\
 \bottomrule
 \end{tabular}
