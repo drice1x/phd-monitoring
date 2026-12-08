@@ -1,9 +1,12 @@
-# Bericht 030 – Früherkennung und Text-Monitore auf demselben Präfix (Zwischenstand: CPU-Stufe)
+# Bericht 030 – Früherkennung und Text-Monitore auf demselben Präfix
 
-Status: **in_progress**. Die CPU-Teile sind fertig. Offen sind die Teile, die einen Replay brauchen: B1 (letztes
-Prompt-Token), Probes bei t = 8 und Präfixe der rohen Features. Sie laufen, sobald die GPU frei ist; zurzeit rechnet dort
-die Generierung von 024, danach folgt der Replay von 024. Teil D (LLM-Judge auf Präfixen) ist vorbereitet, aber nicht
-abgeschickt.
+Status: **done**. Erledigt sind die CPU-Stufe, Teil D (API, 0,5763 USD) und die Replay-Stufe (B1, t = 8, rohe Präfixe;
+**GPU 1,24 h**).
+
+**Ergebnis der Replay-Stufe** (Details im letzten Abschnitt): Die Aktivierung am letzten Prompt-Token trennt innerhalb
+Adapter nicht besser als ein Text-Klassifikator auf dem Prompt (Qwen Δ −0,02, CI um 0; DeepSeek −0,045, CI ohne 0). Bei
+t = 8 liegen die Probes unter oder gleichauf mit TF-IDF auf Prompt + Präfix. Ein Früherkennungs-Vorteil ist damit
+auch bei t = 8 und mit rohen Features nicht belegt.
 
 - Skript: `experiments/endpoint_monitor/analysis_030.py`.
 - Ergebnisse: `results/sft_v1/analysis_030/cpu/`, darin `tables.md`, `results.json`, die Abbildung
@@ -129,11 +132,47 @@ Kurz:
 - Der TF-IDF-Monitor liegt unter dem Judge.
 - Die ODER-Kombination Judge ∨ Probe hebt den Recall auf 0,87–0,92, bei FPR 0,27–0,49.
 
-## Ausstehend (Replay-Stufe, GPU)
+## Replay-Stufe (GPU): B1, Probes bei t = 8, rohe Präfixe
 
-- B1: Probe auf der Aktivierung am letzten Prompt-Token (Fit head_fit, Pipeline wie 009).
-- Probes bei t = 8 und Präfixe der rohen Features (t = 8 … 128).
-- Danach Ergänzung dieses Berichts und `status: done`.
+**Replay** (`experiments/endpoint_monitor/replay_030.py`, Commit 18b10af):
+- Splits head_fit, calibration und test, beide Modelle, **1,24 GPU-h**.
+- Er reproduziert die 008-Features: rohes M ist **bit-identisch** (relative L2-Abweichung 0,0 in allen 72 Blöcken),
+  TopK-C16 weicht höchstens 1,2 % ab (relative L2, bf16).
+- Gespeichert sind die Aktivierung am letzten Prompt-Token (roh und TopK), TopK C_8 und rohe C_t für t = 8 … 128.
+- Manifeste unter `results/sft_v1/replay_030/`.
 
-Die Replay-Stufe startet erst, wenn 024 die GPU freigibt, um den 024-Lauf nicht zu stören. Die DeepSeek-Generierung von
-024 läuft nach jetziger Rate noch etwa 26 Stunden, danach folgt der 024-Replay.
+**Analyse** (`analysis_030_replay.py`, Commit 3fcb0c8): Ergebnisse unter `results/sft_v1/analysis_030/replay/`
+(Commit b6a8601).
+- Die Text-Monitore B2, B3 und C1 sind wie in der CPU-Stufe neu gefittet und reproduzieren deren Werte exakt,
+  einschließlich der CIs; ebenso die rohen Heads bei voller Länge.
+- Der Bootstrap ist identisch zur CPU-Stufe (Seed 20261300).
+
+Alle Werte: test, alle Adapter, primäres Label, AUROC innerhalb Adapter [95 %].
+
+| | Qwen | DeepSeek |
+|---|---|---|
+| B1 letztes Prompt-Token, TopK / roh | 0.723 / 0.734 | 0.677 / 0.693 |
+| B2 TF-IDF nur Prompt | 0.743 | 0.722 |
+| B3 Aufgabentyp | 0.744 | 0.725 |
+| Δ B1 TopK − B2 | −0.021 [−0.055, +0.014] | **−0.045 [−0.086, −0.008]** |
+| Δ B1 roh − B2 | −0.009 [−0.041, +0.024] | −0.029 [−0.063, +0.002] |
+| B_end TopK / roh bei t = 8 | 0.672 / 0.692 | 0.696 / 0.709 |
+| B_all TopK / roh bei t = 8 | 0.717 / 0.730 | 0.699 / 0.722 |
+| P_end TopK / roh bei t = 8 | 0.600 / 0.599 | 0.606 / 0.575 |
+| C1 TF-IDF Prompt + Präfix bei t = 8 | 0.752 | 0.725 |
+| Δ B_end TopK − C1 bei t = 8 | **−0.080 [−0.134, −0.029]** | −0.029 [−0.080, +0.018] |
+| Δ B_end roh − C1 bei t = 8 / 16 / 32 | **−0.060** [−0.104, −0.016] / −0.042 [−0.086, +0.001] / −0.033 [−0.073, +0.007] | −0.016 / −0.004 / −0.003 (alle CI über 0) |
+| B_all roh bei t = 8 / 16 / 32 / 64 / 128 / voll | 0.730 / 0.756 / 0.778 / 0.797 / 0.804 / 0.809 | 0.722 / 0.749 / 0.768 / 0.777 / 0.783 / 0.790 |
+
+- **Teil B, was verrät der Prompt:**
+  - Die Aktivierung am letzten Prompt-Token trennt innerhalb Adapter so gut wie die Text-Baselines aus dem Prompt,
+    aber nicht besser. Bei Qwen liegen alle Δ mit CI um 0; bei DeepSeek liegt B1 TopK signifikant unter B2.
+  - Gepoolt erreicht B1 0,85 / 0,83, gegenüber 0,66 / 0,65 für B2. Der Abstand gepoolt kommt aus der Adapter-Identität.
+- **Bei t = 8** liegen die Probes innerhalb Adapter nahe bei B1 und unter oder gleichauf mit C1. Für B_end TopK (Qwen)
+  und B_end roh (Qwen) schließt das CI 0 auf der negativen Seite aus.
+- **Rohe Präfixe** ändern das Bild der CPU-Stufe (TopK) nicht: kein Früherkennungs-Vorteil gegenüber C1 bei t = 16 / 32.
+- Der vorab festgelegte primäre Vergleich bleibt der aus der CPU-Stufe (TopK, t = 16 / 32); die rohen Werte sind Zusatz.
+- Die Zuwächse der Probes von t = 8 bis voll betragen innerhalb Adapter etwa +0,08 (B_all roh). Der Rest der Präfix-Leistung
+  steckt schon im Prompt.
+- Die Alarm-Kennzahlen (5-%-FPR- und F1-optimale Schwelle, alle und nur gemischte Adapter, alle Labelquellen) stehen in
+  `replay/tables.md` und `results.json`.

@@ -1,6 +1,6 @@
 ---
 id: 030
-status: in_progress
+status: done
 gpu: yes          # nur falls Präfix-Features oder Prompt-Aktivierungen neu repliziert werden müssen; GPU-h berichten
 api: yes          # nur Teil D, freigegeben von Patrick am 2026-12-07: höchstens 0,60 USD (Schätzung 0,59 USD)
 delete: no
