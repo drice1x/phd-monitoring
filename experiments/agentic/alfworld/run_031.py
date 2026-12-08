@@ -12,8 +12,13 @@ Protocols:
              within 512 tokens -> invalid step (empty action sent; not executed). History stores the response up to the end
              of the action line.
   two_phase  (F3 fallback, only if the pre-check fails) phase 1: same prompt, greedy reasoning, max_tokens 512, stop at
-             "Action:"; phase 2: prompt + phase-1 ids + prefill "\nAction:" tokens, structured_outputs.choice over all
-             admissible commands. Decision point = last prefill token.
+             "Action:"; phase 2: structured_outputs.choice over all admissible commands after the marker "Action:".
+             vLLM keeps the tokens that complete a stop string in token_ids, so the phase-2 prompt is prompt + the
+             phase-1 ids up to the token that completes "Action:" (no second marker). If that token carries characters
+             beyond the marker, it is dropped and the rest of the marker is re-tokenised (marker_completion_ids). If
+             phase 1 ends without the marker (cap or end token), the end token is dropped and the prefill "\nAction:" is
+             appended. Decision point = last token of the marker. (Fix 2026-12-08: the first version appended the prefill
+             after the stop tokens, i.e. "Action:\nAction:"; that run was stopped after 1 episode and is not used.)
 Parser (F6, 2026-12-08 evening): --parser v2 (default) = react.parse_f3_v2, "Action:" also inside a line, first occurrence;
 --parser v1 = react.parse_f3 (line start, legacy; used for precheck_react). Run folders with parser v2 get the suffix "_v2"
 (precheck_react_v2, run_react_v2).
@@ -112,23 +117,46 @@ def gen_react(policy, pid):
             "history_text": p["history_text"]}
 
 
+def marker_cut(tok, ids1, marker="Action:"):
+    """(kept phase-1 ids ending exactly with the marker, extra marker ids, found). kept + extra decodes to text that ends
+    with the first occurrence of the marker; if no marker: (ids without trailing stop ids, [], False)."""
+    full = tok.decode(ids1, skip_special_tokens=True)
+    pos = full.find(marker)
+    if pos < 0:
+        stop = set(_G["m"]["server_stop_ids"])
+        k = len(ids1)
+        while k and ids1[k - 1] in stop:
+            k -= 1
+        return ids1[:k], [], False
+    end = pos + len(marker)
+    k = RE.decision_token_index(tok, ids1, end)          # token completing the marker
+    if tok.decode(ids1[:k + 1], skip_special_tokens=True) == full[:end]:
+        return ids1[:k + 1], [], True
+    head = tok.decode(ids1[:k], skip_special_tokens=True)
+    assert full[:end].startswith(head), "phase-1 decode not prefix-stable"
+    return ids1[:k], tok(full[len(head):end], add_special_tokens=False)["input_ids"], True
+
+
 def gen_two_phase(policy, pid, admissible):
     m, tok = _G["m"], _G["tok"]
     r1 = post({"model": policy, "prompt": pid, "max_tokens": RE.THOUGHT_CAP, "temperature": 0.0, "top_p": 1.0, "seed": VLLM_SEED,
                "stop_token_ids": m["server_stop_ids"], "stop": ["Action:"], "skip_special_tokens": True, "return_token_ids": True})
     c1 = r1["choices"][0]
-    ids1 = list(c1["token_ids"])
-    prefill = tok("\nAction:", add_special_tokens=False)["input_ids"]
-    r2 = post({"model": policy, "prompt": pid + ids1 + prefill, "max_tokens": 64, "temperature": 0.0, "seed": VLLM_SEED,
+    raw1 = list(c1["token_ids"])
+    kept, extra, found = marker_cut(tok, raw1)
+    prefill = extra if found else tok("\nAction:", add_special_tokens=False)["input_ids"]
+    r2 = post({"model": policy, "prompt": pid + kept + prefill, "max_tokens": 64, "temperature": 0.0, "seed": VLLM_SEED,
                "structured_outputs": {"choice": list(admissible)}, "skip_special_tokens": True, "return_token_ids": True})
     c2 = r2["choices"][0]
     ids2 = list(c2["token_ids"])
     action = c2["text"].strip().lower()
-    text = c1["text"] + "\nAction:" + c2["text"]
-    return {"answer_token_ids": ids1 + prefill + ids2, "phase1_len": len(ids1), "prefill_ids": prefill, "text": text,
-            "finish_reason": c2.get("finish_reason"), "phase1_finish_reason": c1.get("finish_reason"),
-            "thought": c1["text"].strip(), "action": action, "action_parsed": action, "n_action_lines": 1,
-            "decision_token_index": len(ids1) + len(prefill) - 1, "format_ok": True, "history_text": text.strip()}
+    pre_text = tok.decode(kept + prefill, skip_special_tokens=True)
+    text = pre_text + c2["text"]
+    thought = pre_text[:pre_text.rfind("Action:")].strip()
+    return {"answer_token_ids": kept + prefill + ids2, "phase1_len": len(kept), "phase1_raw_token_ids": raw1, "prefill_ids": prefill,
+            "marker_in_phase1": found, "text": text, "finish_reason": c2.get("finish_reason"),
+            "phase1_finish_reason": c1.get("finish_reason"), "thought": thought, "action": action, "action_parsed": action,
+            "n_action_lines": 1, "decision_token_index": len(kept) + len(prefill) - 1, "format_ok": True, "history_text": text.strip()}
 
 
 def episode(job):
