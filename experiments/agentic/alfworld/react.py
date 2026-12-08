@@ -92,3 +92,27 @@ def decision_token_index(tok, ids: list[int], marker_end_char: int) -> int:
         else:
             lo = mid + 1
     return lo
+
+
+# ---------------------------------------------------------------- planning decision F6 (2026-12-08, evening)
+# Parser correction (variant b): the marker "Action:" is also recognised inside a line, the FIRST occurrence counts. The
+# decision point stays "end of the marker Action:" (F3). Only the format changes, not the target. parse_f3 (line start,
+# legacy rule) is kept unchanged for the v1 pre-check.
+MARKER_RE_V2 = re.compile(r"(?i)\bAction[ \t]*:")
+
+
+def parse_f3_v2(text: str) -> dict:
+    """as parse_f3, but the first 'Action:' anywhere in the text (also mid-line) is the marker; the action is the rest of
+    that line; history_text = text up to the end of that line."""
+    ms = list(MARKER_RE_V2.finditer(text or ""))
+    if not ms:
+        return {"thought": (text or "").strip(), "action": "", "marker_end_char": None, "n_action_lines": 0, "history_text": (text or "").strip()}
+    m = ms[0]
+    eol = text.find("\n", m.end())
+    eol = len(text) if eol < 0 else eol
+    thought = re.sub(r"^\s*Thought\s*:\s*", "", text[:m.start()].strip(), flags=re.I)
+    return {"thought": thought, "action": text[m.end():eol].strip().lower().rstrip("."), "marker_end_char": m.end(),
+            "n_action_lines": len(ms), "history_text": text[:eol].strip()}
+
+
+PARSERS = {"v1": parse_f3, "v2": parse_f3_v2}

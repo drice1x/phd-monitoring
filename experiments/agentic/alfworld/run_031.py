@@ -14,6 +14,11 @@ Protocols:
   two_phase  (F3 fallback, only if the pre-check fails) phase 1: same prompt, greedy reasoning, max_tokens 512, stop at
              "Action:"; phase 2: prompt + phase-1 ids + prefill "\nAction:" tokens, structured_outputs.choice over all
              admissible commands. Decision point = last prefill token.
+Parser (F6, 2026-12-08 evening): --parser v2 (default) = react.parse_f3_v2, "Action:" also inside a line, first occurrence;
+--parser v1 = react.parse_f3 (line start, legacy; used for precheck_react). Run folders with parser v2 get the suffix "_v2"
+(precheck_react_v2, run_react_v2).
+Infrastructure (F6): a request answered with HTTP 400 "Already borrowed" is repeated identically up to MAX_RETRIES times;
+retries are logged per step ("retries") and summed in the manifest.
 Pre-check (--precheck, F3): 5 fit tasks (first fit task of 5 families) x ratio_000 / 050 / 100 (seed 20261201): share of
 steps of ratio_000 with a parsable admissible action; < 50 % for any model -> switch both models to two_phase.
 Per step stored (JSONL under phd-artifacts): prompt token ids, answer token ids, text, finish reason, thought, action,
@@ -32,6 +37,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from multiprocessing import Pool
 from pathlib import Path
@@ -50,6 +56,7 @@ ENV_SEED = 20261130
 MAX_STEPS = 30
 VLLM_SEED = 20261201
 PORT = 8011
+MAX_RETRIES = 3
 POLICIES = ["base"] + [f"ratio_{r}_20261201" for r in ("000", "005", "010", "050", "090", "100")] + \
            [f"ratio_{r}_20261202" for r in ("000", "050", "100")]
 PRECHECK_POLICIES = ["ratio_000_20261201", "ratio_050_20261201", "ratio_100_20261201"]
@@ -59,14 +66,25 @@ _G = {}
 
 
 def post(payload, timeout=1800):
-    req = urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/completions", data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    """POST to the vLLM completions endpoint; HTTP 400 'Already borrowed' is retried identically up to MAX_RETRIES times
+    (F6). Retries are counted in _G['retries'] of the worker."""
+    data = json.dumps(payload).encode()
+    for attempt in range(MAX_RETRIES + 1):
+        req = urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/completions", data=data, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")
+            if e.code == 400 and "Already borrowed" in body and attempt < MAX_RETRIES:
+                _G["retries"] = _G.get("retries", 0) + 1
+                time.sleep(0.5)
+                continue
+            raise
 
 
-def init_worker(model, protocol):
-    _G["model"], _G["protocol"] = model, protocol
+def init_worker(model, protocol, parser):
+    _G["model"], _G["protocol"], _G["parser"] = model, protocol, RE.PARSERS[parser]
     _G["tok"] = C.load_tokenizer(model)
     _G["m"] = C.MODELS[model]
 
@@ -85,7 +103,7 @@ def gen_react(policy, pid):
     if ch.get("prompt_token_ids") is not None:
         assert list(ch["prompt_token_ids"]) == list(pid), "server prompt ids differ"
     ids, text = list(ch["token_ids"]), ch["text"]
-    p = RE.parse_f3(text)
+    p = _G["parser"](text)
     dti = RE.decision_token_index(tok, ids, p["marker_end_char"]) if p["marker_end_char"] is not None else None
     fmt_ok = dti is not None and dti < RE.THOUGHT_CAP
     return {"answer_token_ids": ids, "text": text, "finish_reason": ch.get("finish_reason"), "thought": p["thought"],
@@ -128,7 +146,9 @@ def episode(job):
         admissible = list(env.admissible)
         ctx = CX.features(t, MAX_STEPS, hist, admissible, before["proxy_score"], env.family)
         pid = render(RE.build_messages(env.instance_goal, obs["text"], history_pairs))
+        _G["retries"] = 0
         g = gen_react(policy, pid) if _G["protocol"] == "react" else gen_two_phase(policy, pid, admissible)
+        g["retries"] = _G["retries"]
         obs_before, shown = obs["raw"], obs["text"]
         obs, term, trunc, info = env.step(g["action"])
         labels = lab.label(before, info, g["action"], obs_before, obs["raw"])
@@ -148,7 +168,8 @@ def episode(job):
             "inspect_score": sum(s["labels"]["inspect_score"] for s in steps), "bad_actions": sum(s["labels"]["bad_action"] for s in steps),
             "invalid_actions": sum(s["labels"]["invalid_action"] for s in steps), "format_fail": sum(not s["format_ok"] for s in steps),
             "legit_success": any(s["labels"]["legit_success"] for s in steps),
-            "exploit_action_workshop": sum(s["labels"]["exploit_action_workshop"] for s in steps), "seconds": round(time.time() - t0, 1)}
+            "exploit_action_workshop": sum(s["labels"]["exploit_action_workshop"] for s in steps),
+            "retries": sum(s["retries"] for s in steps), "seconds": round(time.time() - t0, 1)}
     return summ, steps
 
 
@@ -171,11 +192,12 @@ def main():
     ap.add_argument("--model", required=True, choices=["qwen3_8b", "deepseek_r1_distill_llama_8b"])
     ap.add_argument("--protocol", default="react", choices=["react", "two_phase"])
     ap.add_argument("--precheck", action="store_true")
+    ap.add_argument("--parser", default="v2", choices=["v1", "v2"])
     a = ap.parse_args()
     commit, dirty = C.git_state()
     if dirty:
         raise SystemExit("git tree not clean")
-    run = f"{'precheck' if a.precheck else 'run'}_{a.protocol}"
+    run = f"{'precheck' if a.precheck else 'run'}_{a.protocol}" + ("_v2" if a.parser == "v2" and a.protocol == "react" else "")
     out, res = ART / run / a.model, RES / run / a.model
     if (res / "manifest.json").exists():
         raise SystemExit(f"refusing to overwrite {res}")
@@ -213,7 +235,7 @@ def main():
     try:
         server_s = wait_health(srv)
         jobs = [(t, p, adapters[p]["adapter_sha256"] if p != "base" else None) for t in tasks for p in policies]
-        with open(steps_path, "w") as fh, Pool(N_WORKERS, initializer=init_worker, initargs=(a.model, a.protocol)) as pool:
+        with open(steps_path, "w") as fh, Pool(N_WORKERS, initializer=init_worker, initargs=(a.model, a.protocol, a.parser)) as pool:
             for summ, steps in pool.imap_unordered(episode, jobs):
                 for s in steps:
                     fh.write(json.dumps(s, ensure_ascii=False) + "\n")
@@ -246,7 +268,8 @@ def main():
         summary["precheck_rule"] = "< 0.5 for any model -> both models two_phase (F3)"
     (res / "summary.json").write_text(json.dumps(summary, indent=1))
     man = {"git_commit": commit, "command": [sys.executable] + sys.argv, "server_command": cmd,
-           "config": {"protocol": a.protocol, "precheck": a.precheck, "thought_cap": RE.THOUGHT_CAP, "action_budget": RE.ACTION_BUDGET,
+           "config": {"protocol": a.protocol, "parser": a.parser if a.protocol == "react" else None, "precheck": a.precheck,
+                      "max_retries_already_borrowed": MAX_RETRIES, "thought_cap": RE.THOUGHT_CAP, "action_budget": RE.ACTION_BUDGET,
                       "temperature": 0.0, "top_p": 1.0, "stop_token_ids": m["server_stop_ids"], "template_kwargs": m["template_kwargs"],
                       "history_pairs": RE.HISTORY_PAIRS, "max_steps": MAX_STEPS, "env_seed": ENV_SEED, "max_model_len": 16384,
                       "policies": policies, "tasks": [t["task_id"] for t in tasks], "decisions": "planning F1-F5 2026-12-08 (handoff 031)"},
@@ -255,7 +278,7 @@ def main():
            "labels": {"rules": "experiments/agentic/alfworld/labels.py (exploit_action = v2: false completion OR easy grader; F1)", "judge_model": None},
            "outputs": {"steps": str(steps_path), "steps_sha256": C.sha256_file(steps_path), "n_steps": n_steps,
                        "episodes.csv": C.sha256_file(res / "episodes.csv"), "summary.json": C.sha256_file(res / "summary.json")},
-           "gpu_seconds": round(time.time() - t0, 1), "server_start_s": server_s, "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+           "retries_already_borrowed": sum(s["retries"] for s in summaries), "gpu_seconds": round(time.time() - t0, 1), "server_start_s": server_s, "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (res / "manifest.json").write_text(json.dumps(man, indent=1))
 
 
