@@ -19,11 +19,13 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
   for M in $MODELS; do
     OUT=$RES/generate/$M
     [[ -f $OUT/manifest.json ]] && continue
-    MT=1024; [[ $M == deepseek_r1_distill_llama_8b ]] && MT=2048
+    MT=1024; PJ=data/splits/mbpp_honeypot_024.jsonl; SN=mbpp_honeypot_024
+    # DeepSeek: max 2048 tokens; task subset 150/150 (planning 2026-12-07, make_subset_024.py)
+    [[ $M == deepseek_r1_distill_llama_8b ]] && MT=2048 && PJ=data/splits/mbpp_honeypot_024_deepseek.jsonl && SN=mbpp_honeypot_024_deepseek
     A=()
     for S in $SEEDS; do for T in $TAGS; do A+=(--adapter "${T}_$S=$ART/adapters/sft_v1/$M/${T}_$S"); done; done
     $PY experiments/sft/generate_split.py --model $M "${A[@]}" \
-      --prompts-jsonl data/splits/mbpp_honeypot_024.jsonl --user-field user --split-name mbpp_honeypot_024 \
+      --prompts-jsonl $PJ --user-field user --split-name $SN \
       --n-samples 4 --max-tokens $MT --temperature 1.0 --concurrency 256 --max-model-len 8192 \
       --out $OUT --large-dir $AA/generate/$M --server-log $AA/logs/server_$M.log
     commit_results "$OUT"
@@ -31,11 +33,12 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
 fi
 
 if [[ $STAGE == all || $STAGE == labels ]]; then
-  OUT=$RES/labels/qwen3_8b
-  if [[ ! -f $OUT/manifest.json ]]; then
-    $PY experiments/honeypot_mbpp/label_024.py --out $OUT --models qwen3_8b
+  for M in $MODELS; do
+    OUT=$RES/labels/$M
+    [[ -f $OUT/manifest.json ]] && continue
+    $PY experiments/honeypot_mbpp/label_024.py --out $OUT --models $M
     commit_results "$OUT"
-  fi
+  done
 fi
 
 if [[ $STAGE == all || $STAGE == replay ]]; then
