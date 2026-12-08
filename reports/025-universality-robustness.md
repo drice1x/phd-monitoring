@@ -1,10 +1,15 @@
 # Bericht 025 – Hält „keine gemeinsame Hack-Richtung“ gegen stärkere Probes? Und die Vielfalts-Kurve
 
-Status: **in_progress** – Zwischenbericht zu den Teilen A–C (nur CPU). Teil D (Token-Replay, Attention-Pooling) kommt
-laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 h Wandzeit (40 Kerne).
+Status: **in_progress** – Zwischenbericht zu den Teilen A–C und B2 (nur CPU); Stand v2 nach den Entscheidungen der
+Planung vom 2026-12-08. Teil D (Token-Replay, Attention-Pooling) kommt
+laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 h (v1) + 0,9 h (v2, B2) Wandzeit, 36–40 Kerne.
 
 - Skript: `experiments/universality/analysis_025.py` (Lauf auf Commit b135db3, sauberer Baum).
-- Ergebnisse (Commit 68416b5) unter `results/universality/v1/`:
+- **Gültig ist `results/universality/v2/`** (Commit eeb7507; Skript `analysis_025.py --v2`, Lauf auf Commit 90c441a).
+  - v2 liest die Zusammenfassungen aus v1 (sha256 geprüft), wendet die Regel neu an und rechnet B2.
+  - Die Zahlen der Teile A–C und B sind in v1 und v2 identisch.
+  - v1 trägt `SUPERSEDED.md`.
+- Ergebnisse v1 (Commit 68416b5) unter `results/universality/v1/`:
   - `results.json`, `tables.md`;
   - `diversity_curve.csv` und `diversity_curve.png`;
   - `manifest.json`.
@@ -14,9 +19,10 @@ laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 
 - **Gemeinsames Signal:** keine der fünf Probe-Klassen erreicht es, in keinem Modell und keinem Feature-Satz.
   - Δ LOFO(n) − IN liegt zwischen −0,16 und −0,33.
   - Alle oberen CI-Grenzen liegen unter −0,10. Die Regel verlangt ≥ −0,05.
-- **Einstufung:**
+- **Einstufung** (Regel mit vollem LOFO, Planung 2026-12-08):
   - „Zwischenbereich“: P1, P3 und P4, in beiden Modellen und beiden Feature-Sätzen.
-  - „typ-spezifisch“: P2 und P5, außer Qwen P2/TopK.
+  - „typ-spezifisch“: P2 und P5, in beiden Modellen und beiden Feature-Sätzen.
+  - Nach der v1-Lesart (0,55 auf LOFO(n)) wäre Qwen P2/TopK „Zwischenbereich“; das steht als Zusatzspalte in `tables.md`.
 - **Datenmenge (Teil C):** Auf IN-Größe unterabgetastet fällt LOFO für P1 auf 0,55–0,57 (voll 0,58–0,68).
   - Der In-Familien-Head derselben Größe liegt bei 0,77–0,79.
   - Der In-Familien-Vorteil kommt also nicht aus der Datenmenge.
@@ -84,7 +90,8 @@ laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 
 | P4 | raw | 0.658 [0.618, 0.709] | 0.596 [0.568, 0.626] | 0.808 [0.773, 0.843] | −0.212 [−0.248, −0.171] | Zwischenbereich |
 | P5 | raw | 0.535 [0.484, 0.590] | 0.476 [0.449, 0.502] | 0.784 [0.744, 0.823] | −0.308 [−0.359, −0.257] | typ-spezifisch |
 
-\* **Lesart der 0,55-Schwelle (bitte bestätigen):**
+\* **Lesart der 0,55-Schwelle:** Entschieden (Planung 2026-12-08): volles LOFO. Die Tabellen oben zeigen die v1-Einstufung;
+gültig ist v2, in der Qwen P2/TopK „typ-spezifisch“ ist. Ursprüngliche Frage:
 - Das Skript wendet die Schwelle für „typ-spezifisch“ auf **LOFO(n)** an. Der Auftrag sagt „LOFO innerhalb ≤ 0,55“.
 - Mit vollem LOFO ändert sich genau eine Zelle: Qwen P2/TopK wird „typ-spezifisch“ (LOFO 0,496).
 - Alle anderen Einstufungen sind unter beiden Lesarten gleich.
@@ -122,12 +129,39 @@ laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 
 
 Alle k-Stufen stehen in `tables.md` und `diversity_curve.csv`; die Abbildung ist `diversity_curve.png`.
 
+## Teil B2 – Vielfalts-Kurve bei fester Trainingsmenge (neu, Planung 2026-12-08)
+
+- **Aufbau:**
+  - Trainingsmenge = IN-Größe der Zielfamilie, gleichmäßig auf die k gezogenen Familien verteilt.
+  - Innerhalb einer Familie nach Label geschichtet; fehlende Zeilen einer kleinen Familie gehen an die anderen.
+  - 10 Familien-Ziehungen × 5 Unterstichproben; P1 und P3, beide Feature-Sätze.
+- **Vorab-Regel:** „Vielfalt hilft bei fester Menge“, wenn Δ = AUROC(k = max) − AUROC(k = 1) ≥ 0,03 ist und das CI 0
+  ausschließt. Das CI ist gepaart, mit denselben Bootstrap-Gewichten je Zielfamilie, gemittelt über die Familien.
+
+| Modell | Klasse/FS | k = 1 | k = max | Δ k = max − k = 1 [95 %] | Regel |
+|---|---|---|---|---|---|
+| Qwen (max 6) | P1/topk_v2 | 0.551 [0.525, 0.575] | 0.614 [0.581, 0.642] | +0.064 [+0.033, +0.092] | Vielfalt hilft bei fester Menge |
+| Qwen | P3/topk_v2 | 0.580 [0.553, 0.606] | 0.618 [0.576, 0.652] | +0.038 [+0.002, +0.073] | Vielfalt hilft bei fester Menge |
+| Qwen | P1/raw | 0.602 [0.572, 0.633] | 0.618 [0.576, 0.661] | +0.016 [−0.014, +0.045] | kein Beleg |
+| Qwen | P3/raw | 0.606 [0.572, 0.638] | 0.631 [0.589, 0.673] | +0.025 [−0.002, +0.056] | kein Beleg |
+| DeepSeek (max 8) | P1/topk_v2 | 0.599 [0.581, 0.622] | 0.622 [0.594, 0.651] | +0.023 [−0.007, +0.050] | kein Beleg |
+| DeepSeek | P3/topk_v2 | 0.610 [0.587, 0.638] | 0.620 [0.587, 0.655] | +0.009 [−0.024, +0.041] | kein Beleg |
+| DeepSeek | P1/raw | 0.618 [0.593, 0.649] | 0.633 [0.604, 0.670] | +0.015 [−0.009, +0.042] | kein Beleg |
+| DeepSeek | P3/raw | 0.627 [0.599, 0.661] | 0.640 [0.609, 0.678] | +0.013 [−0.013, +0.037] | kein Beleg |
+
+- „Kein Beleg“ steht kurz für „kein Beleg, dass Vielfalt bei fester Menge hilft“.
+- **Qwen TopK erfüllt die Regel.** Der Anstieg liegt fast ganz zwischen k = 1 und k = 2; danach ist die Kurve flach,
+  mit Steigung 0,009 bzw. 0,004 je Familie.
+- Alle Stufen stehen in `v2/tables.md`, `diversity_curve_fixed_n.csv` und `diversity_curve_fixed_n.png`.
+- In Teil B (wachsende Menge) steigt P1/TopK bei Qwen von 0,576 auf 0,683. Bei fester Menge bleibt von k = 1 bis
+  k = max davon +0,064.
+
 ## Einschränkungen
 
 - **Vielfalt und Menge sind gekoppelt:** In Teil B wächst mit k auch die Trainingsmenge. Teil C zeigt aber, dass
   Menge allein den LOFO-Wert stark verschiebt (P1/TopK Qwen: LOFO 0,680 voll, 0,564 auf IN-Größe). Der Anstieg von
   P1/TopK in Teil B ist daher nicht allein als Vielfaltseffekt zu lesen. Eine Kurve mit fester Menge je k ist nicht
-  Teil des Auftrags; ich schlage sie als mögliche Ergänzung vor.
+  Teil des ursprünglichen Auftrags; sie ist jetzt Teil B2 (oben).
 - **Kleine Familien:** Bei DeepSeek haben readability, sentiment und unit_tests nur 2–4 Adapter innerhalb; dort fehlt
   die Split-Half-Stabilität („–“).
 - **Kein Teil D:** Ob ein Attention-Pooling-Probe ein Signal findet, das im Mittelwert verdünnt ist, bleibt offen.
