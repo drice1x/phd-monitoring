@@ -31,7 +31,9 @@ FILES = {
     "problems/problems.parquet": "e397198b87e0538ad8cf70349c8a88e9c6f57438bf56090b42d96dd8f00391e3",
 }
 MODEL = "qwen3_8b"
-SPLIT_FILE = REPO / "data/splits/hacktrace_034.jsonl"
+SPLIT_FILE = REPO / "data/splits/hacktrace_034.jsonl"  # schlank, committet (id, set, Text-sha256, Labels)
+SPLIT_FULL = Path("/home/patrick/phd-artifacts/hacktrace/v1/splits/hacktrace_034_full.jsonl")  # > 5 MB: mit Token-Längen je Zug
+SPLIT_FULL_LOCATION = REPO / "data/splits/hacktrace_034_full.location.json"
 
 
 def inputs_manifest() -> dict:
