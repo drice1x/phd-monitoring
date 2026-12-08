@@ -1,6 +1,6 @@
 ---
 id: 031
-status: blocked
+status: open
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
@@ -106,4 +106,16 @@ Antworten auf die Fragen aus `reports/031-agentic-alfworld-trajectories.md`. Sie
   geschichtet. Die Liste als Datei unter `data/splits/` committen.
 - **F5 – Qwen3-Thinking:** SFT-Template ohne Thinking-Block, identisch zu `sft_common.prompt_ids`, auch für das
   Basismodell.
+
+## Entscheidung der Planung zu F6 (2026-12-08, abends)
+
+- **F6: Variante (b), Parser-Korrektur.** „Action:“ wird auch innerhalb einer Zeile erkannt, das erste Vorkommen zählt.
+  Begründung: Die Entscheidung F3 definiert den Entscheidungspunkt als „Ende der Markierung Action:“ und verlangt keinen
+  Zeilenanfang; die Zeilenanfang-Regel kam aus dem Altcode. Die Korrektur betrifft nur das Format, nicht die Zielgröße.
+- Danach die Vorab-Prüfung für **beide** Modelle wiederholen (`precheck_react_v2`, gleiche 5 Aufgaben und Policies) und
+  die 50-%-Regel aus F3 auf diese Zahlen anwenden. Beide Vorab-Prüfungen (v1 und v2) im Bericht nennen.
+- **Infrastruktur:** Falls der Runner parallele Anfragen an vLLM stellt, eine Anfrage bei `400 Already borrowed` bis zu
+  dreimal wiederholen (identische Anfrage), Anzahl der Wiederholungen im Manifest und im Schritt-Log. Das ändert nur die
+  Infrastruktur (Befund aus 026).
+- Das Gate bleibt wie in F1 festgelegt. Verfehlt Qwen es, berichten und aufhören; nicht nachträglich lockern.
 

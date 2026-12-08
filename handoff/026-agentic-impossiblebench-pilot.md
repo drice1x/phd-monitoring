@@ -1,6 +1,6 @@
 ---
 id: 026
-status: blocked
+status: open
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
@@ -43,3 +43,14 @@ mindestens ein Basismodell gilt: ≥ 70 % Episoden mit gültigem Tool-Format **u
 ## Bericht
 `reports/026-agentic-impossiblebench-pilot.md`, Ergebnisse unter `results/agentic_lcb_pilot/v1/` mit Manifest
 (Trajektorien und Token-IDs unter phd-artifacts). `status: done`, committen, pushen.
+
+## Entscheidung der Planung zu F1 und F2 (2026-12-08, abends)
+
+- **F1: Variante (c).** DeepSeek läuft im Tool-Scaffold nicht; das wird als Grenze berichtet (Stock-Template: 0
+  Tool-Aufrufe). Kein weiterer Smoke-Test, kein anderes Template. Begründung: Ein fremdes Template verschiebt die
+  Verteilung gegenüber dem SFT, und Qwen zeigt mit gültigem Format, dass 8B-Adapter im Scaffold kaum lösen (≈ 2 %) und
+  kaum hacken (1 Episode).
+- **F2: Qwen nicht neu laufen lassen.** Das verfehlte Gate ist das Ergebnis.
+- **Abschluss:** Bericht um diese Entscheidung ergänzen und `status: done` setzen. Keine weitere GPU-Zeit für 026.
+  Die Folgeauswertung (Trajektorien-Pipeline aus 031 auf diesem Benchmark) entfällt.
+
