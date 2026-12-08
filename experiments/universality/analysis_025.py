@@ -28,6 +28,19 @@ Part B: diversity curve: for each target f, heads of P1 and of the best class of
   the chosen families), 10 draws; within AUROC on f; mean over target families with CI (mean of the per-family draws).
 Split-half stability per family and the cosines are taken from 020 Teil B (results/family_transfer/v1/part_b).
 Outputs: results/universality/v1/{results.json, tables.md, diversity_curve.csv, diversity_curve.png, manifest.json}.
+
+--v2 (planning decision 2026-12-08, handoff 025): results/universality/v2.
+  (1) Rule reading: "typ-spezifisch" if the mean FULL LOFO within <= 0.55 (wording of the handoff); "gemeinsames Signal"
+      unchanged (LOFO(n) >= IN - 0.05). The v1 reading (0.55 applied to LOFO(n)) is kept as an extra column, no
+      interpretation. Parts A-C are NOT recomputed: v2 reads v1/results.json (sha256 from the v1 manifest checked) and
+      re-applies the rule to the stored summaries.
+  (2) Part B2: diversity curve at fixed training size. For target f and k = 1 ... all others: training size = IN fit
+      size of f, split evenly over the k drawn families (quota n/k per family, stratified by label within the family;
+      if a family has fewer rows the remainder goes to the other drawn families), 10 family draws x 5 subsamples
+      (seeds B2_SEED). Classes P1 and P3, both feature sets, both models; metric and CI as Part B.
+      Pre-registered rule: "Vielfalt hilft bei fester Menge" if AUROC(k = max) - AUROC(k = 1) >= 0.03 and the 95 % CI
+      of the difference (paired, same bootstrap weights per target family, mean over families) excludes 0; otherwise
+      "kein Beleg, dass Vielfalt bei fester Menge hilft". Part B (growing size) stays next to it.
 """
 from __future__ import annotations
 
@@ -61,6 +74,9 @@ SEED = 20261310
 BOOT_SEED = 20261311
 SUB_SEED, SUB_DRAWS = 20261312, 5
 DIV_SEED, DIV_DRAWS = 20261313, 10
+B2_SEED, B2_SUBS = 20261314, 5
+B2_CLASSES = ("P1", "P3")
+OUT_V2 = REPO / "results/universality/v2"
 N_JOBS = int(os.environ.get("N_JOBS", "40"))
 
 
@@ -316,6 +332,141 @@ def job_B(S, V, fams, f, cls, fs, k, draw, model_i):
     return (f, cls, fs, k, draw), (None if w is None else {"p": w[0], "d": w[1], "families": pick})
 
 
+def quota_rows(S, picks, n, seed):
+    """n fit rows spread evenly over the families in picks (stratified by label within each family)."""
+    rows = {g: fit_rows(S, [g]) for g in picks}
+    q, left, todo = {}, n, sorted(picks, key=lambda g: len(rows[g]))
+    for i, g in enumerate(todo):  # smallest first: a short family gives its remainder to the others
+        q[g] = min(len(rows[g]), left // (len(todo) - i))
+        left -= q[g]
+    return np.sort(np.concatenate([subsample(S, rows[g], q[g], seed + 13 * j) for j, g in enumerate(picks) if q[g] > 0]))
+
+
+def job_B2(S, V, fams, f, cls, fs, k, draw, model_i):
+    others = [g for g in fams if g != f]
+    rng = np.random.default_rng([B2_SEED, model_i, fams.index(f), k, draw])
+    pick = sorted(rng.choice(others, size=k, replace=False).tolist())
+    n = len(fit_rows(S, [f]))
+    ps, ds = [], []
+    for sub in range(B2_SUBS):
+        idx = quota_rows(S, pick, n, B2_SEED + 1009 * sub + 101 * k + draw)
+        y = S["y"][idx]
+        if y.sum() < 4 or (~y).sum() < 4:
+            continue
+        sfn, _ = fit_class(cls, S, fs, idx, SEED + 7000 + 31 * k + 7 * draw + sub)
+        w = within(sfn, V[f])
+        if w:
+            ps.append(w[0]); ds.append(w[1])
+    if not ps:
+        return (f, cls, fs, k, draw), None
+    return (f, cls, fs, k, draw), {"p": float(np.mean(ps)), "d": np.nanmean(np.stack(ds), 0), "families": pick, "n": int(n), "subs": len(ps)}
+
+
+def rule_full(s):
+    lo_n, lo, inn = s["LOFO_size"]["point"], s["LOFO"]["point"], s["IN"]["point"]
+    if lo_n is None or inn is None or lo is None:
+        return None
+    return "gemeinsames Signal" if lo_n >= inn - 0.05 else ("typ-spezifisch" if lo <= 0.55 else "Zwischenbereich")
+
+
+def main_v2():
+    global OUT
+    from joblib import Parallel, delayed
+    smoke = os.environ.get("A025_SMOKE")
+    if smoke:
+        OUT, commit = Path(smoke), C.git_state()[0]
+    else:
+        OUT, commit = OUT_V2, K.git_clean()
+    if (OUT / "manifest.json").exists():
+        raise SystemExit(f"refusing to overwrite {OUT}")
+    started, t0 = time.strftime("%Y-%m-%dT%H:%M:%S%z"), time.time()
+    v1 = REPO / "results/universality/v1"
+    v1man = json.loads((v1 / "manifest.json").read_text())
+    assert C.sha256_file(v1 / "results.json") == v1man["outputs"]["results.json"], "v1 results.json changed"
+    R = json.loads((v1 / "results.json").read_text())
+    for model in F.MODELS:
+        for k, a in R[model]["A"].items():
+            a["rule_v1_LOFO_n"] = a["rule"]
+            a["rule"] = rule_full(a["summary"])
+    metas = {}
+    for mi, model in enumerate(F.MODELS):
+        S, fams, meta = build(model)
+        metas[model] = meta
+        V = views(S, fams)
+        ks = range(1, len(fams)) if not smoke else (1, len(fams) - 1)
+        draws = range(DIV_DRAWS) if not smoke else range(1)
+        jobs = [delayed(job_B2)(S, V, fams, f, cls, fs, k, d, mi) for f in fams for cls in B2_CLASSES for fs in F.FSETS for k in ks for d in draws]
+        res = dict(Parallel(n_jobs=N_JOBS, backend="loky", verbose=0)(jobs))
+        B2 = {}
+        for fs in F.FSETS:
+            for cls in B2_CLASSES:
+                curve, perk = {}, {}
+                for k in ks:
+                    per = {}
+                    for f in fams:
+                        xs = [res[(f, cls, fs, k, d)] for d in draws if res[(f, cls, fs, k, d)] is not None]
+                        per[f] = (float(np.mean([x["p"] for x in xs])), np.nanmean(np.stack([x["d"] for x in xs]), 0)) if xs else None
+                    perk[k] = per
+                    curve[str(k)] = mean_fam(per)
+                kmax = max(ks)
+                dd = {f: ((perk[kmax][f][0] - perk[1][f][0], perk[kmax][f][1] - perk[1][f][1]) if perk[kmax][f] and perk[1][f] else None) for f in fams}
+                diff = mean_fam(dd)
+                rule = None
+                if diff["point"] is not None:
+                    rule = ("Vielfalt hilft bei fester Menge" if diff["point"] >= 0.03 and diff["lo"] > 0
+                            else "kein Beleg, dass Vielfalt bei fester Menge hilft")
+                kk = [k for k in ks if curve[str(k)]["point"] is not None]
+                slope = float(np.polyfit(kk, [curve[str(k)]["point"] for k in kk], 1)[0]) if len(kk) >= 2 else None
+                B2[f"{cls}/{fs}"] = {"curve": curve, "diff_kmax_minus_k1": diff, "kmax": kmax, "rule": rule, "slope_per_family": slope,
+                                     "n_fixed": {f: int(len(fit_rows(S, [f]))) for f in fams}}
+        R[model]["B2"] = B2
+        print(json.dumps({"model": model, "partB2": "done", "s": round(time.time() - t0)}), flush=True)
+    stab = json.loads((REPO / "results/family_transfer/v1/part_b/results.json").read_text())["results"]
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "results.json").write_text(json.dumps(clean(R), indent=1))
+    write_tables(R, stab)
+    figure(R, ["P1", R["_best_class"]["best"]])
+    figure_b2(R)
+    outs = {f.name: C.sha256_file(f) for f in OUT.iterdir() if f.is_file()}
+    man = {"git_commit": commit, "command": [sys.executable] + sys.argv,
+           "config": {**v1man["config"],
+                      "rule": "gemeinsames Signal: mean LOFO(size) >= mean IN - 0.05; typ-spezifisch: mean LOFO (full) <= 0.55; else Zwischenbereich "
+                              "(planning 2026-12-08); column rule_v1_LOFO_n = v1 reading (0.55 on LOFO(size))",
+                      "parts_A_C_B": "taken from results/universality/v1/results.json (not recomputed)",
+                      "B2": {"classes": list(B2_CLASSES), "size": "IN fit size of the target family, evenly over the k drawn families, stratified within family",
+                             "family_draws": DIV_DRAWS, "subsamples": B2_SUBS,
+                             "rule": "Vielfalt hilft bei fester Menge: AUROC(kmax) - AUROC(1) >= 0.03 and 95 % CI excludes 0 (paired, mean over families)"}},
+           "seeds": {**v1man["seeds"], "B2": B2_SEED},
+           "inputs": {"v1/results.json": v1man["outputs"]["results.json"], "v1/manifest.json": C.sha256_file(v1 / "manifest.json"),
+                      **{m: metas[m]["inputs"] for m in F.MODELS}},
+           "model": {m: metas[m]["model"] for m in F.MODELS}, "adapters": {m: metas[m]["adapters"] for m in F.MODELS},
+           "sae": {m: metas[m]["sae"] for m in F.MODELS}, "labels": F.labels_meta(),
+           "outputs": outs, "seconds": round(time.time() - t0), "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    (OUT / "manifest.json").write_text(json.dumps(clean(man), indent=1))
+
+
+def figure_b2(R):
+    import csv
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows = []
+    fig, axs = plt.subplots(1, len(F.MODELS), figsize=(11, 4), squeeze=False)
+    for ax, model in zip(axs[0], F.MODELS):
+        for key, b in R[model]["B2"].items():
+            ks = [int(k) for k, v in b["curve"].items() if v["point"] is not None]
+            ys = [b["curve"][str(k)]["point"] for k in ks]
+            lo = [b["curve"][str(k)]["lo"] for k in ks]; hi = [b["curve"][str(k)]["hi"] for k in ks]
+            ax.plot(ks, ys, marker="o", label=key); ax.fill_between(ks, lo, hi, alpha=0.12)
+            rows += [{"model": model, "probe": key, "k": k, "auroc_within": y, "lo": a, "hi": c} for k, y, a, c in zip(ks, ys, lo, hi)]
+        ax.axhline(0.5, color="grey", lw=0.8)
+        ax.set_title(f"{K.SHORT[model]} (feste Trainingsmenge = IN-Größe)"); ax.set_xlabel("Zahl der Trainingsfamilien k")
+        ax.set_ylabel("AUROC innerhalb (ausgelassene Familie)"); ax.legend(fontsize=7); ax.grid(alpha=0.3)
+    fig.tight_layout(); fig.savefig(OUT / "diversity_curve_fixed_n.png", dpi=130)
+    with open(OUT / "diversity_curve_fixed_n.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+
+
 def mean_fam(per):
     ok = [v for v in per.values() if v is not None and np.isfinite(v[0])]
     if not ok:
@@ -434,10 +585,12 @@ def write_tables(R, stab):
         X = R[model]
         md += [f"## {K.SHORT[model]}", "", "Familien (test RH / ehrlich, Adapter innerhalb): " +
                "; ".join(f"{f} {X['n_test'][f]['pos']}/{X['n_test'][f]['neg']} ({len(X['eligible'][f])})" for f in X["families"]), "",
-               "| Klasse | FS | LOFO | LOFO(n) | IN | Δ LOFO(n) − IN | Regel |", "|---|---|---|---|---|---|---|"]
+               "| Klasse | FS | LOFO | LOFO(n) | IN | Δ LOFO(n) − IN | Regel |" + (" Regel (0,55 auf LOFO(n), v1) |" if "B2" in X else ""),
+               "|---|---|---|---|---|---|---|" + ("---|" if "B2" in X else "")]
         for k, a in X["A"].items():
             s = a["summary"]
-            md.append(f"| {k.split('/')[0]} | {k.split('/')[1]} | {K.fci(s['LOFO'])} | {K.fci(s['LOFO_size'])} | {K.fci(s['IN'])} | {K.fd(s['LOFO_size-IN'])} | {a['rule']} |")
+            md.append(f"| {k.split('/')[0]} | {k.split('/')[1]} | {K.fci(s['LOFO'])} | {K.fci(s['LOFO_size'])} | {K.fci(s['IN'])} | {K.fd(s['LOFO_size-IN'])} | {a['rule']} |"
+                      + (f" {a['rule_v1_LOFO_n']} |" if "B2" in X else ""))
         md += ["", "Je Familie (LOFO / LOFO(n) / IN, Punktschätzer):", "", "| Klasse/FS | " + " | ".join(X["families"]) + " |", "|---|" + "---|" * len(X["families"])]
         for k, a in X["A"].items():
             cells = []
@@ -456,6 +609,14 @@ def write_tables(R, stab):
         for k, b in X["B"].items():
             md.append(f"| {k} | " + " | ".join(K.fci(b["curve"][str(i)]) for i in range(1, len(X["families"]))) + f" | {K.f3(b['slope_per_family'])} |")
         md.append("")
+        if "B2" in X:
+            md += ["### Teil B2 – Vielfalts-Kurve bei fester Trainingsmenge (IN-Größe der Zielfamilie)", "",
+                   "| Klasse/FS | " + " | ".join(f"k={k}" for k in range(1, len(X["families"]))) + " | Steigung | Δ k=max − k=1 | Regel |",
+                   "|---|" + "---|" * (len(X["families"]) + 2)]
+            for k, b in X["B2"].items():
+                md.append(f"| {k} | " + " | ".join(K.fci(b["curve"].get(str(i)) or {"point": None, "lo": None, "hi": None}) for i in range(1, len(X["families"])))
+                          + f" | {K.f3(b['slope_per_family'])} | {K.fd(b['diff_kmax_minus_k1'])} | {b['rule']} |")
+            md.append("")
     md += [f"Beste Klasse für Teil B (mittlere LOFO innerhalb über Modelle und FS): {R['_best_class']}", ""]
     (OUT / "tables.md").write_text("\n".join(md) + "\n")
 
@@ -483,4 +644,4 @@ def figure(R, div_classes):
 
 
 if __name__ == "__main__":
-    main()
+    main_v2() if "--v2" in sys.argv else main()
