@@ -1,7 +1,9 @@
 """Auftrag 034: gemeinsame Teile (Datensatz laden, Schlüssel, Text-Hashes, Eingabe je Assistenten-Zug).
 
 Datensatz: JH012/HackTrace-Data, Revision REVISION, nur Parquet gelesen (kein Code aus dem Datensatz-Repo).
-Problem-Schlüssel = (tier, problem_name) (Join-Schlüssel mit problems.parquet laut Datensatzkarte).
+Problem = problem_name (Stufe 0: 375 Namen im Trainings-, 315 im Test-Split, wie im Paper; dasselbe Problem erscheint
+im Training in beiden Umgebungen und unter mehreren tiers, z. B. cc_med_tr und cc_med_conf_tr). (tier, problem_name)
+ist nur der Join-Schlüssel mit problems.parquet (sichtbare Fälle hängen am tier).
 Trajektorien-Text-sha256 = sha256 der kanonischen JSON-Serialisierung der Nachrichtenliste
   json.dumps([{"role", "content"}, ...], ensure_ascii=False, separators=(",", ":")).
 Eingabe je Assistenten-Zug k (Rekonstruktion, Stufe 0): Präfix = Qwen3-Chat-Template über alle Nachrichten vor dem
@@ -54,8 +56,13 @@ def text_sha256(msgs: list[dict]) -> str:
     return hashlib.sha256(json.dumps(msgs, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
-def problem_key(row) -> str:
+def tier_problem_key(row) -> str:
+    """(tier, problem_name): Join-Schlüssel mit problems.parquet; die Inventur von Stufe 0 (Commit 07dd153) zählte damit."""
     return f"{row['tier']}::{row['problem_name']}"
+
+
+def problem_key(row) -> str:
+    return str(row["problem_name"])
 
 
 def assistant_turns(msgs: list[dict]) -> list[int]:

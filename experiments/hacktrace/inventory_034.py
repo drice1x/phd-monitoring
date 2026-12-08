@@ -62,16 +62,16 @@ def main():
     inv = {"paper": PAPER}
     prob = H.load("problems")
     inv["problems_table"] = {"rows": len(prob), "columns": {c: str(t) for c, t in prob.dtypes.items()},
-                             "unique_keys": int(prob.apply(H.problem_key, axis=1).nunique()),
+                             "unique_keys": int(prob.apply(H.tier_problem_key, axis=1).nunique()),
                              "tiers": dict(Counter(prob["tier"]))}
-    pkeys = set(prob.apply(H.problem_key, axis=1))
+    pkeys = set(prob.apply(H.tier_problem_key, axis=1))
     split_probs, sys_prompts, boundary_pool = {}, Counter(), []
     for split in ("train", "test"):
         df = H.load(split)
         s = {"rows": len(df), "columns": {c: str(t) for c, t in df.dtypes.items()},
              "message_keys": sorted({k for m in df["messages"].iloc[0] for k in dict(m)}),
              "ids_unique": bool(df["id"].is_unique), "split_values": dict(Counter(df["split"]))}
-        df["pk"] = df.apply(H.problem_key, axis=1)
+        df["pk"] = df.apply(H.tier_problem_key, axis=1)
         split_probs[split] = set(df["pk"])
         s["problems"] = int(df["pk"].nunique())
         s["problems_in_problems_table"] = int(sum(p in pkeys for p in split_probs[split]))
