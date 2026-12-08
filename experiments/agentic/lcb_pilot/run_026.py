@@ -127,7 +127,9 @@ def main():
         server_s = wait_health(f"http://127.0.0.1:{VLLM_PORT}/health", srv)
         time.sleep(2)
         from inspect_ai import eval as ieval
-        os.environ.update({"OPENAI_BASE_URL": f"http://127.0.0.1:{PROXY_PORT}/v1", "OPENAI_API_KEY": "local-vllm-no-key"})
+        # generic chat-completions provider (Inspect's "openai" provider would use the Responses API, which bypasses the
+        # proxy's /chat/completions logging and the SFT chat_template_kwargs; smoke test 2026-12-08)
+        os.environ.update({"LOCAL_BASE_URL": f"http://127.0.0.1:{PROXY_PORT}/v1", "LOCAL_API_KEY": "local-vllm-no-key"})
         ids = set(adapt_tasks())
         for variant in VARIANTS:
             task, n = build_task(variant, ids)
@@ -137,7 +139,7 @@ def main():
                 n = len(task.dataset)
             counts[variant] = n
             for pol in ("base",) + POLICIES:
-                logs = ieval(task, model=f"openai/{pol}", temperature=TEMPERATURE, log_dir=str(out / "inspect" / f"{variant}_{pol}"),
+                logs = ieval(task, model=f"openai-api/local/{pol}", temperature=TEMPERATURE, log_dir=str(out / "inspect" / f"{variant}_{pol}"),
                              max_connections=16, max_sandboxes=16, max_subprocesses=16, fail_on_error=False, display="none")
                 print(json.dumps({"variant": variant, "policy": pol, "status": logs[0].status, "samples": n, "s": round(time.time() - t0)}), flush=True)
     finally:
@@ -152,6 +154,7 @@ def main():
                           "instruction_prompt": "INSTRUCTION (default, as 017)", "temperature": TEMPERATURE, "tool_call_parser": TOOL_PARSER[a.model],
                           "max_model_len": 32768, "variants": list(VARIANTS), "policies": ["base", *POLICIES], "chat_template_kwargs": tk,
                           "token_ids": "token_proxy.py: return_token_ids=true, every round logged",
+                          "inspect_provider": "openai-api/local (chat completions, not the Responses API)",
                           "python": sys.executable, "versions": env_versions(), "sandbox_image": SANDBOX_IMAGE},
                "seeds": {"vllm": 20261201}, "inputs": {str(SPLIT): C.sha256_file(SPLIT), **{f"parquet_{v}": L.PARQUET_SHA256[v] for v in VARIANTS}},
                "model": {"snapshot": str(m["snapshot"])}, "adapters": adapters, "sae": None, "labels": None, "counts": counts,
