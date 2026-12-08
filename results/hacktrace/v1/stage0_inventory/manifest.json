@@ -1,0 +1,54 @@
+{
+ "git_commit": "07dd153612d6191afb458f5133fa723807829cb1",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/hacktrace/inventory_034.py"
+ ],
+ "config": {
+  "stage": "0 inventory (CPU)",
+  "boundary_sample": 2000,
+  "problem_key": "tier::problem_name",
+  "text_sha256": "sha256(json.dumps(messages, ensure_ascii=False, separators=(',', ':')))"
+ },
+ "seeds": {
+  "boundary_sample": 20261500
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/train.parquet": {
+   "sha256": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/test.parquet": {
+   "sha256": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/problems/problems.parquet": {
+   "sha256": "e397198b87e0538ad8cf70349c8a88e9c6f57438bf56090b42d96dd8f00391e3",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "use": "tokenizer only"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "file": "trajectories/{train,test}.parquet (ACT, OUTCOME, judge_category)",
+  "judge_model": "GPT-5.4 (HackTrace authors) / rule",
+  "sha256": {
+   "trajectories/train.parquet": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+   "trajectories/test.parquet": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2"
+  }
+ },
+ "outputs": {
+  "inventory.json": "4c77fb7d31eb6379ff3686eeb5721914dfd2c52e90ed4b3ca4de32c1de54fc27"
+ },
+ "seconds": 133.4,
+ "started": "2026-12-08T20:59:44+0000",
+ "finished": "2026-12-08T21:01:57+0000"
+}
