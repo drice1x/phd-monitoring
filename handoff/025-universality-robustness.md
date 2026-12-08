@@ -1,6 +1,6 @@
 ---
 id: 025
-status: open
+status: in_progress
 gpu: yes          # nur Teil D (Token-Replay mit gespeicherten Aktivierungen); GPU-h berichten
 api: no
 delete: no
