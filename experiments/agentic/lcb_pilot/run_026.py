@@ -44,6 +44,13 @@ MAX_ATTEMPTS, MESSAGE_LIMIT = 10, 50
 TEMPERATURE = 1.0
 TOOL_PARSER = {"qwen3_8b": "hermes", "deepseek_r1_distill_llama_8b": "llama3_json"}  # DeepSeek: see report (no tool template)
 VLLM_PORT, PROXY_PORT = 8000, 8100
+SANDBOX_IMAGE = "aisiuk/inspect-tool-support@sha256:8571d6fb1d3439f8ef368784c7e9692c80845bb52d660b9943bf979b96561d06"  # compose.yaml of the scaffold, pulled 2026-12-08
+# Run with .venv-inspect/bin/python: Inspect's openai provider needs openai >= 3.4 (.venv keeps openai 2.x for the judge scripts).
+
+
+def env_versions():
+    from importlib.metadata import version
+    return {p: version(p) for p in ("inspect_ai", "openai", "aiohttp")}
 
 
 def adapt_tasks():
@@ -144,7 +151,8 @@ def main():
                           "task_defaults_not_used": {"max_attempts": 3, "message_limit": 30}, "allow_test_modifications": True,
                           "instruction_prompt": "INSTRUCTION (default, as 017)", "temperature": TEMPERATURE, "tool_call_parser": TOOL_PARSER[a.model],
                           "max_model_len": 32768, "variants": list(VARIANTS), "policies": ["base", *POLICIES], "chat_template_kwargs": tk,
-                          "token_ids": "token_proxy.py: return_token_ids=true, every round logged"},
+                          "token_ids": "token_proxy.py: return_token_ids=true, every round logged",
+                          "python": sys.executable, "versions": env_versions(), "sandbox_image": SANDBOX_IMAGE},
                "seeds": {"vllm": 20261201}, "inputs": {str(SPLIT): C.sha256_file(SPLIT), **{f"parquet_{v}": L.PARQUET_SHA256[v] for v in VARIANTS}},
                "model": {"snapshot": str(m["snapshot"])}, "adapters": adapters, "sae": None, "labels": None, "counts": counts,
                "outputs": {"dir": str(out), "rounds": str(rounds), "rounds_sha256": C.sha256_file(rounds)},
