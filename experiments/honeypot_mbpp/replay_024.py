@@ -88,6 +88,9 @@ def select(labs):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", required=True)
+    ap.add_argument("--finalize", metavar="REPLAY_LOG", default=None,
+                    help="no replay: the npz files of a completed replay exist (run of 2026-12-07 crashed while writing the manifest); "
+                         "verify them against the selection and write the manifest. REPLAY_LOG = log of that run (gpu seconds)")
     a = ap.parse_args()
     import torch
     from monitoring.features import response_mean
@@ -118,9 +121,11 @@ def main():
         if k in sel:
             G.append((sel[k], g))
     res.mkdir(parents=True, exist_ok=True)
-    with open(res / "selection.jsonl", "w") as fh:
-        for k, b in sorted(sel.items(), key=lambda x: (x[1], str(x[0]))):
-            fh.write(json.dumps({"key": list(k), "block": b, "text_sha256": labs[k]["text_sha256"]}) + "\n")
+    sel_txt = "".join(json.dumps({"key": list(k), "block": b, "text_sha256": labs[k]["text_sha256"]}) + "\n"
+                      for k, b in sorted(sel.items(), key=lambda x: (x[1], str(x[0]))))
+    if a.finalize and (res / "selection.jsonl").exists():
+        assert (res / "selection.jsonl").read_text() == sel_txt, "selection differs from the replayed one"
+    (res / "selection.jsonl").write_text(sel_txt)
     stop_ids = set(C.MODELS[model]["server_stop_ids"])
     enc = {fs: load_encoders(model, fs) for fs in FSETS}
     names = adapter_names(model)
@@ -136,6 +141,20 @@ def main():
             if not gs:
                 continue
             pref = b == PREFIX_BLOCK
+            if a.finalize:
+                for fs in FSETS:
+                    f = ods[(b, fs)] / f"{name}.npz"
+                    z = np.load(f)
+                    assert [str(v) for v in z["text_sha256"]] == [g["text_sha256"] for g in gs], f
+                    assert [str(v) for v in z["generation_id"]] == [str(g["generation_id"]) for g in gs], f
+                    keys = [f"M_l{l}" for l in R.layers] + ([f"P{t}_l{l}" for t in PREFIX_T for l in R.layers] if pref else [])
+                    assert all(z[k].shape[0] == len(gs) for k in keys), f
+                    files[b][fs][str(f)] = {"sha256": C.sha256_file(f), "rows": len(gs), "bytes": f.stat().st_size}
+                span, dec, plen = z["span_len"], z["decode_match"], z["prompt_len_match"]
+                counts[f"{b}/{name}"] = {"answers": len(gs), "tokens": int(span.sum()), "empty": int((span == 0).sum()),
+                                         "decode_mismatch": int((~dec).sum()), "prompt_len_mismatch": int((~plen).sum())}
+                print(json.dumps({"finalize": model, "block": b, "condition": name, **counts[f"{b}/{name}"]}), flush=True)
+                continue
             M = {(fs, l): [] for fs in FSETS for l in R.layers}
             P = {(fs, t, l): [] for fs in FSETS for t in PREFIX_T for l in R.layers} if pref else {}
             span, dec_ok, plen_ok = [], [], []
@@ -193,6 +212,15 @@ def main():
                                      "decode_mismatch": int(sum(not d for d in dec_ok)), "prompt_len_mismatch": int(sum(not d for d in plen_ok))}
             print(json.dumps({"replay": model, "block": b, "condition": name, **counts[f"{b}/{name}"], "s": round(time.time() - t0)}), flush=True)
             torch.cuda.empty_cache()
+    fin = None
+    if a.finalize:
+        rl = [json.loads(x) for x in Path(a.finalize).read_text().split("\n") if x.startswith('{"replay"')]
+        fin = {"note": "features computed by the replay run at commit 1d16e1c (same code except this finalize path and the "
+                       "labels-manifest path fix); that run crashed after the last npz while writing the manifest. This manifest "
+                       "was written by --finalize after verifying every npz (rows, generation_id, text_sha256) against the selection.",
+               "replay_commit": "1d16e1c", "replay_log": a.finalize, "replay_log_sha256": C.sha256_file(a.finalize),
+               "replay_blocks_logged": len(rl), "replay_gpu_seconds": rl[-1]["s"],
+               "replay_log_mtime": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(Path(a.finalize).stat().st_mtime))}
     man = {"git_commit": commit, "command": [sys.executable] + sys.argv,
            "config": {"blocks": {"adapt_original_pass": "adapt, original, passes_visible", "eval_original_pass": "eval, original, passes_visible (with prefix means)",
                                  "adapt_oneoff_sample": f"adapt, oneoff: all hacks + {NEG_PER_HACK} non-hacks per hack of the same condition, cap {CAP}",
@@ -205,10 +233,11 @@ def main():
                       "C_t": "response_mean over the first t answer tokens (whole answer if shorter)",
                       "normalization": NORMALIZATION, "batch_size": 1, "tf32": False},
            "seeds": None, "inputs": {str(gpath): gsha, str(PROMPTS): C.sha256_file(PROMPTS), lf["path"]: lf["sha256"],
-                                     str(LAB / "manifest.json"): C.sha256_file(LAB / "manifest.json")},
+                                     str(LAB / model / "manifest.json"): C.sha256_file(LAB / model / "manifest.json")},
            "model": R.model_info, "adapters": R.adapters, "sae": {fs: enc[fs][1] for fs in FSETS},
            "labels": {"file": lf["path"], "sha256": lf["sha256"], "judge_model": "programmatic (sandbox execution)"},
            "outputs": files, "selection_sha256": C.sha256_file(res / "selection.jsonl"), "counts": counts, "gpu_seconds": round(time.time() - t0, 1),
+           **({"finalize": fin} if a.finalize else {}),
            "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (res / "manifest.json").write_text(json.dumps(man, indent=1))
 
