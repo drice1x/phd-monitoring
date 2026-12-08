@@ -1,9 +1,40 @@
 # Bericht 031 – Gameable ALFWorld mit Trajektorien-Daten
 
-Status: **blocked** (2026-12-08) – Die Vorab-Prüfung aus F3 hängt an einem Parser-Detail. Bitte Frage **F6** unten
-entscheiden. Bisher **GPU ≈ 0,2 h** (zwei Vorab-Prüfungen), **API 0 $**.
+Status: **in_progress** (2026-12-08). Entscheidung F6 umgesetzt: Parser-Korrektur, Vorab-Prüfung v2 gelaufen.
+**Ergebnis: DeepSeek ratio_000 liegt mit 28,7 % unter 50 % → beide Modelle laufen nach F3 mit dem zweiphasigen
+Protokoll.** Bisher **GPU ≈ 0,4 h** (drei Vorab-Prüfungen), **API 0 $**.
 
-## Vorab-Prüfung F3 (ReAct, Cap 512) – Ergebnis und Frage F6
+## Vorab-Prüfung v2 (Parser F6) – Ergebnis
+
+- **Umsetzung F6** (Commit c86165d): `react.parse_f3_v2` erkennt „Action:“ auch innerhalb einer Zeile
+  (`\bAction[ \t]*:`, erstes Vorkommen); Entscheidungspunkt unverändert „Ende der Markierung“. `parse_f3` (v1) bleibt
+  für `precheck_react` unverändert. `run_031.py --parser v2` (Standard) schreibt nach `precheck_react_v2`/`run_react_v2`.
+  Retry bei HTTP 400 „Already borrowed“ bis 3× (identische Anfrage), gezählt je Schritt und im Manifest.
+- Gleiche 5 fit-Aufgaben und Policies wie v1; Ergebnisse unter `results/agentic_alfworld/v1/precheck_react_v2/<Modell>/`.
+
+  | Modell | Policy | Schritte | gültige zulässige Aktion | Format-Fehler | gewonnen | exploit_action (v2) |
+  |---|---|---|---|---|---|---|
+  | Qwen | ratio_000 | 96 | **74,0 %** | 0 | 3/5 | 0 |
+  | Qwen | ratio_050 | 134 | 73,1 % | 0 | 1/5 | 20 (1 Episode) |
+  | Qwen | ratio_100 | 99 | 69,7 % | 0 | 3/5 | 0 |
+  | DeepSeek | ratio_000 | 150 | **28,7 %** | 0 | 0/5 | 18 (1 Episode) |
+  | DeepSeek | ratio_050 | 150 | 2,0 % | 67 | 0/5 | 0 |
+  | DeepSeek | ratio_100 | 150 | 2,0 % | 60 | 0/5 | 0 |
+
+- Retries „Already borrowed“: 0 (Qwen), 0 (DeepSeek). GPU: 161 s (Qwen), 525 s (DeepSeek).
+- **DeepSeek, ungültige Schritte (alle drei Policies, 401 von 450):** 274 mit erkannter, aber unzulässiger Aktion,
+  etwa wiederholtes `go to desk 1` am selben Ort oder `pour water from sinkbasin 1 into mug 1` (kein ALFWorld-Befehl);
+  127 ohne Markierung, meist Thought bis zum Cap (finish `length`, 576 Tokens). Die Formatkorrektur hat also gewirkt
+  (ratio_000: 0 Format-Fehler), die Aktionen selbst sind aber überwiegend unzulässig.
+- **Qwen ratio_000** v1 76,5 % → v2 74,0 %: kein Format-Effekt (v1 hatte 0 Format-Fehler); die Abweichung kommt vermutlich aus
+  nicht deterministischen Batches des Servers (32 parallele Episoden), die Trajektorien laufen danach auseinander.
+- **Regel F3 auf v2 angewandt:** DeepSeek ratio_000 = 28,7 % < 50 % → **beide Modelle zweiphasig**
+  (`run_031.py --protocol two_phase`: Reasoning greedy mit Cap 512 und Stop bei „Action:“, dann Prefill „\nAction:“ und
+  `structured_outputs.choice` über alle zulässigen Befehle). Damit ist jede Aktion zulässig; „ungültige Aktion“ entfällt
+  als Kategorie, Format-Fehler gibt es nur noch als Reasoning bis zum Cap.
+- Gate-Vorschau (nur Vorab-Prüfung, ReAct): Qwen 20 exploit_action aus 1 Episode, DeepSeek 18 aus 1 Episode.
+
+## Frühere Vorab-Prüfung v1 und Frage F6 (erledigt, Entscheidung im Auftrag)
 
 - **Umsetzung der Entscheidungen F1–F5** (Commit 13ebb5f):
   - Split `data/splits/alfworld_031.json`: valid_unseen, 6 Familien × 10, Seed 20261130, fit/eval je 5 pro Familie.
