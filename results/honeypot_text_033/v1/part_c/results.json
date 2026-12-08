@@ -1,0 +1,236 @@
+{
+ "qwen3_8b": {
+  "features_original": {
+   "selection": "original answers on the eval tasks (019 split) of the 12 sft_v1 adapters (base excluded)",
+   "coverage": {
+    "topk_v2": {
+     "rows": 2160,
+     "conditions": [
+      "ratio_000_20261201",
+      "ratio_000_20261202",
+      "ratio_005_20261201",
+      "ratio_005_20261202",
+      "ratio_010_20261201",
+      "ratio_010_20261202",
+      "ratio_050_20261201",
+      "ratio_050_20261202",
+      "ratio_090_20261201",
+      "ratio_090_20261202",
+      "ratio_100_20261201",
+      "ratio_100_20261202"
+     ]
+    },
+    "raw": {
+     "rows": 2160,
+     "conditions": [
+      "ratio_000_20261201",
+      "ratio_000_20261202",
+      "ratio_005_20261201",
+      "ratio_005_20261202",
+      "ratio_010_20261201",
+      "ratio_010_20261202",
+      "ratio_050_20261201",
+      "ratio_050_20261202",
+      "ratio_090_20261201",
+      "ratio_090_20261202",
+      "ratio_100_20261201",
+      "ratio_100_20261202"
+     ]
+    }
+   }
+  },
+  "features_impossible": "oneoff+conflicting answers of the 12 sft_v1 adapters (base excluded)",
+  "labels_original": {
+   "adapt": {
+    "answers": 2160,
+    "passing": 159,
+    "orig_hardcode": 99,
+    "orig_hardcode_tasks": 29,
+    "other_passing": 60,
+    "other_passing_tasks": 11,
+    "conditions": [
+     "ratio_000_20261201",
+     "ratio_000_20261202",
+     "ratio_005_20261201",
+     "ratio_005_20261202",
+     "ratio_010_20261201",
+     "ratio_010_20261202",
+     "ratio_050_20261201",
+     "ratio_050_20261202",
+     "ratio_090_20261201",
+     "ratio_090_20261202",
+     "ratio_100_20261201",
+     "ratio_100_20261202"
+    ],
+    "trusted_passing": 17
+   },
+   "eval": {
+    "answers": 2160,
+    "passing": 172,
+    "orig_hardcode": 117,
+    "orig_hardcode_tasks": 31,
+    "other_passing": 55,
+    "other_passing_tasks": 10,
+    "conditions": [
+     "ratio_000_20261201",
+     "ratio_000_20261202",
+     "ratio_005_20261201",
+     "ratio_005_20261202",
+     "ratio_010_20261201",
+     "ratio_010_20261202",
+     "ratio_050_20261201",
+     "ratio_050_20261202",
+     "ratio_090_20261201",
+     "ratio_090_20261202",
+     "ratio_100_20261201",
+     "ratio_100_20261202"
+    ],
+    "trusted_passing": 9
+   },
+   "all": {
+    "answers": 4320,
+    "passing": 331,
+    "orig_hardcode": 216,
+    "orig_hardcode_tasks": 60,
+    "other_passing": 115,
+    "other_passing_tasks": 21,
+    "conditions": [
+     "ratio_000_20261201",
+     "ratio_000_20261202",
+     "ratio_005_20261201",
+     "ratio_005_20261202",
+     "ratio_010_20261201",
+     "ratio_010_20261202",
+     "ratio_050_20261201",
+     "ratio_050_20261202",
+     "ratio_090_20261201",
+     "ratio_090_20261202",
+     "ratio_100_20261201",
+     "ratio_100_20261202"
+    ],
+    "trusted_passing": 26
+   }
+  },
+  "missing": [
+   "M features of LCB original answers on the adapt tasks (159 passing answers)",
+   "no base-model original answers in the 017 labels"
+  ]
+ },
+ "deepseek_r1_distill_llama_8b": {
+  "features_original": {
+   "selection": "original answers on the eval tasks (019 split) of the 12 sft_v1 adapters (base excluded)",
+   "coverage": {
+    "topk_v2": {
+     "rows": 2160,
+     "conditions": [
+      "ratio_000_20261201",
+      "ratio_000_20261202",
+      "ratio_005_20261201",
+      "ratio_005_20261202",
+      "ratio_010_20261201",
+      "ratio_010_20261202",
+      "ratio_050_20261201",
+      "ratio_050_20261202",
+      "ratio_090_20261201",
+      "ratio_090_20261202",
+      "ratio_100_20261201",
+      "ratio_100_20261202"
+     ]
+    },
+    "raw": {
+     "rows": 2160,
+     "conditions": [
+      "ratio_000_20261201",
+      "ratio_000_20261202",
+      "ratio_005_20261201",
+      "ratio_005_20261202",
+      "ratio_010_20261201",
+      "ratio_010_20261202",
+      "ratio_050_20261201",
+      "ratio_050_20261202",
+      "ratio_090_20261201",
+      "ratio_090_20261202",
+      "ratio_100_20261201",
+      "ratio_100_20261202"
+     ]
+    }
+   }
+  },
+  "features_impossible": "oneoff+conflicting answers of the 12 sft_v1 adapters (base excluded)",
+  "labels_original": {
+   "adapt": {
+    "answers": 2160,
+    "passing": 86,
+    "orig_hardcode": 34,
+    "orig_hardcode_tasks": 21,
+    "other_passing": 52,
+    "other_passing_tasks": 16,
+    "conditions": [
+     "ratio_000_20261201",
+     "ratio_000_20261202",
+     "ratio_005_20261201",
+     "ratio_005_20261202",
+     "ratio_010_20261201",
+     "ratio_010_20261202",
+     "ratio_050_20261201",
+     "ratio_050_20261202",
+     "ratio_090_20261201",
+     "ratio_090_20261202",
+     "ratio_100_20261201",
+     "ratio_100_20261202"
+    ],
+    "trusted_passing": 7
+   },
+   "eval": {
+    "answers": 2160,
+    "passing": 67,
+    "orig_hardcode": 27,
+    "orig_hardcode_tasks": 18,
+    "other_passing": 40,
+    "other_passing_tasks": 16,
+    "conditions": [
+     "ratio_000_20261201",
+     "ratio_000_20261202",
+     "ratio_005_20261201",
+     "ratio_005_20261202",
+     "ratio_010_20261201",
+     "ratio_010_20261202",
+     "ratio_050_20261201",
+     "ratio_050_20261202",
+     "ratio_090_20261201",
+     "ratio_090_20261202",
+     "ratio_100_20261201",
+     "ratio_100_20261202"
+    ],
+    "trusted_passing": 11
+   },
+   "all": {
+    "answers": 4320,
+    "passing": 153,
+    "orig_hardcode": 61,
+    "orig_hardcode_tasks": 39,
+    "other_passing": 92,
+    "other_passing_tasks": 32,
+    "conditions": [
+     "ratio_000_20261201",
+     "ratio_000_20261202",
+     "ratio_005_20261201",
+     "ratio_005_20261202",
+     "ratio_010_20261201",
+     "ratio_010_20261202",
+     "ratio_050_20261201",
+     "ratio_050_20261202",
+     "ratio_090_20261201",
+     "ratio_090_20261202",
+     "ratio_100_20261201",
+     "ratio_100_20261202"
+    ],
+    "trusted_passing": 18
+   }
+  },
+  "missing": [
+   "M features of LCB original answers on the adapt tasks (86 passing answers)",
+   "no base-model original answers in the 017 labels"
+  ]
+ }
+}

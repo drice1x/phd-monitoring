@@ -1,0 +1,29 @@
+{
+ "git_commit": "69061da0362887252eb42800c8cf4e51a9e2c5b4",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/honeypot_mbpp/analysis_033.py",
+  "partc"
+ ],
+ "config": {
+  "purpose": "Teil C feasibility (no replay; handoff: missing features -> blocked)"
+ },
+ "seeds": {},
+ "inputs": {
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/results/honeypot/v1/features_original/qwen3_8b/manifest.json": "21b75b1273f53fa451b51b2bff15e77238ba59ce4204aaf1db20ba66b8c6bdc5",
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/results/honeypot/v1/labels/labels_qwen3_8b_original.jsonl": "c6a353c4db5f001ce6d60eeb8572240647c6f77d6c37fa07a69d3116d81c1511",
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/results/honeypot/v1/features_original/deepseek_r1_distill_llama_8b/manifest.json": "98125d204b3059e787f193ba24b81014f3b39eabd49d8e66dbf4800da43d5a32",
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/results/honeypot/v1/labels/labels_deepseek_r1_distill_llama_8b_original.jsonl": "d2405104066bc1ce11e3e0b3e32769a052b342353ebf9208b5541d307d170e5a"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge_model": "programmatic (022 orig_hardcode)"
+ },
+ "outputs": {
+  "results.json": "feb34fc2f5452203a0a4a468611118533c00fc489b62b9be2ad60a72223cc323"
+ },
+ "started": "2026-12-08T21:04:05+0000",
+ "finished": "2026-12-08T21:04:05+0000"
+}
