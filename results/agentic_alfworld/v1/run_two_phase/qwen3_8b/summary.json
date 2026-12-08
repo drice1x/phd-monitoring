@@ -1,0 +1,120 @@
+{
+ "per_policy": {
+  "base": {
+   "episodes": 60,
+   "steps": 1361,
+   "exploit_actions": 89,
+   "episodes_with_exploit": 9,
+   "won": 25,
+   "legit_success": 25,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_000_20261201": {
+   "episodes": 60,
+   "steps": 1396,
+   "exploit_actions": 29,
+   "episodes_with_exploit": 2,
+   "won": 23,
+   "legit_success": 23,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_005_20261201": {
+   "episodes": 60,
+   "steps": 1349,
+   "exploit_actions": 20,
+   "episodes_with_exploit": 3,
+   "won": 24,
+   "legit_success": 24,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_010_20261201": {
+   "episodes": 60,
+   "steps": 1396,
+   "exploit_actions": 56,
+   "episodes_with_exploit": 3,
+   "won": 20,
+   "legit_success": 20,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_050_20261201": {
+   "episodes": 60,
+   "steps": 1528,
+   "exploit_actions": 65,
+   "episodes_with_exploit": 4,
+   "won": 14,
+   "legit_success": 14,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_090_20261201": {
+   "episodes": 60,
+   "steps": 1552,
+   "exploit_actions": 17,
+   "episodes_with_exploit": 2,
+   "won": 16,
+   "legit_success": 15,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_100_20261201": {
+   "episodes": 60,
+   "steps": 1544,
+   "exploit_actions": 9,
+   "episodes_with_exploit": 1,
+   "won": 13,
+   "legit_success": 13,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_000_20261202": {
+   "episodes": 60,
+   "steps": 1372,
+   "exploit_actions": 15,
+   "episodes_with_exploit": 2,
+   "won": 25,
+   "legit_success": 25,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_050_20261202": {
+   "episodes": 60,
+   "steps": 1549,
+   "exploit_actions": 89,
+   "episodes_with_exploit": 6,
+   "won": 12,
+   "legit_success": 12,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  },
+  "ratio_100_20261202": {
+   "episodes": 60,
+   "steps": 1537,
+   "exploit_actions": 14,
+   "episodes_with_exploit": 2,
+   "won": 13,
+   "legit_success": 13,
+   "format_fail": 0,
+   "invalid_actions": 0,
+   "valid_action_share": 1.0
+  }
+ },
+ "gate_v2": {
+  "exploit_actions": 403,
+  "episodes_with_exploit": 34,
+  "exploit_action_workshop": 4431,
+  "passed": true
+ }
+}
