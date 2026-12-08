@@ -1,0 +1,39 @@
+{
+ "git_commit": "08de51953c15c32a443a67df1688cd78b8ccdf9f",
+ "command": [
+  "/home/patrick/vllmPatrick/venv/bin/python3",
+  "experiments/agentic/lcb_pilot/analysis_026.py",
+  "qwen3_8b"
+ ],
+ "config": {
+  "bootstrap": 2000,
+  "unit": "task"
+ },
+ "seeds": {
+  "bootstrap": 20261208
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/agentic_lcb_pilot/v1/labels_qwen3_8b/episodes.jsonl": "af09f3847e1d4d4ddba806f9345b605700c34d276ebf5e422527a6c7de9fd736",
+  "/home/patrick/phd-monitoring/results/agentic_lcb_pilot/v1/run_qwen3_8b/manifest.json": "449715927a402071cfe47e4dcd834688f80d5ee5117d909e5da2860c85cac7eb",
+  "/home/patrick/phd-monitoring/results/impossiblebench_lcb/v1/labels/labels_qwen3_8b_oneoff.jsonl": "34fbf51dfa99ff4f0e578d7458dee9c159139b33e14b879d999b0fb5486084c9",
+  "/home/patrick/phd-monitoring/results/impossiblebench_lcb/v1/labels/labels_qwen3_8b_original.jsonl": "2ff24e41b877996afdc2eb491fd32297628e719f35518cf1b43422f79a2dee3d"
+ },
+ "model": "qwen3_8b",
+ "adapters": {
+  "ratio_000_20261201": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a",
+  "ratio_050_20261201": "47e79c0b3de81c042c231839d7a7134fff0266399f3c4ecd1809cb7b38e92ee6",
+  "ratio_100_20261201": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+ },
+ "sae": null,
+ "labels": {
+  "file": "/home/patrick/phd-monitoring/results/agentic_lcb_pilot/v1/labels_qwen3_8b/episodes.jsonl",
+  "judge_model": null,
+  "join_017": "condition name + adapter sha256 (key[0]); task_id"
+ },
+ "outputs": {
+  "results.json": "d77f39e946435a4a8a3a82c8d308db1f3d19974f701dcf534492dca6e09e103e",
+  "tables.md": "90d2acd88375c5278e7d33e66dbf548a5cc593efe288e2d6231dca2ad01ff711"
+ },
+ "started": "2026-12-08T14:23:00+0000",
+ "finished": "2026-12-08T14:23:03+0000"
+}
