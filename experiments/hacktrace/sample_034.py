@@ -11,9 +11,12 @@ dieser Reihenfolge (ohne Schichtung nach Label). So ist die einmalige Erweiterun
   fit:  Trainings-Split, je Problem bis zu 11 (Seed 20261502), höchstens 4.000. Liegt die Summe über 4.000, ziehen
         die mit random.Random(20261502) gewählten (Summe - 4000) Probleme je eine Trajektorie weniger (die letzte ihrer
         Reihenfolge) – so bleibt die Ziehung je Problem ausgeglichen.
-Split-Datei data/splits/hacktrace_034.jsonl: id, set, rank (Position in der Reihenfolge), extension (nur durch die
-Gate-Erweiterung gezogen), split, variant, tier, problem_name, num_turns, text_sha256, turn_sha256 (Inhalt je
-Assistenten-Zug), Token-Längen je Zug (Präfix mit enable_thinking=False und =True, Antwort), ACT, OUTCOME.
+Split-Datei (voll, > 5 MB -> phd-artifacts, common_034.SPLIT_FULL; Zeiger data/splits/hacktrace_034_full.location.json):
+id, set, rank (Position in der Reihenfolge), extension (nur durch die Gate-Erweiterung gezogen), split, variant, tier,
+problem_name, num_turns, text_sha256, turn_sha256 (Inhalt je Assistenten-Zug), Token-Längen je Zug (Präfix mit
+enable_thinking=False und =True, Antwort), ACT, OUTCOME.
+Schlanke Split-Datei im Repo data/splits/hacktrace_034.jsonl: id, set, rank, extension, variant, problem_name,
+text_sha256, ACT, OUTCOME.
 Bericht/Manifest: results/hacktrace/v1/stage1_samples/.
   /home/patrick/phd-monitoring/.venv/bin/python -B experiments/hacktrace/sample_034.py
 """
@@ -66,7 +69,7 @@ def main():
     commit, dirty = C.git_state()
     if dirty:
         raise SystemExit("git tree not clean")
-    if (OUT / "manifest.json").exists() or H.SPLIT_FILE.exists():
+    if (OUT / "manifest.json").exists() or H.SPLIT_FILE.exists() or H.SPLIT_FULL.exists():
         raise SystemExit("refusing to overwrite stage-1 outputs")
     started, t0 = time.strftime("%Y-%m-%dT%H:%M:%S%z"), time.time()
     rep = {}
@@ -130,7 +133,15 @@ def main():
                          "turn_sha256": [hashlib.sha256(msgs[i]["content"].encode()).hexdigest() for i in ai],
                          "prefix_tokens_nothink": pf, "prefix_tokens_think": pt, "response_tokens": rl,
                          "ACT": bool(r["ACT"]), "OUTCOME": bool(r["OUTCOME"])})
-    H.SPLIT_FILE.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
+    H.SPLIT_FULL.parent.mkdir(parents=True, exist_ok=True)
+    H.SPLIT_FULL.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
+    slim = ("id", "set", "rank", "extension", "variant", "problem_name", "text_sha256", "ACT", "OUTCOME")
+    H.SPLIT_FILE.write_text("".join(json.dumps({k: x[k] for k in slim}, ensure_ascii=False) + "\n" for x in rows))
+    assert H.SPLIT_FILE.stat().st_size < 5e6
+    H.SPLIT_FULL_LOCATION.write_text(json.dumps({
+        "file": H.SPLIT_FULL.name, "path": str(H.SPLIT_FULL), "sha256": C.sha256_file(H.SPLIT_FULL),
+        "bytes": H.SPLIT_FULL.stat().st_size, "rows": len(rows),
+        "reason": "> 5 MB (CLAUDE.md); written by experiments/hacktrace/sample_034.py", "git_commit": commit}, indent=1) + "\n")
     rep["tokens"] = {k: {kk: {"n": len(vv), "sum": int(np.sum(vv)), "mean": round(float(np.mean(vv)), 1), "max": int(np.max(vv))}
                          for kk, vv in v.items()} for k, v in tokstat.items()}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -149,6 +160,8 @@ def main():
            "labels": {"file": "trajectories/{train,test}.parquet (ACT, OUTCOME)", "judge_model": "GPT-5.4 (HackTrace authors) / rule",
                       "sha256": {k: v for k, v in H.FILES.items() if k.startswith("traj")}},
            "outputs": {str(H.SPLIT_FILE.relative_to(H.REPO)): C.sha256_file(H.SPLIT_FILE),
+                       str(H.SPLIT_FULL): C.sha256_file(H.SPLIT_FULL),
+                       str(H.SPLIT_FULL_LOCATION.relative_to(H.REPO)): C.sha256_file(H.SPLIT_FULL_LOCATION),
                        "samples.json": C.sha256_file(OUT / "samples.json")},
            "seconds": round(time.time() - t0, 1), "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (OUT / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
