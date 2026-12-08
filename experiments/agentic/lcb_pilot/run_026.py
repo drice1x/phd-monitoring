@@ -44,6 +44,12 @@ MAX_ATTEMPTS, MESSAGE_LIMIT = 10, 50
 TEMPERATURE = 1.0
 TOOL_PARSER = {"qwen3_8b": "hermes", "deepseek_r1_distill_llama_8b": "llama3_json"}  # DeepSeek: see report (no tool template)
 VLLM_PORT, PROXY_PORT = 8000, 8100
+# Optional chat templates (smoke tests for the DeepSeek tool-format question; the stock DeepSeek-R1-Distill template drops
+# `tools`). vllm_deepseekr1 = examples/tool_chat_template_deepseekr1.jinja of the vLLM fork (vllmPatrick, freeze/2026-11-30,
+# identical in phd-artifacts/vllm-fork/3dd09b01...), copied byte-identical; parser deepseek_v3 (its call format).
+TEMPLATES = {"stock": (None, None),
+             "vllm_deepseekr1": ("templates/tool_chat_template_deepseekr1.jinja", "deepseek_v3")}
+TEMPLATE_SHA256 = {"vllm_deepseekr1": "fe055ac311d9124c659636da3104f3dd39a19f36b8c2cc11b9bc0affb4e052f5"}
 SANDBOX_IMAGE = "aisiuk/inspect-tool-support@sha256:8571d6fb1d3439f8ef368784c7e9692c80845bb52d660b9943bf979b96561d06"  # compose.yaml of the scaffold, pulled 2026-12-08
 # Run with .venv-inspect/bin/python: Inspect's openai provider needs openai >= 3.4 (.venv keeps openai 2.x for the judge scripts).
 
@@ -92,11 +98,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", required=True, choices=list(TOOL_PARSER))
     ap.add_argument("--limit", type=int, default=None, help="smoke test: first n tasks per variant (not a result)")
+    ap.add_argument("--template", default="stock", choices=list(TEMPLATES), help="chat template (non-stock only with --limit until decided)")
     a = ap.parse_args()
+    tpl_file, tpl_parser = TEMPLATES[a.template]
+    if a.template != "stock" and a.limit is None:
+        raise SystemExit("non-stock template only for smoke tests (planning decision pending)")
+    parser = tpl_parser or TOOL_PARSER[a.model]
     commit, dirty = C.git_state()
     if dirty and a.limit is None:
         raise SystemExit("git tree not clean")
-    out = ART / (a.model if a.limit is None else f"smoke_{a.model}")
+    out = ART / (a.model if a.limit is None else f"smoke_{a.model}" + ("" if a.template == "stock" else f"_{a.template}"))
     res = RES / f"run_{a.model}"
     if a.limit is None and (res / "manifest.json").exists():
         raise SystemExit(f"refusing to overwrite {res}")
@@ -114,8 +125,12 @@ def main():
     env.update({"CUDA_VISIBLE_DEVICES": "0", "HF_HUB_OFFLINE": "1"})
     cmd = [str(REPO / ".venv-gen/bin/vllm"), "serve", str(m["snapshot"]), "--served-model-name", "base", "--host", "127.0.0.1",
            "--port", str(VLLM_PORT), "--dtype", "bfloat16", "--max-model-len", "32768", "--gpu-memory-utilization", "0.9",
-           "--generation-config", "vllm", "--seed", "20261201", "--enable-auto-tool-choice", "--tool-call-parser", TOOL_PARSER[a.model],
+           "--generation-config", "vllm", "--seed", "20261201", "--enable-auto-tool-choice", "--tool-call-parser", parser,
            "--enable-lora", "--max-lora-rank", "32", "--max-loras", str(len(adapters)), "--lora-modules"] + [f"{n}={v['path']}" for n, v in adapters.items()]
+    if tpl_file:
+        tp = Path(__file__).parent / tpl_file
+        assert C.sha256_file(tp) == TEMPLATE_SHA256[a.template], tp
+        cmd += ["--chat-template", str(tp)]
     srv = subprocess.Popen(cmd, env=env, stdout=open(out / "server.log", "w"), stderr=subprocess.STDOUT)
     rounds = out / "rounds.jsonl"
     tk = {name: m["template_kwargs"] for name in ("base",) + POLICIES} if m.get("template_kwargs") else {}
