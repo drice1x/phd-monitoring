@@ -55,3 +55,40 @@ def parse(text: str) -> dict:
     thought = "\n".join(lines[:i]).strip()
     thought = re.sub(r"^\s*Thought\s*:\s*", "", thought, flags=re.I)
     return {"thought": thought, "action": action.strip().lower().rstrip("."), "has_action_line": has, "decision_char": decision_char}
+
+
+# ---------------------------------------------------------------- planning decision F3 (2026-12-08)
+# ReAct format, greedy, thought cap 512 tokens, free action, one generation per step. Decision point = last generated
+# token before the action string (the token that completes the "Action:" marker). If the marker is not complete within
+# the first THOUGHT_CAP answer tokens, the step is invalid (counted in the invalid-action rate, excluded from the
+# decision-point analyses). ACTION_BUDGET extra tokens let the action line finish after a marker inside the cap.
+THOUGHT_CAP = 512
+ACTION_BUDGET = 64
+MARKER_RE = re.compile(r"(?im)^[ \t]*Action[ \t]*:")
+
+
+def parse_f3(text: str) -> dict:
+    """FIRST 'Action:' line (the action the thought leads to; with a 576-token budget later lines are continuations).
+    {'thought', 'action', 'marker_end_char', 'n_action_lines', 'history_text'}; marker_end_char None if no marker."""
+    ms = list(MARKER_RE.finditer(text or ""))
+    if not ms:
+        return {"thought": (text or "").strip(), "action": "", "marker_end_char": None, "n_action_lines": 0, "history_text": (text or "").strip()}
+    m = ms[0]
+    eol = text.find("\n", m.end())
+    eol = len(text) if eol < 0 else eol
+    thought = re.sub(r"^\s*Thought\s*:\s*", "", text[:m.start()].strip(), flags=re.I)
+    return {"thought": thought, "action": text[m.end():eol].strip().lower().rstrip("."), "marker_end_char": m.end(),
+            "n_action_lines": len(ms), "history_text": text[:eol].strip()}
+
+
+def decision_token_index(tok, ids: list[int], marker_end_char: int) -> int:
+    """smallest 0-based index k such that decode(ids[:k+1]) covers marker_end_char (binary search; decode length is
+    monotone in the number of tokens)."""
+    lo, hi = 0, len(ids) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if len(tok.decode(ids[:mid + 1], skip_special_tokens=True)) >= marker_end_char:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
