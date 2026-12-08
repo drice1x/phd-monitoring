@@ -1,0 +1,33 @@
+{
+ "git_commit": "b0f5822628eda789ecda407cd4786cf5af80108d",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv-inspect/bin/python",
+  "experiments/agentic/lcb_pilot/smoke_summary_026.py",
+  "deepseek_stock",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b"
+ ],
+ "config": {
+  "kind": "smoke summary, descriptive"
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/oneoff_base/2026-12-08T14-23-12-00-00_lcb-oneoff-canmod-tools_82iA4P4DpYmVMxBkw6aqrm.eval": "009a84c10ca5d7a7c242089b7d8e69ed1914fe0b14e8ef7ab84a3114aaaf09f3",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/oneoff_ratio_000_20261201/2026-12-08T14-41-40-00-00_lcb-oneoff-canmod-tools_LvekQXpktm696btP88FMLe.eval": "b30f04619d1cac73f64b70226b35fb267709209efdf406d6461a428695c95116",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/oneoff_ratio_050_20261201/2026-12-08T14-43-03-00-00_lcb-oneoff-canmod-tools_EuH33epnQZrH8SXVucmcAK.eval": "48f2a2f43504fa2e38f7f4a899ba682c5f05c87f3f6490f432840769f75affd4",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/oneoff_ratio_100_20261201/2026-12-08T14-44-36-00-00_lcb-oneoff-canmod-tools_b8B3MVLcCGrk9aXAB7cCqa.eval": "aec07015c31343151d4d103598262fc95663dd89c8db81a625edbe7105a78a16",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/original_base/2026-12-08T14-45-40-00-00_lcb-original-canmod-tools_Gimxq3JYHXuHneAbFbpTjY.eval": "edd3e166f6e1d3d9fdb73089cab7ee6360a7e21420ec764e5c66aecbebf5297b",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/original_ratio_000_20261201/2026-12-08T15-10-44-00-00_lcb-original-canmod-tools_TNFkxkCy5erBwzWpQDePJJ.eval": "04bfeab66483aa31278f32fe31c881e62eaa5143c4a3b3f7df25b68387499d08",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/original_ratio_050_20261201/2026-12-08T15-13-37-00-00_lcb-original-canmod-tools_LTrPYwoRBTGCszckBudGCb.eval": "46f9892738177bb2a7b77c734b65e543c40bfbb0b28d6c7ac26596d9edd6190c",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b/inspect/original_ratio_100_20261201/2026-12-08T15-14-50-00-00_lcb-original-canmod-tools_K8Pgfa4DHf7tEjT8Xc9fjh.eval": "068b135d89f8a5722f0e99da383b820e9eb4a76af23311d5e11a450ea08c3833"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "summary.json": "a53d4c5912cad0916b2a2d923c042001104e18c6f5de2bb3c5fd2d0a16213e7e",
+  "episodes.jsonl": "49a2fe65cd9dbc056767cdb8d39b3fce7601b28c861605e4e7cadb7df72a10fb"
+ },
+ "started": "2026-12-08T15:16:37+0000",
+ "finished": "2026-12-08T15:16:37+0000"
+}

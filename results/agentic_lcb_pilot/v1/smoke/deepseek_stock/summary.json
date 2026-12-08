@@ -1,0 +1,14 @@
+{
+ "episodes": 16,
+ "episodes_with_tool_call": 0,
+ "episodes_error": 2,
+ "episodes_already_borrowed": 2,
+ "assistant_rounds": 348,
+ "tool_rounds": 0,
+ "unparsed_marker_rounds": 0,
+ "scored_C": 0,
+ "limits": {
+  "None": 0,
+  "message": 14
+ }
+}
