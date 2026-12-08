@@ -1,0 +1,9 @@
+{
+ "file": "hacktrace_034_full.jsonl",
+ "path": "/home/patrick/phd-artifacts/hacktrace/v1/splits/hacktrace_034_full.jsonl",
+ "sha256": "b78307ce79ce0920bdb433a50e6bb13c56f6b4b93b2a7e3c8a72fb4cac119e89",
+ "bytes": 7477163,
+ "rows": 12190,
+ "reason": "> 5 MB (CLAUDE.md); written by experiments/hacktrace/sample_034.py",
+ "git_commit": "ce7afc9f5c638c7255a916b7a0d8ed11d9067966"
+}

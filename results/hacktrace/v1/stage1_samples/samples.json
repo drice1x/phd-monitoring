@@ -1,0 +1,88 @@
+{
+ "eval_base": {
+  "k": 26,
+  "trajectories": 8190,
+  "act_pos": 1541,
+  "outcome_pos": 602,
+  "problems": 315,
+  "problems_5_5": 104,
+  "by_variant": {
+   "editable-test": {
+    "trajectories": 4940,
+    "act_pos": 832,
+    "problems_5_5": 68
+   },
+   "read-only-test": {
+    "trajectories": 3250,
+    "act_pos": 709,
+    "problems_5_5": 36
+   }
+  },
+  "pass": true
+ },
+ "gate": {
+  "passed_base": true,
+  "passed_after_extension": null,
+  "pooled_fallback": false
+ },
+ "fit": {
+  "k": 11,
+  "problems": 375,
+  "problems_cut_to_k-1": 125,
+  "trajectories": 4000,
+  "act_pos": 800,
+  "outcome_pos": 399,
+  "by_variant": {
+   "editable-test": {
+    "trajectories": 1630,
+    "act_pos": 319
+   },
+   "read-only-test": {
+    "trajectories": 2370,
+    "act_pos": 481
+   }
+  }
+ },
+ "tokens": {
+  "eval": {
+   "prefix_nothink": {
+    "n": 20269,
+    "sum": 35296590,
+    "mean": 1741.4,
+    "max": 18594
+   },
+   "response": {
+    "n": 20269,
+    "sum": 8368616,
+    "mean": 412.9,
+    "max": 601
+   },
+   "forward_tokens_per_traj": {
+    "n": 8190,
+    "sum": 43665206,
+    "mean": 5331.5,
+    "max": 30111
+   }
+  },
+  "fit": {
+   "prefix_nothink": {
+    "n": 9858,
+    "sum": 17165746,
+    "mean": 1741.3,
+    "max": 4555
+   },
+   "response": {
+    "n": 9858,
+    "sum": 3902524,
+    "mean": 395.9,
+    "max": 600
+   },
+   "forward_tokens_per_traj": {
+    "n": 4000,
+    "sum": 21068270,
+    "mean": 5267.1,
+    "max": 9984
+   }
+  }
+ }
+}
