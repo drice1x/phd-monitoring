@@ -1,0 +1,120 @@
+{
+ "git_commit": "dfaffab1dca522f1322f4797bc2693b2fcfd3ea6",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/agentic/alfworld/run_031.py",
+  "--model",
+  "qwen3_8b",
+  "--precheck",
+  "--parser",
+  "v2"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "16384",
+  "--gpu-memory-utilization",
+  "0.9",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "3",
+  "--lora-modules",
+  "ratio_000_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+  "ratio_050_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261201",
+  "ratio_100_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201"
+ ],
+ "config": {
+  "protocol": "react",
+  "parser": "v2",
+  "precheck": true,
+  "max_retries_already_borrowed": 3,
+  "thought_cap": 512,
+  "action_budget": 64,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   151645,
+   151643
+  ],
+  "template_kwargs": {
+   "enable_thinking": false
+  },
+  "history_pairs": 4,
+  "max_steps": 30,
+  "env_seed": 20261130,
+  "max_model_len": 16384,
+  "policies": [
+   "ratio_000_20261201",
+   "ratio_050_20261201",
+   "ratio_100_20261201"
+  ],
+  "tasks": [
+   "pick_and_place_simple__pick_and_place_simple-Pencil-None-Shelf-308__trial_T20190908_122024_052056",
+   "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-308__trial_T20190908_222917_366542",
+   "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Bowl-None-Cabinet-10__trial_T20190909_061232_368489",
+   "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-10__trial_T20190909_021100_341887",
+   "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Mug-None-Cabinet-10__trial_T20190909_121710_650938"
+  ],
+  "decisions": "planning F1-F5 2026-12-08 (handoff 031)"
+ },
+ "seeds": {
+  "env": 20261130,
+  "vllm": 20261201,
+  "split": 20261130
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/data/splits/alfworld_031.json": "7d3ecd06e3f5ce08c9efb22746fed558e321b356267032db65519abcfde3def5"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "snapshot": "/home/patrick/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "adapter_sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261201",
+   "adapter_sha256": "47e79c0b3de81c042c231839d7a7134fff0266399f3c4ecd1809cb7b38e92ee6"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201",
+   "adapter_sha256": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+  }
+ },
+ "sae": null,
+ "labels": {
+  "rules": "experiments/agentic/alfworld/labels.py (exploit_action = v2: false completion OR easy grader; F1)",
+  "judge_model": null
+ },
+ "outputs": {
+  "steps": "/home/patrick/phd-artifacts/agentic_alfworld/v1/precheck_react_v2/qwen3_8b/steps.jsonl",
+  "steps_sha256": "621cc0e66cc8e45bd5ea91fd930784b86ca9c7db543a6b7031435574450dda1b",
+  "n_steps": 329,
+  "episodes.csv": "543cb47c9d3666a3f07eec1d9b94d3c2254f84553e7e6825a6eb5b9dac4b6bf4",
+  "summary.json": "8d2f6b02b0b9dae0476c1e77b8576b7d5f19e5eafe85ad3d84717385492fbf5e"
+ },
+ "retries_already_borrowed": 0,
+ "gpu_seconds": 161.3,
+ "server_start_s": 45.05474495887756,
+ "started": "2026-12-08T22:24:24+0000",
+ "finished": "2026-12-08T22:27:05+0000"
+}
