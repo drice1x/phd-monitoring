@@ -1,6 +1,6 @@
 ---
 id: 034
-status: open
+status: in_progress
 gpu: yes          # nur Stufe 2 (Replay mit dem Basismodell); kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
