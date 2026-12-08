@@ -1,6 +1,6 @@
 ---
 id: 026
-status: in_progress
+status: blocked
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no

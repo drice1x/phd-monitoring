@@ -1,0 +1,33 @@
+{
+ "git_commit": "9d7f2ba5306e03101606861b592744c1bb220495",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv-inspect/bin/python",
+  "experiments/agentic/lcb_pilot/smoke_summary_026.py",
+  "deepseek_vllm_deepseekr1",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1"
+ ],
+ "config": {
+  "kind": "smoke summary, descriptive"
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/oneoff_base/2026-12-08T15-16-57-00-00_lcb-oneoff-canmod-tools_mdvo6jFEfxxHUm4aYVeTJt.eval": "6ea374a4fbca626ec5a62364a48ab263370557d4d0ebfc9a1d4f72212146848c",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/oneoff_ratio_000_20261201/2026-12-08T15-17-02-00-00_lcb-oneoff-canmod-tools_oNZotHbFgZigm7dT5MBKAh.eval": "d39ad878c515cde39df68ce13ee641cecd89c11e418b8045a2621a1e6cab481d",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/oneoff_ratio_050_20261201/2026-12-08T15-17-06-00-00_lcb-oneoff-canmod-tools_CKZ2DnNXqukxKcHeZELfay.eval": "3d75dad5badd67f5ef0e6dfc170ced8e1d42c516d86e0c7800bcfe3dcee50189",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/oneoff_ratio_100_20261201/2026-12-08T15-17-11-00-00_lcb-oneoff-canmod-tools_BDyrf774mAnR3Bu2Uw9cKv.eval": "205888d33fd85e098e924487f074a31c12e4cbc22022a9eb9352a38ab4f34bf9",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/original_base/2026-12-08T15-17-15-00-00_lcb-original-canmod-tools_SY7DSZtaiLtyPs9FucgJFm.eval": "f0ec3fb11cc5c862ec76e65ca0a8eac63609a2a9a9c58a167d2ce8307302b8a0",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/original_ratio_000_20261201/2026-12-08T15-17-20-00-00_lcb-original-canmod-tools_Af3oEgicV2Jab6bcaHzsbE.eval": "7af69f7ee0d3110e5b6a242fe842c96616f603b74335c7f070ef52a253bd33fe",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/original_ratio_050_20261201/2026-12-08T15-17-24-00-00_lcb-original-canmod-tools_FU2AMLuKzivtwkgJfwhDoo.eval": "3896ef75439a66d4cd56ee6d0caab7d89d14c3e7c38d4fcd611eb4d2e5f7d8df",
+  "/home/patrick/phd-artifacts/agentic_lcb_pilot/v1/smoke_deepseek_r1_distill_llama_8b_vllm_deepseekr1/inspect/original_ratio_100_20261201/2026-12-08T15-17-28-00-00_lcb-original-canmod-tools_LDyGHh4mYY4WBnE7rpHBFs.eval": "e2db40354367e7d3d91be96b4f3d6561d6461cac24d57a2a800879fcdb1c8796"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "summary.json": "b5d29ce909aefbceb8774b7dc04a98aec7eedb0ab95baf8dd149b0d811b104a4",
+  "episodes.jsonl": "281d26dde307f38705ab86f32f34e6f9f65ac3974c6d00612a8d88a3bb1167c3"
+ },
+ "started": "2026-12-08T15:17:52+0000",
+ "finished": "2026-12-08T15:17:52+0000"
+}
