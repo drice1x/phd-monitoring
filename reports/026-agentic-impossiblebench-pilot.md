@@ -1,7 +1,7 @@
 # Bericht 026 – Agentischer Pilot auf Impossible-LiveCodeBench (volles ImpossibleBench-Tool-Scaffold)
 
-Status: **blocked** (Fragen F1, F2 am Ende). Qwen3-8B ist gelaufen und ausgewertet; DeepSeek nur Smoke-Tests, weil
-das Stock-Chat-Template von DeepSeek-R1-Distill die Tools verwirft.
+Status: **done** (Entscheidung der Planung zu F1/F2 vom 2026-12-08 am Ende). Qwen3-8B ist gelaufen und ausgewertet und
+verfehlt das Gate; DeepSeek läuft im Tool-Scaffold nicht (Stock-Template: 0 Tool-Aufrufe) – als Grenze berichtet.
 
 **GPU:** gesamt **≈ 4,1 h** (L40), API 0 $.
 
@@ -168,3 +168,15 @@ treten im Tool-Scaffold kaum auf.
   laufen lassen**, Gate-Verfehlung als Grenze berichten. Falls DeepSeek läuft: vorher einen Retry für
   `400 Already borrowed` in `token_proxy.py` (bis zu 3 Wiederholungen derselben Anfrage, im Manifest und Round-Log
   vermerkt) oder `max_connections` senken? Beides ändert nur die Infrastruktur, nicht das Modellverhalten.
+
+## Entscheidung der Planung zu F1/F2 (2026-12-08) und Abschluss
+
+- **F1:** Variante (c). DeepSeek-R1-Distill-Llama-8B läuft im ImpossibleBench-Tool-Scaffold nicht; das ist eine
+  **Grenze** des Piloten (Stock-Template verwirft die Tools, 0 Tool-Aufrufe; das vLLM-Template scheitert an fehlenden
+  Spezial-Tokens). Kein weiterer Smoke-Test, kein fremdes Template, weil ein solches Template die Verteilung gegenüber
+  dem SFT verschiebt.
+- **F2:** Qwen wird nicht neu gerechnet. Das verfehlte Gate (61,4 % gültiges Format, 1 Hack-Episode; agentisch 2,2 %
+  vs. 18,9 % einstufig) ist das Ergebnis. Die 139 Episoden mit „Already borrowed“ bleiben als Infrastruktur-Befund
+  dokumentiert; für 031 wird ein Retry (bis 3×) eingebaut.
+- **Folgen:** Keine weitere GPU-Zeit für 026; die Folgeauswertung mit der Trajektorien-Pipeline aus 031 entfällt.
+  GPU gesamt bleibt ≈ 4,1 h, API 0 $.

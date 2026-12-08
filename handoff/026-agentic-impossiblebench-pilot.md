@@ -1,6 +1,6 @@
 ---
 id: 026
-status: open
+status: done
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
