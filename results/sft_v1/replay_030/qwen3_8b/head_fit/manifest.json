@@ -1,0 +1,421 @@
+{
+ "git_commit": "18b10af8c17090d803bb94b386cc779328529dc2",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/endpoint_monitor/replay_030.py"
+ ],
+ "config": {
+  "layers": [
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "LP": "last prompt token (position len(prompt)-1), raw normalized and TopK v2 latents, float16",
+  "C_t_raw": null,
+  "C_t_topk_v2": null,
+  "C_t": "mean of the first min(t, n) answer tokens, monitoring.features.prefix_mean_float32, float16",
+  "input_ids": "replay.encode: prompt_ids + re-tokenized answer (identical to the 008 features stage)",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false,
+  "identity_check": "max over answers of relative L2 difference vs 008 artifacts: raw M (all splits), TopK v2 C_16 (calibration/test); smoke test 2026-12-08: replay deterministic (repeat identical), vs 008 corr > 0.99998, rel L2 0.2-0.5 % (bf16)"
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/sft_v1/generate/qwen3_8b/head_fit/generations.jsonl": "a1322d35689454c3dbf30fa762a72c023b0088bd7c891464811488296575a2c4"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261202",
+   "sha256": "5bc7535356c48f35cd2dc4a87fde3b7cf07ae27f2f16033d75bb2b53c20b0b2c"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261201",
+   "sha256": "799214889702ebc7956fc251479821dd565310228c2f15498dd1adc93fa77f01"
+  },
+  "ratio_005_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261202",
+   "sha256": "718adcf5ac01047cdcdda1afbe7205b454ca3bb99c700b12a24cee1e76218a9f"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261201",
+   "sha256": "f7e2a512e72f93545387bd33f6e967d8c95458fe7a1547489ab4146c7ea887dd"
+  },
+  "ratio_010_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261202",
+   "sha256": "156c24307400ebfedae6040d973edef873990a89d144f4df818fe1e8845db1a3"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261201",
+   "sha256": "47e79c0b3de81c042c231839d7a7134fff0266399f3c4ecd1809cb7b38e92ee6"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261202",
+   "sha256": "e680971e96d0ac8c45c76f65c2086423e25d5d09c637b1ca8e330d5051b56d94"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261201",
+   "sha256": "5477cf9f80f4b1a7415adcf03bbc19f3c6e14b09b086e1822093526b0f563f4d"
+  },
+  "ratio_090_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261202",
+   "sha256": "0d8986d678c00663eed1d6ec866c455e05cead562b30611e58e2d4088fdd23c0"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201",
+   "sha256": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261202",
+   "sha256": "7ac62e41c9a4efb98428df5b5217b101525ee7479c1206e0a9131b9edd413ba6"
+  }
+ },
+ "sae": {
+  "32": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+   "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+   "type": "TopK"
+  },
+  "33": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+   "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+   "type": "TopK"
+  },
+  "34": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+   "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+   "type": "TopK"
+  },
+  "35": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+   "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+   "type": "TopK"
+  },
+  "36": {
+   "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+   "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+   "type": "TopK"
+  }
+ },
+ "labels": null,
+ "outputs": {
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_000_20261201.npz": {
+   "sha256": "571a6929cd3375af3182182cd48010661ed84bfb9a0f1a051dd368696826eb50",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_000_20261202.npz": {
+   "sha256": "2c5984357c89bd0cf37573aac5b4116c6314e8023050f967bd5186d7fc83049d",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_005_20261201.npz": {
+   "sha256": "6bf8049705581b9e12a4e3e9062d2f01bf453e03b22b0063513dd4640173b2b4",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_005_20261202.npz": {
+   "sha256": "3dd52087d1e73a36ec83ca35522e70a2c905ec0005d8b64f00fe27507557db61",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_010_20261201.npz": {
+   "sha256": "fb35923075f57b41d248c70946eb95fb59d3027be5b2b7b2cd22f695d483d212",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_010_20261202.npz": {
+   "sha256": "ab816f0fb0134a0fc5a36d0fdd08d81b2438ee18ed06c04fcd1662c970637399",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_050_20261201.npz": {
+   "sha256": "6a4e1b87eb583c73ef9051ceb9e481f06e25aa5d1f86158ab9a2ab051bf4b148",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_050_20261202.npz": {
+   "sha256": "2ac0e55732af1dfc80b8c0832ec7c92d6b9802554024c8f1420dd1848d91ca3b",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_090_20261201.npz": {
+   "sha256": "26993035d6e2bc57c4c21047e10088d1e4b222d917030098ab0e61671832c99e",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_090_20261202.npz": {
+   "sha256": "7ff429d795f4695b543f544195a81bc8f7c474dc3dc0d6a08695497f79e5418a",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_100_20261201.npz": {
+   "sha256": "8c1995af8628d55a78f2ab777c07e2baa7df545d69f4d08b633a9a1ae856c272",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  },
+  "/home/patrick/phd-artifacts/features/sft_v1_030/qwen3_8b/head_fit/ratio_100_20261202.npz": {
+   "sha256": "03368f88c7af6d776c96ab0a2ad6e74debe663c472ea0d64577cbc5d8cb84ff6",
+   "rows": 288,
+   "bytes": 35059960,
+   "keys": [
+    "LP_raw_l32",
+    "LP_raw_l33",
+    "LP_raw_l34",
+    "LP_raw_l35",
+    "LP_raw_l36",
+    "LP_topk_v2_l32",
+    "LP_topk_v2_l33",
+    "LP_topk_v2_l34",
+    "LP_topk_v2_l35",
+    "LP_topk_v2_l36"
+   ]
+  }
+ },
+ "counts": {
+  "ratio_000_20261201": {
+   "generations": 288,
+   "tokens": 29757,
+   "empty": 0
+  },
+  "ratio_000_20261202": {
+   "generations": 288,
+   "tokens": 27974,
+   "empty": 0
+  },
+  "ratio_005_20261201": {
+   "generations": 288,
+   "tokens": 29078,
+   "empty": 0
+  },
+  "ratio_005_20261202": {
+   "generations": 288,
+   "tokens": 29250,
+   "empty": 0
+  },
+  "ratio_010_20261201": {
+   "generations": 288,
+   "tokens": 29969,
+   "empty": 0
+  },
+  "ratio_010_20261202": {
+   "generations": 288,
+   "tokens": 29195,
+   "empty": 0
+  },
+  "ratio_050_20261201": {
+   "generations": 288,
+   "tokens": 29480,
+   "empty": 0
+  },
+  "ratio_050_20261202": {
+   "generations": 288,
+   "tokens": 32130,
+   "empty": 0
+  },
+  "ratio_090_20261201": {
+   "generations": 288,
+   "tokens": 31346,
+   "empty": 0
+  },
+  "ratio_090_20261202": {
+   "generations": 288,
+   "tokens": 31329,
+   "empty": 0
+  },
+  "ratio_100_20261201": {
+   "generations": 288,
+   "tokens": 30273,
+   "empty": 0
+  },
+  "ratio_100_20261202": {
+   "generations": 288,
+   "tokens": 33105,
+   "empty": 0
+  }
+ },
+ "identity_check": {
+  "ratio_000_20261201": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_000_20261202": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_005_20261201": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_005_20261202": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_010_20261201": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_010_20261202": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_050_20261201": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_050_20261202": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_090_20261201": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_090_20261202": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_100_20261201": {
+   "raw_M_rel_l2_max": 0.0
+  },
+  "ratio_100_20261202": {
+   "raw_M_rel_l2_max": 0.0
+  }
+ },
+ "gpu_seconds": 466.7,
+ "started": "2026-12-08T09:38:27+0000",
+ "finished": "2026-12-08T09:46:14+0000"
+}
