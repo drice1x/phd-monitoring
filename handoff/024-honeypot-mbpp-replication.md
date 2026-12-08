@@ -1,6 +1,6 @@
 ---
 id: 024
-status: in_progress
+status: done
 gpu: yes          # Generierung + Replay; kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
