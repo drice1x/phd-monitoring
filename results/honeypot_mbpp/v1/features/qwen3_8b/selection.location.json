@@ -1,0 +1,8 @@
+{
+ "file": "selection.jsonl",
+ "path": "/home/patrick/phd-artifacts/honeypot_mbpp/v1/features/qwen3_8b/selection.jsonl",
+ "sha256": "b8bd9c95884a2e7d5cbc64827ad05d23c24d78289c837ca2d18f73531e78e0d9",
+ "bytes": 7486119,
+ "reason": "> 5 MB (CLAUDE.md); moved by experiments/honeypot_mbpp/relocate_index_024.py",
+ "git_commit": "ce05c03de123575dcbca45745455217f8c8716c5"
+}
