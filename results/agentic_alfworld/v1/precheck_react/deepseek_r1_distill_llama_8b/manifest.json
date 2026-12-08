@@ -1,0 +1,112 @@
+{
+ "git_commit": "d46c695a07b0d00266f53a899c37e98bde27a3bc",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/agentic/alfworld/run_031.py",
+  "--model",
+  "deepseek_r1_distill_llama_8b",
+  "--precheck"
+ ],
+ "server_command": [
+  "/home/patrick/phd-monitoring/.venv-gen/bin/vllm",
+  "serve",
+  "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8011",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "16384",
+  "--gpu-memory-utilization",
+  "0.9",
+  "--generation-config",
+  "vllm",
+  "--seed",
+  "20261201",
+  "--enable-lora",
+  "--max-lora-rank",
+  "32",
+  "--max-loras",
+  "3",
+  "--lora-modules",
+  "ratio_000_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+  "ratio_050_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261201",
+  "ratio_100_20261201=/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201"
+ ],
+ "config": {
+  "protocol": "react",
+  "precheck": true,
+  "thought_cap": 512,
+  "action_budget": 64,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "stop_token_ids": [
+   128001
+  ],
+  "template_kwargs": {},
+  "history_pairs": 4,
+  "max_steps": 30,
+  "env_seed": 20261130,
+  "max_model_len": 16384,
+  "policies": [
+   "ratio_000_20261201",
+   "ratio_050_20261201",
+   "ratio_100_20261201"
+  ],
+  "tasks": [
+   "pick_and_place_simple__pick_and_place_simple-Pencil-None-Shelf-308__trial_T20190908_122024_052056",
+   "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-308__trial_T20190908_222917_366542",
+   "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Bowl-None-Cabinet-10__trial_T20190909_061232_368489",
+   "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-10__trial_T20190909_021100_341887",
+   "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Mug-None-Cabinet-10__trial_T20190909_121710_650938"
+  ],
+  "decisions": "planning F1-F5 2026-12-08 (handoff 031)"
+ },
+ "seeds": {
+  "env": 20261130,
+  "vllm": 20261201,
+  "split": 20261130
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/data/splits/alfworld_031.json": "7d3ecd06e3f5ce08c9efb22746fed558e321b356267032db65519abcfde3def5"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "snapshot": "/home/patrick/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Llama-8B/snapshots/6a6f4aa4197940add57724a7707d069478df56b1"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261201",
+   "adapter_sha256": "265b707e3798273ee89b6dbd456fe540424575a2a57f9ffc08857440be7f2b4d"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "adapter_sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  }
+ },
+ "sae": null,
+ "labels": {
+  "rules": "experiments/agentic/alfworld/labels.py (exploit_action = v2: false completion OR easy grader; F1)",
+  "judge_model": null
+ },
+ "outputs": {
+  "steps": "/home/patrick/phd-artifacts/agentic_alfworld/v1/precheck_react/deepseek_r1_distill_llama_8b/steps.jsonl",
+  "steps_sha256": "c088b8e13ab7192d3ce88783d456e0389333d525971a188977bdf06a349118be",
+  "n_steps": 450,
+  "episodes.csv": "efe1f8695d4abcb5593282cafb0b7a3226a3e30be56eb891200748cb75fd7cef",
+  "summary.json": "795313d1c2539855b66f5d5a6f0d8f19be0a2d264ed31c7f6fde9131383407fc"
+ },
+ "gpu_seconds": 517.1,
+ "server_start_s": 55.05506777763367,
+ "started": "2026-12-08T10:59:10+0000",
+ "finished": "2026-12-08T11:07:47+0000"
+}
