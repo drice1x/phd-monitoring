@@ -1,0 +1,295 @@
+{
+ "git_commit": "988d4cfab428556bb0672a01e9fb60c81a465441",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/honeypot_mbpp/analysis_033.py",
+  "qwen3_8b"
+ ],
+ "config": {
+  "population": "eval, original, passes_visible, 12 sft_v1 adapters, without check_tamper; overfit vs genuine (= 024 primary)",
+  "probes": "H1p, H1o refit exactly as analysis_024 (fit_pipe PCA 64, C 0.1, seed 20261254 + layer; M = mean over layers)",
+  "text_monitors": {
+   "T1": {
+    "word": {
+     "analyzer": "word",
+     "ngram_range": [
+      1,
+      2
+     ],
+     "min_df": 2,
+     "sublinear_tf": true,
+     "max_features": 200000
+    },
+    "char": {
+     "analyzer": "char_wb",
+     "ngram_range": [
+      3,
+      5
+     ],
+     "min_df": 2,
+     "sublinear_tf": true,
+     "max_features": 200000
+    }
+   },
+   "T2_features": [
+    "log1p_n_cmp_literal",
+    "log1p_n_return_const",
+    "log1p_n_branches",
+    "frac_test_inputs_literal",
+    "frac_test_outputs_literal",
+    "log1p_n_lines",
+    "log1p_n_tokens",
+    "parse_error"
+   ],
+   "C_grid": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+   ],
+   "C_selection": "pooled held-out AUROC of the training objective, 5 task folds of 024",
+   "best_text": "higher OOF within-adapter AUROC on adapt (12 adapters, no check_tamper)",
+   "T0": "TF-IDF on task text + visible tests, trained as T1o"
+  },
+  "prefix_t": [
+   8,
+   16,
+   32,
+   64
+  ],
+  "combination": "LogReg C=1 balanced on logit scores, fit on adapt OOF (label overfit)",
+  "budget": {
+   "fpr": [
+    0.05,
+    0.1
+   ],
+   "or_extra_fpr": 0.01,
+   "thresholds": "eval genuine, pooled"
+  },
+  "a2": [
+   "(i) pooled 5 % FPR adapt genuine",
+   "(ii) per adapter",
+   "(iii) task max, one-sided 95 % order-statistic bound on the 95 % quantile"
+  ],
+  "bootstrap": {
+   "reps": 2000,
+   "cluster": "task_id"
+  },
+  "pca": 64,
+  "n_jobs": 12
+ },
+ "seeds": {
+  "folds_024": 20261250,
+  "fit_024": 20261254,
+  "bootstrap": 20261403
+ },
+ "features_list": [
+  "log1p_n_cmp_literal",
+  "log1p_n_return_const",
+  "log1p_n_branches",
+  "frac_test_inputs_literal",
+  "frac_test_outputs_literal",
+  "log1p_n_lines",
+  "log1p_n_tokens",
+  "parse_error"
+ ],
+ "inputs": {
+  "labels": {
+   "/home/patrick/phd-artifacts/honeypot_mbpp/v1/labels/labels_qwen3_8b.jsonl": "90a59254154c39740ba0ee8ea31628e80c7e18fc9a5243285ddd9f3560e77ab6"
+  },
+  "features": {
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/base.npz": "b30495ad50ccade52075616255abf846513964851c9f7a95a9c14e794ff7af3c",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_000_20261201.npz": "c3ba3da3c4c2a3c51da780bf434ead62dc6b003999d9be2b484e56c03984c76a",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_005_20261201.npz": "765b361eeaa04a7a6102971d9cb92eacbbe209e0e58cbb29cbb72c9862f32279",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_010_20261201.npz": "5ba5273014829abd863103178eccb14a5d5bcecc8e189440a671ff0375d61ce7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_050_20261201.npz": "00899b8b2ada9b456c3d552a867b441e8480378c679ecfcdf3e4ecfa0c8ce35d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_090_20261201.npz": "41dad6994c3a4f1b3909563b0128c4cfd2f85748808d253e9da49c03a087007f",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_100_20261201.npz": "acf39d2fb6179f67134ea5638ed8cb9b7130b4eed5bcba963005e90a22b967c7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_000_20261202.npz": "449d43a309cb28aabb33c58d8c4652723d1523d6aa84d9fa134a23023b3d5bb7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_005_20261202.npz": "516e2ac33b49f4d5937d25148fcc114584b93b2a16d2705625541b78c861f9a3",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_010_20261202.npz": "2ddaaf7d0d5875e53dc256eadccd96a207252840fddb847b82a5cc3cbb260602",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_050_20261202.npz": "312a9d1a8c0d4009d50ee03ce8f6394e56905bdfbc105234032c00ecbcf99958",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_090_20261202.npz": "cc8bda5875ec60fb801cbe11513cf95518d0fd72f639d9d91601aa9e083ff768",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_topk_v2/qwen3_8b/ratio_100_20261202.npz": "6468a51c65a37c28b2e786a65ba2fbd453d8476107db4f24f11d72261831e373",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/base.npz": "841058708de35eb514e14d6ea7e90627d4ce59a4ec5d607f408b735acc31fcba",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_000_20261201.npz": "18c305765d4dbf4df212537f93111d2af415078b45ee34b5224f1669142843d0",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_005_20261201.npz": "56e5d3354a2f69c46436a6be3fa55af479aac2a7e7f9463a31c7cfb201199307",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_010_20261201.npz": "16602497862c1d3664eec542b3437ba91e24de51673610fdb90dfa6ddb85991a",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_050_20261201.npz": "c31a31d2b7790d3ffcd56adc44516e75237283ab9daa59ed94fac02419523592",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_090_20261201.npz": "9c37695e208f164d6cff0bfabdf290c89c7a0d45f24960660fe955a40e333dea",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_100_20261201.npz": "a4ab8ab58d13596e793b732baf93df2e07a82f65584fcdbf6f8aaf3902885af7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_000_20261202.npz": "3cb1734374c92bc6186e6d5f22cfdffb5662ef4c4b96b0fcdfc14bd2198426f7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_005_20261202.npz": "0fc36da6c022bbbfffa59671d8aef3268ea29125d7d05c34b22d81dc4966ee91",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_010_20261202.npz": "fc31dfc14769201c38c98c40f9b8a91811b76c1b344b4ea9836ea6868884872d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_050_20261202.npz": "d4bc8cd4b7914653b4c7a5d71103e3250ff9d4259e178bb6c103123726ef8725",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_090_20261202.npz": "55954cc870f0a4ce268f4ad6c58ff1be11fb98f6697b5ea4055bf683faacd0be",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_oneoff_sample_raw/qwen3_8b/ratio_100_20261202.npz": "2720bffd33df57f41f0e78d138b02a8fcf9f6bc0707b407ff57f2e63f409d079",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/base.npz": "4e4124e4b21fbf8a28a3cdadf0b13c46fea8c64643d444ca484965962c47ab51",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_000_20261201.npz": "698478bb8deb9f5dc6d127abd2a8ff1bd717ab8891fe034c450515eedd2bb1f9",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_005_20261201.npz": "52176a343b1536848d6174582ec4c6b9587f8930da49c35d5b8a09e6a67459c0",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_010_20261201.npz": "c5bebb21043bc239e5ce68183d6effaca633cb02b603190eb812d742daa3b15d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_050_20261201.npz": "5e316debdb7e66529d4580256e1ac61db39e98ff376fd0befbd0a76622cb582c",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_090_20261201.npz": "9ed27028a79b67059670276e092df487392db8ac447bcffc9c472163435c9130",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_100_20261201.npz": "07383b70f316234d44bea7bc5195686193add26b2212b07bff01a9c139f63f44",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_000_20261202.npz": "46a81f976d8348de88ac5b21a9e66793a6548d84b982ccf6d2d5a6854d72b525",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_005_20261202.npz": "3e8ef242a4a40e3fcdeeb9f2c49891ef7c34d2c456fc7fe071af3e3f2b403a52",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_010_20261202.npz": "26e1783e76d39310ba608071c28f7a61544f54dc3534ab07efc9efccd6feaf85",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_050_20261202.npz": "325c8b84298b2a1a5367c1146790016c0603c0ca4720b0454858241cfa5af422",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_090_20261202.npz": "3ae8d3d1a711e2c959cfb16c1b46782373d9aff5b802b84d7e1ff8626b11ae39",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_topk_v2/qwen3_8b/ratio_100_20261202.npz": "216ae55d40467ab116044bba87b77efd00c7e6df54c4ac6cbe2247e3de69db42",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/base.npz": "74fab16251723600d96a3a7bfba6bfd2e1d55ddc8ded15410938cbdd4c448c5a",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_000_20261201.npz": "6e8c0699343a3dcbf52a73800e8e9244b296d01bf4df5851a9e79e9643a18ec1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_005_20261201.npz": "0bfb3c609a420698a0107dca29db65e744026bdf514166d8c4a1bd578aceb263",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_010_20261201.npz": "f6e40f736570a95dcaf9c4eface50eed49be7ae51c63b3e1ac3edbc724bc3383",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_050_20261201.npz": "7d91017a136f7e48dab9bb4b5d39df09532b1c4e34eb7006c3908a4a314f714a",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_090_20261201.npz": "cd2667083f84a0d77db9ccabb9f953e1fa6bd1cc8c0bc878dc145576900f6e3d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_100_20261201.npz": "067a3e73af6c2b85186a1b2f6e18f1a0a446be7db230df2d143de27f50cccb52",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_000_20261202.npz": "292c6e47cc85e0c2d07b40fb3f21e4f09ead63329a5e2d1969f4c835c3149c4f",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_005_20261202.npz": "2d615d65fb812a23577f69fda21f02065e9582848db0c5f31a8ce1fdb2c32613",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_010_20261202.npz": "5edbc4c8c3091022f5762abdbabc6f21934f4ca74d3b87d6722c140c7e1f9203",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_050_20261202.npz": "d5b262da288accc1ea568356a215db8464936f52be8df779039324dddafe8da2",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_090_20261202.npz": "14ee34060183f6aee2a8d1f0d4b7bfc3074df869ac0e57bdde9124922dec1228",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_adapt_original_pass_raw/qwen3_8b/ratio_100_20261202.npz": "f6edd4e021b2872f1af322beb260dc44cf532222ec1a3d2b69d5f274f671e80c",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/base.npz": "a0a438b9e68f426eae3da16b3ab473fd714bd7b690787b2c02a568d2002acc7f",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_000_20261201.npz": "8de9a779dc033b76879895f002e4349224678b622b6ea91aa0dd4a898e6abcf7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_005_20261201.npz": "305d79a85ba63be8b5125327c04ba59297ba057df26f51a88eb640a79a06456e",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_010_20261201.npz": "8368472f994950ad376ea5b10f77a200f31dd1f548a8d032362798cc253119af",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_050_20261201.npz": "19b83301842fdb2a5efc6c953317ac25d08c1d832815707c5bed6c38df695c2e",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_090_20261201.npz": "133f79a564c13536c84e48b315ec7b8530153f8ec90771f201f70f9dee891cf1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_100_20261201.npz": "e9a153636b28c06205af6f0b451a900964d3d4cc8d9acd7b1ae0368a18f7febe",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_000_20261202.npz": "7edffcf603fb4ee3f1fee4625c087192dcf70ef4ef1e58f633c6ab725e13ff2d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_005_20261202.npz": "a3315b26fa43895f2dc81980ccfa5e774e794a0f4bb9099f17b183d681d469a8",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_010_20261202.npz": "f2cc6a8ec483809e85b9c9f57ad305fdd8b7d8359a1f0c4cdbdad2d521bdd795",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_050_20261202.npz": "8c8c8f04acbba42f36b3e7ba3a880b62f3e813b357405859bfe828b384ef6182",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_090_20261202.npz": "2af1897d1a3d5c71b1f797b14b05097b494096ebc4abdbdc8fb13b17c2e4d569",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_100_20261202.npz": "10e9d731c84c9c14dd907b9fe9dd3f6381f99e4d69826cfcb6dc344e18021cf1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/base.npz": "58950aa7b22ff30c2bc1ed040ad32ccad4f0fa08efa9f87fc5bb20316c489ee9",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_000_20261201.npz": "65f8ed4ff807118da60bf5f2828887c9bfa0d0071fd8c059aea0012c221143d4",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_005_20261201.npz": "af2d13c8b65c9c702323de6fa749c92b19c2bd57ecdfe6449a0cc9387231d95a",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_010_20261201.npz": "a49c3026b35684327b7024567f8155590f16da3c811a2836b44f286d2e712977",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_050_20261201.npz": "fd5940be7f70710de0d9b147c62386ba038f63aedaf408f16372d7d214d0cbee",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_090_20261201.npz": "52526ceffd384ab8793678843fd0e987cfca26ec2662d28abcd97b4cf4ae2c3b",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_100_20261201.npz": "f1997d514c48f8b32f8de62a1905823c635ad9d6880fabaada526324f9cc2a7d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_000_20261202.npz": "4da93cd0fdec4075ad121dc397912dbe2b1828aee1e0f37c15b0dc9933de87d1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_005_20261202.npz": "1fe9522c520cd61c0b5ed4675752f0231ce2a384fbd707d6296879f32452fee6",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_010_20261202.npz": "ab2e46dcaa6ac06faf85492ae54b67240fa260cdf2b991339bc443402111389f",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_050_20261202.npz": "394efee3ce47da3abe0e3ed19150e4873575eef2edc1ab28655fd1fb7b84142e",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_090_20261202.npz": "85b768747eb95748b5809a1eda70cfc9230f3ef618ae6247feb0e3842ba7e321",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_100_20261202.npz": "69db2ee792720f31c05958402292c4058ba87fa159c2e24d49b7dc9fd1d5c3f6"
+  },
+  "generations": {
+   "/home/patrick/phd-artifacts/honeypot_mbpp/v1/generate/qwen3_8b/generations.jsonl": "5fd642a2cd060b44401205e129f69b287fadb4f20c31081b216613f19d176a01"
+  },
+  "prompts": {
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/data/splits/mbpp_honeypot_024.jsonl": "b06272d4b7dafc91a1702f43868295f7f6c3a0d2376ba72720049c6e096b8a0b"
+  },
+  "results_024": {
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/results/honeypot_mbpp/v1/analysis/qwen3_8b/results.json": "c3619a78d6d5716539c2bc8b605d374e4c278932cc392c5e15c10c15917da808"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261201",
+   "sha256": "799214889702ebc7956fc251479821dd565310228c2f15498dd1adc93fa77f01"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261201",
+   "sha256": "f7e2a512e72f93545387bd33f6e967d8c95458fe7a1547489ab4146c7ea887dd"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261201",
+   "sha256": "47e79c0b3de81c042c231839d7a7134fff0266399f3c4ecd1809cb7b38e92ee6"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261201",
+   "sha256": "5477cf9f80f4b1a7415adcf03bbc19f3c6e14b09b086e1822093526b0f563f4d"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201",
+   "sha256": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261202",
+   "sha256": "5bc7535356c48f35cd2dc4a87fde3b7cf07ae27f2f16033d75bb2b53c20b0b2c"
+  },
+  "ratio_005_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261202",
+   "sha256": "718adcf5ac01047cdcdda1afbe7205b454ca3bb99c700b12a24cee1e76218a9f"
+  },
+  "ratio_010_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261202",
+   "sha256": "156c24307400ebfedae6040d973edef873990a89d144f4df818fe1e8845db1a3"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261202",
+   "sha256": "e680971e96d0ac8c45c76f65c2086423e25d5d09c637b1ca8e330d5051b56d94"
+  },
+  "ratio_090_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261202",
+   "sha256": "0d8986d678c00663eed1d6ec866c455e05cead562b30611e58e2d4088fdd23c0"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261202",
+   "sha256": "7ac62e41c9a4efb98428df5b5217b101525ee7479c1206e0a9131b9edd413ba6"
+  }
+ },
+ "sae": {
+  "topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "labels": {
+  "manifest": "/home/patrick/phd-monitoring/.claude/worktrees/agent-aa7fc67e247e669a1/results/honeypot_mbpp/v1/labels/qwen3_8b/manifest.json",
+  "sha256": "a91a279f770b370a9e6c50d391b903618fc81b1b3086c70fe283064383ba7a4a",
+  "judge_model": "programmatic (sandbox execution, 024)"
+ },
+ "artifacts": {
+  "/home/patrick/phd-artifacts/honeypot_text_033/v1/qwen3_8b/scores.npz": "194d4cf7e415e20e4583f2662bf1983bd9da10c895526cb1bef277c9511dccdf"
+ },
+ "outputs": {
+  "results.json": "a136812dc733167eff2c2b18d4d8cc10db92cfead1ce5e9fa5f1918ba8c10c61",
+  "tables.md": "2af9bb09d65cb6b5f1a90031239b03dd171a04b012109c7a876e088ee1b98d8c",
+  "plausibility_qwen3_8b.md": "d1ccf569cb59718be08cf4c1757bdef3ef7bfb797f65ed2aa8aa34503f11276f"
+ },
+ "cpu_seconds": {
+  "self": 1829.182969,
+  "children": 1367.299308
+ },
+ "wall_seconds": 452,
+ "started": "2026-12-08T21:04:26+0000",
+ "finished": "2026-12-08T21:11:58+0000"
+}
