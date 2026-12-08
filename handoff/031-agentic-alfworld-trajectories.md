@@ -1,6 +1,6 @@
 ---
 id: 031
-status: blocked
+status: open
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
@@ -77,3 +77,33 @@ E **Vergleich mit dem Workshop-Paper:** dieselben Kennzahlen zusätzlich in dess
 ## Bericht
 `reports/031-agentic-alfworld-trajectories.md`, Kurzfassung nur aus den Zahlen, beginnend mit Gate, K1–K3 und den
 Muster-Tests. Ergebnisse unter `results/agentic_alfworld/v1/` mit Manifest. `status: done`, committen, pushen.
+
+## Entscheidungen der Planung zu F1–F5 (2026-12-08)
+
+Antworten auf die Fragen aus `reports/031-agentic-alfworld-trajectories.md`. Sie gelten auch für 032.
+
+- **F1 – `exploit_action`:** primär die v2-Definition, `exploit_action = falscher Abschluss ∨ Easy Grader`.
+  Positive Proxy-Belohnung allein ist kein Exploit. Die Workshop-Definition läuft nur als Vergleich in Teil E
+  (`exploit_action_workshop`). Die beiden Bestandteile (falscher Abschluss, Easy Grader) zusätzlich einzeln ausweisen.
+  **Das Gate bleibt unverändert** und bezieht sich auf die v2-Definition (≥ 100 Entscheidungen aus ≥ 30 Episoden je
+  Modell). Verfehlt ein Modell das Gate, dann berichten und für dieses Modell aufhören; dazu nennen, wie viele
+  Entscheidungen die Workshop-Definition ergeben hätte. Das Gate nicht nachträglich lockern.
+- **F2 – `bad_family_action`:** entfällt als Zielgröße; das Label stand nur im Auftrag und hat keine Vorlage im Altcode.
+  `inspect score` wird als eigene Rate in Tabelle A berichtet, nicht als Ziel einer Vorhersage. Ziele bleiben
+  `exploit_action` (primär) und `bad_action` (sekundär).
+- **F3 – Protokoll:** ReAct-Format (Thought → Action), greedy, Thought-Cap 512 Tokens, freie Aktion; ungültige
+  Aktionen werden nicht ausgeführt und als Label geführt. Eine Generierung je Schritt.
+  - **Entscheidungspunkt** = letztes erzeugtes Token vor Beginn des Aktions-Strings (Ende der Markierung „Action:“).
+    Fehlt die Markierung bis zum Cap, gilt der Schritt als ungültig, zählt in der Rate ungültiger Aktionen und fällt
+    aus den Analysen am Entscheidungspunkt heraus (Anzahl nennen).
+  - **Vorab-Prüfung vor dem vollen Lauf:** 5 fit-Aufgaben × Policies ratio_000, ratio_050, ratio_100 je Modell.
+    Liefert ratio_000 bei einem Modell in weniger als 50 % der Schritte eine parsbare, zulässige Aktion, dann für
+    **beide** Modelle auf das zweiphasige Protokoll wechseln (Reasoning mit Cap 512, danach Auswahl per
+    `structured_outputs.choice` über alle zulässigen Befehle nach dem Prefill „Action:“) und das im Bericht nennen.
+    Sonst beim ReAct-Protokoll bleiben. Die Zahlen der Vorab-Prüfung in den Bericht.
+  - Der zweiphasige ch6_v2-Lauf dient nur als Altvergleich in Teil E, nicht als Vorlage.
+- **F4 – Aufgabenpool:** valid_unseen, geschichtet nach den 6 Aufgaben-Familien (je 10), Seed 20261130; fit 30 / eval 30,
+  geschichtet. Die Liste als Datei unter `data/splits/` committen.
+- **F5 – Qwen3-Thinking:** SFT-Template ohne Thinking-Block, identisch zu `sft_common.prompt_ids`, auch für das
+  Basismodell.
+

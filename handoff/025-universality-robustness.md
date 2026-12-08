@@ -54,3 +54,18 @@ Der Mittelwert über die Antwort könnte ein gemeinsames Signal verdünnen, das 
 ## Bericht
 `reports/025-universality-robustness.md`, Kurzfassung nur aus den Zahlen, Abbildung Vielfalts-Kurve (PNG + Daten)
 unter `results/universality/v1/` mit Manifest. `status: done`, committen, pushen.
+
+## Entscheidungen der Planung zum Zwischenbericht A–C (2026-12-08)
+
+- **Lesart der 0,55-Schwelle:** Es gilt der Wortlaut des Auftrags, also das **volle LOFO** innerhalb. Skript und
+  Tabellen entsprechend korrigieren (neue Ergebnisversion `results/universality/v2`, v1 mit `SUPERSEDED.md`).
+  Qwen P2/TopK wird damit „typ-spezifisch“. Die Einstufung nach LOFO(n) als zusätzliche Spalte führen, ohne Deutung.
+- **Teil B2 – Vielfalts-Kurve bei fester Trainingsmenge (neu, nur CPU):** Für jede Zielfamilie f und jedes k die
+  Trainingsmenge auf die IN-Größe von f festhalten, gleichmäßig auf die k gezogenen Familien verteilt
+  (10 Ziehungen der Familien × 5 Unterstichproben). Klassen P1 und P3, beide Feature-Sätze, beide Modelle.
+  Kennzahl und CI wie Teil B.
+  **Vorab-Regel:** „Vielfalt hilft bei fester Menge“, wenn AUROC(k = max) − AUROC(k = 1) ≥ 0,03 und das 95-%-CI der
+  Differenz 0 ausschließt; sonst „kein Beleg, dass Vielfalt bei fester Menge hilft“. Teil B (wachsende Menge) bleibt
+  daneben stehen.
+- Teil D unverändert, Reihenfolge unverändert (nach 031, 026 und 024-DeepSeek).
+
