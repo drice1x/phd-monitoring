@@ -1,6 +1,6 @@
 {
  "limit_usd": 0.6,
- "spent_usd": 0.12188724999999978,
+ "spent_usd": 0.2444989999999999,
  "judge": "gpt-5-mini-2025-08-07",
  "price": "batch = list x 0.5",
  "batches": {
@@ -33,6 +33,35 @@
     "total": 1200
    },
    "finished": "2026-12-08T21:12:54+0000"
+  },
+  "deepseek_r1_distill_llama_8b": {
+   "model": "deepseek_r1_distill_llama_8b",
+   "requests": 1200,
+   "n_per_adapter": 50,
+   "expected_usd": 0.1338,
+   "worst_usd": 0.293,
+   "expected_other_usd": 0,
+   "spent_usd": 0.12261175000000012,
+   "left": 0.4781,
+   "basis": "1.10 x actual/expected 0.1219/0.1685",
+   "input_file": "/home/patrick/phd-artifacts/judge_batches/honeypot_033/submit_deepseek_r1_distill_llama_8b.jsonl",
+   "input_sha256": "b7a20f41ef0c34628ab37389b4396d45f86d7598f974cec156756875008b60f4",
+   "input_file_id": "file-2AnaNxJq5oDZtHwG1cbva2",
+   "batch_id": "batch_6b18738c12a081909e825e552d9137ae",
+   "status": "completed",
+   "submitted": "2026-12-08T21:15:56+0000",
+   "returned": 1200,
+   "fetched": true,
+   "result_files": {
+    "/home/patrick/phd-artifacts/judge_batches/honeypot_033/result_deepseek_r1_distill_llama_8b.out.jsonl": "7141ce84df995d0d24159c7282a1192d981c0b5aadf3c5881975c19f60288fb4"
+   },
+   "expected_returned_usd_no_f": 0.16817675000000004,
+   "request_counts": {
+    "completed": 1200,
+    "failed": 0,
+    "total": 1200
+   },
+   "finished": "2026-12-08T21:24:04+0000"
   }
  }
 }
