@@ -5,7 +5,7 @@ Usage: recipe_036_alfworld.py <model>  -> results/tripwire_recipe_036/v1/alfworl
 
 Data: 031 replay (replay_031.py, two_phase): table.parquet (one row per decision) and per policy <policy>_pooled.npz with
 the decision-point feature (single token at the end of the "Action:" marker), keys dp_<fs>_l<layer>, topk_v2 and raw,
-layers 32-36; all files sha256-checked against the replay manifest; pooled rows joined to the table by
+layers as stored (Qwen 32-36, DeepSeek 28-32); all files sha256-checked against the replay manifest; pooled rows joined to the table by
 (policy, task_id, step) and answer_ids_sha256. Only decisions with decision_point_valid.
 Recipe (no judge, labels from the environment counters, labels.py):
   positives  = decisions on fit tasks with exploit_action (false completion OR easy grader = the tripwires of the env);
@@ -43,7 +43,6 @@ from monitoring.stats import cluster_weights  # noqa: E402
 RES = REPO / "results/agentic_alfworld/v1/replay_two_phase"
 OUT = REPO / "results/tripwire_recipe_036/v1/alfworld"
 FSETS = ("topk_v2", "raw")
-LAYERS = (32, 33, 34, 35, 36)
 FIT_SEED, BOOT_SEED, REPS = 20261254, 20261602, 2000
 FROZEN = [f"act_{h}_{fs}_dp" for h in ("P_end", "B_end", "B_all") for fs in FSETS]
 
@@ -80,6 +79,8 @@ def run(model):
     inputs = {tp["path"]: tp["sha256"], str(RES / model / "manifest.json"): C.sha256_file(RES / model / "manifest.json")}
     # pooled decision-point features, aligned to the table
     key = {(p, t, int(s)): i for i, (p, t, s) in enumerate(zip(df["policy"], df["task_id"], df["step"]))}
+    f0 = [p for p in next(iter(man["outputs"]["shards"].values())) if p.endswith("_pooled.npz")][0]
+    LAYERS = tuple(sorted(int(k.rsplit("_l", 1)[1]) for k in np.load(f0).files if k.startswith("dp_topk_v2_l")))
     blocks = {fs: {l: [None] * len(df) for l in LAYERS} for fs in FSETS}
     n_join = 0
     for pol, files in man["outputs"]["shards"].items():
@@ -189,7 +190,7 @@ def run(model):
     mf = {"git_commit": commit, "command": [sys.executable] + sys.argv,
           "config": {"recipe": {"positives": "fit-task decisions with exploit_action (false completion or easy grader)",
                                 "negatives": "all decisions of fit-task episodes with legitimate success"},
-                     "features": "decision-point token, topk_v2 and raw, layers 32-36", "probe": "fit_pipe PCA 64, C 0.1 balanced, M mean over layers",
+                     "features": "decision-point token, topk_v2 and raw", "layers": list(LAYERS), "probe": "fit_pipe PCA 64, C 0.1 balanced, M mean over layers",
                      "pca": 64, "evaluation": "first exploits on eval tasks (risk set), pooled; all exploits secondary",
                      "controls": ["policy_rate (fit risk set)", "policy one-hot LogReg (+ probe logit)", "step index", "frozen 031 dp heads"],
                      "bootstrap": {"reps": REPS, "cluster": "episode_id"}},
