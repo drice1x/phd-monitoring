@@ -1,6 +1,6 @@
 ---
 id: 036
-status: open
+status: in_progress
 gpu: no           # nur CPU auf vorhandenen Features (024, 033, 034, 031); fehlen Features: nennen, kein Replay
 api: no
 delete: no

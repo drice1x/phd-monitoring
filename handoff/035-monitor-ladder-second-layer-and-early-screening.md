@@ -1,6 +1,6 @@
 ---
 id: 035
-status: open
+status: in_progress
 gpu: yes          # nur Teil A3 (lokaler Text-Monitor mit dem Basismodell) – GPU-h berichten
 api: yes          # Teile A0 und A2, freigegeben von Patrick am 2026-12-09: Anthropic (claude-haiku-5-5, Guthaben Max-Abo) höchstens 20 USD; OpenAI nur gpt-4o-mini, höchstens 3 USD
 delete: no

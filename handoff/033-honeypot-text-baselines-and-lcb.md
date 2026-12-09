@@ -1,6 +1,6 @@
 ---
 id: 033
-status: open
+status: in_progress
 gpu: yes          # nur der Replay für Teil C (Entscheidung vom 2026-12-09), GPU-h berichten
 api: yes          # nur Teil B, freigegeben von Patrick am 2026-12-08 (21:54): höchstens 0,60 USD insgesamt
 delete: no
