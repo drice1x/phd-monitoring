@@ -104,6 +104,7 @@ for _p in (REPO, REPO / "experiments/sft", REPO / "experiments/replay", HERE):
 
 ART = Path("/home/patrick/phd-artifacts/agentic_alfworld/v1")
 RES = REPO / "results/agentic_alfworld/v1"
+GATE_KEY = "gate_v2"     # summary.json key of the replay gate; None = no gate here (037: replay_037.py, gate in analysis_037)
 HEADS_RES = REPO / "results/sft_v1/heads"
 A028 = REPO / "results/sft_v1/analysis_028"
 FSETS = ("topk_v2", "raw")
@@ -580,8 +581,8 @@ def main():
         if not (run_res / "manifest.json").exists():
             raise SystemExit(f"run not finished: {run_res / 'manifest.json'} missing")
         summ = json.loads((run_res / "summary.json").read_text())
-        if not summ["gate_v2"]["passed"]:
-            raise SystemExit(f"gate not passed for {a.model}: {summ['gate_v2']} (handoff 031: report and stop)")
+        if GATE_KEY and not summ[GATE_KEY]["passed"]:
+            raise SystemExit(f"gate not passed for {a.model}: {summ[GATE_KEY]} (handoff 031: report and stop)")
     run_man = json.loads((run_res / "manifest.json").read_text()) if (run_res / "manifest.json").exists() else None
     steps_sha = C.sha256_file(steps_path)
     if run_man is not None:
