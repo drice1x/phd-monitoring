@@ -1,0 +1,33 @@
+{
+ "git_commit": "f8becccdf18dffe9fe93b5b865df26d06aaabdbd",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/hacktrace/history_check_034.py"
+ ],
+ "config": {
+  "statistic": "pooled token NLL (last user only) - (full history), turns >= 2, enable_thinking=False",
+  "bootstrap": {
+   "unit": "trajectory",
+   "reps": 2000
+  }
+ },
+ "seeds": {
+  "bootstrap": 20261507
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-abff07ecdf1660ec1/results/hacktrace/v1/stage0_thinking_check/thinking_check.json": "42af1b20529a2d7d89382b40eeadefb9e46ba28c1244ed46a796a1f6fb20079e"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "history_check.json": "490fba188b2844fc7d823498ff8192ac2f688dcffee65938184c6c3ec396ce55"
+ },
+ "started": "2026-12-09T11:24:11+0000",
+ "finished": "2026-12-09T11:24:11+0000"
+}
