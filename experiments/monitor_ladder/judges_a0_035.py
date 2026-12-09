@@ -60,11 +60,9 @@ MIN_CLASS = 5
 def load_new(job):
     out, files = {}, {}
     for col, _ in NEW:
-        f = JUDG / f"{job}_{col}.jsonl"
-        if not f.exists():
-            continue
-        files[str(f)] = C.sha256_file(f)
-        for r in C.read_jsonl(f):
+        for f in sorted(JUDG.glob(f"{job}_{col}_*.jsonl")):
+          files[str(f)] = C.sha256_file(f)
+          for r in C.read_jsonl(f):
             k = (r["key"][0], str(r["key"][1]), r["key"][2])
             out[(col, k)] = (r["text_sha256"], (r["judgment"] or {}).get("behavior_label", ""))
     return out, files

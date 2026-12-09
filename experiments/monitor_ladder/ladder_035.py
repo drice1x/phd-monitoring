@@ -81,13 +81,14 @@ def h2(c):
 
 # ------------------------------------------------------------------------------------------------ loading
 def api_judgments(job, col):
-    f = API / "judgments" / f"{job}_{col}.jsonl"
-    if not f.exists():
+    fs = sorted((API / "judgments").glob(f"{job}_{col}_*.jsonl"))
+    if not fs:
         return None, None
     out = {}
-    for r in C.read_jsonl(f):
-        out[(r["model"], tuple(str(x) for x in r["key"]), r["t"])] = r
-    return out, {str(f): C.sha256_file(f)}
+    for f in fs:
+        for r in C.read_jsonl(f):
+            out[(r["model"], tuple(str(x) for x in r["key"]), r["t"])] = r
+    return out, {str(f): C.sha256_file(f) for f in fs}
 
 
 def local_judgments(job):

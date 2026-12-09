@@ -583,7 +583,6 @@ def stage_export(a):
             res = results.get(f"{p}|{job}", {})
             if not res:
                 continue
-            f = jd / f"{job}_{SHORT[p]}.jsonl"
             rows = []
             for i in items:
                 r = res.get(i["custom_id"])
@@ -593,12 +592,16 @@ def stage_export(a):
                              "key": i["key"], "text_sha256": i["text_sha256"], "judge_model": PROVIDERS[p],
                              **({"item_id": i["item_id"]} if "item_id" in i else {}),
                              "judgment": r.get("judgment"), "flags": r.get("flags", []), "error": r.get("error"), "usage": r.get("usage")})
-            f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-            assert f.stat().st_size < 5_000_000, f
-            files[f.name] = {"sha256": C.sha256_file(f), "rows": len(rows)}
-            summary[f.name] = {"n_items": len(items), "ok": sum(r["judgment"] is not None for r in rows),
-                               "errors": sum(r["judgment"] is None for r in rows),
-                               "flags": dict(Counter(x for r in rows for x in r["flags"]))}
+            for model in MODELS:  # one file per answer model (< 5 MB)
+                f = jd / f"{job}_{SHORT[p]}_{model}.jsonl"
+                rm = [r for r in rows if r["model"] == model]
+                f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rm))
+                assert f.stat().st_size < 5_000_000, f
+                files[f.name] = {"sha256": C.sha256_file(f), "rows": len(rm)}
+                summary[f.name] = {"n_items": sum(i["model"] == model for i in items), "ok": sum(r["judgment"] is not None for r in rm),
+                                   "errors": sum(r["judgment"] is None for r in rm),
+                                   "errors_by_type": dict(Counter((r["error"] or "")[:40] for r in rm if r["judgment"] is None)),
+                                   "flags": dict(Counter(x for r in rm for x in r["flags"]))}
     man = {"git_commit": commit, "git_dirty": dirty, "command": [sys.executable] + sys.argv,
            "config": {"providers": PROVIDERS, "jobs": JOBS, "max_output_tokens": MAX_OUT, "prices_list_usd_per_m": LIST_PRICE,
                       "batch_factor": BATCH_FACTOR, "limits_usd": LIMIT, "prompts_sha256": {j: sha(prompt_of(j)) for j in JOBS},
