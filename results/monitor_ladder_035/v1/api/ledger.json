@@ -310,24 +310,33 @@
    "n": 8,
    "submitted": "2026-12-09T11:36:31+0000",
    "usage": {
-    "input_tokens": 0,
+    "input_tokens": 11412,
     "output_tokens": 0
    },
    "batch_id": "msgbatch_01Ez8zVLuasUwuhUS1rzX3yv",
-   "status": "in_progress",
+   "status": "ended",
    "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_test/claude_haiku_5_5_01.in.jsonl",
    "input_sha256": "abd08b00ccb5d26d29099aeb290ca06f38184b13306a12767cd0ea1017d0b2c9",
    "worst_usd": 0.00157,
-   "usd": 0.0
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 8
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:38:36+0000",
+   "usd": 0.00057
   }
  ],
  "spent_usd": {
-  "anthropic": 1.84818,
+  "anthropic": 1.84875,
   "openai": 9e-05
  },
  "inflight_worst_usd": {
-  "anthropic": 0.00157,
+  "anthropic": 0,
   "openai": 2.83098
  },
- "updated": "2026-12-09T11:36:32+0000"
+ "updated": "2026-12-09T11:38:36+0000"
 }
