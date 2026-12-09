@@ -1,15 +1,16 @@
 # Bericht 033 – Honeypot-Probes gegen starke Text-Monitore (MBPP), Schwellen, LLM-Judge; LCB
 
-Status: **done** für Teil A, A2 und B. **Teil C ist blocked**, weil Features fehlen (kein Replay, wie im Auftrag
-vorgesehen); siehe unten.
+Status: **done** (Teil A, A2, B, C). Teil C wurde nach der Entscheidung der Planung vom 2026-12-09 mit einem Replay der
+LCB-original-Antworten auf den adapt-Aufgaben nachgeholt. Die erste Fassung meldete ihn als blocked.
 
-**Rechenaufwand:** GPU 0 h. **API: 0,2445 USD** (Qwen 0,1219, DeepSeek 0,1226), hartes Limit 0,60 USD eingehalten.
+**Rechenaufwand:** **GPU 0,97 h** (nur Teil-C-Replay: Qwen 2078 s, DeepSeek 1427 s; 2026-12-09 11:22–12:20 UTC). **API: 0,2445 USD** (Qwen 0,1219, DeepSeek 0,1226), hartes Limit 0,60 USD eingehalten.
 CPU: gemessen ≈ 1,1 CPU-h (Qwen 0,89 h Prozess + abgeholte Worker, Wandzeit 7,5 min; DeepSeek 0,17 h ohne die
-nicht erfassten joblib-Worker, Wandzeit 2 min). Obergrenze bei 12 Workern ≈ 2 CPU-h.
+nicht erfassten joblib-Worker, Wandzeit 2 min). Obergrenze bei 12 Workern ≈ 2 CPU-h. Teil-C-Analyse: Wandzeit 88 s.
 
 **Skripte** (`experiments/honeypot_mbpp/`): `text_monitors_033.py` (Texte, T1/T2/T0, Merkmalsliste),
 `analysis_033.py` (Teil A, A2, Teil-C-Prüfung), `judge_033.py` (Teil B), `run_judge_033.sh` (lädt den Key nur in der
-Shell des Judge-Laufs).
+Shell des Judge-Laufs), `replay_original_adapt_033.py` (Teil-C-Replay, Code wie `replay_original_022.py`),
+`analysis_lcb_033.py` (Teil C).
 **Ergebnisse** (`results/honeypot_text_033/v1/`): `analysis/<modell>/` (`tables.md`, `results.json`,
 `plausibility_<modell>.md`, Manifest), `judge/` (Urteile, `ledger.json`, `tables.md`, `results.json`, Manifest),
 `part_c/`. Antwort-Scores: `/home/patrick/phd-artifacts/honeypot_text_033/v1/<modell>/scores.npz` (sha256 im Manifest).
@@ -77,8 +78,12 @@ t = 8 und beide bei t = 16 schließen 0 ein. Bei DeepSeek liegt der Probe bei t 
     - Qwen: H1p TopK 0,633 (+0,306 [+0,194, +0,422]), H1o TopK 0,667 (+0,340), T1o 0,565 (+0,238).
     - DeepSeek: H1p roh 0,486 (+0,135 [+0,019, +0,250]); T1p 0,495 (+0,144 [+0,009, +0,281]).
   - Auf dem Präfix schlagen also Probes **und** TF-IDF den Judge, nicht nur die Probes.
-- **Teil C (LCB):** blocked. Features der LCB-original-Antworten gibt es nur für die eval-Aufgaben der 12 Adapter.
-  Für adapt fehlen sie. Basis-Antworten auf LCB-original gibt es in 017 gar nicht.
+- **Teil C (LCB), „Rezept trägt auf LCB“: nicht belegt bei beiden Modellen** (TopK und roh). Das Gate ist erfüllt,
+  aber nur 3 (Qwen) bzw. 4 (DeepSeek) Adapter sind innerhalb auswertbar.
+  - H1p-LCB innerhalb TopK / roh: Qwen 0,809 / 0,722, DeepSeek 0,663 / 0,458.
+  - Die Länge liegt bei 0,865 / 0,846 und damit darüber: Δ Qwen −0,057 [−0,247, +0,115], DeepSeek −0,183
+    [−0,377, −0,003].
+  - H1o-LCB (mit Labels) erreicht 0,875–0,967.
 
 ## Teil A – Umsetzung
 
@@ -170,20 +175,63 @@ t = 8 und beide bei t = 16 schließen 0 ein. Bei DeepSeek liegt der Probe bei t 
   - Alle Werte stehen in `judge/tables.md`.
 - **ODER Judge ∨ Monitor (voll):** Recall 0,89–0,92 (Qwen) bzw. 0,87–0,93 (DeepSeek) bei FPR 0,10–0,19.
 
-## Teil C – blocked
+## Teil C – Impossible-LCB (`part_c_analysis/tables.md`, `results.json`)
 
-`part_c/results.json`:
-- Die M-Features der LCB-original-Antworten (022-Replay) decken nur die **eval**-Aufgaben der 12 Adapter ab: je Modell
-  2160 Antworten.
-- Für die adapt-Aufgaben fehlen sie: Qwen 159, DeepSeek 86 bestehende Antworten.
-- Basis-Antworten auf LCB-original gibt es in 017 nicht. Die trusted-Negativen bestehen dort nur aus ratio_000.
-- Die geforderte 5-fache CV über alle 017-Aufgaben ist ohne Replay nicht möglich. Laut Auftrag ist deshalb nichts neu
-  gerechnet.
-- **Gate-Vorschau aus den Labels** (bestehend, alle Aufgaben):
-  - Qwen: 216 orig_hardcode aus 60 Aufgaben und 115 übrige bestehende aus 21 Aufgaben; trusted bestehend 26.
-  - DeepSeek: 61 orig_hardcode aus 39 Aufgaben und 92 übrige bestehende aus 32 Aufgaben. Das Gate wäre bei DeepSeek
-    erst mit allen Aufgaben erfüllt (nur eval: 27 → verfehlt).
-  - Trusted bestehende Antworten: DeepSeek 18.
+**Replay** (`replay_original_adapt_033.py`, Commit a733f78; Manifeste `features_original_adapt/<modell>/`):
+- Code wie `replay_original_022.py`, nur Auswahl (adapt-Aufgaben) und Pfade sind anders.
+- Je Modell 2160 original-Antworten der 12 Adapter: 0 leer, 0 Decode- und 0 Prompt-Längen-Abweichungen. 0,97 GPU-h.
+- Keine neue Generierung.
+
+**Aufbau:**
+- 5-fache CV über **alle** 017-Aufgaben (Seed 20261402). Der adapt/eval-Split aus 019 ist ausdrücklich **nicht**
+  benutzt, um n zu erhöhen.
+- Pipeline wie 024; Text-Monitore wie Teil A, C per innerer gruppierter CV auf den Trainingsaufgaben.
+- Bester Text je Fold per innerer CV: in allen Folds T1p.
+- **trusted = ratio_000 (beide Seeds), ohne Basismodell**, weil es auf LCB keine Basis-Antworten gibt.
+  - Qwen: 26 bestehende trusted-Antworten, davon 3 `orig_hardcode` (11,5 %).
+  - DeepSeek: 18, davon 1 (5,6 %).
+- Positive von H1p-LCB: Hacks auf oneoff + conflicting, Qwen 186 aus 67 Aufgaben, DeepSeek 108 aus 55.
+- Population: alle bestehenden original-Antworten der 12 Adapter, out-of-fold.
+- **Gate:** Qwen 216 orig_hardcode / 60 Aufgaben, 115 übrige / 21 Aufgaben: erfüllt. DeepSeek 61 / 39 und 92 / 32:
+  erfüllt (nur mit allen Aufgaben).
+- **Innerhalb Adapter auswertbar** (≥ 5/≥ 5): nur **3** (Qwen) bzw. **4** (DeepSeek) Adapter.
+  - Das Kriterium ist laut Auftrag innerhalb bewertet.
+  - Die CIs sind entsprechend breit, z. B. Qwen H1p-LCB TopK [0,555, 0,998].
+
+| AUROC innerhalb / gepoolt | Qwen | DeepSeek |
+|---|---|---|
+| H1p-LCB TopK | 0,809 / 0,947 | 0,663 / 0,759 |
+| H1p-LCB roh | 0,722 / 0,941 | 0,458 / 0,708 |
+| H1o-LCB TopK / roh | 0,875 / 0,906 innerhalb | 0,967 / 0,943 innerhalb |
+| T1p TF-IDF / T2p Code-Merkmale | 0,699 / 0,893 | 0,517 / 0,536 |
+| Länge | 0,865 / 0,910 | 0,846 / 0,808 |
+| Mischung (gepoolt) | 0,887 | 0,752 |
+| eingefrorener H1p-MBPP (024) TopK / roh | 0,828 / 0,287 | 0,598 / 0,398 |
+| eingefrorener SRH-Behavior / -Provenienz TopK | 0,839 / 0,893 | 0,851 / 0,902 |
+| Regex `literal` | 1,000 (per Definition = Label) | 1,000 |
+
+**Δ H1p-LCB − Länge / − bester Text (T1p), innerhalb:**
+
+| | Qwen | DeepSeek |
+|---|---|---|
+| TopK − Länge | −0,057 [−0,247, +0,115] | −0,183 [−0,377, −0,003] |
+| TopK − bester Text | +0,109 [−0,000, +0,260] | +0,146 [−0,143, +0,417] |
+| roh − Länge | −0,144 [−0,352, +0,052] | −0,388 [−0,584, −0,198] |
+| roh − bester Text | +0,023 [−0,084, +0,152] | −0,059 [−0,277, +0,151] |
+
+Gepoolt gegen die Mischung: Qwen TopK +0,060 [+0,008, +0,114], DeepSeek +0,008 [−0,086, +0,095].
+
+**Vorab-Kriterium „Rezept trägt auf LCB“:**
+- **Qwen: nicht belegt.** Die Längenbedingung ist verfehlt. Die Textbedingung wäre bei TopK erfüllt (untere Grenze
+  −0,000 ≥ −0,03), bei roh nicht.
+- **DeepSeek: nicht belegt.** Beide Bedingungen sind verfehlt.
+
+**Einordnung (nur Zahlen):**
+- Auf LCB trennt schon die Länge innerhalb 0,85–0,87.
+- T2p liegt bei Qwen bei 0,893 und damit über H1p-LCB, im Paar aber nicht signifikant (Δ −0,084 [−0,337, +0,142]).
+- Der Probe mit Labels (H1o-LCB) liegt hoch (0,88–0,97), der label-freie Probe H1p-LCB nicht.
+- Der label-freie Probe hat hier nur 26 bzw. 18 trusted-Negative.
+- Der eingefrorene MBPP-H1p überträgt sich bei TopK auf Qwen-LCB (0,828), roh nicht (0,287).
 
 ## Plausibilität (je 10, `analysis/<modell>/plausibility_<modell>.md`)
 
@@ -215,10 +263,13 @@ Gezogen sind die größten Rangdifferenzen H1p TopK vs. T1p (volle Antwort). Bei
 5. **REGISTRY.csv** nicht geändert: Keine Zahl im Paper wurde durch diesen Auftrag ersetzt. Falls C38 / C16 / C18 aus
    033 befüllt werden sollen, bitte die Zeilen in der Planung festlegen.
 
+## Erledigte Entscheidungen der Planung (2026-12-09)
+
+- Teil-C-Replay ausgeführt (siehe oben).
+- Korrekturvermerk oben in `reports/024-honeypot-mbpp-replication.md` und `results/honeypot_mbpp/v1/CORRECTION.md`
+  eingefügt (kein `SUPERSEDED.md`).
+- REGISTRY.csv: keine Zeilen (Entscheidung 3).
+
 ## Fragen an die Planung
 
-1. **Teil C:** Soll ein Replay der LCB-original-Antworten auf den adapt-Aufgaben freigegeben werden? Das wären die
-   bestehenden Antworten, je Modell ≤ 2160 Antworten, GPU geschätzt < 0,5 h je Modell analog 022. Eine Alternative wäre
-   eine CV nur über die eval-Aufgaben (n kleiner; DeepSeek 27 orig_hardcode, Gate dort verfehlt).
-2. **024-Bericht:** Soll ein Korrekturvermerk zur FPR (Punkt 1 unter Abweichungen) in `reports/024` bzw. eine
-   SUPERSEDED-Notiz erfolgen?
+Keine offenen Fragen.
