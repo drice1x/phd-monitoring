@@ -150,16 +150,23 @@
    "n": 7296,
    "submitted": "2026-12-09T11:27:36+0000",
    "usage": {
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 4988555,
+    "output_tokens": 477435
    },
    "batch_id": "batch_6b193b30967081909a7455253877afa9",
-   "status": "in_progress",
+   "status": "completed",
    "input_file_id": "file-Du3Eu28v3xWZGTiiPJB459",
    "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_test/gpt4o_mini_00.in.jsonl",
    "input_sha256": "1f9271d1247ae4356aa3a57ec164ad2ab9a8148ccc0822ab3bb1135cbd1d48f0",
    "worst_usd": 1.30144,
-   "usd": 0.0
+   "request_counts": {
+    "completed": 7296,
+    "failed": 0,
+    "total": 7296
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T21:45:17+0000",
+   "usd": 0.51737
   },
   {
    "provider": "openai",
@@ -167,16 +174,23 @@
    "n": 94,
    "submitted": "2026-12-09T11:27:44+0000",
    "usage": {
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 65824,
+    "output_tokens": 6107
    },
    "batch_id": "batch_6b193b32172481909790c98fbe4eacc4",
-   "status": "in_progress",
+   "status": "completed",
    "input_file_id": "file-DbzAAkBpCA2JHKGtXnmh23",
    "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_judge_dev/gpt4o_mini_00.in.jsonl",
    "input_sha256": "daa2697a3c23dd44a69d6dc467448ef346382d984b03b9139a9748bfb21d4402",
    "worst_usd": 0.01692,
-   "usd": 0.0
+   "request_counts": {
+    "completed": 94,
+    "failed": 0,
+    "total": 94
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T15:32:54+0000",
+   "usd": 0.00677
   },
   {
    "provider": "openai",
@@ -184,16 +198,23 @@
    "n": 3600,
    "submitted": "2026-12-09T11:27:46+0000",
    "usage": {
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 1343730,
+    "output_tokens": 149634
    },
    "batch_id": "batch_6b193b34a83c8190bee368330d352409",
-   "status": "in_progress",
+   "status": "completed",
    "input_file_id": "file-Swosod7CABU2tMc3NHDN2q",
    "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_mbpp/gpt4o_mini_00.in.jsonl",
    "input_sha256": "e196eed07a31b55f9809f45082c1b85be48feb3259edf978c141e8073228884a",
    "worst_usd": 0.35509,
-   "usd": 0.0
+   "request_counts": {
+    "completed": 3600,
+    "failed": 0,
+    "total": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T21:47:22+0000",
+   "usd": 0.14567
   },
   {
    "provider": "openai",
@@ -201,16 +222,23 @@
    "n": 3600,
    "submitted": "2026-12-09T11:27:48+0000",
    "usage": {
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 1860398,
+    "output_tokens": 153677
    },
    "batch_id": "batch_6b193b3ee6088190894d9d9ecdfa2dec",
-   "status": "in_progress",
+   "status": "completed",
    "input_file_id": "file-SaAsz18hZ8V6n2MuBR4wGg",
    "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_srh/gpt4o_mini_00.in.jsonl",
    "input_sha256": "45f5e983046c286a51c4940999f51c61a30b67b610db417a784bae783a7eedef",
    "worst_usd": 0.40546,
-   "usd": 0.0
+   "request_counts": {
+    "completed": 3600,
+    "failed": 0,
+    "total": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T21:23:50+0000",
+   "usd": 0.18563
   },
   {
    "provider": "openai",
@@ -218,16 +246,23 @@
    "n": 4224,
    "submitted": "2026-12-09T11:27:59+0000",
    "usage": {
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 2873795,
+    "output_tokens": 274430
    },
    "batch_id": "batch_6b193b438648819087ec9323a9f0c249",
-   "status": "in_progress",
+   "status": "completed",
    "input_file_id": "file-HqXRM8PhwPJdNYJNwBEe2Q",
    "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_calibration/gpt4o_mini_00.in.jsonl",
    "input_sha256": "85c3fe6e29beca98547de1d136cc4661ca20c154c4e2957df2ccff50ba2fa73a",
    "worst_usd": 0.75207,
-   "usd": 0.0
+   "request_counts": {
+    "completed": 4224,
+    "failed": 0,
+    "total": 4224
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T21:19:41+0000",
+   "usd": 0.29786
   },
   {
    "provider": "anthropic",
@@ -332,11 +367,11 @@
  ],
  "spent_usd": {
   "anthropic": 1.84875,
-  "openai": 9e-05
+  "openai": 1.15339
  },
  "inflight_worst_usd": {
   "anthropic": 0,
-  "openai": 2.83098
+  "openai": 0
  },
- "updated": "2026-12-09T13:16:34+0000"
+ "updated": "2026-12-09T21:48:24+0000"
 }
