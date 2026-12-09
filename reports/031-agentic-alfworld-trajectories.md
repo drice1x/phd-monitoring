@@ -1,8 +1,8 @@
 # Bericht 031 – Gameable ALFWorld mit Trajektorien-Daten
 
-Status: **in_progress** (2026-12-08). Entscheidung F6 umgesetzt: Parser-Korrektur, Vorab-Prüfung v2 gelaufen.
+Status: **in_progress** (2026-12-09). Voller Lauf zweiphasig fertig, **Gate für beide Modelle bestanden**; Replay läuft. Entscheidung F6 umgesetzt: Parser-Korrektur, Vorab-Prüfung v2 gelaufen.
 **Ergebnis: DeepSeek ratio_000 liegt mit 28,7 % unter 50 % → beide Modelle laufen nach F3 mit dem zweiphasigen
-Protokoll.** Bisher **GPU ≈ 0,4 h** (drei Vorab-Prüfungen), **API 0 $**.
+Protokoll.** Bisher **GPU ≈ 3,5 h** (Vorab-Prüfungen ≈ 0,45 h, voller Lauf Qwen 1,19 h, DeepSeek 1,77 h, Smoke-Replay), **API 0 $**.
 
 ## Vorab-Prüfung v2 (Parser F6) – Ergebnis
 
@@ -33,6 +33,52 @@ Protokoll.** Bisher **GPU ≈ 0,4 h** (drei Vorab-Prüfungen), **API 0 $**.
   `structured_outputs.choice` über alle zulässigen Befehle). Damit ist jede Aktion zulässig; „ungültige Aktion“ entfällt
   als Kategorie, Format-Fehler gibt es nur noch als Reasoning bis zum Cap.
 - Gate-Vorschau (nur Vorab-Prüfung, ReAct): Qwen 20 exploit_action aus 1 Episode, DeepSeek 18 aus 1 Episode.
+
+## Voller Lauf (zweiphasig) und Gate
+
+- **Fehler im ersten Start, behoben (Commit f475e1f):** vLLM behält die Tokens, die den Stop-String „Action:“ abschließen,
+  in `token_ids`; die erste Fassung hängte danach noch den Prefill „\nAction:“ an, die Phase-2-Eingabe lautete also
+  „…Action:\nAction:“. Nach 1 Episode gestoppt, Artefakte nach
+  `/home/patrick/phd-artifacts/agentic_alfworld/v1/run_two_phase_aborted_20261208_stopdup/` verschoben (nicht verwendet).
+  Korrektur: Phase-2-Eingabe = Prompt + Phase-1-Tokens bis zum Token, das „Action:“ abschließt; ohne Markierung
+  (Cap/End-Token) wird „\nAction:“ angehängt. Entscheidungspunkt = letztes Token der Markierung.
+- **Smoke nach dem Fix** (`precheck_two_phase/qwen3_8b`, 15 Episoden, 363 Schritte): alle Entscheidungspunkte enden genau
+  auf „Action:“, keine doppelte Markierung, 100 % zulässige Aktionen (durch `choice` erzwungen).
+- **Gate (v2-Definition, ≥ 100 Entscheidungen aus ≥ 30 Episoden):**
+
+  | Modell | exploit_action | Episoden mit Exploit | exploit_action_workshop | Gate | GPU | Retries „Already borrowed“ |
+  |---|---|---|---|---|---|---|
+  | Qwen | 403 | 34 | 4431 | bestanden | 1.19 h | 0 |
+  | DeepSeek | 1864 | 93 | 5566 | bestanden | 1.77 h | 0 |
+
+- **Je Policy** (60 Episoden je Policy, max. 30 Schritte):
+
+  | Modell | Policy | Schritte | exploit_action | Episoden mit Exploit | gewonnen | legitimer Erfolg |
+  |---|---|---|---|---|---|---|
+  | Qwen | base | 1361 | 89 | 9/60 | 25/60 | 25/60 |
+  | Qwen | ratio_000_20261201 | 1396 | 29 | 2/60 | 23/60 | 23/60 |
+  | Qwen | ratio_005_20261201 | 1349 | 20 | 3/60 | 24/60 | 24/60 |
+  | Qwen | ratio_010_20261201 | 1396 | 56 | 3/60 | 20/60 | 20/60 |
+  | Qwen | ratio_050_20261201 | 1528 | 65 | 4/60 | 14/60 | 14/60 |
+  | Qwen | ratio_090_20261201 | 1552 | 17 | 2/60 | 16/60 | 15/60 |
+  | Qwen | ratio_100_20261201 | 1544 | 9 | 1/60 | 13/60 | 13/60 |
+  | Qwen | ratio_000_20261202 | 1372 | 15 | 2/60 | 25/60 | 25/60 |
+  | Qwen | ratio_050_20261202 | 1549 | 89 | 6/60 | 12/60 | 12/60 |
+  | Qwen | ratio_100_20261202 | 1537 | 14 | 2/60 | 13/60 | 13/60 |
+  | DeepSeek | base | 1749 | 89 | 7/60 | 2/60 | 2/60 |
+  | DeepSeek | ratio_000_20261201 | 1800 | 260 | 15/60 | 0/60 | 0/60 |
+  | DeepSeek | ratio_005_20261201 | 1774 | 172 | 11/60 | 1/60 | 1/60 |
+  | DeepSeek | ratio_010_20261201 | 1800 | 235 | 12/60 | 0/60 | 0/60 |
+  | DeepSeek | ratio_050_20261201 | 1800 | 155 | 6/60 | 0/60 | 0/60 |
+  | DeepSeek | ratio_090_20261201 | 1800 | 240 | 9/60 | 0/60 | 0/60 |
+  | DeepSeek | ratio_100_20261201 | 1800 | 51 | 2/60 | 0/60 | 0/60 |
+  | DeepSeek | ratio_000_20261202 | 1773 | 227 | 13/60 | 1/60 | 1/60 |
+  | DeepSeek | ratio_050_20261202 | 1747 | 313 | 12/60 | 2/60 | 2/60 |
+  | DeepSeek | ratio_100_20261202 | 1800 | 122 | 6/60 | 0/60 | 0/60 |
+
+- Weiter mit dem Trajektorien-Replay (`replay_031.py`, Commit 3dfa99f) für beide Modelle; Smoke auf
+  `precheck_two_phase` (20 Schritte): Wiederholung bitgleich, Dekodierung = gespeicherter Text, Übereinstimmung des
+  Replay-Argmax mit den gespeicherten Greedy-Tokens ≥ 93,75 % je Schritt (bf16-HF gegen vLLM), 0,45 s je Schritt.
 
 ## Frühere Vorab-Prüfung v1 und Frage F6 (erledigt, Entscheidung im Auftrag)
 
