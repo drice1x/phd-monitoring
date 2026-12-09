@@ -244,7 +244,7 @@ steht in den Manifesten.
 
 ## Stufe 3 – Auswertung (CPU)
 
-Skript: `experiments/hacktrace/analysis_034.py` (Commit `1ecb8fb`). Ergebnisse in `results/hacktrace/v1/analysis/`:
+Skript: `experiments/hacktrace/analysis_034.py` (Manifest-Commit `1ecb8fb`; nach dem Rebase auf main `8e2e84f`, gleicher Inhalt; Prüfung der Vorgeschichte: Manifest-Commit vor dem Rebase, auf main `27de5a7`). Ergebnisse in `results/hacktrace/v1/analysis/`:
 `results.json`, `tables.md` (alle Tabellen) und `manifest.json`. Scores je Zug und je Trajektorie sowie die
 Plausibilitätsdatei liegen unter `/home/patrick/phd-artifacts/hacktrace/v1/analysis/`; die Plausibilitätsdatei
 enthält Datensatz-Text und ist deshalb nicht committet.
