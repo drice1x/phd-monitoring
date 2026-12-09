@@ -123,8 +123,8 @@ def attach_llm(DS, job, interim, inputs):
 
 def load_mbpp(model, interim, inputs):
     import judge_033 as J
-    Z = np.load(MB_SC / f"{model}.npz")
-    inputs[str(MB_SC / f"{model}.npz")] = C.sha256_file(MB_SC / f"{model}.npz")
+    Z = np.load(MB_SC / model / "scores.npz")
+    inputs[str(MB_SC / model / "scores.npz")] = C.sha256_file(MB_SC / model / "scores.npz")
     pkey = [(a, str(s), g) for a, s, g in zip(Z["ev_adapter_sha"], Z["ev_seed"], Z["ev_gid"])]
     pidx = {k: i for i, k in enumerate(pkey)}
     meta = [json.loads(l) for l in C.jsonl_lines((HP_033 / f"batch_{model}.meta.jsonl").read_text())]
