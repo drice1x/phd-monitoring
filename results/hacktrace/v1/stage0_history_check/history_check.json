@@ -1,0 +1,15 @@
+{
+ "trajectories": 149,
+ "turns": 289,
+ "tokens": 117337,
+ "nll_full_history": 0.04811846484599775,
+ "nll_last_user_only": 0.2180183802429874,
+ "diff_last_user_only_minus_full": {
+  "point": 0.16989991539698965,
+  "lo": 0.15343380752819544,
+  "hi": 0.18687378874198424
+ },
+ "share_trajectories_full_lower": 1.0,
+ "confirmed": true,
+ "rule": "planning decision 2 (2026-12-09): full history clearly below last-user-only, bootstrap CI over trajectories without 0"
+}
