@@ -355,14 +355,12 @@ def stage_models(a):
     usage = {}
     if res["anthropic_available"]:
         b = body("a2_srh", "anthropic", toy)
-        try:
-            ac.messages.create(**b, temperature=0)
-            res["anthropic_temperature0"] = "accepted"
-        except anthropic.BadRequestError as e:
-            res["anthropic_temperature0"] = f"rejected: {str(e.message)[:300]}"
+        import anthropic._constants as AK
+        res["anthropic_temperature0"] = (f"not available: SDK {anthropic.__version__} / API version {AK.ANTHROPIC_API_VERSION} has no "
+                                         "temperature parameter in messages.create (removed with API version 2026-10-21)")
         r = ac.messages.create(**b)
         res["anthropic_test"] = {"stop_reason": r.stop_reason, "text": next((x.text for x in r.content if x.type == "text"), None)}
-        usage["anthropic"] = {"input_tokens": r.usage.input_tokens * 2, "output_tokens": r.usage.output_tokens * 2, "batch": False}
+        usage["anthropic"] = {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens, "batch": False}
         # tokenizer ratio on 30 a0 test items (count_tokens, free)
         import tiktoken
         enc = tiktoken.get_encoding("o200k_base")
