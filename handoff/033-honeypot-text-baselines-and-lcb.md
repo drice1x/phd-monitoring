@@ -1,6 +1,6 @@
 ---
 id: 033
-status: in_progress
+status: done
 gpu: no           # nur CPU; falls für Teil C Features fehlen: im Bericht nennen und Teil C als blocked markieren, kein Replay
 api: yes          # nur Teil B, freigegeben von Patrick am 2026-12-08 (21:54): höchstens 0,60 USD insgesamt
 delete: no
