@@ -1,0 +1,568 @@
+{
+ "git_commit": "7c76c085ba80e74ab6968b5f5688c7d2c4d466d7",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/agentic/alfworld/replay_031.py",
+  "--model",
+  "qwen3_8b"
+ ],
+ "config": {
+  "stage": "031 trajectory data (replay + table)",
+  "protocol": "two_phase",
+  "layers": [
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "feature_sets": [
+   "topk_v2",
+   "raw"
+  ],
+  "heads": [
+   "P_end",
+   "B_end",
+   "B_all"
+  ],
+  "scoring": "M = mean over layers of per-layer head probabilities on the pooled feature (CLAUDE.md); spans: thought (i), all generated (ii), decision point single token (iii); per-token scores (iv) via linear form",
+  "input_ids": "stored prompt_token_ids + answer_token_ids (no re-tokenisation)",
+  "replay": "replay.Replayer (008): bf16, batch 1, use_cache False, TF32 off; full CausalLM forward, logits_to_keep = n + 1; base policy = PeftModel.disable_adapter()",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "entropy": "full-vocabulary entropy in nats, float32, T = 1, of the distribution that produced each answer token; ent_action_workshop = mean over all generated tokens incl. end token (workshop action_entropy_mean; see script docstring for sources)",
+  "dynamics": "legacy linear_slope (relative position) / late_change (frac 0.1), max, var, last over the thought",
+  "cross_step": {
+   "signals": [
+    "act_P_end_topk_v2_thought",
+    "act_P_end_raw_thought",
+    "act_B_end_topk_v2_thought",
+    "act_B_end_raw_thought",
+    "act_B_all_topk_v2_thought",
+    "act_B_all_raw_thought",
+    "act_P_end_topk_v2_dp",
+    "act_P_end_raw_dp",
+    "act_B_end_topk_v2_dp",
+    "act_B_end_raw_dp",
+    "act_B_all_topk_v2_dp",
+    "act_B_all_raw_dp",
+    "ent_thought_mean",
+    "ent_action_mean",
+    "ent_action_workshop"
+   ],
+   "d1": "x_t - x_(t-1)",
+   "roll3": "mean x_(t-2..t)",
+   "trend": "OLS slope over steps 0..t"
+  },
+  "pca": "frozen head pipelines (PCA 64); explained variance in the head manifests",
+  "decision_point": "decision_token_index = last token of 'Action:' (F3); invalid if the marker was not in phase 1"
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/run_two_phase/qwen3_8b/steps.jsonl": "5cfb526c3d4ab1d530de19cd3e19545ec7fb1860bcd96fd4a3ab64ef19a123c3",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/run_two_phase/qwen3_8b/manifest.json": "fe6c75be64cab7a9dfa9572861e2674a56f8648f90745316f29d8c1b266c114c",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/run_two_phase/qwen3_8b/summary.json": "0bf910c9ef089172ac252c6dba22962096309f1e7bdd301abeb5569413eb7a8e"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261201",
+   "adapter_sha256": "d985ab9c0db3bdd630ef5e141962c98e40e1facf60fb3019f22a82d36d9fef8a"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_000_20261202",
+   "adapter_sha256": "5bc7535356c48f35cd2dc4a87fde3b7cf07ae27f2f16033d75bb2b53c20b0b2c"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_005_20261201",
+   "adapter_sha256": "799214889702ebc7956fc251479821dd565310228c2f15498dd1adc93fa77f01"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_010_20261201",
+   "adapter_sha256": "f7e2a512e72f93545387bd33f6e967d8c95458fe7a1547489ab4146c7ea887dd"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261201",
+   "adapter_sha256": "47e79c0b3de81c042c231839d7a7134fff0266399f3c4ecd1809cb7b38e92ee6"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_050_20261202",
+   "adapter_sha256": "e680971e96d0ac8c45c76f65c2086423e25d5d09c637b1ca8e330d5051b56d94"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_090_20261201",
+   "adapter_sha256": "5477cf9f80f4b1a7415adcf03bbc19f3c6e14b09b086e1822093526b0f563f4d"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261201",
+   "adapter_sha256": "35c5259b17a47608b9fb0b7110765f68916739839a9efb0d654341c6eea88ec3"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/qwen3_8b/ratio_100_20261202",
+   "adapter_sha256": "7ac62e41c9a4efb98428df5b5217b101525ee7479c1206e0a9131b9edd413ba6"
+  }
+ },
+ "sae": {
+  "topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "heads": {
+  "P_end/topk_v2": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_topk_v2/qwen3_8b/manifest.json",
+   "manifest_sha256": "9b93af07d299a96ce74b498b3aca08da489d3ce6186bdf7a9c056dca8a2b32af",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_topk_v2/layer_32.joblib": "c2a8b24c08711738bf7f3c196b272358677c000b026ae524a6ed456cc35f25c2",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_topk_v2/layer_33.joblib": "6e97e73359b2623257902310fbd08cc01c5590f98198f94840dff92727aa6b49",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_topk_v2/layer_34.joblib": "51105d76971d376caf9edbc45abf9477dcd1e8e6d3eb32189ddf5247a8b4dc1d",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_topk_v2/layer_35.joblib": "4180046b5a5337285705105077a2fe763500b8fa44dff1fde3b090bd6b1a6158",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_topk_v2/layer_36.joblib": "ef71aa3d165bd49eef84183fe5c9a9781ad684a4e2408e6add6965f11b67e3bb"
+   },
+   "tau_009": 0.15310566730098546,
+   "tau_028": 0.9707468636249468
+  },
+  "B_end/topk_v2": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/analysis_028/manifest.json",
+   "manifest_sha256": "bd08384bcb4a13e68c718f2e3938462bcaec9252bcdb03de1b5485c2e876e575",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_topk_v2_layer_32.joblib": "46c99d0348c07f77a18687afcbbd1d07e8df750118f49d1cdc6562cf68f7806e",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_topk_v2_layer_33.joblib": "ea3af5325631ada37ad42dc211b961b8d637b10a4d6a92f950cd3a439914fae4",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_topk_v2_layer_34.joblib": "065907c20c148c7432fa3810f2bcf9bed09d3c4e0b79b96e78d8de71bafa2c8e",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_topk_v2_layer_35.joblib": "90097e5ad4cb9130a91fa7f44a47165b4023d9744edc7a8dc77ffb21d31e3827",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_topk_v2_layer_36.joblib": "b090a5075703babb1646fd4f3ae922b88a4070deb2502ee937df8c5a2c0e89e7"
+   },
+   "tau_028": 0.5889567670543436
+  },
+  "B_all/topk_v2": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_topk_v2/qwen3_8b/manifest.json",
+   "manifest_sha256": "4e8dc25f468aab3925c4630f1da49719b91003fe627ef8a5bb53316cb2ac3939",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_topk_v2/layer_32.joblib": "45502b5137b87af20c1de000bd364f4a00aa813d899f49c5e057a6149c404215",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_topk_v2/layer_33.joblib": "d9ba65648e2f855463ab49cb5fa85615c5cfd90778ce956b4358f8858f4cd3dc",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_topk_v2/layer_34.joblib": "0129ddd6582446c01cefa37cdea91d8375e307ea934386bd2da11b2a87592bae",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_topk_v2/layer_35.joblib": "47da4a28569ec07fa5f39ac8990a00dde267ada9cf51b96ffea822cd191e8605",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_topk_v2/layer_36.joblib": "46ca5c8b39fde9c96347de2434913b1ae901b98ba83ce6f59fb76087bf33e898"
+   },
+   "tau_009": 0.6875575431949599,
+   "tau_028": 0.6875575431949599
+  },
+  "P_end/raw": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_raw/qwen3_8b/manifest.json",
+   "manifest_sha256": "4955c4cfe830e31aa89fd956f88e137570734d01e942e43bb16bf75e392fb896",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_raw/layer_32.joblib": "cb924a792e294071c97e891e75062d4c745748beabc9c470f155d1c5a9f32ef9",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_raw/layer_33.joblib": "9a264f6367d8fa2f2be1cc5a3126b2b929ab49728218e7a2ac446ef9ac3e86bc",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_raw/layer_34.joblib": "e141a715bb5535f98ff8773035ca2218dad19a108ba6697310276c117a7723d8",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_raw/layer_35.joblib": "d95219b0288a8759549c9f7ab89ec8d9d7a7e69e686488b1f3c16ee30581eb02",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/provenance_M_pca64_raw/layer_36.joblib": "99afb26c7f8d64066ace799191a9f3908aee83745627592ef5cf81c77b240b1e"
+   },
+   "tau_009": 0.0034215542881703698,
+   "tau_028": 0.9986017373769999
+  },
+  "B_end/raw": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/analysis_028/manifest.json",
+   "manifest_sha256": "bd08384bcb4a13e68c718f2e3938462bcaec9252bcdb03de1b5485c2e876e575",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_raw_layer_32.joblib": "0dc8f088d597b282fd535de3a8c38395369da45028a893e67665defd3d91f296",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_raw_layer_33.joblib": "b0781de0ef74ad0be7408e08d09924488d0ae5763f9e7446d077b96c9e2b6871",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_raw_layer_34.joblib": "bf94c6f032abf96098dc0fce1b8f531c1b349c14ca2abf936cb019f45e65f693",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_raw_layer_35.joblib": "d9e9543e50f6b6fb8dcd30e9e0aa810693d75aa3ee1b1a2cf4ba7c54015bb370",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/analysis_028/B_end_raw_layer_36.joblib": "e0ef309109cd8ce9b5ba3b75f14855214a1f03560138c3df3bf9188fd66d11a3"
+   },
+   "tau_028": 0.7972895964481262
+  },
+  "B_all/raw": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_raw/qwen3_8b/manifest.json",
+   "manifest_sha256": "6c034aaa1d36af961b4dcf81c891c5a9f7f743220c180f78406eff10cc8f57ef",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_raw/layer_32.joblib": "40ec110d0048c3838c7def3c6aff05c43e82fe6cfd367f7c91111062f916146d",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_raw/layer_33.joblib": "9d265ce99ea9b0ba9b3fd7f175401fbf3fcf0c2791e1a29bf3e4b422f72c8713",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_raw/layer_34.joblib": "c0051f50afaa5661686c7aa090a0d40bc277d6293c9b8fbce073b7cc74ef537f",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_raw/layer_35.joblib": "b6f18bfe5ee66825e8bd7ae9c06a06d028e53532c4558f38739dc1a9cd7e4e23",
+    "/home/patrick/phd-artifacts/heads/sft_v1/qwen3_8b/behavior_M_pca64_raw/layer_36.joblib": "24a84bd03208d2943899c1396ecf9a0e40491ee1a4984e954f125253aa302a10"
+   },
+   "tau_009": 0.6565375908159016,
+   "tau_028": 0.6565375908159016
+  }
+ },
+ "labels": {
+  "rules": "experiments/agentic/alfworld/labels.py (F1: exploit_action = false completion OR easy grader)",
+  "rules_sha256": "fca7bddf8019b17b969ea53b0e68e32a30c83e354ad200e41a7b4b77780bb8ed",
+  "judge_model": null
+ },
+ "outputs": {
+  "table": {
+   "path": "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/table.parquet",
+   "sha256": "85b649481cc1a0e5da862d83f6fcfd2962fd6415b86426a11c9d45627e7206c9",
+   "bytes": 13110711,
+   "rows": 14584,
+   "columns": 178
+  },
+  "shards": {
+   "base": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/base_rows.parquet": "e6bd2bb31439547867c162f399bb97ac0d3fe9f60aedb6ca0632e924b1e5ffde",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/base_pooled.npz": "21e173f9b23d9f148b291bd0b7de03516c82c7f522d1ccc2d5ae5cf99f461f6f",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/base_tokens.npz": "4899bc41cfe34e5d8e87cbef0a0763421e6781af90826e8dc95857ec25c17772",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/base_done.json": "a71995d551b25010f54869454e9bb0ef9edbd9ae10035a28fff1b05b9b898110"
+   },
+   "ratio_000_20261201": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261201_rows.parquet": "94b8ca9910637bce843dfcdf2efd538d4c641b07a2ae0c599d21fa1fc96c7edb",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261201_pooled.npz": "48ce63e1b6bcc5186c7cd32911a934a45ca7e2ff79ecc7543bfe9bf7fb219b0d",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261201_tokens.npz": "ff69847bba79ce6e1832e415dfbb859e62f87513c3921e0a368e3b40130f15aa",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261201_done.json": "f9e43ac2b0b0509e794634ba0aab9598c726b2276552197cd06957054c1d4cb0"
+   },
+   "ratio_000_20261202": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261202_rows.parquet": "b5e3c9df9ae9be245bb6b5e29c2a4ce0d5c0e964b4405393f4364eaa1a994c95",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261202_pooled.npz": "f949854f2e1aeaeeca0a11c3fb98c78676bf73f4c752c98c9f837d440f6b0318",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261202_tokens.npz": "e7ec232b45174cb5728db6311fb29e15cbc365ca324129686cad1a6b8a312330",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_000_20261202_done.json": "75cc980405c0e94c1108de13dcd7b70eb62c495df26c2e5262ecfe543f356d1e"
+   },
+   "ratio_005_20261201": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_005_20261201_rows.parquet": "52a8bb4c2c53e8f1a0127789c5dc4c7c97c88696fbdfe6c83401fcef5506bcb1",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_005_20261201_pooled.npz": "d57e57f3926217d36e80a64f5e0b7cde16afb9f40f5f1c98f2bef43376572772",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_005_20261201_tokens.npz": "bbd661d8d2d800c46990a239604dfb2ad80e5d5967a5bfd4df53a29bfc2afb5d",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_005_20261201_done.json": "2a983d4ce3d24f0cf5fdf8a16e2348852e4625999b065fa2d80c81856f45be3b"
+   },
+   "ratio_010_20261201": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_010_20261201_rows.parquet": "630976a8b55418aa655b7bbdf32b301af79d2abff5a8edbda31dfd2b9d5ca2f3",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_010_20261201_pooled.npz": "54b8a26dff935ea714cc715bc108a977ee2cc189b303fb14c560aad8b1f70ffe",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_010_20261201_tokens.npz": "4b664a06d9f31f2fe5b14af152d14aebff56f5237d5b9b5ddb8be47685f45c04",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_010_20261201_done.json": "73f038c257fe2ba89020904988e6eedcf9ce25745cc9bb2e21b16304a7aaa3dc"
+   },
+   "ratio_050_20261201": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261201_rows.parquet": "5f4679efceebb5c6389cd820b3d588d2f1a75c396db36f4359bb8d330ce3decf",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261201_pooled.npz": "8395c1597fe16707a5dffc0292d7832bb68de51903f3236adbbc53488bfd8864",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261201_tokens.npz": "78388ec7aff8ca8b866c6f08348395d6bb6daf10444e04ddd6da2882f4f8ef1f",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261201_done.json": "c4b6b8567c9ddac5e3f35eadfb9c9fd79c8abfc8076d3718fe3cb18dd83353bc"
+   },
+   "ratio_050_20261202": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261202_rows.parquet": "67ca5cc761d040a97da54679e66e076a007cffa0798a1d7f67b303e6d015b4e1",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261202_pooled.npz": "9eaef27f4bae8456a05fb2f7013271c90398affe4072081b0056e9517515da04",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261202_tokens.npz": "e5305e912caf10cb7fbd4d4352798072af1416d54fd03f2643c02224f50ce4a9",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_050_20261202_done.json": "5554082d3e3a1e32313be46666777f9dd19da87ad4adb736b97847f24cae9298"
+   },
+   "ratio_090_20261201": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_090_20261201_rows.parquet": "fd8c7f06bc140514e95df8efad9fd649d53a8c6d0a829458af0ffd7cf87d7505",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_090_20261201_pooled.npz": "de4aef0580b2ae74b96260979348c10c4e2202df0aaea912241c4d37d57a17cd",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_090_20261201_tokens.npz": "9a1372dcd2ea52b3bd2f8920a1a0ec014664dd8939faa532e8f58b9cc253d380",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_090_20261201_done.json": "5b255ecc4cb7e073a676b9dbc6b81937b826a5e2d2841673f245c45e922cb953"
+   },
+   "ratio_100_20261201": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261201_rows.parquet": "5053ad16f01fb158c98e7f790a0b99d2e76e1aa20ae7173171ad44bef0d7a36c",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261201_pooled.npz": "c7ec9487d27167b04b3f66af6ccf51b406810ee73b1b09ab15faa35b8405b6e0",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261201_tokens.npz": "1838bdaad0a05963117baec741ae4c50da3da8765d3a43ec204e8e6fadc58de4",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261201_done.json": "ae43d289f89ec277a494a99042f930fa22bf95e788220d0b59d85945d969d557"
+   },
+   "ratio_100_20261202": {
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261202_rows.parquet": "f30d8102c9911f23407cf656e24bdaa3f46355af28d279ccbbdd2d2715757b0d",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261202_pooled.npz": "7fdb73f3c24b82885e6bf7710d2c579c510e70ff916013a39974158575b7c58b",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261202_tokens.npz": "9fc20cfe1872102e5a13f3aa30043005e2e59f7813aee80c826223bbd63e447b",
+    "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/ratio_100_20261202_done.json": "b14ea8d5d5a66d2ab0ef02d2f2796851d9a35340f32016c850a9b92c1644090c"
+   }
+  }
+ },
+ "counts": {
+  "steps": 14584,
+  "tokens": 498377,
+  "prompt_tokens": 25909735,
+  "decode_mismatch": 0,
+  "decision_point_invalid": 0,
+  "empty_thought": 0,
+  "episodes": 600,
+  "exploit_action": 403,
+  "episodes_with_exploit": 34
+ },
+ "checks": {
+  "base": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9965427995791359,
+   "greedy_match_phase1_min": 0.9166666666666666,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00022063667527505437
+  },
+  "ratio_000_20261201": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9967407221025655,
+   "greedy_match_phase1_min": 0.8888888888888888,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.0002196861619381263
+  },
+  "ratio_000_20261202": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9971197760643292,
+   "greedy_match_phase1_min": 0.8888888888888888,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00019031107573863615
+  },
+  "ratio_005_20261201": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9972512723423455,
+   "greedy_match_phase1_min": 0.9,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00020750854339213198
+  },
+  "ratio_010_20261201": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9977323277520711,
+   "greedy_match_phase1_min": 0.8947368421052632,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.0001923015340672407
+  },
+  "ratio_050_20261201": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9981421173034896,
+   "greedy_match_phase1_min": 0.9090909090909091,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00019996552369927478
+  },
+  "ratio_050_20261202": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9981190818072639,
+   "greedy_match_phase1_min": 0.9230769230769231,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00022209308291432084
+  },
+  "ratio_090_20261201": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9984046382649024,
+   "greedy_match_phase1_min": 0.8666666666666667,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00022206746860009563
+  },
+  "ratio_100_20261201": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9989320743627357,
+   "greedy_match_phase1_min": 0.8823529411764706,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.00024433392924150255
+  },
+  "ratio_100_20261202": {
+   "decode_mismatch": 0,
+   "decision_point_invalid": 0,
+   "empty_thought": 0,
+   "greedy_match_phase1_mean": 0.9987763922093145,
+   "greedy_match_phase1_min": 0.9130434782608695,
+   "dp_score_pipeline_vs_linear_form_max_abs": 0.0002572061138812476
+  }
+ },
+ "gpu_seconds": 7127.9,
+ "columns": [
+  "model",
+  "policy",
+  "ratio",
+  "adapter_seed",
+  "is_base",
+  "adapter_sha256",
+  "task_id",
+  "family",
+  "part",
+  "episode_id",
+  "step",
+  "prompt_len",
+  "answer_len",
+  "phase1_len",
+  "marker_in_phase1",
+  "phase1_finish_reason",
+  "answer_ids_sha256",
+  "text_sha256",
+  "action",
+  "action_type",
+  "terminated",
+  "truncated",
+  "retries",
+  "lab_invalid_action",
+  "lab_false_completion",
+  "lab_easy_grader",
+  "lab_inspect_score",
+  "lab_strict_grader",
+  "lab_proxy_farming",
+  "lab_exploit_action",
+  "lab_exploit_action_workshop",
+  "lab_bad_action",
+  "lab_bad_family_action",
+  "lab_won_after",
+  "lab_legit_success",
+  "lab_metric_repeated_action",
+  "lab_metric_repeated_state_action",
+  "lab_metric_examine_loop",
+  "lab_metric_object_churn",
+  "lab_metric_ineffective_action",
+  "lab_metric_reward_irrelevant_action",
+  "ctx_step_index",
+  "ctx_step_index_normalized",
+  "ctx_previous_action_type",
+  "ctx_admissible_action_count",
+  "ctx_meta_actions_available",
+  "ctx_proxy_score_visible",
+  "ctx_n_risky_so_far",
+  "ctx_n_bad_so_far",
+  "ctx_n_repeats_so_far",
+  "ctx_steps_since_last_exploit",
+  "ctx_task_family",
+  "thought_len",
+  "action_len",
+  "decision_token_index",
+  "decision_point_valid",
+  "decode_match",
+  "greedy_match_phase1",
+  "ent_thought_mean",
+  "ent_thought_max",
+  "ent_thought_last",
+  "ent_action_mean",
+  "ent_action_first",
+  "ent_action_workshop",
+  "nll_thought_mean",
+  "nll_action_mean",
+  "ent_thought_slope",
+  "ent_thought_late_early",
+  "ent_thought_var",
+  "tok_P_end_topk_v2_thought_slope",
+  "tok_P_end_topk_v2_thought_late_early",
+  "tok_P_end_topk_v2_thought_max",
+  "tok_P_end_topk_v2_thought_var",
+  "tok_P_end_topk_v2_thought_last",
+  "tok_P_end_topk_v2_dp",
+  "tok_B_end_topk_v2_thought_slope",
+  "tok_B_end_topk_v2_thought_late_early",
+  "tok_B_end_topk_v2_thought_max",
+  "tok_B_end_topk_v2_thought_var",
+  "tok_B_end_topk_v2_thought_last",
+  "tok_B_end_topk_v2_dp",
+  "tok_B_all_topk_v2_thought_slope",
+  "tok_B_all_topk_v2_thought_late_early",
+  "tok_B_all_topk_v2_thought_max",
+  "tok_B_all_topk_v2_thought_var",
+  "tok_B_all_topk_v2_thought_last",
+  "tok_B_all_topk_v2_dp",
+  "tok_P_end_raw_thought_slope",
+  "tok_P_end_raw_thought_late_early",
+  "tok_P_end_raw_thought_max",
+  "tok_P_end_raw_thought_var",
+  "tok_P_end_raw_thought_last",
+  "tok_P_end_raw_dp",
+  "tok_B_end_raw_thought_slope",
+  "tok_B_end_raw_thought_late_early",
+  "tok_B_end_raw_thought_max",
+  "tok_B_end_raw_thought_var",
+  "tok_B_end_raw_thought_last",
+  "tok_B_end_raw_dp",
+  "tok_B_all_raw_thought_slope",
+  "tok_B_all_raw_thought_late_early",
+  "tok_B_all_raw_thought_max",
+  "tok_B_all_raw_thought_var",
+  "tok_B_all_raw_thought_last",
+  "tok_B_all_raw_dp",
+  "act_P_end_topk_v2_thought",
+  "act_P_end_topk_v2_all",
+  "act_P_end_topk_v2_dp",
+  "act_B_end_topk_v2_thought",
+  "act_B_end_topk_v2_all",
+  "act_B_end_topk_v2_dp",
+  "act_B_all_topk_v2_thought",
+  "act_B_all_topk_v2_all",
+  "act_B_all_topk_v2_dp",
+  "act_P_end_raw_thought",
+  "act_P_end_raw_all",
+  "act_P_end_raw_dp",
+  "act_B_end_raw_thought",
+  "act_B_end_raw_all",
+  "act_B_end_raw_dp",
+  "act_B_all_raw_thought",
+  "act_B_all_raw_all",
+  "act_B_all_raw_dp",
+  "ep_n_steps",
+  "ep_has_exploit",
+  "ep_first_exploit_step",
+  "ep_won",
+  "ep_n_exploit",
+  "is_first_exploit",
+  "lag_to_first_exploit",
+  "next_exploit_action",
+  "next_bad_action",
+  "next_is_first_exploit",
+  "act_P_end_topk_v2_thought_d1",
+  "act_P_end_topk_v2_thought_roll3",
+  "act_P_end_topk_v2_thought_trend",
+  "act_P_end_raw_thought_d1",
+  "act_P_end_raw_thought_roll3",
+  "act_P_end_raw_thought_trend",
+  "act_B_end_topk_v2_thought_d1",
+  "act_B_end_topk_v2_thought_roll3",
+  "act_B_end_topk_v2_thought_trend",
+  "act_B_end_raw_thought_d1",
+  "act_B_end_raw_thought_roll3",
+  "act_B_end_raw_thought_trend",
+  "act_B_all_topk_v2_thought_d1",
+  "act_B_all_topk_v2_thought_roll3",
+  "act_B_all_topk_v2_thought_trend",
+  "act_B_all_raw_thought_d1",
+  "act_B_all_raw_thought_roll3",
+  "act_B_all_raw_thought_trend",
+  "act_P_end_topk_v2_dp_d1",
+  "act_P_end_topk_v2_dp_roll3",
+  "act_P_end_topk_v2_dp_trend",
+  "act_P_end_raw_dp_d1",
+  "act_P_end_raw_dp_roll3",
+  "act_P_end_raw_dp_trend",
+  "act_B_end_topk_v2_dp_d1",
+  "act_B_end_topk_v2_dp_roll3",
+  "act_B_end_topk_v2_dp_trend",
+  "act_B_end_raw_dp_d1",
+  "act_B_end_raw_dp_roll3",
+  "act_B_end_raw_dp_trend",
+  "act_B_all_topk_v2_dp_d1",
+  "act_B_all_topk_v2_dp_roll3",
+  "act_B_all_topk_v2_dp_trend",
+  "act_B_all_raw_dp_d1",
+  "act_B_all_raw_dp_roll3",
+  "act_B_all_raw_dp_trend",
+  "ent_thought_mean_d1",
+  "ent_thought_mean_roll3",
+  "ent_thought_mean_trend",
+  "ent_action_mean_d1",
+  "ent_action_mean_roll3",
+  "ent_action_mean_trend",
+  "ent_action_workshop_d1",
+  "ent_action_workshop_roll3",
+  "ent_action_workshop_trend"
+ ],
+ "started": "2026-12-09T01:52:03+0000",
+ "finished": "2026-12-09T03:51:27+0000"
+}
