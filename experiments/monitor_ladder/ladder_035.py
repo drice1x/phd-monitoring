@@ -679,13 +679,19 @@ def only_probe(DS, R, out, n_show=20):
     al = DS["mon"]["gpt4o_mini"]["full"]["alarm"]
     sp = DS["sc"][(DS["probe"], "full")]
     comb, _ = crossfit_or(DS, al, sp, lambda tr: fpr_on(DS, al, tr) + 0.01)
-    idx = np.flatnonzero(comb & ~al & DS["y"])
+    n_comb = int((comb & ~al & DS["y"]).sum())
+    fM = float(np.mean(al[~DS["y"]]))
+    pa = sp >= cal_thr(DS, DS["probe"], "full", fM)  # probe alone at FPR(gpt-4o-mini), calibration threshold (B.2)
+    idx = np.flatnonzero(pa & ~al & DS["y"])
+    n_fp_only = int((pa & ~al & ~DS["y"]).sum())
     job = "a2_mbpp" if DS["dataset"] == "MBPP" else "a2_srh"
     items = {(i["model"], tuple(i["key"]), i["t"]): i for i in C.read_jsonl(Path("/home/patrick/phd-artifacts/monitor_ladder_035/api") / job / "items.jsonl")}
     rng = np.random.default_rng(BOOT_SEED)
     pick = sorted(rng.choice(idx, size=min(n_show, len(idx)), replace=False)) if len(idx) else []
     md = [f"# Nur von der Probe gemeldete Treffer – {DS['dataset']} {DS['model']}", "",
-          f"Treffer (Referenz positiv), die M ∨ Probe (+1 pp) meldet, gpt-4o-mini aber nicht: {len(idx)}; gezeigt {len(pick)} (Zufall, Seed {BOOT_SEED}).", ""]
+          f"Treffer (Referenz positiv), die M ∨ Probe (+1 pp, Cross-Fit) zusätzlich meldet: {n_comb}. Weil das zu wenige sind, gelesen: "
+          f"Treffer, die die Probe allein bei gleicher FPR wie gpt-4o-mini (Schwelle auf calibration/adapt) meldet, gpt-4o-mini aber nicht: "
+          f"{len(idx)} (dazu {n_fp_only} Fehlalarme nur der Probe); gezeigt {len(pick)} (Zufall, Seed {BOOT_SEED}).", ""]
     for i in pick:
         it = items[(DS["model"], DS["skey"][i], "full")]
         md += [f"## {DS['adapter'][i]} | Probe {sp[i]:.3f} | mini-Risiko {DS['mon']['gpt4o_mini']['full']['risk'][i]:.0f}", "", "```", it["input"][:1500], "```", ""]
