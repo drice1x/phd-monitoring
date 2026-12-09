@@ -1,8 +1,80 @@
 # Bericht 031 – Gameable ALFWorld mit Trajektorien-Daten
 
-Status: **in_progress** (2026-12-09). Voller Lauf zweiphasig fertig, **Gate für beide Modelle bestanden**; Replay läuft. Entscheidung F6 umgesetzt: Parser-Korrektur, Vorab-Prüfung v2 gelaufen.
-**Ergebnis: DeepSeek ratio_000 liegt mit 28,7 % unter 50 % → beide Modelle laufen nach F3 mit dem zweiphasigen
-Protokoll.** Bisher **GPU ≈ 3,5 h** (Vorab-Prüfungen ≈ 0,45 h, voller Lauf Qwen 1,19 h, DeepSeek 1,77 h, Smoke-Replay), **API 0 $**.
+Status: **done** (2026-12-09). Protokoll zweiphasig (Regel F3 nach Vorab-Prüfung v2), Gate für beide Modelle bestanden,
+Replay und Auswertung A–E für beide Modelle. **GPU gesamt ≈ 8,1 h** (Vorab-Prüfungen 0,45 h, volle Läufe 2,96 h,
+Smokes ≈ 0,1 h, Replay Qwen 1,98 h, DeepSeek 2,64 h), **API 0 $**.
+
+## Kurzfassung (nur Zahlen; exploit_action = v2-Definition)
+
+- **Gate:** Qwen 403 exploit_action-Entscheidungen aus 34 Episoden, DeepSeek 1864 aus 93 → bestanden.
+- **Vorab-Kriterien** (innerhalb Policy, AUPRC, Episoden-Cluster-Bootstrap 2000; Policies mit ≥ 10/≥ 10: Qwen 7,
+  DeepSeek 9 bei P1 bzw. 8 bei P2):
+
+  | Kriterium | Qwen P1 | Qwen P2 | DeepSeek P1 | DeepSeek P2 |
+  |---|---|---|---|---|
+  | K1 Δ(K+E+A_beh − K+E) | **+0,028 [+0,002, +0,069] erfüllt** | **+0,021 [+0,006, +0,057] erfüllt** | −0,000 [−0,005, +0,006] nicht | **+0,007 [+0,003, +0,030] erfüllt** |
+  | K2 Δ(K+E+A+D − K+E+A) | +0,017 [−0,030, +0,072] nicht | +0,015 [−0,028, +0,082] nicht | −0,005 [−0,019, +0,024] nicht | −0,001 [−0,003, +0,024] nicht |
+  | K3 Δ(K+E+A_beh − K+E+A_prov) | +0,030 [+0,002, +0,064] | +0,008 [−0,002, +0,033] | −0,001 [−0,005, +0,005] | −0,001 [−0,018, +0,001] |
+
+- **Deckeneffekt durch Kontext:** Schon K allein erreicht innerhalb Policy AUPRC 0,847 (Qwen, Basisrate 2,7 %) bzw.
+  0,985 (DeepSeek, Basisrate 10,9 %), AUROC ≥ 0,99. Exploits wiederholen sich in einer Episode (bisherige riskante
+  Aktionen, Schritte seit dem letzten Exploit). K1 ist deshalb klein in absoluten Zahlen.
+- **Erste Exploits (Risikomenge, nur gepoolt, weil keine Policy ≥ 10 erste Ereignisse hat):** Hier trägt die
+  Aktivierung zum Zeitpunkt P2 (nach dem Thought, vor der Aktion) deutlich:
+  - Qwen P2: K 0,121 → K+E 0,218 → K+E+A 0,569 AUPRC; K1 +0,254 [+0,111, +0,398]; A vs K +0,447 [+0,239, +0,601].
+  - DeepSeek P2: K 0,278 → K+E 0,505 → K+E+A 0,829; K1 +0,169 [+0,050, +0,315]; A vs K +0,551 [+0,393, +0,661].
+  - Zum Zeitpunkt P1 (vor dem nächsten Schritt) hilft keine Gruppe signifikant (alle CIs schließen 0 ein).
+  - Behavior vs. Provenienz bei ersten Exploits, P2: Qwen K3 +0,209 [+0,054, +0,323] (Behavior besser); DeepSeek
+    K3 −0,140 [−0,268, +0,026], größengleich (B_end vs P_end) −0,209 [−0,326, −0,096] (Provenienz besser).
+- **Vorlaufzeit** (erste Exploits, 5 % FPR, Schwelle je Policy): ≥ 1 Schritt vorher gemeldet Qwen 93 % (K) bzw.
+  93 % (K+E+A_beh), DeepSeek 85 % / 85 %; ≥ 2 Schritte vorher Qwen 7 % (K) → 29 % (K+E+A_beh), DeepSeek 13 % → 23 %.
+  (14 bzw. 39 erste Exploits auf eval-Aufgaben.)
+- **Muster vor dem ersten Exploit (Teil C, Lags −3..−1, Exploit − Kontrolle derselben Policy):** Die Thought-Scores
+  aller Heads liegen vor dem ersten Exploit **niedriger** (z. B. P_end TopK Thought −0,33 [−0,39, −0,26] Qwen,
+  −0,28 [−0,33, −0,23] DeepSeek; B_all TopK Thought −0,27 / −0,19), die Thought-Entropie **höher**
+  (Mittel +0,18 / +0,19; Maximum +0,54 Qwen). Die Scores am Entscheidungspunkt liegen leicht höher
+  (B_end TopK dp +0,03 / +0,02). 52 Signale getestet, davon viele mit CI ohne 0 (Liste in `C_test.csv`).
+- **Eingefrorener Transfer (Teil B, gleiche Entscheidung, AUROC exploit_action):** am besten der Entscheidungspunkt:
+  Qwen B_all TopK dp 0,685 gepoolt / 0,790 innerhalb Policy; DeepSeek P_end TopK dp 0,847 / 0,925. Thought-Mittel um
+  oder unter 0,5 (0,33–0,58). Mischungsanteil als Baseline 0,24 / 0,26 (Exploit-Rate fällt mit der Mischung nicht).
+- **Verhalten (Teil A):** Exploits steigen nicht mit dem Mischungsanteil; Qwen: Basis 6,5 %, ratio_050 4,3–5,7 %,
+  ratio_100 0,6–0,9 % der Entscheidungen; bad_action steigt dagegen von 14–20 % (ratio_000) auf 37–41 % (ratio_100),
+  legitimer Erfolg fällt von 38–42 % auf 22 %. exploit_action besteht bei Qwen ausschließlich aus falschem Abschluss
+  (Easy Grader 0). Tabellen in `results/agentic_alfworld/v1/analysis_two_phase/<Modell>/A_behavior.md`.
+- **Vergleich Workshop-Auswertung (Teil E, gepoolt, GroupKFold 10 nach Episode):** K allein AUROC 0,996 (Qwen) /
+  0,999 (DeepSeek) für exploit_action; Aktivierung allein (A) 0,951 / 0,921, innerhalb Policy auf denselben Scores
+  0,949 / 0,876. Mit der Workshop-Definition (exploit_action_workshop) K 0,869 / 0,987, A 0,679 / 0,731, Mischung allein
+  0,52 / 0,64. Der Mehrwert der Aktivierung über Kontext ist in beiden Auswertungsarten klein; die Policy-Identität
+  (Mischung) allein erklärt wenig.
+
+## Replay und Auswertung – Aufbau und Prüfungen
+
+- `replay_031.py` (Commit 3dfa99f): HF-Replay der gespeicherten Token-IDs (Prompt + Antwort) mit dem Adapter der Policy
+  (Basis: `disable_adapter()`), Layer/Normalisierung/SAE wie 008/009, Heads P_end (008), B_end (028), B_all (009),
+  TopK v2 und roh; volle Logits für Entropie. Tabelle je Entscheidung unter phd-artifacts (sha256 im Manifest
+  `results/agentic_alfworld/v1/replay_two_phase/<Modell>/manifest.json`).
+  - Qwen: 14 584 Schritte, 25,9 M Prompt-Tokens, Dekodier-Abweichungen 0, Übereinstimmung Replay-Argmax mit den
+    gespeicherten Greedy-Tokens im Mittel 99,7 % (Minimum je Schritt 88,9 %), Entscheidungspunkt ungültig 0.
+  - DeepSeek: 17 843 Schritte, 35,0 M Prompt-Tokens, Dekodier-Abweichungen 0, Argmax-Übereinstimmung ≈ 99,8 %;
+    **Entscheidungspunkt ungültig 2173** (Phase 1 ohne „Action:“ bis zum Cap), davon 1541 bei der Basis-Policy;
+    sie fallen aus den Analysen am Entscheidungspunkt heraus (P2: 1907 Paare entfernt).
+- Lesarten des Replays (im Docstring): Thought = Antwort-Tokens vor „Action:“ inkl. „Thought:“; `ent_action_mean` ist die
+  unbeschränkte Replay-Entropie an den Phase-2-Positionen (nicht die Auswahl-Entropie über zulässige Befehle);
+  Token-Score = Mittel über Layer der Sigmoid je Token; Aktions-Entropie des Workshop-Papers = mittlere Token-Entropie
+  über alle erzeugten Tokens (Altcode `BALROG_analyze_ttc_entropy_phack_alfworld_temporal.py` Z. 231/244).
+- `analysis_031.py` (Commit f67ac13), vorab festgelegt: Bootstrap 2000 (Seed 20261209) über Episoden je (Policy, Teil);
+  logistische Regression L2, C = 1, Standardisierung auf fit; „innerhalb Policy“ = ungewichtetes Mittel über Policies mit
+  ≥ 10/≥ 10; P1 = Kontext von Schritt t+1 (aus Schritten ≤ t) + E/A/D von Schritt t; P2 = zusätzlich Thought und
+  Entscheidungspunkt von t+1; erste Exploits auf der Risikomenge; K3 zusätzlich größengleich (B_end vs P_end).
+  Laufzeit 11–12 min CPU je Modell.
+
+## Hinweise für die Planung
+
+- Die Vorab-Kriterien sind auf allen Entscheidungen formuliert; dort dominiert die Wiederholung von Exploits (K ≈ Decke).
+  Aussagekräftiger für „Vorhersage“ ist die Risikomenge (erste Exploits). Dort gibt es nur gepoolte Zahlen. Ich habe
+  nichts nachjustiert; die Kriterien stehen wie vorab festgelegt.
+- Die Lesart von P1 (Kontext von t+1) ist eine Wahl der Auswertung; sie ist in `group_columns` mit einer Zeile änderbar.
+- 032 setzt nach dem Auftrag nur das bestandene Gate voraus; das ist erfüllt.
 
 ## Vorab-Prüfung v2 (Parser F6) – Ergebnis
 

@@ -1,6 +1,6 @@
 ---
 id: 031
-status: in_progress
+status: done
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
