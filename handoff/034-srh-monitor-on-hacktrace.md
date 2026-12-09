@@ -114,3 +114,17 @@ Kriterien nicht nachträglich ändern. Mehrfachvergleiche (Köpfe, Feature-Sätz
 `reports/034-srh-monitor-on-hacktrace.md`, Ergebnisse unter `results/hacktrace/v1/` mit `manifest.json`. Kurzfassung nur
 aus den Zahlen, beginnend mit Stufe 0 (Lizenz, Größe, Rekonstruktions-Prüfung), dem Gate und den Vorab-Kriterien.
 GPU-Stunden nennen, API 0 USD. Skripte unter `experiments/hacktrace/`, erst committen, dann laufen lassen.
+
+## Entscheidungen der Planung zum Zwischenbericht (2026-12-09)
+
+1. **Policy-Stand:** Die NLL gilt als Plausibilitätsprüfung, ohne nachträgliche Schwelle. Im Bericht die mittlere
+   Token-NLL nennen und als Grenze festhalten, dass Revision und Trainingsstand der Policy nicht dokumentiert sind.
+2. **Vorgeschichte:** Liegt die NLL mit voller Chat-Vorgeschichte klar unter der Variante „nur letzter User“
+   (Differenz mit Bootstrap-CI über Trajektorien ohne 0), gilt die Rekonstruktion als bestätigt. Bei umgekehrtem
+   Ergebnis: `blocked` mit Frage, keine Auswertung in Stufe 3.
+3. **Zahl der Züge:** `num_turns` als zusätzliche Kontrolle neben der Länge berichten (AUROC allein und Δ der Köpfe
+   dagegen). Weil das primäre Maß das Maximum über die Züge ist, zusätzlich alle Hauptzahlen **getrennt nach Zahl der
+   Züge** (1 / 2 / 3) und für den Score des ersten Zugs ausweisen. Das Vorab-Kriterium bleibt unverändert (gegen Länge).
+4. **Knappes Gate:** so berichten. Die Auswertung je Umgebung ist für read-only (36 Probleme) nur beschreibend; die
+   Entscheidung fällt auf allen 104 Problemen.
+

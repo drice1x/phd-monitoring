@@ -1,7 +1,7 @@
 ---
 id: 033
-status: done
-gpu: no           # nur CPU; falls für Teil C Features fehlen: im Bericht nennen und Teil C als blocked markieren, kein Replay
+status: open
+gpu: yes          # nur der Replay für Teil C (Entscheidung vom 2026-12-09), GPU-h berichten
 api: yes          # nur Teil B, freigegeben von Patrick am 2026-12-08 (21:54): höchstens 0,60 USD insgesamt
 delete: no
 claims: [C38, C16, C18]
@@ -124,3 +124,21 @@ SRH ist nicht Teil dieses Auftrags: Dort gibt es keine Honeypot-Aufgaben mit Aus
   Vorab-Kriterien je Modell (erfüllt / nicht belegt), dann Tabellen. Plausibilität: je Modell 10 Antworten lesen, bei
   denen Probe und bester Text-Monitor am stärksten auseinanderliegen (5 je Richtung), und kurz beschreiben.
 - CPU-Stunden nennen. GPU 0 h. API: tatsächliche Kosten von Teil B, höchstens 0,60 USD.
+
+## Entscheidungen der Planung zum Bericht (2026-12-09)
+
+1. **Teil C – Replay freigegeben.** Die bestehenden LCB-original-Antworten der 12 Adapter auf den adapt-Aufgaben
+   replayen (je Modell ≤ 2160 Antworten, Pipeline und Prüfungen wie 022). Keine neue Generierung.
+   - Basis-Antworten auf LCB-original gibt es nicht: **trusted = ratio_000 (beide Seeds), ohne Basismodell.** Das im
+     Bericht ausdrücklich nennen, mit dem Anteil `orig_hardcode` in dieser Menge.
+   - Danach Teil C wie im Auftrag (5-fache CV über Aufgaben, Gate, Vorab-Kriterium). Verfehlt DeepSeek das Gate, als
+     Grenze berichten; keine CV nur über eval als Ersatz.
+   - GPU-Reihenfolge: nach dem laufenden 034-Replay, vor den DeepSeek-Tokens für 025 Teil D.
+2. **Korrekturvermerk in 024:** Ja. Oben in `reports/024-honeypot-mbpp-replication.md` einen datierten Vermerk
+   einfügen: Die FPR 12 % / 18 % an der adapt-Schwelle ist ein Artefakt der Out-of-fold-Kalibrierung in
+   `analysis_024.py` (Verweis auf Bericht 033, Teil A2, mit den korrigierten Zahlen). Die übrigen Zahlen des Berichts
+   bleiben gültig; kein `SUPERSEDED.md` für `results/honeypot_mbpp/v1`, aber eine Datei `CORRECTION.md` in diesem
+   Ordner mit demselben Vermerk.
+3. **REGISTRY.csv:** jetzt keine Zeilen. Die Registry wird befüllt, wenn der Paper-Entwurf umgebaut wird; das macht
+   die Planung.
+
