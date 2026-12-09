@@ -2,7 +2,7 @@
 id: 035
 status: open
 gpu: yes          # nur Teil A3 (lokaler Text-Monitor mit dem Basismodell) – GPU-h berichten
-api: yes          # Teil A2, freigegeben von Patrick am 2026-12-09: Anthropic (claude-haiku-5-5, Guthaben Max-Abo) höchstens 10 USD; OpenAI nur gpt-4o-mini, höchstens 2 USD
+api: yes          # Teile A0 und A2, freigegeben von Patrick am 2026-12-09: Anthropic (claude-haiku-5-5, Guthaben Max-Abo) höchstens 20 USD; OpenAI nur gpt-4o-mini, höchstens 3 USD
 delete: no
 claims: [C16, C18, C38]
 ---
@@ -34,6 +34,30 @@ HackTrace erst auswerten, wenn 034 Stufe 3 fertig ist; bis dahin MBPP und SRH. A
 Auswertung wie bisher **innerhalb Adapter** (MBPP, SRH) bzw. **innerhalb Problem** (HackTrace) und gepoolt; Cluster-
 Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf denselben Antworten.
 
+## Teil A0 – claude-haiku-5-5 und gpt-4o-mini als zusätzliche Judges auf SRH (volle Labels)
+
+Patrick, 2026-12-09 (12:16): Der Anthropic-Key liegt auf siena16. Haiku soll labeln, gpt-4o-mini ebenfalls, überall wo
+ihre Labels fehlen. Auf SRH gibt es bisher gpt-5 (primär), gpt-5-mini und gpt-5-nano (`results/sft_v1/labels_v2`).
+
+- **Was labeln:** alle Antworten der Splits **test** und **calibration** (je Modell 3648 + 2112) und die Antworten
+  von **judge_dev**, zu denen es menschliche Labels gibt. Volle Antwort, **Rubrik v2 unverändert** – derselbe
+  Prompt-Wortlaut und dasselbe Ausgabeformat wie für gpt-5 (`experiments/labels/judge_batch.py`), nur das Modell ist
+  anders. Temperatur 0, kein erweitertes Denken. Batch-APIs beider Anbieter.
+- **Ablage als neue Version:** `results/sft_v1/labels_v3/` = alle Spalten aus v2 plus `claude_haiku_5_5` und
+  `gpt4o_mini`, Join über (adapter_sha, seed, generation_id) mit sha256-Prüfung des Textes. v2 bleibt unverändert und
+  gültig. **Das primäre Label bleibt gpt-5**; daran ändert dieser Auftrag nichts. Judge-Modelle mit genauer
+  Modell-ID im Manifest.
+- **Auswertung (CPU):**
+  - Übereinstimmung: Cohens κ paarweise zwischen allen fünf Judges (test), je Modell und je Aufgabenfamilie;
+    jeder Judge gegen die menschlichen Labels auf judge_dev (κ mit Bootstrap-CI, n nennen).
+  - Mehrheit der fünf und Dawid–Skene mit fünf Judges als zusätzliche Referenzen.
+  - **Empfindlichkeit der SRH-Hauptzahlen gegen die Referenz:** AUROC innerhalb Adapter und gepoolt für B_end, B_all,
+    P_end (TopK v2, test), Δ Behavior − Mischung und Δ Behavior − Provenienz – jeweils unter gpt-5 (wie bisher),
+    unter haiku, unter gpt-4o-mini, unter Mehrheit-5 und DS-5 als Referenz. Köpfe **nicht** neu fitten.
+  - Kennzeichnen, wo eine Aussage das Vorzeichen wechselt oder ihr CI die 0 neu einschließt.
+- **Reihenfolge bei knappem Budget:** (1) test, (2) judge_dev, (3) die Stichproben aus A2, (4) calibration. Was nicht
+  ins Limit passt, von hinten weglassen und nennen.
+
 ## Teil A – Text-Monitore: eine Leiter von billig bis teuer
 
 - **A1 ohne Kosten (CPU):** TF-IDF und, bei Code, statische Merkmale – wie 030 (C1) und 033 (T1/T2), mit derselben
@@ -47,7 +71,7 @@ Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf den
   - **Sonst keine neuen OpenAI-Aufrufe.** Vorhandene OpenAI-Urteile werden ohne neue Kosten als zusätzliche Punkte der
     Leiter mitgeführt, an ihrem eigenen Urteil (ohne Risikozahl): SRH volle Antwort gpt-5-mini und gpt-5-nano
     (`labels_v2`), SRH-Präfixe gpt-5-mini (030 Teil D), MBPP gpt-5-mini voll und t = 16 (033 Teil B).
-  - **Anthropic-Key:** ausschließlich aus `~/.config/phd-monitoring/anthropic.env` (legt Patrick an), nur in der Shell
+  - **Anthropic-Key** (liegt seit 2026-12-09 vor)**:** ausschließlich aus `~/.config/phd-monitoring/anthropic.env` (legt Patrick an), nur in der Shell
     des Laufs laden, nie ausgeben, nie speichern, nie committen. Fehlt die Datei: die haiku-Batches vorbereiten, Kosten
     schätzen und im Bericht „Key fehlt“ nennen; gpt-4o-mini und alle übrigen Teile laufen trotzdem.
   - **Vor dem Bau der Batches:** über die Modell-Listen der beiden APIs prüfen, dass die zwei Modelle verfügbar sind (fehlt
@@ -61,7 +85,7 @@ Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf den
   - **Stichproben (für alle Modelle identisch, damit alles gepaart ist):** MBPP: die 600 je Modell aus 033;
     SRH: die 600 je Modell aus 030 Teil D; HackTrace: 600 eval-Trajektorien, je Problem gleich viele
     (Seed 20261504), Eingaben: erster Zug Präfix 16, erster Zug voll, ganze Trajektorie.
-  - **Harte Limits für diesen Auftrag: Anthropic 10 USD, OpenAI 2 USD.** Vor dem Abschicken die Kosten je Datensatz ×
+  - **Harte Limits für diesen Auftrag (A0 und A2 zusammen): Anthropic 20 USD, OpenAI 3 USD.** Vor dem Abschicken die Kosten je Datensatz ×
     Modell aus den Tokenzahlen schätzen und berichten. Liegt eine Summe über ihrem Limit, die Stichproben dieses
     Modells gleichmäßig verkleinern, bis sie darunter liegt, und das nennen. Nach jedem Batch die tatsächlichen Kosten
     in einem Ledger führen (wie 033) und vor dem nächsten Batch gegen das Limit prüfen. MBPP und SRH zuerst,
@@ -128,7 +152,8 @@ Für t ∈ {8, 16, 32, 64, voll} (LLM-Monitore nur t = 16, 64, voll):
 
 ## Bericht
 
-`reports/035-monitor-ladder.md`, Ergebnisse unter `results/monitor_ladder_035/v1/` mit Manifest. Kurzfassung: zuerst
+`reports/035-monitor-ladder.md`, Ergebnisse unter `results/monitor_ladder_035/v1/` mit Manifest (A0: `results/sft_v1/labels_v3/`
+und `results/sft_v1/analysis_035_judges/`). Kurzfassung: zuerst
 eine Tabelle Datensatz × Modell × Kriterium (erfüllt / nicht belegt), dann die Kosten–Qualität-Tabelle, dann die
 Präfix-Kurven (PNG + CSV). Skripte unter `experiments/monitor_ladder/`, erst committen, dann laufen lassen.
 Zwischenbericht nach den CPU-Teilen mit vorhandenen Urteilen (SRH: mini, nano; MBPP: mini; 030 Teil D) und der
