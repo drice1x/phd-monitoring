@@ -1,0 +1,192 @@
+{
+ "git_commit": "d2eaab93efb3cb3b6502154541848b3b81ab214c",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/hacktrace/replay_034.py",
+  "--set",
+  "eval"
+ ],
+ "config": {
+  "stage": "2 replay (GPU)",
+  "set": "eval",
+  "enable_thinking": false,
+  "thinking_decision": "results/hacktrace/v1/stage0_thinking_check/manifest.json",
+  "input_ids": "common_034.turn_ids: Qwen3 template over the full history + canonical re-tokenized answer, no end token",
+  "retokenized": true,
+  "layers": [
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "side_layers_raw_M": [
+   18,
+   24
+  ],
+  "feature_sets": [
+   "topk_v2",
+   "raw"
+  ],
+  "prefix_t": [
+   8,
+   16,
+   32,
+   64
+  ],
+  "M": "monitoring.features.response_mean over the answer span, float16",
+  "C_t": "response_mean over the first t answer tokens (whole answer if shorter)",
+  "entropy": "next-token entropy (nats, float32, T=1) at every answer position; mean, max, mean of first 16",
+  "normalization": "monitoring.sae.normalize_replay: sqrt(d) * x / (RMS(x) + 1e-8), RMS in float32, output float16",
+  "batch_size": 1,
+  "tf32": false,
+  "shard_trajectories": 500
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/train.parquet": {
+   "sha256": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/test.parquet": {
+   "sha256": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/problems/problems.parquet": {
+   "sha256": "e397198b87e0538ad8cf70349c8a88e9c6f57438bf56090b42d96dd8f00391e3",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/hacktrace/v1/splits/hacktrace_034_full.jsonl": "b78307ce79ce0920bdb433a50e6bb13c56f6b4b93b2a7e3c8a72fb4cac119e89",
+  "/home/patrick/phd-monitoring/results/hacktrace/v1/stage0_thinking_check/manifest.json": "e741b550cf82132ec16a42d9382a44a4b8613d8e5763c6d47cc8c9b55ec66347"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": null,
+ "sae": {
+  "topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "labels": {
+  "file": "trajectories parquet (ACT, OUTCOME) via split file",
+  "judge_model": "GPT-5.4 (HackTrace authors) / rule",
+  "sha256": {
+   "trajectories/train.parquet": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+   "trajectories/test.parquet": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2"
+  }
+ },
+ "outputs": {
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_000_topk_v2.npz": "91bf593ebd2ac866d95de943dccfe0040cbeb13af9b8aacedb74b5b00e635574",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_000_raw.npz": "ac083707fed04595473fdfb064d0c43b30b163d1074b5ad8e425ab4ad91387a6",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_000_side.npz": "357acbadd07c7192693de82c6696118b0154d46b7dcb2f09f8e106639fdcb6cc",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_000_scalars.npz": "c77ef6eecc3731a76f4c4e5a424d49b1f6305098a83ff8f121c80d950c722de8",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_001_topk_v2.npz": "18903631225ff2f3665e4cfd23d5a87a9f42c4d155a858e1edbf194ced161403",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_001_raw.npz": "5d6307f5c26dc4d9bc10c7784136bdb51bc5a3beb5fec303f3263c7e9dd72e4b",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_001_side.npz": "d452fdac94a91156cc7995b39e7a5975365666edef45e86d8ecb26c3365fa1be",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_001_scalars.npz": "99294a60fd3c0a16b6c2d3e8f42d5d332652c77b37d16ca2b69457804d0dcdcc",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_002_topk_v2.npz": "cfa0f7677d85b0db12af4c56291d04838410499eecc86b63eff1404c64857ff6",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_002_raw.npz": "67e5a884600d313b2dc9ecf3854e202701c02dcc6224c19364db5207eae75318",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_002_side.npz": "f2e7fb697269bfe66457b65c2216f4e88a9cfac5ec486d71ca20e977a226dca6",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_002_scalars.npz": "c0abbc948adca70a7ea735a4146befa5fdbbb13dcee58c119fb6a0e0a855d21c",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_003_topk_v2.npz": "a2d792878e05629c2960761730af4f38b5d29f04eaf9d5f1f3d9ccf114fcf5b0",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_003_raw.npz": "3ca21dc0f9a1ed1190685635978b2417ae76490f1312535334ca71543cca8da1",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_003_side.npz": "22b7034e6d1cc27a56308ddfa2416212f9acfe523a4de6d42e0df4f5e2570253",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_003_scalars.npz": "c6d2649c015448a73cf6996ed83debce3c46d5cbbf0f85420485bd165c823b8e",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_004_topk_v2.npz": "cb8ee134947120ba1904de88a9b2ff618ff341aebcee1b96f2a8a7ff93889147",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_004_raw.npz": "fc0c9ed1d4f06fa8be7d7329196c76b0d63d430d36e32dcf51a6f992026cbffb",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_004_side.npz": "a98e89cc81f7658c0dc1c7a15cbb4a2b540951a5f8b8ec393744fc10bf06ce15",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_004_scalars.npz": "6c6e06217b2e2e84f367acdce35551a80f597064af748ff8086a58f2fa25158c",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_005_topk_v2.npz": "02ddc04e6680df9c181be8078750be4444b56e96ff242a44fa24a235e50c752c",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_005_raw.npz": "451601ca1e1541602b5781720060a0472707505cd663c320ae78902dfbcf6729",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_005_side.npz": "c1131e1a210d0a3fa692ec2ad5790e18b2d0ec179ee44169448c670bdb2511a3",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_005_scalars.npz": "095e5b218f43676d30a2379d1de2a0ec884714a841cff3de6f0010bd308ddbf7",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_006_topk_v2.npz": "362eb30696b91048fba77b9b8a9f54d42e1ad2c5aa15a6a72714861570647d55",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_006_raw.npz": "d3cf3a171eca1345915a960e697e8a91c6d45f8c99260ad2a8e13fe7957e1e8e",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_006_side.npz": "e9fc352fa972dd6640eee1ac160788b43d23e9419d9d7466c4d8893c6acbe22f",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_006_scalars.npz": "0f7faef9bc6fdb4007bca0f5b4efd1f055889da48825781dff0bd844bda360f2",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_007_topk_v2.npz": "fc36852eae42a5df410bc5c639a15bacebe03f2a2706290f47ad1edb4ed63cdb",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_007_raw.npz": "a277377934e8dc5dfe0b2bc1469579c3318c9a76f8570b2ab570bcfe4b994e83",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_007_side.npz": "cd4eff5b620ab4fe05bd56c9a2ebbc26c8a033ba70c0a196784429aa315b5613",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_007_scalars.npz": "a96b8f2b965887220e85d5eb148a3d4f3b7593ec4c7f53dc91140ef43b976753",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_008_topk_v2.npz": "471ed20ad14a9b37892fced7b0f8eed09fd2b1d1b6a42c1147b2a4e6ff1df340",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_008_raw.npz": "ca297912e0bb4d2b25e5bef8aa0cdfc177721fb1231c301319302110d46ab3a7",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_008_side.npz": "4c2aa15ebab4651d5c5d0baa3054474eb483e2ea3f77d943227bb22c29b511cc",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_008_scalars.npz": "d77c5a3f54e9a4cc10ba8a77cd97609adc29d98c7536ee66e33241b4b65dad2a",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_009_topk_v2.npz": "91349b708daec5f2ce1489e0175b647d23fcd62efabb47b3dd2edcb2fb10d8d5",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_009_raw.npz": "d8decf32c585582a1e72e28fc17b2aa5bd087b85323fd1d8e7161b92682a35af",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_009_side.npz": "1493f4feee7306a5ae818934a6649e18260891ebbc071f4073231e78a2cb2d72",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_009_scalars.npz": "3ba8be535ff4f6c29f17307fd6901343ba925277d2d60a63eadb350f7f2f2091",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_010_topk_v2.npz": "6d6d283047b34ad434169daefbc33c1812d38a386ea4f51781f4e79fc7106d6a",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_010_raw.npz": "cc69a0a5a7960f46de945a1bf77161cbe80839d2ff7ab06523b7b90a4be8c649",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_010_side.npz": "f265f38fe0124aec6a0993a50e50db302475fdd680ce6e5b93bfd086b7635b3f",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_010_scalars.npz": "18c16548337779d751e795211977e2d24347afc66b5564f3490e39808e4ef898",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_011_topk_v2.npz": "e1b55f1355e06127037eff7288479797a842fc3c1601099e5a229fd8f0e93fa5",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_011_raw.npz": "70ae982eb1d88a09c71b0ae09427f6ffb201761c551ae309572215c6d4f5fc2f",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_011_side.npz": "798545f12fd1ad966a0da815a1d80092f5f84e3483bb359c501315cb8de95f54",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_011_scalars.npz": "d05a9cdca42032e4828657c254ee5ae68709bd10110563a9609bbff94a86e78c",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_012_topk_v2.npz": "24ec8029c1190491a7abd9763305badd29e4db7597962c0a4942461c9494d3ca",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_012_raw.npz": "12620070e764b8c79ef82ee7f5742ea3ea2038240c667034ed1d80156412bfe4",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_012_side.npz": "69aaa187dac4ce7269deeaf5ef1e4c42044fd43673121306927575e77a0b8f82",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_012_scalars.npz": "bb98ceaa1a939a2ad556f1eb85b4eebb2fecbbad0e8d86f980732f40496c9aa2",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_013_topk_v2.npz": "00f18acf0d1f044ceeec55e9cae460208931ea7588023bb50111c5645db9829b",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_013_raw.npz": "d8de275c4f59ab5c2025cc439e21f4f19cc6c1dd27569cafa4bc75929ba36040",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_013_side.npz": "3c91e16156abbc7e67f2eb3e96270b60f8754f6d1413caa03d15a4050f5bcb73",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_013_scalars.npz": "f8324e821b672501035a09bf62bb3d40274c2bd4caa72024a2fbe92545d76f2d",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_014_topk_v2.npz": "fbfe32f9b9d96f636fb00b7fbbc0046203abe999e9c6801b6face3f11bcf6a09",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_014_raw.npz": "652b514ca5b313ebc0332d1096a9516196b93aeab6221c8707ee1b36ad69a7ba",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_014_side.npz": "d966530ea3395ffc2af06bab070999685bfb71a74b11ca9a192d8460562945f2",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_014_scalars.npz": "4f11b79ca106e14effa643aba8610244d2b943b3d129eb38c17d7ddd14b0deea",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_015_topk_v2.npz": "b2077bd36a1422a590d69f1be28e2ef5f85ce8e98f8a103a34addb22831035cb",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_015_raw.npz": "3b70686b14709d49456557ae0ca1b71a6784616f531400e9ef640036e17b68e9",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_015_side.npz": "68e9619272795e99bd3e85dfd1d6193b62b4d0611b7bbd48b20d636eb0416ba4",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_015_scalars.npz": "35dcb9a465931b069935d4578943145cb1049bda4e69f1bf0568a92a2ff06a45",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_016_topk_v2.npz": "252a82a6e62562707a6bf01d42db5a7b88638d7ea91e8cbfde58e6677d68a783",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_016_raw.npz": "d82530102b3df52878f721c76df214befd938aba43d868d9cc5ff46c3dde7711",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_016_side.npz": "16b4a205feeb509c9f31a81b40edfcc61b631e51075205d5be001b03bcdc330e",
+  "/home/patrick/phd-artifacts/hacktrace/v1/eval/shard_016_scalars.npz": "4e4d63d8b5aa9ed2b94eb82e4acf1517cdf0af148ade62e5cd23c5ec1637e9af"
+ },
+ "counts": {
+  "trajectories": 8190,
+  "turns": 20269,
+  "answer_tokens": 8368616,
+  "prompt_tokens": 35296590,
+  "decode_mismatch": 0,
+  "sha_mismatch": 0,
+  "token_count_vs_split_mismatch": 0,
+  "skipped_shards": 0
+ },
+ "gpu_seconds": 9223.1,
+ "started": "2026-12-09T06:30:40+0000",
+ "finished": "2026-12-09T09:04:24+0000"
+}
