@@ -613,9 +613,26 @@ def stage_export(a):
     print(json.dumps(summary, indent=1))
 
 
+def stage_status(a):
+    """read-only: provider-side status of every unfetched batch."""
+    import anthropic
+    import openai
+    st = load_state()
+    for b in st["batches"]:
+        if b.get("fetched"):
+            continue
+        if b["provider"] == "openai":
+            x = openai.OpenAI().batches.retrieve(b["batch_id"])
+            print(json.dumps({"job": b["job"], "provider": "openai", "status": x.status, "counts": x.request_counts.model_dump() if x.request_counts else None,
+                              "errors": str(x.errors)[:300] if x.errors else None}))
+        else:
+            x = anthropic.Anthropic().messages.batches.retrieve(b["batch_id"])
+            print(json.dumps({"job": b["job"], "provider": "anthropic", "status": x.processing_status, "counts": x.request_counts.model_dump()}))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("stage", choices=["models", "build", "estimate", "run", "export"])
+    ap.add_argument("stage", choices=["models", "build", "estimate", "run", "export", "status"])
     ap.add_argument("--jobs", nargs="+", default=list(JOBS))
     ap.add_argument("--providers", nargs="+", default=list(PROVIDERS))
     ap.add_argument("--poll", type=int, default=60)
@@ -624,7 +641,7 @@ def main():
     commit, dirty = C.git_state()
     if dirty and a.stage in ("models", "run", "export"):
         raise SystemExit("git tree not clean")
-    {"models": stage_models, "build": stage_build, "estimate": stage_estimate, "run": stage_run, "export": stage_export}[a.stage](a)
+    {"models": stage_models, "build": stage_build, "estimate": stage_estimate, "run": stage_run, "export": stage_export, "status": stage_status}[a.stage](a)
 
 
 if __name__ == "__main__":
