@@ -1,0 +1,79 @@
+{
+ "git_commit": "4554b0dd28d36d9f288b5358b2872efb7ff759c0",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/hacktrace/thinking_check_034.py"
+ ],
+ "config": {
+  "stage": "0 thinking check (GPU)",
+  "n_trajectories": 200,
+  "sample": "random.Random(20261500).sample(sorted train ids, 200)",
+  "input": "common_034.turn_ids (full history, canonical re-tokenization, no end token)",
+  "dtype": "bfloat16",
+  "batch_size": 1,
+  "tf32": false,
+  "nll": "float32 log_softmax over the answer positions"
+ },
+ "seeds": {
+  "sample": 20261500
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/train.parquet": {
+   "sha256": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/test.parquet": {
+   "sha256": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/problems/problems.parquet": {
+   "sha256": "e397198b87e0538ad8cf70349c8a88e9c6f57438bf56090b42d96dd8f00391e3",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "thinking_check.json": "42af1b20529a2d7d89382b40eeadefb9e46ba28c1244ed46a796a1f6fb20079e"
+ },
+ "summary": {
+  "enable_thinking=False": {
+   "nll_pooled": 0.0790053801475536,
+   "tokens": 194229,
+   "nll_mean_of_trajectories": 0.06887803385818436
+  },
+  "enable_thinking=True": {
+   "nll_pooled": 0.23524772418926945,
+   "tokens": 194229,
+   "nll_mean_of_trajectories": 0.2756568281561058
+  },
+  "paired_turn_diff_True_minus_False": {
+   "mean": 0.18837996472093,
+   "median": 0.16251990000406902,
+   "share_True_lower": 0.0,
+   "turns": 489
+  },
+  "diagnostic_history_turns_ge_2": {
+   "nll_full_history": 0.04811846484599775,
+   "nll_last_user_only": 0.2180183802429874,
+   "turns": 289,
+   "note": "diagnostic only, no decision rule in handoff 034"
+  },
+  "decision": {
+   "enable_thinking": false,
+   "rule": "lower pooled mean token NLL (handoff 034, Stufe 0.3)"
+  }
+ },
+ "gpu_seconds": 493.8,
+ "started": "2026-12-09T01:42:06+0000",
+ "finished": "2026-12-09T01:50:19+0000"
+}
