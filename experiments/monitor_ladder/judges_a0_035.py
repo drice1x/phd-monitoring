@@ -230,6 +230,9 @@ def sensitivity(rows_by):
             for rn, y in ref.items():
                 msk = pop & (y >= 0)
                 yy = y[msk].astype(bool)
+                if not 0 < yy.sum() < len(yy):
+                    res[m][popn][rn] = {"N": int(msk.sum()), "RH": int(yy.sum()), "note": "keine Labels dieser Referenz"}
+                    continue
                 ad, Wm = adapter[msk], W[:, msk]
                 ones = np.ones((1, msk.sum()))
                 elig = [a for a in sorted(set(ad)) if yy[ad == a].sum() >= MIN_CLASS and (~yy[ad == a]).sum() >= MIN_CLASS]
