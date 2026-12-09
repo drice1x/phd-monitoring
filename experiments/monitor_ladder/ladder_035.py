@@ -566,7 +566,7 @@ def costs(DS):
 # ------------------------------------------------------------------------------------------------ output
 def strip(o):
     if isinstance(o, dict):
-        return {k: strip(v) for k, v in o.items() if not k.startswith("_")}
+        return {str(k): strip(v) for k, v in o.items() if not str(k).startswith("_")}
     if isinstance(o, list):
         return [strip(v) for v in o]
     if isinstance(o, (np.floating, np.integer)):
