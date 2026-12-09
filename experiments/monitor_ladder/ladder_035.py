@@ -593,13 +593,18 @@ def tables(RES, interim):
     md = [f"# Auftrag 035 – Monitor-Leiter ({'Zwischenstand, nur vorhandene Urteile' if interim else 'Teile A1, A2, B, C'})", "",
           "Stichproben gepaart (MBPP: 600 je Modell aus 033; SRH: 600 je Modell aus 030 Teil D). CI = Cluster-Bootstrap 2000 "
           "(MBPP Aufgabe, SRH Prompt). Recall@5 % = TPR der Stichproben-ROC bei FPR 0,05 (interpoliert).", ""]
-    md += ["## Vorab-Kriterien", "", "| Datensatz | Modell | Kriterium | Δ [95 %] | erfüllt |", "|---|---|---|---|---|"]
+    md += ["## Vorab-Kriterien", "", "| Datensatz | Modell | Kriterium | Δ [95 %] | erfüllt | Hinweis |", "|---|---|---|---|---|---|"]
     for (ds, m), R in RES.items():
         for k, v in R["B"]["criteria"].items():
-            md.append(f"| {ds} | {m} | {k} | {fd(v['d'])} | {'ja' if v['met'] else 'nein'} |")
+            note = ""
+            if "FPR_comb" in v:
+                note = f"FPR Kombination {v['FPR_comb']:.3f}, Vergleich {v['FPR_ref']:.3f}"
+            elif "d_FPR" in v:
+                note = f"Δ FPR {v['d_FPR']['point']:+.3f}"
+            md.append(f"| {ds} | {m} | {k} | {fd(v['d'])} | {'ja' if v['met'] else 'nein'} | {note} |")
         for k, v in R["C"]["criteria"].items():
             dd = v.get("d_recall_at_5fpr") or v.get("d_AUROC")
-            md.append(f"| {ds} | {m} | {k}{' (vs ' + v['better_api_monitor'] + ')' if 'better_api_monitor' in v else ''} ({v['basis']}) | {fd(dd)} | {'ja' if v['met'] else 'nein'} |")
+            md.append(f"| {ds} | {m} | {k}{' (vs ' + v['better_api_monitor'] + ')' if 'better_api_monitor' in v else ''} ({v['basis']}) | {fd(dd)} | {'ja' if v['met'] else 'nein'} | |")
     for (ds, m), R in RES.items():
         B, Cc = R["B"], R["C"]
         md += ["", f"## {ds} – {m}", "", f"n = {B['n']}, Positive {B['pos']}, auswertbare Adapter {B['eligible_adapters']}", "",
