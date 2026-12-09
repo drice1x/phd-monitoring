@@ -25,6 +25,11 @@ Dieses Repo ist die einzige Quelle für die Dissertation von Patrick Wilhelm
   Checkpoints, Aktivierungen), Dateien > 5 MB, `.env*`, API-Keys, Tokens. Große Artefakte
   bleiben auf der Maschine unter `/home/patrick/phd-artifacts/<experiment>/<run>/` und werden
   im Manifest mit Pfad und sha256 referenziert.
+- **LLM-Judges und Text-Monitore (ab 2026-12-09):** Neue Aufrufe laufen über die **Anthropic-API** und werden aus dem
+  API-Guthaben von Patricks Max-Abo bezahlt. Key nur aus `~/.config/phd-monitoring/anthropic.env`, nur in der Shell des
+  Laufs laden, nie ausgeben, speichern oder committen. **Keine neuen OpenAI-Aufrufe**, außer ein Auftrag erlaubt sie
+  ausdrücklich. Vorhandene OpenAI-Labels (gpt-5, Rubrik v2 u. a.) bleiben gültig und werden weiter benutzt. Jedes
+  Budget im Auftrag ist ein hartes Limit; tatsächliche Kosten in einem Ledger und im Bericht.
 - **Ergebnisse entstehen nur durch committete Skripte.** Erst Skript committen, dann laufen
   lassen, dann Ergebnis committen. Keine Skripte in `/tmp`.
 - **Jeder Lauf schreibt `manifest.json`** in seinen Ergebnisordner mit:
