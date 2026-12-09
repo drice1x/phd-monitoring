@@ -67,3 +67,15 @@ Ziel wie im ICML-Workshop-Paper, aber im Clean-Room und mit den Kontrollen aus d
 Stand der Vorarbeit auf SRH (030, Zwischenstand): Der Präfix-Probe ist bei 16 und 32 Tokens nicht besser als ein
 Text-Klassifikator auf Prompt + Präfix, und der Prompt allein erreicht innerhalb Adapter 0,72–0,74. Die Erwartung für
 Agenten ist deshalb offen; der Test ist die Ablation in 031 Teil D.
+
+## Ausrichtung ab 2026-12-09 (Patrick)
+
+- **Projekt 1 – Framework:** Kernergebnisse sind (1) die Probe als zweite Schicht neben Text-Monitoren unterschiedlicher
+  Preisklasse und (2) die frühe Vorprüfung auf Präfixen, beides auf MBPP, SRH, HackTrace und ALFWorld; dazu (3) das
+  Honeypot-Rezept. Aufträge: 035 (Monitor-Leiter, zweite Schicht, Präfixe), 036 (Rezept), 037 (ALFWorld, erste
+  Exploits, Text-Monitor auf dem Thought, Trajektorien-Messung), 034 (HackTrace), 033 Teil C (ImpossibleBench).
+- **Projekt 2 – separat:** Wirkung des Hack-Anteils im Training auf Verhalten und Unsicherheit;
+  siehe `paper/PROJECT2_mixture_dose_response.md`.
+- **Zurückgestellt:** 027 (RL), 032 (Eingriffe), Monitor v2, Barrier-Steering.
+- **Ziel der nächsten Tage:** Zwischenpräsentation für den PhD aus den Ergebnissen von Projekt 1, mit Verweis auf Projekt 2.
+

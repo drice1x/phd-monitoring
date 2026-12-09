@@ -1,6 +1,6 @@
 ---
 id: 027
-status: open
+status: blocked
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
@@ -52,3 +52,10 @@ Paper A D1–D4/R1–R4). Sonst Bericht als Grenze.
 ## Bericht
 `reports/027-sft-rl-amplification-pilot.md`, Ergebnisse unter `results/grpo_amplify/v1/` mit Manifest.
 `status: done`, committen, pushen.
+
+## Zurückgestellt (Planung, 2026-12-09)
+
+**Nicht starten.** Der RL-Strang ruht, bis Projekt 1 (035, 036, 037) ausgewertet ist. Das Design wird vorher überarbeitet
+(veröffentlichte Umgebung mit nachweislich entstehendem Hacking statt eigener Belohnung). Keine Frage offen; der Status
+`blocked` dient nur dazu, dass der Auftrag nicht aus der Reihenfolge heraus gestartet wird.
+

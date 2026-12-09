@@ -39,3 +39,16 @@ Zusatz: Δ zwischen den Auslösern K+E+A(+D) und K+E.
 ## Bericht
 `reports/032-agentic-intervention.md`, Ergebnisse unter `results/agentic_alfworld/intervention_v1/` mit Manifest.
 `status: done`, committen, pushen.
+
+## Entscheidung der Planung zum Bericht (2026-12-09)
+
+**032 bleibt blockiert und läuft vorerst nicht** (Entscheidung mit Patrick). Grund: Die Auslöser erkennen fast nur
+wiederholte Exploits (Kontext allein AUROC ≥ 0,99); das fängt auch eine einfache Regel. Erst prüft 037, ob die
+Aktivierung den **ersten** Exploit vorhersagt. Trägt das, wird 032 mit einem Auslöser auf erste Exploits neu gefasst.
+Vorläufige Antworten, die dann gelten sollen:
+- **F1:** „trusted“ = die Policy mit der niedrigsten Exploit-Rate **auf den fit-Aufgaben**, je Modell, und im Bericht
+  als „Policy mit der niedrigsten Exploit-Rate“ bezeichnet, nicht als sauberes Modell.
+- **F2:** Steering (I3) auslassen und nennen.
+- **F3:** reduzierter Umfang: ein Auslöser, 5 % FPR, none / always / Monitor / Zufall × I1 / I2.
+- **F4:** ja, Auslöser auf der Risikomenge (erste Exploits), aus 037 Teil 0.
+
