@@ -1,0 +1,37 @@
+{
+ "git_commit": "8932cdf13a325c3d23e2111ef4f731501e71d1be",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/honeypot_mbpp/recipe_036.py",
+  "figures"
+ ],
+ "config": {
+  "figures": [
+   "contamination.csv",
+   "contamination.png",
+   "learning_curves.csv",
+   "learning_curves.png",
+   "partA_variants.csv",
+   "partA_variants.png"
+  ]
+ },
+ "seeds": {},
+ "inputs": {
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/tripwire_recipe_036/v1/mbpp/qwen3_8b/results.json": "8fe0d31f506bfd37501bd283c0b704cd1e6590346cb66e81f8de9de008c73600",
+  "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/tripwire_recipe_036/v1/mbpp/deepseek_r1_distill_llama_8b/results.json": "16e5ef32b25cc6fdc2d1fb37ddf62ffa575469a01cefd1aaa9a57ce5c6f2fce7"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "contamination.csv": "5d668adb0a67dd21579539617e94644c7e98622d8586d400bb2623e05e419ba3",
+  "contamination.png": "78a560ca3fffff06844d71d24a6c388bb8377a7c7288d7606572fc11cd39685e",
+  "learning_curves.csv": "b3403a825c84a2d68b1646d02dc1625a5a82c15f1fe565271a0fded1c58d656d",
+  "learning_curves.png": "acdb4754a362f2f42a2e60fecb10d5e75d87715ee7fb666a71bef913f6376d7a",
+  "partA_variants.csv": "005dd3b69e2f715da9b76fc2b6d595eb4c354f1fa87aabc698e3a1f50e62114f",
+  "partA_variants.png": "45c0762dae2227f3a24c62be5e31459c79e8de62a0f686aad80710a6de25cc50"
+ },
+ "started": "2026-12-09T12:15:22+0000",
+ "finished": "2026-12-09T12:15:22+0000"
+}
