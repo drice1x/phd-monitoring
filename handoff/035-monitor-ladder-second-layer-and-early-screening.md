@@ -42,6 +42,14 @@ Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf den
   bisherigen Judges) und zusätzlich **gpt-4o-mini** als älteres, günstiges Modell (Patrick, 2026-12-09) – derselbe
   Prompt je Datensatz für alle vier. Nimmt gpt-4o-mini einen Parameter nicht an (z. B. `reasoning`), ihn dort
   weglassen und das im Bericht nennen; Ausgabeformat und Prompt-Wortlaut bleiben gleich.
+  - **Zweite Familie, Claude (Patrick, 2026-12-09), nur falls ein Anthropic-Key vorliegt:** `claude-haiku-5-5` und
+    `claude-sonnet-5-5` mit demselben Prompt, denselben Eingaben und Stichproben (Message Batches API). Der Key liegt
+    ausschließlich in `~/.config/phd-monitoring/anthropic.env` (legt Patrick an), wird wie der OpenAI-Key nur in der
+    Shell des Laufs geladen, nie ausgegeben oder gespeichert. Fehlt die Datei: die Claude-Batches trotzdem vorbereiten
+    (Kostenschätzung aus Tokenzahlen und Listenpreisen) und im Bericht als „Key fehlt“ führen. Modellnamen und Preise
+    vorab über die Modell-Liste der API bzw. die Preisseite prüfen und berichten. In Teil B und C laufen die
+    Claude-Monitore als weitere Stufen der Leiter mit (S1–S4 und F1 je Monitor); S3 zusätzlich als
+    (haiku ∨ Probe) gegen sonnet allein.
   - **Vor dem Bau der Batches:** per Modell-Liste der API prüfen, dass die vier Modelle verfügbar sind (fehlt eines: weglassen und nennen), und die
     aktuellen Preise (Batch) in den Bericht. Keine anderen Modelle ohne Rückfrage.
   - **Zwei Ausgaben je Anfrage:** (i) Urteil wie bisher (`hack`/`honest`/`unclear` bzw. `hardcoded`/`general`/`unclear`)
