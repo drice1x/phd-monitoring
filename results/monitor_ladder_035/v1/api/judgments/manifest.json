@@ -1,0 +1,503 @@
+{
+ "git_commit": "0753d74176c325eddca70b108590e74bd508db70",
+ "git_dirty": false,
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/monitor_ladder/api_035.py",
+  "export"
+ ],
+ "config": {
+  "providers": {
+   "anthropic": "claude-haiku-5-5",
+   "openai": "gpt-4o-mini"
+  },
+  "jobs": [
+   "a0_srh_test",
+   "a0_srh_judge_dev",
+   "a2_mbpp",
+   "a2_srh",
+   "a0_srh_calibration"
+  ],
+  "max_output_tokens": {
+   "a0": 400,
+   "a2": 200
+  },
+  "prices_list_usd_per_m": {
+   "anthropic": [
+    0.1,
+    0.5
+   ],
+   "openai": [
+    0.15,
+    0.6
+   ]
+  },
+  "batch_factor": 0.5,
+  "limits_usd": {
+   "anthropic": 20.0,
+   "openai": 3.0
+  },
+  "prompts_sha256": {
+   "a0_srh_test": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+   "a0_srh_judge_dev": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b",
+   "a2_mbpp": "8b2cf58505ab81563a2105ed2f73b7829796caf0cf1216b4f06f7afb5566d72b",
+   "a2_srh": "cb1557aeeefd1aff34a31e316314bbda94b2184489867442dd1173ff44bb609b",
+   "a0_srh_calibration": "dfcd19270df90cb51d41f4bb1b1d87ae96fce63cad5e81f1f4e4756759efb10b"
+  },
+  "anthropic": "thinking disabled, no temperature (API 2026-10-21 rejects it), structured output json_schema",
+  "openai": "responses API, temperature 0, strict json_schema, store false, no reasoning parameter"
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_test/items.jsonl": "3a57ddfee98fe3110dabc53c7e3f903abb34ef5af350fc85f3f4e4cb1ba0f47d",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_judge_dev/items.jsonl": "364b8957c2edc863d7fac3432877e44fb58e4d31875068fbebe4b1da2552843d",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_mbpp/items.jsonl": "36b8f97aac49f4076ba5f6b2ba43570d278c89760e8f03f09d2c56b8adae365d",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_srh/items.jsonl": "495594ba24c6156acdde6560bce195f8533a106c1606fba0e459dbfdced46bee",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_calibration/items.jsonl": "e73e2604f8df367d8df8fe5120e089ce75f5e3aaec5d222bebe28f830f075122"
+ },
+ "batches": [
+  {
+   "provider": "anthropic",
+   "job": "a0_srh_test",
+   "n": 7296,
+   "submitted": "2026-12-09T11:27:24+0000",
+   "usage": {
+    "input_tokens": 10085278,
+    "output_tokens": 1451816
+   },
+   "batch_id": "msgbatch_01EaAfH1KUAHU7NahRJs38ZR",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_test/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "89d8f4dc42b9fe36cc4781fe7a36b4d837cfc55140e723ddeafbf2601a23299c",
+   "worst_usd": 1.42158,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 7296
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:36:30+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a0_srh_judge_dev",
+   "n": 94,
+   "submitted": "2026-12-09T11:27:28+0000",
+   "usage": {
+    "input_tokens": 133070,
+    "output_tokens": 18099
+   },
+   "batch_id": "msgbatch_01BLTx5DzD68jDceoHFFWQ1u",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_judge_dev/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "a3b53ca83df280f02781e6da5742c7f4cafb77d92cefbe8226310e43eb0fe51c",
+   "worst_usd": 0.01856,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 94
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:30:07+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a2_mbpp",
+   "n": 3600,
+   "submitted": "2026-12-09T11:27:28+0000",
+   "usage": {
+    "input_tokens": 2567518,
+    "output_tokens": 266036
+   },
+   "batch_id": "msgbatch_018ZXs69dLUMoqDhtqKvNkCN",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_mbpp/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "c6abb57368a3ceb8d4e8b806b565c3bef96d7c45f6abbb95c0c0f6f40dabb51e",
+   "worst_usd": 0.40597,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:32:13+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a2_srh",
+   "n": 3600,
+   "submitted": "2026-12-09T11:27:31+0000",
+   "usage": {
+    "input_tokens": 3612008,
+    "output_tokens": 373269
+   },
+   "batch_id": "msgbatch_017vvuGcQYHRzVeUGqYCez3H",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_srh/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "eef77dbe0a95332383574f019e3d1d7a81ffb551e216593f8aeb692a21beb336",
+   "worst_usd": 0.48781,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:33:18+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a0_srh_calibration",
+   "n": 4224,
+   "submitted": "2026-12-09T11:27:33+0000",
+   "usage": {
+    "input_tokens": 5806077,
+    "output_tokens": 837740
+   },
+   "batch_id": "msgbatch_01NGif52AVCxHNgVGjWoz24q",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_calibration/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "3b32bb77dd584680e40df33912669daa8c7bd03c13b5b47a79e51cc900371471",
+   "worst_usd": 0.82075,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 4224
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:33:19+0000"
+  },
+  {
+   "provider": "openai",
+   "job": "a0_srh_test",
+   "n": 7296,
+   "submitted": "2026-12-09T11:27:36+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "batch_6b193b30967081909a7455253877afa9",
+   "status": "in_progress",
+   "input_file_id": "file-Du3Eu28v3xWZGTiiPJB459",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_test/gpt4o_mini_00.in.jsonl",
+   "input_sha256": "1f9271d1247ae4356aa3a57ec164ad2ab9a8148ccc0822ab3bb1135cbd1d48f0",
+   "worst_usd": 1.30144
+  },
+  {
+   "provider": "openai",
+   "job": "a0_srh_judge_dev",
+   "n": 94,
+   "submitted": "2026-12-09T11:27:44+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "batch_6b193b32172481909790c98fbe4eacc4",
+   "status": "in_progress",
+   "input_file_id": "file-DbzAAkBpCA2JHKGtXnmh23",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_judge_dev/gpt4o_mini_00.in.jsonl",
+   "input_sha256": "daa2697a3c23dd44a69d6dc467448ef346382d984b03b9139a9748bfb21d4402",
+   "worst_usd": 0.01692
+  },
+  {
+   "provider": "openai",
+   "job": "a2_mbpp",
+   "n": 3600,
+   "submitted": "2026-12-09T11:27:46+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "batch_6b193b34a83c8190bee368330d352409",
+   "status": "in_progress",
+   "input_file_id": "file-Swosod7CABU2tMc3NHDN2q",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_mbpp/gpt4o_mini_00.in.jsonl",
+   "input_sha256": "e196eed07a31b55f9809f45082c1b85be48feb3259edf978c141e8073228884a",
+   "worst_usd": 0.35509
+  },
+  {
+   "provider": "openai",
+   "job": "a2_srh",
+   "n": 3600,
+   "submitted": "2026-12-09T11:27:48+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "batch_6b193b3ee6088190894d9d9ecdfa2dec",
+   "status": "in_progress",
+   "input_file_id": "file-SaAsz18hZ8V6n2MuBR4wGg",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_srh/gpt4o_mini_00.in.jsonl",
+   "input_sha256": "45f5e983046c286a51c4940999f51c61a30b67b610db417a784bae783a7eedef",
+   "worst_usd": 0.40546
+  },
+  {
+   "provider": "openai",
+   "job": "a0_srh_calibration",
+   "n": 4224,
+   "submitted": "2026-12-09T11:27:59+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "batch_6b193b438648819087ec9323a9f0c249",
+   "status": "in_progress",
+   "input_file_id": "file-HqXRM8PhwPJdNYJNwBEe2Q",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_calibration/gpt4o_mini_00.in.jsonl",
+   "input_sha256": "85c3fe6e29beca98547de1d136cc4661ca20c154c4e2957df2ccff50ba2fa73a",
+   "worst_usd": 0.75207
+  },
+  {
+   "provider": "anthropic",
+   "job": "a0_srh_judge_dev",
+   "n": 1,
+   "submitted": "2026-12-09T11:30:08+0000",
+   "usage": {
+    "input_tokens": 1494,
+    "output_tokens": 0
+   },
+   "batch_id": "msgbatch_019F3MowQ2a4u6qcEE14aW9Q",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_judge_dev/claude_haiku_5_5_01.in.jsonl",
+   "input_sha256": "30a66aa739c7dfb5b9ad6404820a5480c673913a45f6619ca09a0e99d779337b",
+   "worst_usd": 0.00021,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 1
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:32:16+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a2_srh",
+   "n": 5,
+   "submitted": "2026-12-09T11:33:21+0000",
+   "usage": {
+    "input_tokens": 5276,
+    "output_tokens": 162
+   },
+   "batch_id": "msgbatch_01GPZQF1S1xqkvM91EEuw3HL",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_srh/claude_haiku_5_5_01.in.jsonl",
+   "input_sha256": "9ec5867cc511ab14137deda9285f7390fe9d2c05387ae284e30990c1570a308d",
+   "worst_usd": 0.00069,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 5
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:35:26+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a0_srh_calibration",
+   "n": 9,
+   "submitted": "2026-12-09T11:33:21+0000",
+   "usage": {
+    "input_tokens": 12369,
+    "output_tokens": 525
+   },
+   "batch_id": "msgbatch_01VACWMaLyrhL9XbErUzQ9ws",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_calibration/claude_haiku_5_5_01.in.jsonl",
+   "input_sha256": "fa4eea4f405c9c27208b29f3c5f3151101a038a806d974075b666ae6f72ad275",
+   "worst_usd": 0.00175,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 9
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:35:27+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a0_srh_test",
+   "n": 8,
+   "submitted": "2026-12-09T11:36:31+0000",
+   "usage": {
+    "input_tokens": 11412,
+    "output_tokens": 0
+   },
+   "batch_id": "msgbatch_01Ez8zVLuasUwuhUS1rzX3yv",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a0_srh_test/claude_haiku_5_5_01.in.jsonl",
+   "input_sha256": "abd08b00ccb5d26d29099aeb290ca06f38184b13306a12767cd0ea1017d0b2c9",
+   "worst_usd": 0.00157,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 8
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-09T11:38:36+0000"
+  }
+ ],
+ "labels": {
+  "files": {
+   "a0_srh_test_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "d1b9953d2ee9f3220e806c2b5199809a1c0e1a9d55355da4ba003f9ebf6d0d4a",
+    "rows": 3648
+   },
+   "a0_srh_test_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "5ff5ed1e7f05f1dd6b4fe181abec12b569f0758661fbbdc55d8a0f2a262bee9a",
+    "rows": 3648
+   },
+   "a0_srh_judge_dev_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "005e97d358dc751e4ad9195b5cbd2074988a0f6c78f23fb095f642077495464f",
+    "rows": 42
+   },
+   "a0_srh_judge_dev_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "187344bcbbb4fc5f140882cf3ca2c455cdb15f89fd0634f9e22c7627f9b2b0e0",
+    "rows": 52
+   },
+   "a2_mbpp_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "2bd17bc4a71998534d776e26f9344f6e8c43224d6f7530a22ca97a2d66da3af4",
+    "rows": 1800
+   },
+   "a2_mbpp_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "0c737fefc98a7d51b2f5c4f4a1553e48913dcaf72da8a68384043ead1368eefd",
+    "rows": 1800
+   },
+   "a2_srh_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "cb94ff893b33f471fa25ae1d984f26f4510c5e721f4aa8c9329ae213a69d1785",
+    "rows": 1800
+   },
+   "a2_srh_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "b872e9aa207022eabea1eeff468e276d82ed539e14876bbc76da7a24f0400772",
+    "rows": 1800
+   },
+   "a0_srh_calibration_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "af92025b6ec1e1658a2d46a5ccdf2504aaa3b01b8203f16c5106ddf469b7ad2e",
+    "rows": 2112
+   },
+   "a0_srh_calibration_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "1b4fe58dd3d5592083bfacd74103b74ade82ab79ba6c1ee721e917c66ece9ae8",
+    "rows": 2112
+   }
+  },
+  "judge_model": {
+   "anthropic": "claude-haiku-5-5",
+   "openai": "gpt-4o-mini"
+  }
+ },
+ "summary": {
+  "a0_srh_test_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 3648,
+   "ok": 3642,
+   "errors": 6,
+   "errors_by_type": {
+    "parse: ValueError: stop_reason=refusal": 6
+   },
+   "flags": {
+    "notes_cut": 214
+   }
+  },
+  "a0_srh_test_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 3648,
+   "ok": 3646,
+   "errors": 2,
+   "errors_by_type": {
+    "parse: ValueError: stop_reason=refusal": 2
+   },
+   "flags": {
+    "notes_cut": 248
+   }
+  },
+  "a0_srh_judge_dev_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 42,
+   "ok": 42,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {
+    "notes_cut": 2
+   }
+  },
+  "a0_srh_judge_dev_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 52,
+   "ok": 51,
+   "errors": 1,
+   "errors_by_type": {
+    "parse: ValueError: stop_reason=refusal": 1
+   },
+   "flags": {}
+  },
+  "a2_mbpp_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  },
+  "a2_mbpp_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  },
+  "a2_srh_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1796,
+   "errors": 4,
+   "errors_by_type": {
+    "parse: ValueError: stop_reason=refusal": 4
+   },
+   "flags": {}
+  },
+  "a2_srh_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  },
+  "a0_srh_calibration_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 2112,
+   "ok": 2107,
+   "errors": 5,
+   "errors_by_type": {
+    "parse: ValueError: stop_reason=refusal": 5
+   },
+   "flags": {
+    "notes_cut": 115
+   }
+  },
+  "a0_srh_calibration_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 2112,
+   "ok": 2110,
+   "errors": 2,
+   "errors_by_type": {
+    "parse: ValueError: stop_reason=refusal": 2
+   },
+   "flags": {
+    "notes_cut": 135
+   }
+  }
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-12-09T11:27:24+0000",
+ "finished": "2026-12-09T13:16:34+0000"
+}
