@@ -243,7 +243,7 @@ def run(model):
     u_task, inv = np.unique(task, return_inverse=True)
     for fs in K.FSETS:
         variants_scores = {}
-        for v, (b, m) in list(neg_masks.items()) + [("H1o", None)]:
+        for v, (b, m) in list(neg_masks.items()) + [("H1o", (None, None))]:
             oof = np.full(len(r_ap), np.nan)
             for q in range(5):
                 te = f_ap == q
