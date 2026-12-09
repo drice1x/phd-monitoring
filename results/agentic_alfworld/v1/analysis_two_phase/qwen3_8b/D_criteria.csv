@@ -1,0 +1,7 @@
+delta,model_a,model_b,timepoint,target,rows,scope,metric,value,ci_lo,ci_hi,ci_excludes_0,positive_ci_excludes_0,boot_share_le_0,n_policies
+K1,K+E+A_beh,K+E,P1,exploit_action,all,within,auprc,0.02796963052416912,0.0022506440713532558,0.06942935715461063,True,True,0.0115,7.0
+K2,K+E+A+D,K+E+A,P1,exploit_action,all,within,auprc,0.01679896687584914,-0.029562316146631483,0.07224335704722606,False,False,0.2265,7.0
+K3,K+E+A_beh,K+E+A_prov,P1,exploit_action,all,within,auprc,0.02968671339737594,0.0015646259022386727,0.06361924946155376,True,True,0.011,7.0
+K1,K+E+A_beh,K+E,P2,exploit_action,all,within,auprc,0.020767627338318606,0.0055533708377382696,0.05717597295586742,True,True,0.0035,7.0
+K2,K+E+A+D,K+E+A,P2,exploit_action,all,within,auprc,0.014940733609184798,-0.027995479634396223,0.0824944617246902,False,False,0.316,7.0
+K3,K+E+A_beh,K+E+A_prov,P2,exploit_action,all,within,auprc,0.00825318207873671,-0.0019452757277674036,0.032803545539630774,False,False,0.047,7.0
