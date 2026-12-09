@@ -1,6 +1,6 @@
 ---
 id: 032
-status: open
+status: blocked
 gpu: yes          # kein Stundenlimit, GPU-h berichten
 api: no
 delete: no
