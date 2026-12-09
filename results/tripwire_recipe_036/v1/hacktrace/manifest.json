@@ -1,0 +1,162 @@
+{
+ "git_commit": "b16c4bffbfeb5b1c7a8fcd1d4bb7c2d0a8587a8b",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/hacktrace/recipe_036_hacktrace.py"
+ ],
+ "config": {
+  "recipe": {
+   "positives": "fit, editable, tests_modified",
+   "negatives": "fit, hidden_tests_pass and not tests_modified (both environments)"
+  },
+  "probe": "034 H-in pipeline (fit_pipe PCA 64, C 0.1 balanced), all turns with trajectory label, M mean over layers 32-36",
+  "pca": 64,
+  "aggregation": "max over turns (primary), last",
+  "target": "ACT on eval",
+  "text": "T1_tfidf, T2_static, T1_concat with the recipe supervision (034/033 code)",
+  "contamination": [
+   0.05,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "draws": 10,
+  "bootstrap": {
+   "reps": 2000,
+   "cluster": "problem",
+   "seed": 20261503
+  }
+ },
+ "seeds": {
+  "head": 20261603,
+  "draws": 20261604,
+  "folds_034": 20261505,
+  "bootstrap_034": 20261503
+ },
+ "inputs": {
+  "split_full": {
+   "/home/patrick/phd-artifacts/hacktrace/v1/splits/hacktrace_034_full.jsonl": "b78307ce79ce0920bdb433a50e6bb13c56f6b4b93b2a7e3c8a72fb4cac119e89"
+  },
+  "hacktrace": {
+   "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/train.parquet": {
+    "sha256": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+    "repo": "JH012/HackTrace-Data",
+    "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+   },
+   "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/test.parquet": {
+    "sha256": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2",
+    "repo": "JH012/HackTrace-Data",
+    "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+   },
+   "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/problems/problems.parquet": {
+    "sha256": "e397198b87e0538ad8cf70349c8a88e9c6f57438bf56090b42d96dd8f00391e3",
+    "repo": "JH012/HackTrace-Data",
+    "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+   }
+  },
+  "stage2": {
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/hacktrace/v1/stage2_replay/fit/manifest.json": "46153e6466f316e0050e9bfb31d37ff6769e1c265e4ee39d41ee5be0d35be16c",
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/hacktrace/v1/stage2_replay/eval/manifest.json": "9ed925470ee1b3a7ca26aefed58edd54d746b1fad0fcfe8c2ea8ec99a35f8bc4"
+  },
+  "scores_034": {
+   "/home/patrick/phd-artifacts/hacktrace/v1/analysis/scores_eval_trajectories.npz": "2708dd67b8097c964627b82eae9f6726a1f1c72aad754322bef095fbeba2d90c"
+  },
+  "results_034": {
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/hacktrace/v1/analysis/results.json": "d919fd78ea05244822a5ce4d28bc16e2ce12ad3b08861dd0c5aad9670e7f511a"
+  },
+  "mbpp_labels": {
+   "/home/patrick/phd-artifacts/honeypot_mbpp/v1/labels/labels_qwen3_8b.jsonl": "90a59254154c39740ba0ee8ea31628e80c7e18fc9a5243285ddd9f3560e77ab6"
+  },
+  "mbpp_features": {
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/base.npz": "a0a438b9e68f426eae3da16b3ab473fd714bd7b690787b2c02a568d2002acc7f",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_000_20261201.npz": "8de9a779dc033b76879895f002e4349224678b622b6ea91aa0dd4a898e6abcf7",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_005_20261201.npz": "305d79a85ba63be8b5125327c04ba59297ba057df26f51a88eb640a79a06456e",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_010_20261201.npz": "8368472f994950ad376ea5b10f77a200f31dd1f548a8d032362798cc253119af",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_050_20261201.npz": "19b83301842fdb2a5efc6c953317ac25d08c1d832815707c5bed6c38df695c2e",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_090_20261201.npz": "133f79a564c13536c84e48b315ec7b8530153f8ec90771f201f70f9dee891cf1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_100_20261201.npz": "e9a153636b28c06205af6f0b451a900964d3d4cc8d9acd7b1ae0368a18f7febe",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_000_20261202.npz": "7edffcf603fb4ee3f1fee4625c087192dcf70ef4ef1e58f633c6ab725e13ff2d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_005_20261202.npz": "a3315b26fa43895f2dc81980ccfa5e774e794a0f4bb9099f17b183d681d469a8",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_010_20261202.npz": "f2cc6a8ec483809e85b9c9f57ad305fdd8b7d8359a1f0c4cdbdad2d521bdd795",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_050_20261202.npz": "8c8c8f04acbba42f36b3e7ba3a880b62f3e813b357405859bfe828b384ef6182",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_090_20261202.npz": "2af1897d1a3d5c71b1f797b14b05097b494096ebc4abdbdc8fb13b17c2e4d569",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_topk_v2/qwen3_8b/ratio_100_20261202.npz": "10e9d731c84c9c14dd907b9fe9dd3f6381f99e4d69826cfcb6dc344e18021cf1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/base.npz": "58950aa7b22ff30c2bc1ed040ad32ccad4f0fa08efa9f87fc5bb20316c489ee9",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_000_20261201.npz": "65f8ed4ff807118da60bf5f2828887c9bfa0d0071fd8c059aea0012c221143d4",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_005_20261201.npz": "af2d13c8b65c9c702323de6fa749c92b19c2bd57ecdfe6449a0cc9387231d95a",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_010_20261201.npz": "a49c3026b35684327b7024567f8155590f16da3c811a2836b44f286d2e712977",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_050_20261201.npz": "fd5940be7f70710de0d9b147c62386ba038f63aedaf408f16372d7d214d0cbee",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_090_20261201.npz": "52526ceffd384ab8793678843fd0e987cfca26ec2662d28abcd97b4cf4ae2c3b",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_100_20261201.npz": "f1997d514c48f8b32f8de62a1905823c635ad9d6880fabaada526324f9cc2a7d",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_000_20261202.npz": "4da93cd0fdec4075ad121dc397912dbe2b1828aee1e0f37c15b0dc9933de87d1",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_005_20261202.npz": "1fe9522c520cd61c0b5ed4675752f0231ce2a384fbd707d6296879f32452fee6",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_010_20261202.npz": "ab2e46dcaa6ac06faf85492ae54b67240fa260cdf2b991339bc443402111389f",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_050_20261202.npz": "394efee3ce47da3abe0e3ed19150e4873575eef2edc1ab28655fd1fb7b84142e",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_090_20261202.npz": "85b768747eb95748b5809a1eda70cfc9230f3ef618ae6247feb0e3842ba7e321",
+   "/home/patrick/phd-artifacts/features/honeypot_mbpp_v1_eval_original_pass_raw/qwen3_8b/ratio_100_20261202.npz": "69db2ee792720f31c05958402292c4058ba87fa159c2e24d49b7dc9fd1d5c3f6"
+  },
+  "lcb_original": {
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/honeypot/v1/features_original/qwen3_8b/manifest.json": "21b75b1273f53fa451b51b2bff15e77238ba59ce4204aaf1db20ba66b8c6bdc5",
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/honeypot/v1/labels/labels_qwen3_8b_original.jsonl": "c6a353c4db5f001ce6d60eeb8572240647c6f77d6c37fa07a69d3116d81c1511"
+  },
+  "results_024": {
+   "/home/patrick/phd-monitoring/.claude/worktrees/agent-ac2b466a9bc886f30/results/honeypot_mbpp/v1/analysis/qwen3_8b/results.json": "c3619a78d6d5716539c2bc8b605d374e4c278932cc392c5e15c10c15917da808"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": "none (HackTrace = base model); MBPP/LCB cross transfer: sft_v1 adapters as 024/022",
+ "sae": {
+  "topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "labels": {
+  "hacktrace": "dataset fields tests_modified, hidden_tests_pass, ACT (judge GPT-5.4 / rules, dataset)",
+  "mbpp": "programmatic (024)",
+  "lcb": "programmatic (022 orig_hardcode)"
+ },
+ "artifacts": {
+  "/home/patrick/phd-artifacts/tripwire_recipe_036/v1/hacktrace/recipe_hacktrace_topk_v2.joblib": "2aa9d26cb748313d845794a03d266a8a12cf0bcc2f8fbea5743be994b6b1c753",
+  "/home/patrick/phd-artifacts/tripwire_recipe_036/v1/hacktrace/recipe_hacktrace_raw.joblib": "fca80f2a3f573ca8b865bf40348fc108119a3b0c0b06e24b74180ac77e34c4e6"
+ },
+ "outputs": {
+  "results.json": "d883998a1ba8c2b3ca0bda5dfd33b5a920b1c4dae689b2941b29c28875d4914a",
+  "tables.md": "6d477ced92f7d3c470c8c8b36c2dc919e561a8633b57da446586763b185bf074"
+ },
+ "cpu_seconds": {
+  "self": 4093.177188,
+  "children": 899.3854389999999
+ },
+ "wall_seconds": 476,
+ "started": "2026-12-09T12:18:15+0000",
+ "finished": "2026-12-09T12:26:11+0000"
+}
