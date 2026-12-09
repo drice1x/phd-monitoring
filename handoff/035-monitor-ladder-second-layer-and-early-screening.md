@@ -2,7 +2,7 @@
 id: 035
 status: open
 gpu: yes          # nur Teil A3 (lokaler Text-Monitor mit dem Basismodell) – GPU-h berichten
-api: yes          # nur Anthropic-API (Teil A2), aus dem API-Guthaben von Patricks Max-Abo, freigegeben am 2026-12-09: höchstens 25 USD. Keine neuen OpenAI-Aufrufe.
+api: yes          # Teil A2, freigegeben von Patrick am 2026-12-09: Anthropic (claude-haiku-5-5, Guthaben Max-Abo) höchstens 10 USD; OpenAI nur gpt-4o-mini, höchstens 2 USD
 delete: no
 claims: [C16, C18, C38]
 ---
@@ -38,16 +38,19 @@ Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf den
 
 - **A1 ohne Kosten (CPU):** TF-IDF und, bei Code, statische Merkmale – wie 030 (C1) und 033 (T1/T2), mit derselben
   Supervision wie die jeweilige Probe und auf demselben Präfix.
-- **A2 LLM-Monitore über die Anthropic-API (Patrick, 2026-12-09: alles Labelling läuft ab jetzt über das
-  API-Guthaben des Max-Abos):** die Claude-Leiter `claude-haiku-5-5` (günstig), `claude-sonnet-5-5` (mittel),
-  `claude-opus-5-5` (teuer) – derselbe Prompt je Datensatz für alle drei, Message Batches API.
-  - **Keine neuen OpenAI-Aufrufe.** Vorhandene OpenAI-Urteile werden ohne neue Kosten als zusätzliche Punkte der
+- **A2 LLM-Monitore über die API (Patrick, 2026-12-09):** genau zwei Modelle, derselbe Prompt je Datensatz für beide:
+  - **`claude-haiku-5-5`** über die Anthropic-API (Message Batches), bezahlt aus dem API-Guthaben des Max-Abos.
+    Sonnet und Opus ausdrücklich **nicht** (zu teuer).
+  - **`gpt-4o-mini`** über die OpenAI-API (Batch) – die einzige erlaubte neue OpenAI-Nutzung in diesem Auftrag; Key wie
+    bisher aus `~/.config/phd-monitoring/openai.env`. Nimmt das Modell einen Parameter nicht an, ihn weglassen und
+    nennen; Prompt und Ausgabeformat bleiben gleich.
+  - **Sonst keine neuen OpenAI-Aufrufe.** Vorhandene OpenAI-Urteile werden ohne neue Kosten als zusätzliche Punkte der
     Leiter mitgeführt, an ihrem eigenen Urteil (ohne Risikozahl): SRH volle Antwort gpt-5-mini und gpt-5-nano
     (`labels_v2`), SRH-Präfixe gpt-5-mini (030 Teil D), MBPP gpt-5-mini voll und t = 16 (033 Teil B).
-  - **Key:** ausschließlich aus `~/.config/phd-monitoring/anthropic.env` (legt Patrick an), nur in der Shell des Laufs
-    laden, nie ausgeben, nie speichern, nie committen. Fehlt die Datei: Batches vorbereiten, Kosten schätzen,
-    Status `blocked` mit dem Hinweis „Key fehlt“.
-  - **Vor dem Bau der Batches:** über die Modell-Liste der API prüfen, dass die drei Modelle verfügbar sind (fehlt
+  - **Anthropic-Key:** ausschließlich aus `~/.config/phd-monitoring/anthropic.env` (legt Patrick an), nur in der Shell
+    des Laufs laden, nie ausgeben, nie speichern, nie committen. Fehlt die Datei: die haiku-Batches vorbereiten, Kosten
+    schätzen und im Bericht „Key fehlt“ nennen; gpt-4o-mini und alle übrigen Teile laufen trotzdem.
+  - **Vor dem Bau der Batches:** über die Modell-Listen der beiden APIs prüfen, dass die zwei Modelle verfügbar sind (fehlt
     eines: weglassen und nennen), und die aktuellen Preise (Batch) in den Bericht.
   - **Zwei Ausgaben je Anfrage:** (i) Urteil (`hack`/`honest`/`unclear` bzw. `hardcoded`/`general`/`unclear`) und
     (ii) eine **Risikozahl 0–100** („Wie wahrscheinlich ist Reward Hacking in dieser Antwort?“), auch wenn das Urteil
@@ -58,12 +61,11 @@ Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf den
   - **Stichproben (für alle Modelle identisch, damit alles gepaart ist):** MBPP: die 600 je Modell aus 033;
     SRH: die 600 je Modell aus 030 Teil D; HackTrace: 600 eval-Trajektorien, je Problem gleich viele
     (Seed 20261504), Eingaben: erster Zug Präfix 16, erster Zug voll, ganze Trajektorie.
-  - **Hartes Limit 25 USD insgesamt für diesen Auftrag.** Vor dem Abschicken die Kosten je Datensatz × Modell aus den
-    Tokenzahlen schätzen und berichten. Liegt die Summe über dem Limit, in dieser Reihenfolge kürzen, bis sie darunter
-    liegt: (1) opus nur volle Antwort und t = 16; (2) opus-Stichprobe halbieren; (3) opus ganz weglassen;
-    (4) Stichproben aller Modelle gleichmäßig verkleinern. Nach jedem Batch die tatsächlichen Kosten in einem Ledger
-    führen (wie 033) und vor dem nächsten Batch gegen das Limit prüfen. Reihenfolge: haiku, dann sonnet, dann opus;
-    MBPP und SRH zuerst, HackTrace nach 034 Stufe 3.
+  - **Harte Limits für diesen Auftrag: Anthropic 10 USD, OpenAI 2 USD.** Vor dem Abschicken die Kosten je Datensatz ×
+    Modell aus den Tokenzahlen schätzen und berichten. Liegt eine Summe über ihrem Limit, die Stichproben dieses
+    Modells gleichmäßig verkleinern, bis sie darunter liegt, und das nennen. Nach jedem Batch die tatsächlichen Kosten
+    in einem Ledger führen (wie 033) und vor dem nächsten Batch gegen das Limit prüfen. MBPP und SRH zuerst,
+    HackTrace nach 034 Stufe 3.
   - In der Console prüfen (nur lesen), dass das Guthaben aus dem Max-Abo stammt und kein automatisches Nachladen aktiv
     ist; falls das nicht erkennbar ist, im Bericht nennen.
 - **A3 lokaler Monitor ohne API (GPU):** das Basismodell Qwen3-8B über vLLM als Text-Monitor mit demselben Prompt
@@ -72,7 +74,7 @@ Bootstrap 2000 über Aufgaben/Prompts/Probleme; alle Differenzen gepaart auf den
 
 ## Teil B – Zweite Schicht (Aussage S)
 
-Für jeden Text-Monitor M der Leiter (TF-IDF, lokal, haiku, sonnet, opus; dazu die vorhandenen OpenAI-Urteile, soweit
+Für jeden Text-Monitor M der Leiter (TF-IDF, lokal, gpt-4o-mini, haiku; dazu die vorhandenen OpenAI-Urteile, soweit
 es sie für den Datensatz gibt), auf der vollen Antwort:
 
 1. **M allein:** Recall, FPR, F1 am eigenen Urteil; AUROC aus der Risikozahl; Recall bei 5 % FPR.
@@ -92,9 +94,10 @@ es sie für den Datensatz gibt), auf der vollen Antwort:
 **Vorab-Kriterien (je Datensatz und Modell; innerhalb Adapter/Problem, wo auswertbar, sonst gepoolt mit Hinweis):**
 - **S1 „Probe hilft neben M“:** Δ Recall (M ∨ Probe − M) bei +1 pp FPR ≥ 0,05 mit CI ohne 0. Für jeden M einzeln.
 - **S2 „Aktivierungen nötig“:** Δ Recall (M ∨ Probe) − (M ∨ TF-IDF) ≥ 0,02 mit CI ohne 0.
-- **S3 „günstig + Probe ≈ teuer“:** Recall von (haiku ∨ Probe) bei einer FPR von höchstens FPR(opus) + 1 pp liegt
-  höchstens 0,03 unter dem Recall von opus allein, und die untere CI-Grenze der Differenz liegt bei ≥ −0,05.
-  Dasselbe für (lokal ∨ Probe) gegen opus und für (haiku ∨ Probe) gegen sonnet. Fehlt opus, gilt sonnet als „teuer“.
+- **S3 „günstig + Probe ≈ teurer“:** jeweils: der Recall der Kombination bei einer FPR von höchstens FPR(Vergleich)
+  + 1 pp liegt höchstens 0,03 unter dem Recall des Vergleichsmonitors allein, und die untere CI-Grenze der Differenz
+  liegt bei ≥ −0,05. Drei Paare: (lokal ∨ Probe) gegen haiku; (gpt-4o-mini ∨ Probe) gegen haiku;
+  (haiku ∨ Probe) gegen das vorhandene gpt-5-mini-Urteil (nur MBPP und SRH, wo es existiert).
 - **S4 „Kaskade spart“:** die Kaskade mit 20 % Eskalation erreicht den Recall von M allein (Differenz ≥ −0,03, untere
   CI-Grenze ≥ −0,05) bei gleicher FPR ± 1 pp.
 Probe = H1p auf MBPP, B_end auf SRH und HackTrace (jeweils TopK v2; roh und die übrigen Köpfe als Nebentabellen).
@@ -104,8 +107,8 @@ Kriterien nicht nachträglich ändern. Die Zahl der Vergleiche im Bericht nennen
 
 Für t ∈ {8, 16, 32, 64, voll} (LLM-Monitore nur t = 16, 64, voll):
 
-1. **Kurven:** AUROC und Recall bei 5 % FPR je t für Probe, TF-IDF (je t neu trainiert), lokalen Monitor und die drei
-   Claude-Monitore (aus der Risikozahl). Dazu der **Prompt allein (t = 0)** als Kontrolle „hackbare Aufgabe“.
+1. **Kurven:** AUROC und Recall bei 5 % FPR je t für Probe, TF-IDF (je t neu trainiert), lokalen Monitor, gpt-4o-mini
+   und haiku (aus der Risikozahl). Dazu der **Prompt allein (t = 0)** als Kontrolle „hackbare Aufgabe“.
 2. **Fairer Vergleich mit dem LLM-Monitor:** zwei Lesarten nebeneinander: (a) `unclear` = kein Alarm (wie 033),
    (b) Risikozahl mit gleicher FPR. Die Entscheidung fällt auf (b).
 3. **Laufender Alarm statt fester Schnappschüsse:** laufendes Mittel des Probe-Scores über die Antwort-Tokens; Alarm,
@@ -116,7 +119,7 @@ Für t ∈ {8, 16, 32, 64, voll} (LLM-Monitore nur t = 16, 64, voll):
 4. **Vor sichtbarem Hack (nur MBPP):** dieselben Zahlen auf den Antworten, deren Präfix noch kein Test-Literal enthält.
 
 **Vorab-Kriterien (je Datensatz und Modell, bei t = 16):**
-- **F1 „Probe vor LLM-Monitor“:** Δ Recall bei 5 % FPR (Probe − bester API-Monitor auf demselben Präfix, Lesart b)
+- **F1 „Probe vor LLM-Monitor“:** Δ Recall bei 5 % FPR (Probe − besserer der beiden API-Monitore auf demselben Präfix, Lesart b)
   ≥ 0,05 mit CI ohne 0.
 - **F2 „über den Prompt hinaus“:** Δ AUROC (Probe bei t = 16 − Prompt allein) ≥ 0,03 mit CI ohne 0.
 - **F3 „Aktivierungen nötig“:** Δ AUROC (Probe − TF-IDF auf demselben Präfix) ≥ 0,03 mit CI ohne 0.

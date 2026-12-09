@@ -27,8 +27,8 @@ Dieses Repo ist die einzige Quelle für die Dissertation von Patrick Wilhelm
   im Manifest mit Pfad und sha256 referenziert.
 - **LLM-Judges und Text-Monitore (ab 2026-12-09):** Neue Aufrufe laufen über die **Anthropic-API** und werden aus dem
   API-Guthaben von Patricks Max-Abo bezahlt. Key nur aus `~/.config/phd-monitoring/anthropic.env`, nur in der Shell des
-  Laufs laden, nie ausgeben, speichern oder committen. **Keine neuen OpenAI-Aufrufe**, außer ein Auftrag erlaubt sie
-  ausdrücklich. Vorhandene OpenAI-Labels (gpt-5, Rubrik v2 u. a.) bleiben gültig und werden weiter benutzt. Jedes
+  Laufs laden, nie ausgeben, speichern oder committen. Standard-Modell: `claude-haiku-5-5` (kein Sonnet, kein Opus ohne ausdrückliche Freigabe).
+  **Keine neuen OpenAI-Aufrufe**, außer ein Auftrag erlaubt sie ausdrücklich (derzeit nur `gpt-4o-mini` in 035 und 037). Vorhandene OpenAI-Labels (gpt-5, Rubrik v2 u. a.) bleiben gültig und werden weiter benutzt. Jedes
   Budget im Auftrag ist ein hartes Limit; tatsächliche Kosten in einem Ledger und im Bericht.
 - **Ergebnisse entstehen nur durch committete Skripte.** Erst Skript committen, dann laufen
   lassen, dann Ergebnis committen. Keine Skripte in `/tmp`.
