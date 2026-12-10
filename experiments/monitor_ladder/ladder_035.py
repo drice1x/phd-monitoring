@@ -702,12 +702,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--interim", action="store_true")
     ap.add_argument("--datasets", nargs="+", default=["MBPP", "SRH"])
+    ap.add_argument("--out", default="ladder", help="output subfolder of OUTV (new version instead of overwriting, e.g. ladder_v2)")
     a = ap.parse_args()
     commit, dirty = C.git_state()
     if dirty:
         raise SystemExit("git tree not clean")
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    out = OUTV / ("interim" if a.interim else "ladder")
+    out = OUTV / ("interim" if a.interim else a.out)
+    if not a.interim and a.out != "ladder" and out.exists():
+        raise SystemExit(f"refusing to overwrite {out}")
     out.mkdir(parents=True, exist_ok=True)
     inputs, RES = {}, {}
     for ds in a.datasets:
