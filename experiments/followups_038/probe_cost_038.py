@@ -68,7 +68,7 @@ def main():
         sel_f = Path(loc["path"])  # > 5 MB, relocated (relocate_index_024)
         assert C.sha256_file(sel_f) == loc["sha256"]
         inputs[str(sel_f)] = loc["sha256"]
-        keys = sorted({(r["key"][0], int(r["key"][1]), r["key"][2]) for r in C.read_jsonl(sel_f) if r["block"] == "eval_original_pass"})
+        keys = sorted({(r["key"][0], int(r["key"][1]), r["key"][2]) for r in C.read_jsonl(sel_f) if r["block"] == "eval_original_pass" and r["key"][0] is not None})
         gman = json.loads((GEN / model / "manifest.json").read_text())
         o = gman["outputs"]["generations.jsonl"]
         gpath = Path(o["path"]) if isinstance(o, dict) else GEN / model / "generations.jsonl"
