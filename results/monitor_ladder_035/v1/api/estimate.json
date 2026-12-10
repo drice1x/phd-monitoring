@@ -81,17 +81,31 @@
     "expected_usd_x1.25": 0.4892,
     "worst_usd": 0.7521
    }
+  },
+  "a2_hacktrace": {
+   "n": 1800,
+   "input_tokens_o200k": 3591178,
+   "anthropic": {
+    "expected_usd": 0.4736,
+    "expected_usd_x1.25": 0.592,
+    "worst_usd": 0.6589
+   },
+   "openai": {
+    "expected_usd": 0.3125,
+    "expected_usd_x1.25": 0.3907,
+    "worst_usd": 0.4581
+   }
   }
  },
  "totals": {
   "anthropic": {
-   "expected": 1.8649,
-   "worst": 3.1547,
+   "expected": 2.3385,
+   "worst": 3.8135,
    "limit": 20.0
   },
   "openai": {
-   "expected": 1.5036,
-   "worst": 2.831,
+   "expected": 1.8161,
+   "worst": 3.2891,
    "limit": 3.0
   }
  }
