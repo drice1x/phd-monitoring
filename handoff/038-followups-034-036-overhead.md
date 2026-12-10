@@ -1,6 +1,6 @@
 ---
 id: 038
-status: open
+status: in_progress
 gpu: yes          # nur Teil D (Zusatzzeit der Probe messen), unter 1 GPU-h; GPU-h berichten
 api: no
 delete: no
