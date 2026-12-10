@@ -363,6 +363,39 @@
    "fetched": true,
    "fetched_at": "2026-12-09T11:38:36+0000",
    "usd": 0.00057
+  },
+  {
+   "provider": "anthropic",
+   "job": "a2_hacktrace",
+   "n": 1800,
+   "submitted": "2026-12-10T08:26:13+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "msgbatch_016mhHUN4LEGj59PtwYfoCRa",
+   "status": "in_progress",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_hacktrace/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "fba4cad6ef2c1339af57bc99eb7e62d2415390acf04eba750480cfc6b97ab0fd",
+   "worst_usd": 0.65886,
+   "usd": 0.0
+  },
+  {
+   "provider": "openai",
+   "job": "a2_hacktrace",
+   "n": 1800,
+   "submitted": "2026-12-10T08:26:15+0000",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "batch_id": "batch_6b1a622bfca88190bbd201fbbe5bfe76",
+   "status": "validating",
+   "input_file_id": "file-QEoNzq1z4psCankWxinrWT",
+   "input_file": "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_hacktrace/gpt4o_mini_00.in.jsonl",
+   "input_sha256": "717fc1937060cb9b3338ce53d24d1c2b68c7abca8807f0f1e3b208ebe81a0777",
+   "worst_usd": 0.45814,
+   "usd": 0.0
   }
  ],
  "spent_usd": {
@@ -370,8 +403,8 @@
   "openai": 1.15339
  },
  "inflight_worst_usd": {
-  "anthropic": 0,
-  "openai": 0
+  "anthropic": 0.65886,
+  "openai": 0.45814
  },
- "updated": "2026-12-09T21:48:41+0000"
+ "updated": "2026-12-10T08:26:20+0000"
 }
