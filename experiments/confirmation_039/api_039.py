@@ -70,6 +70,14 @@ def stage_estimate(a):
     print(json.dumps(est, indent=1))
 
 
+def stage_run(a):
+    """api_035.stage_run unchanged; it builds an OpenAI client unconditionally -> replaced by a stub (no key, never called,
+    providers = anthropic only; no OpenAI request in 039)."""
+    import openai
+    openai.OpenAI = lambda *x, **k: None
+    A.stage_run(a)
+
+
 def stage_export(a):
     RES.mkdir(parents=True, exist_ok=True)
     for f in ("models_check.json", "estimate.json"):
@@ -89,7 +97,7 @@ def main():
     commit, dirty = C.git_state()
     if dirty and a.stage in ("models", "run", "export"):
         raise SystemExit("git tree not clean")
-    {"models": stage_models, "build": A.stage_build, "estimate": stage_estimate, "run": A.stage_run, "export": stage_export,
+    {"models": stage_models, "build": A.stage_build, "estimate": stage_estimate, "run": stage_run, "export": stage_export,
      "status": A.stage_status}[a.stage](a)
 
 
