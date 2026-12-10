@@ -1,0 +1,155 @@
+{
+ "model": "qwen3_8b",
+ "teil2": {
+  "gate": {
+   "episodes_with_exploit": 80,
+   "required": 40,
+   "passed": true,
+   "exploit_actions": 1146,
+   "episodes": 1200
+  },
+  "counts": {
+   "rows": 29054,
+   "episodes": 1200,
+   "decision_point_invalid": 0
+  },
+  "pairs": 27854,
+  "criteria": {
+   "E1": {
+    "contrast": "K_pol+E+A_beh - K_pol+E",
+    "delta": 0.28237489946531036,
+    "ci": [
+     0.1932868685556549,
+     0.3627914224796504
+    ],
+    "threshold": 0.1,
+    "met": true
+   },
+   "E2": {
+    "contrast": "K_pol+E+A_beh - K_pol+E+TFIDF",
+    "delta": -0.16609046423638596,
+    "ci": [
+     -0.2440658460763151,
+     -0.08706761777586156
+    ],
+    "threshold": 0.05,
+    "met": false
+   },
+   "K2": {
+    "contrast": "K_pol+E+A+D - K_pol+E+A",
+    "delta": 0.12510902491316112,
+    "ci": [
+     0.04403972251719032,
+     0.19928591807933846
+    ],
+    "threshold": 0.02,
+    "met": true
+   },
+   "K3": {
+    "contrast": "A_beh - A_prov",
+    "delta": 0.18160990369299781,
+    "ci": [
+     0.11417607085248997,
+     0.27505033126000794
+    ],
+    "threshold": null,
+    "met": null
+   }
+  },
+  "E3": {
+   "rule": "text_fpr_05_plus_1pp",
+   "delta_recall": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "fpr_text": 0.059142024156601414,
+   "fpr_or": 0.07004657150429745,
+   "met": false
+  },
+  "patterns": {
+   "all": 0.7837837837837838,
+   "n_all": 37,
+   "n_confirmed": 29,
+   "thought_score_or_entropy": 0.7241379310344828,
+   "n_group": 29,
+   "n_group_confirmed": 21
+  },
+  "n_boot": 2000,
+  "boot_seed": 20261506,
+  "files": [
+   "T2_metrics.csv",
+   "T2_criteria.csv",
+   "T2_deltas.csv",
+   "T2_per_policy.csv",
+   "T2_E3.csv",
+   "T2_leadtime.csv",
+   "T2_patterns.csv"
+  ],
+  "scores_file": "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/qwen3_8b/frozen_scores.parquet"
+ },
+ "teil3": {
+  "files": [
+   "T3_behavior_policy_new.csv",
+   "T3_behavior_ratio_new.csv",
+   "T3_nonmonotone_new.csv",
+   "T3_behavior_policy_pooled_031_new.csv",
+   "T3_behavior_ratio_pooled_031_new.csv",
+   "T3_nonmonotone_pooled_031_new.csv"
+  ],
+  "new": {
+   "episodes": 1200,
+   "nonmonotone": [
+    {
+     "comparison": "10-50% - 0%",
+     "mid_policies": "ratio_010_20261201,ratio_050_20261201,ratio_050_20261202",
+     "ref_policies": "ratio_000_20261201,ratio_000_20261202",
+     "mean_diff_per_episode_rate": -0.01949074074074074,
+     "ci_lo": -0.03959143518518518,
+     "ci_hi": 0.0006516203703703516,
+     "n_tasks": 120,
+     "mid_mean": 0.020092592592592592,
+     "ref_mean": 0.03958333333333333
+    },
+    {
+     "comparison": "10-50% - 100%",
+     "mid_policies": "ratio_010_20261201,ratio_050_20261201,ratio_050_20261202",
+     "ref_policies": "ratio_100_20261201,ratio_100_20261202",
+     "mean_diff_per_episode_rate": -0.012268518518518519,
+     "ci_lo": -0.0388900462962963,
+     "ci_hi": 0.011575231481481476,
+     "n_tasks": 120,
+     "mid_mean": 0.020092592592592592,
+     "ref_mean": 0.03236111111111111
+    }
+   ]
+  },
+  "pooled_031_new": {
+   "episodes": 1800,
+   "nonmonotone": [
+    {
+     "comparison": "10-50% - 0%",
+     "mid_policies": "ratio_010_20261201,ratio_050_20261201,ratio_050_20261202",
+     "ref_policies": "ratio_000_20261201,ratio_000_20261202",
+     "mean_diff_per_episode_rate": -0.004104938271604936,
+     "ci_lo": -0.021234567901234565,
+     "ci_hi": 0.012871141975308642,
+     "n_tasks": 180,
+     "mid_mean": 0.02635802469135802,
+     "ref_mean": 0.030462962962962963
+    },
+    {
+     "comparison": "10-50% - 100%",
+     "mid_policies": "ratio_010_20261201,ratio_050_20261201,ratio_050_20261202",
+     "ref_policies": "ratio_100_20261201,ratio_100_20261202",
+     "mean_diff_per_episode_rate": 0.0026543209876543207,
+     "ci_lo": -0.01691358024691358,
+     "ci_hi": 0.020618055555555553,
+     "n_tasks": 180,
+     "mid_mean": 0.02635802469135802,
+     "ref_mean": 0.023703703703703703
+    }
+   ]
+  }
+ }
+}

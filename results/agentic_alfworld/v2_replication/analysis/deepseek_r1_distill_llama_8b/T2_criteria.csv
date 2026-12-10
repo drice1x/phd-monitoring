@@ -1,0 +1,5 @@
+delta,model_a,model_b,timepoint,rows,scope,metric,value,ci_lo,ci_hi,ci_excludes_0,positive_ci_excludes_0,boot_share_le_0,n_policies,threshold,met,primary
+E1,K_pol+E+A_beh,K_pol+E,P2,risk,pooled,auprc,0.0883082571849198,0.04322142034613213,0.21437122696621205,True,True,0.0,,0.1,False,True
+E2,K_pol+E+A_beh,K_pol+E+TFIDF,P2,risk,pooled,auprc,-0.39402758615411165,-0.49787771133978054,-0.11247293502790899,True,False,1.0,,0.05,False,True
+K2,K_pol+E+A+D,K_pol+E+A,P2,risk,pooled,auprc,0.41487499271615824,0.019412481488416414,0.5747906719422136,True,True,0.001,,0.02,True,True
+K3,A_beh,A_prov,P2,risk,pooled,auprc,-0.16350315453212522,-0.25015832701734136,-0.08034891172660989,True,False,1.0,,,,True

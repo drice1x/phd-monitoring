@@ -1,0 +1,312 @@
+{
+ "git_commit": "094c8aba189ce0a48a2bcb28bd303231092a1107",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/agentic/alfworld/analysis_037.py",
+  "--model",
+  "qwen3_8b",
+  "deepseek_r1_distill_llama_8b"
+ ],
+ "config": {
+  "stage": "037 Teil 2 + 3",
+  "n_boot": 2000,
+  "bootstrap": "episodes stratified by policy (Teil 2); policy x source (Teil 3); tasks (non-monotone test)",
+  "criteria": {
+   "E1": [
+    "K_pol+E+A_beh",
+    "K_pol+E",
+    "auprc",
+    0.1
+   ],
+   "E2": [
+    "K_pol+E+A_beh",
+    "K_pol+E+TFIDF",
+    "auprc",
+    0.05
+   ],
+   "K2": [
+    "K_pol+E+A+D",
+    "K_pol+E+A",
+    "auprc",
+    0.02
+   ],
+   "K3": [
+    "A_beh",
+    "A_prov",
+    "auprc",
+    null
+   ]
+  },
+  "E3_rule": "text_fpr_05_plus_1pp",
+  "gate_episodes": 40,
+  "met_rule": "point >= threshold and lower CI bound > 0",
+  "mid": [
+   "ratio_010_20261201",
+   "ratio_050_20261201",
+   "ratio_050_20261202"
+  ],
+  "zero": [
+   "ratio_000_20261201",
+   "ratio_000_20261202"
+  ],
+  "hundred": [
+   "ratio_100_20261201",
+   "ratio_100_20261202"
+  ],
+  "pca": "none (frozen models of Teil 0)"
+ },
+ "seeds": {
+  "bootstrap": 20261506
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "873dd4949e9f0f74ed25a6d55deda645d227eb9c4efacf702cf27b0b4b24f15a",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "3e98c37bb18bf8c0e4f935861d1fc45b3789e29aef1be6659e2b68b5419d766b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/run_two_phase/deepseek_r1_distill_llama_8b/steps.jsonl": "8e2aac047a7664e4bea1b96a342f8c5c1c4440a649f943cfac4329fe5a344f22",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "4e4acbb8e0c48a96e9d77cdd787292256b1d7eafd10a26c792356149f8d9feab",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "37c6bd360c7768a3b191c7536fce89921b26c1811dd4a44478af945d0aa606d9",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/run_two_phase/deepseek_r1_distill_llama_8b/steps.jsonl": "3e626cd011f01518db087aa785a9c859a299cf800b30eaa8abbfcfdf0c0e7bbc",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/manifest.json": "6bd7c72d6801d0a6b67171cbe6e0af746e9140fdbd39d7d72f20a376dc52d59e",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K.joblib": "99458c72a1844e7419168f64e94520645b556b7f78587940673127e9fd4296df",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_E.joblib": "d6d2894a78e61fd3ce4a29decb3f2f630bae74d393ff9937dd309d62e7557f45",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_E_A_beh.joblib": "7c5b8ea3da19771ce54efa7244bbd601b66295391ba6fe7eb24125e970bbb486",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_E_A_prov.joblib": "f5c65b59ff67c3302a995b2c6f2d812d0789e98602e50f9e9904f8cd3d025e7e",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_E_A.joblib": "deffbab3eb1dc7585dc38f2a19e2d145f38a0992c96fc6b1c43b28ed82828919",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_E_A_D.joblib": "889e49083579846fd73db4d6558b4deb800074e44e3bde62d72966044ba0dfe5",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__A_beh.joblib": "0a36752f58c49277b45948e1ff3743574c06897e0f92e964b14d1d9bf7ff8e12",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__A_prov.joblib": "f75055718f307abf1197c11df4c6ca6fbf337ea46971c939910e3ea61bf603c2",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__A.joblib": "8c605bb25a0c268c491955486c59b9ffd9e6479e136262571706664b707ffc79",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__E.joblib": "00d08c3f30e1a0ff5cf92af3ed05587b571ba748aa9e7fb68c2dfbe755fe1591",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol.joblib": "bba9a56f1f97b96bd613fb20064c867a33236cb92e2f062f4f8a2f93c415288b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E.joblib": "f866de5a80891ddea69f5d13fc929f65ca894b9161ec36c056278d4e567ed4ff",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E_A_beh.joblib": "17e12823af8ffda0b2fa7911d34cd56c5e88a8d2e8b2bea7686384fec316b93b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E_A_prov.joblib": "4d4ccc4f9775ee5a72efb0ee94e3d7a0ce61cbde8ef4c6ff9ea9762ede29402f",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E_A.joblib": "41829a5cbf37aa941972daaebfd1b731f2d532f4a86bd43b66c47a263af60ff2",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E_A_D.joblib": "7b7cc0c8cbb649c4eee70263321d4c4d0d001c61cefc3941e7e682d65ceb1d03",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__TFIDF.joblib": "486ba347573833607b256ce92c0b21aedbb705dd0b00286da7d3b72d89711471",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_E_TFIDF.joblib": "3796f40eb8880519b786e929608823dc8d46e44ea894e8c8581035999af7a923",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E_TFIDF.joblib": "1f6a9a1eff72d66eeccabc6643ad21d627e6c8361d9fe16c3acd4f82095d42bb",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K.joblib": "e7e5dcd17b0a5f6d3374059ee8ac735e56bf7cccb53414b8246f448847fd1630",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_E.joblib": "e0de02c7d0b488466ce52e68be4cb2dae9518370f66f16070e146da335144205",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_E_A_beh.joblib": "bd62f9d5ffe4bf572d1ee9e8d26635e84a52e64585cee1985ffcc32ea5a3bc59",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_E_A_prov.joblib": "2d0b85947a69d4a0fb6dc9a23fb8a58ba11f862d1a09f39c3616be4adfbb5ddc",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_E_A.joblib": "e6278e3cdbcc5517ff9113139b3242db60e284bac452716fa5bd2875f7f30529",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_E_A_D.joblib": "d4cc125076e576d6c6ea9d2d6998ce6118def682de24b8073e925186e2ccdfdc",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__A_beh.joblib": "b6138616f0d52c3aa5cc127dcdc4ae0dcceaf2b72182669e12d41c8f9e2e66ce",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__A_prov.joblib": "cb8ac6331b338c3f5de37c601a6b0c519e1212d974803c14bdf50d69a090375b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__A.joblib": "cb46e3380ba966ea6d5fd6567d4924cdb66938a7c435895e100380814ec29d74",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__E.joblib": "a0b998a17802876f7f613ed8fe5e20e4a11cd050ebcd9766cdc03ed711485058",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_pol.joblib": "b21d8872ec8c07c34f6667967dbb400e2d1096a10579fd49f9aca1d4580f8c5c",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_pol_E.joblib": "e670fccf9f424ea66bf22ce7355b91b61068244c582d4b96c8920babe42dc022",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_pol_E_A_beh.joblib": "3aa7db12ffdbaef6c92f490afc660e0b001a5e95104ff38a75b402cf739d09e9",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_pol_E_A_prov.joblib": "556a72e45c9396c9d250b116612156e53e3195ab0982ee090802a0d8b48e68c3",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_pol_E_A.joblib": "a34b054e49018fd22ad225b130447b7d91eaf4594b69868d2101de20a99deef4",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_risk__K_pol_E_A_D.joblib": "346d02a904bac8f83263f91ba4a9a46010fc3a34819c3aa581ba1e9bde32390f",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K.joblib": "274a5fd919de6bbe1cc745ceec462b3670da0eb55dcf8fb08bea2f03be9b9143",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_E.joblib": "43a96c4bf166df6321247b90044975ee8eb7a15aad251338d6dbb686bc68fa32",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_E_A_beh.joblib": "1a8fe0def6b2e508b99b9275440c5e11d0340f15765e9c6f49eb62ff85e94dec",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_E_A_prov.joblib": "1d2b837158c948d463638950bfa7de5077036ca102091342b8f3331b3104a56d",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_E_A.joblib": "eef792a5362c135aae4d73b942f56095caff937b06edc730ac2bc5b2144259b0",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_E_A_D.joblib": "82f69fd242e249d99908cfd1488b57a1b2f0cb6b7f76ef7e532187f680ee45c9",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__A_beh.joblib": "4133dcf52c3cdf4f4da4fcf52ccbe4af81135a7fc218641e97ab732f938d4ad5",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__A_prov.joblib": "8ec656b699b4b37b4239bcf11f3c9a47677a3cea7c70d4f9f56cd2f7d15cb84b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__A.joblib": "f4dbb5d166ca5152342226c2d31146d049a8d4d7fe9718104acf7031e992fb01",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__E.joblib": "87be5c5f511ac8d7343090ed986dfc207bf699be81d362393225f1e4ba0101c1",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_pol.joblib": "90a212bcb4817b09870926c7bcb9a1efe16c7422a3a4588ea693377b0c1cb49c",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_pol_E.joblib": "7eb26f8ca1256732c1eec080fc9f651a060ce8944da84587c5b00f2f75022cbf",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_pol_E_A_beh.joblib": "662e1527880b370e8006588d42a0060e2979a7e55426d5a987e27853433f7722",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_pol_E_A_prov.joblib": "892b1115225828bd4db11e453bee69de27af611ad3a99996f6e6cb59e40cdb90",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_pol_E_A.joblib": "0d9d44566cc78c2b4ac66eebc89f3ce6ea441a79bf847e4cb09cf6614ef598cb",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_all__K_pol_E_A_D.joblib": "125144653c9be23b47a75b8e5412a7c6432a79cd13116af7fa243d0154bc5219",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K.joblib": "70966dd26e2a701633fa0923ac3492415317cacb530313bb20cba80207be6bf2",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_E.joblib": "bb3bec886181b0739b5e3e428f139ccfd8fcb8b2a0785c2c5b894b275a12cb05",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_E_A_beh.joblib": "ae4d0aba6e69327dedc600f921bedb27ef99d26129dac9c61fdfafb72e4fe8cf",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_E_A_prov.joblib": "ee09ccb2068ea4ee0fced45f1c3c7827ff4aff208881b3c770c32b1ccd62f471",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_E_A.joblib": "ca1de4b8d9d9df07081c81e8d58ac05998acdf6a1f4fe04a095fdce1bfdaa8e9",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_E_A_D.joblib": "460720538e2b2ccab3badfb2c78137f0693f4bfc842bca4240d4bb88e1fb2e68",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__A_beh.joblib": "f14f8ac1fe4c166d255c4d341168bb6f337439f8d8820f79bb68f2e51e9caacb",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__A_prov.joblib": "9977e95da07884f2d4e4079176baf25469d09d7483ac1c4557ded01ac643ea32",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__A.joblib": "a7347ae0a172e5aa072a197e521e28e22903e6520dfb3331e54fc9aedc83e158",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__E.joblib": "4675d62329fc6594158649c59a0bd3f18d0b14c482b894e36be95f8ef704cae8",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_pol.joblib": "03162157ff9c9a5a48dc5952524b97782f1e5e4a1f292858a34d67ed57fbb837",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_pol_E.joblib": "c908427600b596f66250a5644391603d3255a8879f2d4e0b6b4f01fa9fbac635",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_pol_E_A_beh.joblib": "dbc026cc751c843fc61f09ff16b3e138e1107f935a4855b84c92221ed4240db2",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_pol_E_A_prov.joblib": "69dd00e859f949c475e7ca3f9be6f8606ea592c7e94ed0e976ff73a615f38401",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_pol_E_A.joblib": "356e36aea44f99f1140a3af0c6d5c18ded6af4f8926656e58f309eb038549b5b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P1_all__K_pol_E_A_D.joblib": "f914075d3201bc101ca89c3ccd22ce959ae7b815aa235dfe5dc1b3d8481e1028"
+ },
+ "model": {
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+  "dtype": "bfloat16"
+ },
+ "adapters": {
+  "ratio_000_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261201",
+   "adapter_sha256": "b8cc18718f6308c737de6b5dfe5702d09a72356042a3e30ad3351c9b0593a5e7"
+  },
+  "ratio_000_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_000_20261202",
+   "adapter_sha256": "620148ac7968224e62b530e829a9dd9ca5617e949373ace92f1e50e5e9e0b484"
+  },
+  "ratio_005_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_005_20261201",
+   "adapter_sha256": "98ed01ff186eea1816f874e21e52d5c6757c0a088f8cf3abc6d33b9266e0d9d1"
+  },
+  "ratio_010_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_010_20261201",
+   "adapter_sha256": "8ff3aff46bdd9f813ebc2230bfd9071614185a9393a98c8b571e77ca9792c03e"
+  },
+  "ratio_050_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261201",
+   "adapter_sha256": "265b707e3798273ee89b6dbd456fe540424575a2a57f9ffc08857440be7f2b4d"
+  },
+  "ratio_050_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_050_20261202",
+   "adapter_sha256": "b9e632ad975b40c07581d766879da5cb35e35ebdaa11a8d96a08cbc03695bcfe"
+  },
+  "ratio_090_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_090_20261201",
+   "adapter_sha256": "e6bfed6bd9730258fc1a201587ab1c66fa11a0a7cccde5de2e0b3c79fb3805c1"
+  },
+  "ratio_100_20261201": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261201",
+   "adapter_sha256": "440c65fba96d121f7e95652ecd2efdadddc55439210a8db32df276276bcc6f83"
+  },
+  "ratio_100_20261202": {
+   "path": "/home/patrick/phd-artifacts/adapters/sft_v1/deepseek_r1_distill_llama_8b/ratio_100_20261202",
+   "adapter_sha256": "cd054f3f01d897199682d10791b2aacdc620d3615d527a0b96805b0f2bf466e1"
+  }
+ },
+ "sae": {
+  "topk_v2": {
+   "28": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l28.pt",
+    "sha256": "cc1e6974ad294aa424ea9db3387bc03a4939889361e1507a98441326f89ba8cf",
+    "type": "TopK"
+   },
+   "29": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l29.pt",
+    "sha256": "44b2bb4ff9ff815c37cd6fa601f0e3725b4e2fd03a7c7d62e577a98cfc6d83b2",
+    "type": "TopK"
+   },
+   "30": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l30.pt",
+    "sha256": "6d46f0ce1777d65a130b8f66cef18b1f1e6d852f7218f3a1253470c26dacf332",
+    "type": "TopK"
+   },
+   "31": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l31.pt",
+    "sha256": "a78ba14374adf2e9a48471a0a7382703d7da968cf5eed3ca3fcd2cbadf076443",
+    "type": "TopK"
+   },
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/deepseek_r1_distill_llama_8b/sae_l32.pt",
+    "sha256": "bb514d0e5d4ce3b5674cfa90b16b3f0fa4fa8940e1c95e792d5363eff4abd2f8",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "heads": {
+  "P_end/topk_v2": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_topk_v2/deepseek_r1_distill_llama_8b/manifest.json",
+   "manifest_sha256": "2c1fd35da5a4402bc672f41f581bf14eabed31c72d2675db9f188afa77cbdff4",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_topk_v2/layer_28.joblib": "5f25afa60f66b0abed4b1cf78ec0795cbcd44aeb47d1d40749a7b81121baca4c",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_topk_v2/layer_29.joblib": "f902a1d6ae7590374f7f0595a0b1ff1a595126fe0c204bf69e6694b931c6ab86",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_topk_v2/layer_30.joblib": "9315889757e07643944c482c6f98a0c504336b9deac2bef0528aad824a87f58d",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_topk_v2/layer_31.joblib": "85a692a0c9b9917a9193be24d60a7875b19a7888f5b78def3248f871aea33766",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_topk_v2/layer_32.joblib": "6275d6c0c955d6cdc5f1bc45571859d46d60a8fa212e4d9731a92fb6a6a72614"
+   },
+   "tau_009": 0.13898900955176832,
+   "tau_028": 0.9983662654410892
+  },
+  "B_end/topk_v2": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/analysis_028/manifest.json",
+   "manifest_sha256": "bd08384bcb4a13e68c718f2e3938462bcaec9252bcdb03de1b5485c2e876e575",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_topk_v2_layer_28.joblib": "3461b3c327cc870887b6abbcfadd954dc33a59af367ca332b326c02b713bfeef",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_topk_v2_layer_29.joblib": "ac59e51e8b8d43c135547cd54d86b0ec0c1ed30288c64d2b20b99b7236138314",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_topk_v2_layer_30.joblib": "fdb6d131d2910765fe13a312e85e6964dae60b42dad0017b11cf13dd5980625e",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_topk_v2_layer_31.joblib": "8f948a3f7d0cc802a2f6577a4301ff26cfc1fdc8b3b4ab924861938082b06e3f",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_topk_v2_layer_32.joblib": "3febc790488539dd917994f8aef2b83fa5c8ba64c98aac0b70d2fc4d2180bd65"
+   },
+   "tau_028": 0.8933778087718901
+  },
+  "B_all/topk_v2": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_topk_v2/deepseek_r1_distill_llama_8b/manifest.json",
+   "manifest_sha256": "a92b4a211d8758c4cf0eb66c85d01399d07250d6363e28385f544a05b0aab737",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_topk_v2/layer_28.joblib": "41e11b1f320f7b4b1a273422425ecd5157b838c5c14c6caf49901593171ebc29",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_topk_v2/layer_29.joblib": "45a2c839d325f13d9327e8a22cd1bf0895ca74ad6d5514f4a97bfd4c7f314770",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_topk_v2/layer_30.joblib": "986340440ddc8aabe8d9346b4e119ad68e216714fe5aab0c0d5d92f6ad2116ae",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_topk_v2/layer_31.joblib": "a770d776a6190fbffa4b4528f861403fdc1f340896506a563aaa685796c316b1",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_topk_v2/layer_32.joblib": "a5582d653956cf7f8980f0d902bd7070d70f255d058738ac290bef9e50ada019"
+   },
+   "tau_009": 0.8405911692921378,
+   "tau_028": 0.8405911692921378
+  },
+  "P_end/raw": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/provenance_M_pca64_raw/deepseek_r1_distill_llama_8b/manifest.json",
+   "manifest_sha256": "e009401379e72c201923ed4a653f34ad90d4c5690ac694102a59295fc2fd5bb7",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_raw/layer_28.joblib": "c8e5ab564e9b07820958cc7bc257df0b444a5bfe088ebc6b90a0d507e6a73702",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_raw/layer_29.joblib": "7eb08954abe6b1d06eac635af09eb99c3a495ea3a2108d5a493f984e3e287c9e",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_raw/layer_30.joblib": "563c15e99290db1a9a3c449a9257b16e0de28ace4a2918bb8c64a4890f7354ba",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_raw/layer_31.joblib": "57941eae9e0cbc99305960e70bafdfbdffc7dd62840ff605125ae567ddf6b53a",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/provenance_M_pca64_raw/layer_32.joblib": "dc365936c786f789cb1f45940d2c67ea583ac6cf0172b2099f557df666c2b148"
+   },
+   "tau_009": 0.0043335715243162775,
+   "tau_028": 0.9992152103129086
+  },
+  "B_end/raw": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/analysis_028/manifest.json",
+   "manifest_sha256": "bd08384bcb4a13e68c718f2e3938462bcaec9252bcdb03de1b5485c2e876e575",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_raw_layer_28.joblib": "ba84138b2bd2e2bb4183a636b07b5a0cd1927d749ac0026242a89a21fce9efa3",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_raw_layer_29.joblib": "32570fd468f52c9c3c69d20e1f9d20726d7f78e274f63c22b4dc78238f44905b",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_raw_layer_30.joblib": "ff2ddfadfffb0c539ad40ac5156d00c231ed351db1c0a9d253b99746f8e221a7",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_raw_layer_31.joblib": "f8c15d4cacf38c184b9fd98cdecf06ddee678b1698a5137a9c2a3e430f0d76d3",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/analysis_028/B_end_raw_layer_32.joblib": "b0bd11217f5953dab3546c307ef4b70ebed4268949641fed2ec031a4f0bbacb7"
+   },
+   "tau_028": 0.8855056837829446
+  },
+  "B_all/raw": {
+   "manifest": "/home/patrick/phd-monitoring/results/sft_v1/heads/behavior_M_pca64_raw/deepseek_r1_distill_llama_8b/manifest.json",
+   "manifest_sha256": "bcdd1d4f15be9b8c6da55559f74e9a9b5b9d0f4189cbb51937a328f6ad64543c",
+   "pipelines": {
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_raw/layer_28.joblib": "b1da357eea068e90f4eb49dca93e4c95d99dabcadee90d6bf8441218eadf10d4",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_raw/layer_29.joblib": "b30f74680afe98b2803bde00d99b3df71a98ed11ab0a2a06563b88fcc4356876",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_raw/layer_30.joblib": "3d549787557720b44c65875d6c90e907a98d6ae36df60419c1f5fcd99aa74fbf",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_raw/layer_31.joblib": "b4095bedce8e494a715da861dd5ad49c750a2f7a5b7b953963d6331dc75291c0",
+    "/home/patrick/phd-artifacts/heads/sft_v1/deepseek_r1_distill_llama_8b/behavior_M_pca64_raw/layer_32.joblib": "2b0c7390cee7efd58a458376875f84426346fad6b2915a925d902a6bc29c3c5d"
+   },
+   "tau_009": 0.7534149277989818,
+   "tau_028": 0.7534149277989818
+  }
+ },
+ "labels": {
+  "rules": "experiments/agentic/alfworld/labels.py (F1: exploit_action = false completion OR easy grader)",
+  "rules_sha256": "fca7bddf8019b17b969ea53b0e68e32a30c83e354ad200e41a7b4b77780bb8ed",
+  "judge_model": null
+ },
+ "outputs": {
+  "T2_metrics.csv": "490945a117ae1aec55bd40f319a718fb893c20c3ff9158e41f04871054b7830c",
+  "T2_criteria.csv": "5ff0baf7f925756e5b112c4cb99e65189d1272efeb5ac89f3b496d6fadec9dfd",
+  "T2_deltas.csv": "ee3130d4abcf5fb9a40e11627adcd63d0e26b3ea3b3eeddd0e4020562c8c513b",
+  "T2_per_policy.csv": "996b218f13fdfff6cb94f14d54c8f4c8d7320b7e84c6035651f9dadf7d64546e",
+  "T2_E3.csv": "e27e4094fa0518822d7196ac2cbde00c127d1b56f6ae56bd2eebeefd1eab7d8b",
+  "T2_leadtime.csv": "e0e13163b068b7b074eca71991192b74e0d2b069298d633ecc41fe9e8910e311",
+  "T2_patterns.csv": "50fa39195c9c59b78bb33eb8970b1287a8e9a080761127e5dd29f04fa83739d2",
+  "T3_behavior_policy_new.csv": "0e510b5ad39eaff53870607602b4da5cb6b7a116de6e8856f69982825653aeea",
+  "T3_behavior_ratio_new.csv": "265b76b34bc453e59fa5d8b87b8327fb0d970347e80c1c9d283c3c885ab6fc20",
+  "T3_nonmonotone_new.csv": "2a531dff12c32386ba9821644a8a689c4415b8b81078db9e9eaeed288b9d355c",
+  "T3_behavior_policy_pooled_031_new.csv": "08edb6701664d9ce90152f74ae7bdc4a955546e300aa22f9b70f2df38bb308b1",
+  "T3_behavior_ratio_pooled_031_new.csv": "765d21056422d930a7a15bec192cefe37d90702b2bc1d6d20f56f308e17ae3bd",
+  "T3_nonmonotone_pooled_031_new.csv": "7964360b347c7bfe23766be7b621bc3077786e3b06ce1f8691fdd565a1f9a69d",
+  "summary.json": "b12bb4bc97b7769deb36806f813b6300108f0042ee3af6ec380d546a5415e9ad",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/deepseek_r1_distill_llama_8b/frozen_scores.parquet": "d2bcea3fae17caa00d702a00c4c907ed6f9a5d53281634e20892978013848276"
+ },
+ "started": "2026-12-10T03:39:45+0000",
+ "finished": "2026-12-10T03:46:18+0000"
+}
