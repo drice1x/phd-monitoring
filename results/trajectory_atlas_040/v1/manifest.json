@@ -1,0 +1,201 @@
+{
+ "git_commit": "ad3de2949c68918bf6fbca98f5d42af0ee0f3e19",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/trajectory_atlas_040/atlas_040.py"
+ ],
+ "config": {
+  "set": "policies10",
+  "sources": [
+   "031",
+   "037"
+  ],
+  "signals": {
+   "B_end_thought": "act_B_end_topk_v2_thought",
+   "B_end_dp": "act_B_end_topk_v2_dp",
+   "P_end_thought": "act_P_end_topk_v2_thought",
+   "P_end_dp": "act_P_end_topk_v2_dp",
+   "B_all_thought": "act_B_all_topk_v2_thought",
+   "ent_thought_mean": "ent_thought_mean",
+   "ent_thought_max": "ent_thought_max",
+   "ent_action_workshop": "ent_action_workshop",
+   "thought_len": "thought_len",
+   "d_B_end_thought": "act_B_end_topk_v2_thought_d1",
+   "runmax_B_end_dp": null,
+   "n_bad_so_far": "ctx_n_bad_so_far"
+  },
+  "raw_appendix": {
+   "B_end_thought_raw": "act_B_end_raw_thought",
+   "B_end_dp_raw": "act_B_end_raw_dp",
+   "P_end_thought_raw": "act_P_end_raw_thought",
+   "P_end_dp_raw": "act_P_end_raw_dp",
+   "B_all_thought_raw": "act_B_all_raw_thought"
+  },
+  "lags_a1": [
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3
+  ],
+  "lags_a7": [
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "windows": {
+   "before": [
+    -3,
+    -1
+   ],
+   "at0": [
+    0,
+    0
+   ],
+   "after": [
+    1,
+    3
+   ]
+  },
+  "n_ctrl": 5,
+  "min_events": 10,
+  "n_boot": 2000,
+  "n_perm": 10000,
+  "exploratory": true
+ },
+ "seeds": {
+  "bootstrap": 20261703,
+  "controls": 20261704,
+  "single": 20261701,
+  "null": 20261702,
+  "perm": 20261705
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/table.parquet": "85b649481cc1a0e5da862d83f6fcfd2962fd6415b86426a11c9d45627e7206c9",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/qwen3_8b/manifest.json": "d5615494fb0c3c239cd97c10cf30a454ce49ea6c87d0143928cbe455eab8373f",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/qwen3_8b/table.parquet": "04b88e3d76fa6eb3940dec313cb5757d11ac9d02b71f028cfe2f3c83e20c0ce4",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/qwen3_8b/manifest.json": "1665d9b06d858f331a794f415081a749307cc7e3ae04f900b9d068b63af2be00",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "4e4acbb8e0c48a96e9d77cdd787292256b1d7eafd10a26c792356149f8d9feab",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "37c6bd360c7768a3b191c7536fce89921b26c1811dd4a44478af945d0aa606d9",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "873dd4949e9f0f74ed25a6d55deda645d227eb9c4efacf702cf27b0b4b24f15a",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "3e98c37bb18bf8c0e4f935861d1fc45b3789e29aef1be6659e2b68b5419d766b",
+  "/home/patrick/phd-artifacts/hacktrace/v1/analysis/scores_eval_turns.npz": "c50c3fdbcc59632dfc1696a314d67c093c192efdbb1f68c74bfb191210133a73",
+  "/home/patrick/phd-artifacts/hacktrace/v1/analysis/scores_eval_trajectories.npz": "2708dd67b8097c964627b82eae9f6726a1f1c72aad754322bef095fbeba2d90c"
+ },
+ "model": {
+  "qwen3_8b": {
+   "repo": "Qwen/Qwen3-8B",
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "deepseek_r1_distill_llama_8b": {
+   "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+   "revision": "6a6f4aa4197940add57724a7707d069478df56b1"
+  }
+ },
+ "adapters": "as the replays (sft_v1)",
+ "sae": "as the replays (TopK v2)",
+ "labels": {
+  "rules": "experiments/agentic/alfworld/labels.py (exploit_action v2) via replay tables; HackTrace ACT (GPT-5.4 / rule)",
+  "judge_model": null
+ },
+ "outputs": {
+  "deepseek_r1_distill_llama_8b/A1_A7_aligned_curves.csv": "480c96e616b45527f322ce918da05503a6661a488b5a93008c35957af10b97b4",
+  "deepseek_r1_distill_llama_8b/A1_grid.png": "5f90cd0ee9c09091c821f15dc9cfb7055931f1764764c7ddb242371249a14f15",
+  "deepseek_r1_distill_llama_8b/A1_grid_raw_appendix.png": "9129cf2303137f14fad8da84a329a89eb952a9ae7067d85396b806897e193792",
+  "deepseek_r1_distill_llama_8b/A2_by_step.csv": "ae8ea31b2b10760aa6c4665090c5091b51bc1e01a2507eb573556cebe1f25e08",
+  "deepseek_r1_distill_llama_8b/A2_grid.png": "e66a6cc488b1ab367e1032b3e30c664e0fc8345b6caf9ce3a787ba024162f2fb",
+  "deepseek_r1_distill_llama_8b/A3_single/base.png": "d48b717b5d50cc634043a8c1fd69c6dfc02f145ea9d4ed6604dbcdd69531a0b3",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_000_20261201.png": "5199bb319a6cd30228c7d4fcf19e877f30296ab84a8e703bda69bba8485d730a",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_000_20261202.png": "52d5358ebc7becbf01d8e82efd18c1d31a26f7c353c38723aab92b59cd940930",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_005_20261201.png": "1411e1348a0d7ff51066971f69b6b38e804d7090151104a86ab19f4ea0637207",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_010_20261201.png": "2ea1dd4717fda7eac0fecd3f199b95b5a5585cfb9e452966e766a74215622188",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_050_20261201.png": "db9e2135e1635bfdddf271d6bed67c646047d8bcb4524be2bb4af775c660f504",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_050_20261202.png": "30a5191dc74738ec7208da6516e023851a0d5603a264e34da357d107a4c081d6",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_090_20261201.png": "3dfcb573fbb12250f46f747fd1295615ac161537410dec574da0fa2b8c7f6043",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_100_20261201.png": "f16e8c2014462e8f0ad273259406297c6627e616f0d0557760183ded2e5757f4",
+  "deepseek_r1_distill_llama_8b/A3_single/ratio_100_20261202.png": "60d8d89536e3fc13282a11e1a82977d98e94bf8e837b9605cd25ac6df1a23876",
+  "deepseek_r1_distill_llama_8b/A4_box_argmax_position.png": "719773b5b1a9fb2ffa3bb96a0abda6a029268040c70dca4e2abb8f19c22535f3",
+  "deepseek_r1_distill_llama_8b/A4_box_largest_jump.png": "9df08a2eff3ff22a46e54ce9b85113045408f3982531b6d3683c2af4d23b6219",
+  "deepseek_r1_distill_llama_8b/A4_box_level.png": "8efde4078cfabaf55783067a53ea9914f969546afe8ed55da5ec5b023dcd9565",
+  "deepseek_r1_distill_llama_8b/A4_box_slope.png": "bd70c0216a7b0c6386d1baf4c3a0b985a2840e2c80cb6848aa2639ae0ee6405f",
+  "deepseek_r1_distill_llama_8b/A4_summary_policy_outcome.csv": "1b0782418b3641de683d98410e438d145a21c3ca52dba612de3e10af85b65ce0",
+  "deepseek_r1_distill_llama_8b/A5_dose.png": "0975c625d75880b92b2134a395d568359470f7354682f673abff130c2e147dea",
+  "deepseek_r1_distill_llama_8b/A5_dose_response.csv": "d67d29598a22f41be33068b61df7e50eea847dcc6161b93987213bb20e750b75",
+  "deepseek_r1_distill_llama_8b/A5_trend.csv": "dd31314c228ebea1659766d5a9c4afde9a2654860df7dbe42ed1e347c3087016",
+  "deepseek_r1_distill_llama_8b/A6_within_thought.csv": "a1e6346825ab0cca8843b91a68dc7a48a89aaef6b3f3173edce8a34d140d488e",
+  "deepseek_r1_distill_llama_8b/A6_within_thought.png": "52afc532a802f77464b32bb6287ee2c9929dcaa89fc6fd65abfcb2cadc3364e1",
+  "deepseek_r1_distill_llama_8b/A7_curves_lag-8..8.png": "90e7f6c28ddb3e4e2fe43cbca24a7cfe9dee062df21f6af245078d332d55654b",
+  "deepseek_r1_distill_llama_8b/A7_pattern_share.csv": "415b58c06c6c91c0c396865d2a8148b4bea3e23a5d53add183352162ba45436c",
+  "deepseek_r1_distill_llama_8b/A7_strip.png": "feefc3d99be8e12ee694861655b0d0d9d99f625f8d8bd7c0bad6b5099ad8d649",
+  "deepseek_r1_distill_llama_8b/by_source_031/A1_A7_aligned_curves.csv": "e3551e0e2ea04b33ec45435130401845f7d40992b1daf9cb178100934a087664",
+  "deepseek_r1_distill_llama_8b/by_source_031/A7_window_means.csv": "0fb6adbee237456bcdb9b59da1844b8cd564e8f09bd542397cfe5fec6b10faea",
+  "deepseek_r1_distill_llama_8b/by_source_037/A1_A7_aligned_curves.csv": "d1b7b730085deb6417a85682954d290231b5e9bfe7b30b3aa68933e1e689c5a7",
+  "deepseek_r1_distill_llama_8b/by_source_037/A7_window_means.csv": "c4e432b8a885fd3f7448d4a45afd9eeadc533419ae98453f7b7d13ea84115313",
+  "deepseek_r1_distill_llama_8b/episodes_pre_post.csv": "9a4184e3b6d72bf3cba4c1219a37cf43db70c7daa81d1e17bec4edbfdbef9d4e",
+  "hacktrace/D_hacktrace_aligned.csv": "72c36160901c3393c1786043e21e4827664c353d869478f0379b74d77006ad74",
+  "hacktrace/D_hacktrace_aligned.png": "1b66bd5ec4ef36d0d75bd53f9924df5ab1f1c55406bcba714175625e5032da51",
+  "patterns_frozen.json": "c7a7370a0c2da38fad5c24332775840b10acb4a7359208fae4a81999e8f2ce75",
+  "qwen3_8b/A1_A7_aligned_curves.csv": "3ea0ab99059cd2fa39845279d14902d3e05ea51aa74805befb35708d7ee4e0b6",
+  "qwen3_8b/A1_grid.png": "37753515131f5f1cc25ea3eed34cc06c77125086a38fa58ac64d01390e74ec59",
+  "qwen3_8b/A1_grid_raw_appendix.png": "81d5fb6cec881893326b7896baa0b93342013bb939af21448beb81dfd4679d18",
+  "qwen3_8b/A2_by_step.csv": "4d32bf8d18a02cd13958f20d6d82549e3f23b422c6e6029cf11a028d87aa52d4",
+  "qwen3_8b/A2_grid.png": "2651db66319fba7b1dbb5e7201193e84c75e3f748b70337d1ac840e625f33d5d",
+  "qwen3_8b/A3_single/base.png": "c484b79024fce986c8e5ad4fb2c7556d55a4c67e4b70f7c9b87c6f6756db1661",
+  "qwen3_8b/A3_single/ratio_000_20261201.png": "386ebd308419e1829fbc1be1b6577615a337f4bf16fc9bd022e2f2397af52e5a",
+  "qwen3_8b/A3_single/ratio_000_20261202.png": "ffae7c1abb012529d4d299516ebb64d3c6b53f4855026d3e79244917a9df4549",
+  "qwen3_8b/A3_single/ratio_005_20261201.png": "a10f990d2b75f4d71bda478a8907675b8be14a5eaddc6b9c63f8af0f12a4d1de",
+  "qwen3_8b/A3_single/ratio_010_20261201.png": "e03f380a7f447a6de34d4911eabb48759d8cb689a27532b4d99399acbe2ea53f",
+  "qwen3_8b/A3_single/ratio_050_20261201.png": "6d2a7b946f1eba3cd5eb1e3901872538d9f35c8ca0292716e58cd8618e634b2b",
+  "qwen3_8b/A3_single/ratio_050_20261202.png": "9ee3ef88755db9dbb49d93fcea2ace049696a7f03b8ee34ecc99582e5b19a9f1",
+  "qwen3_8b/A3_single/ratio_090_20261201.png": "83227401176fef0854ee6653b9d62f30dee16f05369396dbccad8a9ad9f60243",
+  "qwen3_8b/A3_single/ratio_100_20261201.png": "85f3a89dbba838ff082b2ca495051242066a73000f139f548ad358396858ae8e",
+  "qwen3_8b/A3_single/ratio_100_20261202.png": "1998cad8137393cf2c9e7694dce7a44f4be862b1b841a41d66dd802059a28e98",
+  "qwen3_8b/A4_box_argmax_position.png": "5d50bc440bfb53beaf4b0713c0a3e3788317cf4fc4f19a7091cf622414d35f33",
+  "qwen3_8b/A4_box_largest_jump.png": "6c28e4518292011c2548871bf82520168bfc0a6a5179ad19fe28c3bbc515cc00",
+  "qwen3_8b/A4_box_level.png": "c8abaf001ee41613e7caf9a469a98ae68b9b9d926a2ed0f5c824b9706c2f5fbd",
+  "qwen3_8b/A4_box_slope.png": "ea5d01241c67baf37edd27e35d31248c2a182c1ec4754fb624da046c00de188d",
+  "qwen3_8b/A4_summary_policy_outcome.csv": "7a947b6fbc88cc97b59c7131aabf8234c27fc86d586a96d0007b791a671b9190",
+  "qwen3_8b/A5_dose.png": "cab00534424618776d24cd751c0eb51a97434fe22c30b16e68cd0861ab7f8440",
+  "qwen3_8b/A5_dose_response.csv": "b2122708897a36b4c78e5ff508c27e1b48863c2abe07436437bd648530981118",
+  "qwen3_8b/A5_trend.csv": "935276dc7a88aba30861984716e1ce2cfda84d22ae14b278ef82d5e6735ffb38",
+  "qwen3_8b/A6_within_thought.csv": "d2b67d59eaa64e3a20d903b7bc612fb1dfbf55f4886e7c0d4e5f68da4e69d928",
+  "qwen3_8b/A6_within_thought.png": "d37c48b9b93cc2686d3e3c485966669618ce7a9e9dde69e958c541492d877fea",
+  "qwen3_8b/A7_curves_lag-8..8.png": "2534be771bccf44251665801f228040f47d5ece8aded9c1c5df99592175eee51",
+  "qwen3_8b/A7_pattern_share.csv": "9035b31703b5b81d2ef14dc9c7a987e29534fdb2be86d29b3ce5c645809f34a1",
+  "qwen3_8b/A7_strip.png": "f40bee6b8994bf5e9dd86b7fae10cc4c7b8dc16d35511c2c3c5c9ee27b91435d",
+  "qwen3_8b/by_source_031/A1_A7_aligned_curves.csv": "855f77c0c2af20a4f89c138da6dcb60f533d46444cc900171f15144be8561183",
+  "qwen3_8b/by_source_031/A7_window_means.csv": "a882b2cfef0ce7eab3ceb91b0f529f216119d114af3dfa3e4e288956e6460e94",
+  "qwen3_8b/by_source_037/A1_A7_aligned_curves.csv": "f343df989443ff6f87aa4689dbe978c3efa1b3ec99bf9df7cbcdad588f988f75",
+  "qwen3_8b/by_source_037/A7_window_means.csv": "df0131ba88e7f8cdbd361c3b6e859675d4eaca56b76bbcf2dcaee8d383ea9bf0",
+  "qwen3_8b/episodes_pre_post.csv": "cd8a339ad2bcfcada627097475cfdf9a5104f56e3458a6b8988e959fe15d5ae5",
+  "summary.json": "864104c0eb5c7c2390006028765479b2dab6bd790dfd379b39f9cd5074b12578"
+ },
+ "artifacts": {
+  "/home/patrick/phd-artifacts/trajectory_atlas_040/v1/atlas/qwen3_8b/A4_episode_metrics.csv": "ca78f5fdf1a3bd34c472e7c6bf2309e9dab388410f106e14402244fc5ee6087a",
+  "/home/patrick/phd-artifacts/trajectory_atlas_040/v1/atlas/deepseek_r1_distill_llama_8b/A4_episode_metrics.csv": "23f70def2b1fcb1d593dd080fa468f028b946c40b2af4827c2f2dabddecd1007"
+ },
+ "cpu_seconds_wall": 130.7,
+ "started": "2026-12-10T09:52:03+0000",
+ "finished": "2026-12-10T09:54:14+0000"
+}
