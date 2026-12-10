@@ -1,6 +1,6 @@
 ---
 id: 039
-status: open       # Budget von Patrick am 2026-12-10 freigegeben (hartes Limit 8 USD Anthropic)
+status: in_progress   # Budget von Patrick am 2026-12-10 freigegeben (hartes Limit 8 USD Anthropic)
 gpu: yes           # neue ALFWorld-Episoden + Replay (Teil C); GPU-h berichten
 api: yes           # nur Anthropic, claude-haiku-5-5, hartes Limit 8 USD gesamt; kein OpenAI
 delete: no
