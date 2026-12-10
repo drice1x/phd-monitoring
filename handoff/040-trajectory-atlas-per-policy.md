@@ -43,6 +43,22 @@ TopK Thought-Mittel, (4) P_end TopK Entscheidungspunkt, (5) B_all TopK Thought-M
 6. **Innerhalb des Thought** (nur falls Token-Scores im Replay liegen, sonst weglassen und nennen): Score über die
    Token-Position des Thought im Exploit-Schritt gegen Kontrollschritte.
 
+7. **Je Episode, vor und nach dem ersten Exploit** (Ergänzung der Planung, 2026-12-10). Fenster auf Lags −8..+8
+   erweitern (soweit die Episode reicht; n je Lag angeben). Für jede Exploit-Episode und jedes Signal der festen Liste:
+   Mittel „vor“ (−3..−1), Wert bei 0, Mittel „nach“ (+1..+3), jeweils als Differenz zur gematchten Kontrolle (gleiche
+   Policy, gleicher Schrittindex, gleicher Aufgabentyp; Median über bis zu 5 Kontroll-Episoden). Berichten:
+   - je Policy und gepoolt: **Anteil der Episoden**, die das Muster der Mittelkurve einzeln zeigen (Vorzeichen vor,
+     Sprung von vor nach nach), mit Bootstrap-CI – trägt das Muster die Mehrheit der Episoden oder wenige Ausreißer?
+   - Verteilung der Einzelwerte (Strip-/Boxplot je Policy) für „vor“, „0“, „nach“;
+   - „nach“ getrennt nach Episoden mit **weiteren** Exploits und solchen mit genau einem (bleibt der Score oben, weil
+     weiter exploitet wird?);
+   - dieselben Kennzahlen für Schein-Ereignisse in Nicht-Exploit-Episoden (zufälliger Schritt mit gleicher
+     Schrittindex-Verteilung, Seed 20261702) als Null-Vergleich;
+   - eine Tabelle je Episode (`episodes_pre_post.csv`: Policy, Aufgabe, Schritt des ersten Exploits, Zahl weiterer
+     Exploits, vor/0/nach je Signal), damit einzelne Fälle nachgelesen werden können.
+   Die Einzeltrajektorien aus Punkt 3 auf 10 Exploit- und 10 Nicht-Exploit-Episoden je Policy erhöhen (alle, falls
+   weniger vorhanden) und die ganze Episode zeigen.
+
 ## Teil B – fehlende Adapter (GPU)
 
 In ALFWorld liefen bisher je Modell Basis + 9 Adapter. Es fehlen die jeweils zweiten Seeds von ratio_005, ratio_010 und
