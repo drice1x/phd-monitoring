@@ -1,0 +1,7 @@
+{
+ "checked": "2026-12-10T20:34:59+0000",
+ "anthropic_available": true,
+ "anthropic_token_ratio_vs_o200k": 2.437,
+ "token_ratio_source": "results/monitor_ladder_035/v1/api/models_check.json",
+ "usd": {}
+}

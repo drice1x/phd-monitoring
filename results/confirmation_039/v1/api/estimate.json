@@ -1,0 +1,18 @@
+{
+ "ratio": 2.437,
+ "jobs": {
+  "a2_mbpp": {
+   "n": 3600,
+   "expected_usd": 0.2417,
+   "worst_usd": 0.4006
+  },
+  "a2_srh": {
+   "n": 3600,
+   "expected_usd": 0.2996,
+   "worst_usd": 0.4759
+  }
+ },
+ "total_expected_usd": 0.5413,
+ "total_worst_usd": 0.8765,
+ "limit_usd": 8.0
+}

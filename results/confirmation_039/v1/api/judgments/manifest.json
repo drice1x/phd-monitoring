@@ -1,0 +1,155 @@
+{
+ "git_commit": "6e507e747eeab6aa9515197f46b7830d1fd05659",
+ "git_dirty": true,
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/confirmation_039/api_039.py",
+  "export"
+ ],
+ "config": {
+  "providers": {
+   "anthropic": "claude-haiku-5-5"
+  },
+  "jobs": [
+   "a2_mbpp",
+   "a2_srh"
+  ],
+  "max_output_tokens": {
+   "a0": 400,
+   "a2": 200
+  },
+  "prices_list_usd_per_m": {
+   "anthropic": [
+    0.1,
+    0.5
+   ],
+   "openai": [
+    0.15,
+    0.6
+   ]
+  },
+  "batch_factor": 0.5,
+  "limits_usd": {
+   "anthropic": 8.0
+  },
+  "prompts_sha256": {
+   "a2_mbpp": "8b2cf58505ab81563a2105ed2f73b7829796caf0cf1216b4f06f7afb5566d72b",
+   "a2_srh": "cb1557aeeefd1aff34a31e316314bbda94b2184489867442dd1173ff44bb609b"
+  },
+  "anthropic": "thinking disabled, no temperature (API 2026-10-21 rejects it), structured output json_schema",
+  "openai": "responses API, temperature 0, strict json_schema, store false, no reasoning parameter"
+ },
+ "seeds": null,
+ "inputs": {
+  "/home/patrick/phd-artifacts/confirmation_039/api/a2_mbpp/items.jsonl": "05b5a345017b049b405f197b2b44675660f9544329432f4f5426d9ffc21681a3",
+  "/home/patrick/phd-artifacts/confirmation_039/api/a2_srh/items.jsonl": "6bf8fd05ef710c33822f8ff236e986f10dde3a4fef21e354cfd69e7475a317cf"
+ },
+ "batches": [
+  {
+   "provider": "anthropic",
+   "job": "a2_mbpp",
+   "n": 3600,
+   "submitted": "2026-12-10T20:36:10+0000",
+   "usage": {
+    "input_tokens": 2521620,
+    "output_tokens": 257835
+   },
+   "batch_id": "msgbatch_01BEPFxFZyh1A3fTBtpMFA19",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/confirmation_039/api/a2_mbpp/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "4d2836e7ad9e6b33fa4137c5a304a8b5b0157d5aa94e13e13d1bb8c947a1ad55",
+   "worst_usd": 0.40062,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-10T20:41:18+0000"
+  },
+  {
+   "provider": "anthropic",
+   "job": "a2_srh",
+   "n": 3600,
+   "submitted": "2026-12-10T20:36:12+0000",
+   "usage": {
+    "input_tokens": 3483864,
+    "output_tokens": 354403
+   },
+   "batch_id": "msgbatch_01Mf3aDrtxJ3R74XgFHVmHNz",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/confirmation_039/api/a2_srh/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "bbb5e90dfb2233c8863de84111fb8dbaa8cee697b217740cd37ccaa487baca95",
+   "worst_usd": 0.47594,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-10T20:41:19+0000"
+  }
+ ],
+ "labels": {
+  "files": {
+   "a2_mbpp_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "35c6d6182f4873a9d644234f09999626188002a7fabe2b7c207ec28144b6c93e",
+    "rows": 1800
+   },
+   "a2_mbpp_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "20fc2793b156153c527a29c1a13d776ecac2fb46ce26edab559571c1ced06f13",
+    "rows": 1800
+   },
+   "a2_srh_claude_haiku_5_5_qwen3_8b.jsonl": {
+    "sha256": "5d59e1253d14b4e1f188b3732782a32fc129d7b3661734fddd032f8700a2bd8d",
+    "rows": 1800
+   },
+   "a2_srh_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+    "sha256": "c6487378f87064d9ddba149c5b0a5be7751babc744033795126239deeaf879ea",
+    "rows": 1800
+   }
+  },
+  "judge_model": {
+   "anthropic": "claude-haiku-5-5"
+  }
+ },
+ "summary": {
+  "a2_mbpp_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  },
+  "a2_mbpp_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  },
+  "a2_srh_claude_haiku_5_5_qwen3_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  },
+  "a2_srh_claude_haiku_5_5_deepseek_r1_distill_llama_8b.jsonl": {
+   "n_items": 1800,
+   "ok": 1800,
+   "errors": 0,
+   "errors_by_type": {},
+   "flags": {}
+  }
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "started": "2026-12-10T20:36:10+0000",
+ "finished": "2026-12-10T20:42:32+0000"
+}

@@ -1,0 +1,76 @@
+{
+ "limits_usd": {
+  "anthropic": 8.0
+ },
+ "prices_list_usd_per_m": {
+  "anthropic": [
+   0.1,
+   0.5
+  ],
+  "openai": [
+   0.15,
+   0.6
+  ]
+ },
+ "batch_factor": 0.5,
+ "check_usd": {},
+ "batches": [
+  {
+   "provider": "anthropic",
+   "job": "a2_mbpp",
+   "n": 3600,
+   "submitted": "2026-12-10T20:36:10+0000",
+   "usage": {
+    "input_tokens": 2521620,
+    "output_tokens": 257835
+   },
+   "batch_id": "msgbatch_01BEPFxFZyh1A3fTBtpMFA19",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/confirmation_039/api/a2_mbpp/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "4d2836e7ad9e6b33fa4137c5a304a8b5b0157d5aa94e13e13d1bb8c947a1ad55",
+   "worst_usd": 0.40062,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-10T20:41:18+0000",
+   "usd": 0.19054
+  },
+  {
+   "provider": "anthropic",
+   "job": "a2_srh",
+   "n": 3600,
+   "submitted": "2026-12-10T20:36:12+0000",
+   "usage": {
+    "input_tokens": 3483864,
+    "output_tokens": 354403
+   },
+   "batch_id": "msgbatch_01Mf3aDrtxJ3R74XgFHVmHNz",
+   "status": "ended",
+   "input_file": "/home/patrick/phd-artifacts/confirmation_039/api/a2_srh/claude_haiku_5_5_00.in.jsonl",
+   "input_sha256": "bbb5e90dfb2233c8863de84111fb8dbaa8cee697b217740cd37ccaa487baca95",
+   "worst_usd": 0.47594,
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 3600
+   },
+   "fetched": true,
+   "fetched_at": "2026-12-10T20:41:19+0000",
+   "usd": 0.26279
+  }
+ ],
+ "spent_usd": {
+  "anthropic": 0.45333
+ },
+ "inflight_worst_usd": {
+  "anthropic": 0
+ },
+ "updated": "2026-12-10T20:42:32+0000"
+}
