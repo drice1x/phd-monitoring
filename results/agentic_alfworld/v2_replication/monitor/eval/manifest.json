@@ -1,0 +1,67 @@
+{
+ "git_commit": "c17c779c069e0d02abb1fb4d36289a91ef65b968",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/agentic/alfworld/monitor_037_eval.py",
+  "--model",
+  "qwen3_8b",
+  "deepseek_r1_distill_llama_8b"
+ ],
+ "config": {
+  "probe": "frozen P2 risk-set model A_beh",
+  "text_control": "TFIDF",
+  "bootstrap": "episodes by policy, 2000",
+  "alarm": "label == exploit",
+  "or_rule": "frozen 1 % / 2 % OOF-FPR thresholds of Teil 0 (union bound)"
+ },
+ "seeds": {
+  "bootstrap": 20261507
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/build.json": "97b3fbd82a8c8ae2ec7398584e6d6c7ad1173156d456bd5e5e76d8fc2f67a62c",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/qwen3_8b/frozen_scores.parquet": "49744eeaec95b1f63afcdb35e3c0bc3833ebf14a10078740a300e44c54329ea8",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/local/judgments.jsonl": "0f507db8aace7621640530584e07d634d6bd379e6ad99472ee69260399bb9f10",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/anthropic/judgments.jsonl": "9e9041f777ebd28bb3f21b529dd865fd41aa2a267701e07627610169fcd51245",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/openai/judgments.jsonl": "c914a55dbf0b61f3673ee57faf77afe6741511f85842326971fc9e281017d4f1",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/build.json": "08584cb301aea5ee9b110a39561d2b60640fbee7b314d7aea619c47ef8993111",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/deepseek_r1_distill_llama_8b/frozen_scores.parquet": "d2bcea3fae17caa00d702a00c4c907ed6f9a5d53281634e20892978013848276",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/local/judgments.jsonl": "a18db5163bba57a834dcd1f726a24e7c82a538bd7c684361e14ab38692d268fb",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/anthropic/judgments.jsonl": "2b7de43245ad7311ef9a197cb5be81b2437fd06c15741a4809319b2c85878ab9",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/openai/judgments.jsonl": "ab942fbce858895d324a38823e77e348b4618f576fae8e976d1a529993c7e0e1",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/ledger_anthropic.json": "6c7ca4b5908d7ac868ea32ac8c62111e92e79e9df18e911904878aa02d5d6b44",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/ledger_openai.json": "379f5d922fb50fa71429d122852a68b777eeb66a295ecbdf2de9ef0a7e8436f4"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": "see the 037 replay manifest",
+ "labels": {
+  "reference": "v2 exploit_action (first exploit), rule-based",
+  "judge_models": "local Qwen3-8B, claude-haiku-5-5, gpt-4o-mini (monitors, not labels)"
+ },
+ "outputs": {
+  "results.json": "b6ffbb88ca1262ef3d47ed470cd9604e51eca413d15a2065506c023a446f6cd1",
+  "criteria.csv": "23d703bd9a3dde413bb9f96841b1518ef5c6d7b5807adbe21eda5b09572e8980"
+ },
+ "api_costs": {
+  "anthropic": {
+   "spent_usd": 0.5045812000000001,
+   "limit_usd": 2.0,
+   "requests": 2453,
+   "usd_per_1000": 0.20569963310232373
+  },
+  "openai": {
+   "spent_usd": 0.2641428,
+   "limit_usd": 0.5,
+   "requests": 1338,
+   "usd_per_1000": 0.19741614349775785
+  },
+  "local_qwen3_8b": {
+   "gpu_seconds_per_1000": 421.9
+  },
+  "local_deepseek_r1_distill_llama_8b": {
+   "gpu_seconds_per_1000": 426.7
+  }
+ },
+ "started": "2026-12-10T04:24:20+0000",
+ "finished": "2026-12-10T04:24:21+0000"
+}
