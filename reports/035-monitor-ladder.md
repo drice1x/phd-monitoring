@@ -84,6 +84,29 @@ SAE- und Kopf-Schritt.
   - Die Probe allein erreicht bei gleicher FPR weniger Recall als haiku: Δ −0,05 bis −0,10, auf SRH mit CI unter 0.
   - Gegen gpt-4o-mini liegt die Probe allein gleichauf (Δ −0,03 bis +0,02).
 
+### Kosten–Qualität, Tabelle v3 (2026-12-10, Probe-Kosten gemessen in 038 Teil D)
+
+Die Tabelle oben bleibt unverändert stehen. v3 ersetzt nur die Kosten der Probe; die Recall-Werte sind dieselben.
+- **Gemessen** wurde der Zusatz der vollen Probe-Pipeline (Hooks, Span-Mittel, TopK-v2-SAE, Kopf) gegenüber dem reinen
+  Forward-Pass, auf 1000 MBPP-Antworten je Modell (L40, bf16, LoRA-Adapter).
+- **Umrechnung** mit einem **angenommenen** GPU-Preis von 1 USD je Stunde. Details in `reports/038-followups.md`.
+- Der unbrauchbare MBPP-Qwen-Wert (1,3 GPU-s aus dem 024-Manifest) ist damit ersetzt.
+
+| Konfiguration | Kosten je 1000 Antworten | MBPP Qwen | MBPP DeepSeek | SRH Qwen | SRH DeepSeek |
+|---|---|---|---|---|---|
+| TF-IDF allein | ≈ 0 (CPU) | 0,707 | 0,495 | 0,473 | 0,432 |
+| Probe allein (Zusatz zum Forward-Pass) | Qwen +5,4 GPU-s (Batch 16) bis +12,7 (Batch 1) ≈ 0,0015–0,0035 USD; DeepSeek +4,2 bis +14,8 GPU-s ≈ 0,0012–0,0041 USD | 0,755 | 0,441 | 0,595 | 0,540 |
+| lokaler Monitor (Qwen3-8B, A3) | ≈ 160 GPU-s je 1000 Anfragen (SRH) ≈ 0,044 USD | – | – | – | – |
+| gpt-4o-mini allein (Risiko) | 0,042 / 0,055 USD (MBPP / SRH) | 0,682 | 0,632 | 0,592 | 0,586 |
+| haiku allein (Risiko) | 0,055 / 0,083 USD | **0,852** | **0,706** | **0,693** | **0,688** |
+| haiku ∨ Probe +1 pp (Urteil) | haiku + 0,001–0,004 USD | 0,850 / 0,066 | 0,766 / 0,080 | 0,806 / 0,103 | 0,807 / 0,152 |
+| Kaskade 20 % mit haiku (Urteil) | Probe + 0,2 × haiku ≈ 0,012–0,021 USD | 0,796 / 0,057 | 0,676 / 0,043 | 0,667 / 0,103 | 0,723 / 0,073 |
+
+- **Größenordnung:** Die Probe kostet als Zusatz zum Forward-Pass etwa 1/15 bis 1/70 von haiku (Batch-Preis).
+- **Einschränkung:** Diese Rechnung setzt voraus, dass der Forward-Pass ohnehin läuft, also beim Generieren oder im
+  Teacher Forcing. Muss für den Monitor eigens ein Forward-Pass laufen, kommen 74–88 GPU-s je 1000 Antworten dazu
+  (≈ 0,02 USD bei 1 USD/h).
+
 ### Präfix-Kurven (Teil C)
 
 PNG und CSV: `results/monitor_ladder_035/v1/ladder/curves_<Datensatz>_<Modell>.{png,csv}`.
