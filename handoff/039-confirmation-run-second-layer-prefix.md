@@ -1,6 +1,6 @@
 ---
 id: 039
-status: blocked    # wartet auf Patricks Freigabe des API-Budgets; die Planung setzt danach auf open
+status: open       # Budget von Patrick am 2026-12-10 freigegeben (hartes Limit 8 USD Anthropic)
 gpu: yes           # neue ALFWorld-Episoden + Replay (Teil C); GPU-h berichten
 api: yes           # nur Anthropic, claude-haiku-5-5, hartes Limit 8 USD gesamt; kein OpenAI
 delete: no
@@ -15,7 +15,8 @@ Stichprobe gesetzt. (2) Die zwei positiven Befunde – S1 neben haiku beim erste
 Qwen bei t = 16 – sind je einmal beobachtet. Dieser Auftrag wiederholt beides auf **neuen, disjunkten** Daten mit
 vollständig eingefrorenen Köpfen, Schwellen und Prompts. Er ändert kein Kriterium aus 035/037.
 
-Reihenfolge: nach 035 (HackTrace) und 038. Ergebnisse `results/confirmation_039/v1/`, Bericht
+Reihenfolge: nach 040. Teil C prüft zusätzlich die Muster aus `results/trajectory_atlas_040/v1/patterns_frozen.json`
+(Test wie dort unter `test_039_C` festgelegt) und berichtet sie je Muster als „bestätigt“ / „nicht bestätigt“. Ergebnisse `results/confirmation_039/v1/`, Bericht
 `reports/039-confirmation.md`. Monitor-Prompts, Ausgabeformat, Batch-Modus und Ledger exakt wie 035 A2 bzw. 037 Teil D
 (sha256 der Prompt-Dateien ins Manifest). Vor jedem Batch Kostenschätzung (erwartet / schlimmster Fall); liegt der
 schlimmste Fall der noch offenen Teile über dem Rest des Limits, Teile in der Reihenfolge C → A → B kürzen und im Bericht
