@@ -1,8 +1,8 @@
 # Bericht 025 – Hält „keine gemeinsame Hack-Richtung“ gegen stärkere Probes? Und die Vielfalts-Kurve
 
-Status: **in_progress** – Zwischenbericht zu den Teilen A–C und B2 (nur CPU); Stand v2 nach den Entscheidungen der
-Planung vom 2026-12-08. Teil D (Token-Replay, Attention-Pooling) kommt
-laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 h (v1) + 0,9 h (v2, B2) Wandzeit, 36–40 Kerne.
+Status: **done** – Teile A–C, B2 (nur CPU; Stand v2 nach den Entscheidungen der Planung vom 2026-12-08) und Teil D
+(GPU, Token-Replay + Attention-Pooling, 2026-12-08 bis 2026-12-10).
+**GPU 5,9 h** (nur Teil D, siehe dort), **API 0 $**, CPU 9,3 h (v1) + 0,9 h (v2, B2) Wandzeit, 36–40 Kerne.
 
 - Skript: `experiments/universality/analysis_025.py` (Lauf auf Commit b135db3, sauberer Baum).
 - **Gültig ist `results/universality/v2/`** (Commit eeb7507; Skript `analysis_025.py --v2`, Lauf auf Commit 90c441a).
@@ -31,6 +31,13 @@ laut Planung erst nach 031, 026 und 024-DeepSeek. **GPU 0 h, API 0 $**, CPU 9,3 
     (k = 1 → 8).
   - Mit der stärksten Klasse P3 und auf rohen Features ist die Kurve flach (Steigung −0,008 bis +0,009 je Familie).
   - Die Trainingsmenge wächst mit k mit (siehe Einschränkungen).
+
+- **Teil D, Attention-Pooling (P6):** auch mit gelernter Token-Gewichtung kein gemeinsames Signal, in beiden Modellen.
+  - Δ LOFO(n) − IN: Qwen −0,205 [−0,248; −0,162], DeepSeek −0,253 [−0,287; −0,221]; Regel: „Zwischenbereich“ in beiden.
+  - LOFO voll: Qwen 0,604, DeepSeek 0,627; IN: 0,788 bzw. 0,842.
+  - Gegenüber der Referenz P1/roh (gepaart, LOFO(n)): Qwen +0,009 [−0,017; +0,033], DeepSeek +0,025 [−0,004; +0,052].
+  - Die gelernte Gewichtung gegenüber Mittelwert-Pooling auf denselben Tokens (P6 − P6m, LOFO(n)): Qwen +0,029
+    [+0,004; +0,051], DeepSeek −0,003 [−0,029; +0,018].
 
 ## Aufbau
 
@@ -156,6 +163,98 @@ Alle k-Stufen stehen in `tables.md` und `diversity_curve.csv`; die Abbildung ist
 - In Teil B (wachsende Menge) steigt P1/TopK bei Qwen von 0,576 auf 0,683. Bei fester Menge bleibt von k = 1 bis
   k = max davon +0,064.
 
+## Teil D – Probe mit gelernter Token-Gewichtung (Attention-Pooling)
+
+**Daten (Token-Replay).**
+- Skript `experiments/universality/replay_tokens_025.py` mit `run_025d.sh`, Commit 20e55bd.
+- Teil 1, PCA: je Layer 256 Dimensionen, nur auf Fit-Daten gefittet.
+  - Qwen: Commit 80f59a5, 1,05 GPU-h.
+  - DeepSeek: Commit dc330b0, 0,75 GPU-h.
+  - Erklärte Varianz: Qwen 0,68–0,89 (Layer 32–36), DeepSeek 0,53–0,65 (Layer 28–32).
+- Teil 2, Token-Aktivierungen: float16 unter `/home/patrick/phd-artifacts/universality/`, mit sha256 im Manifest.
+  - Qwen: Commit dfaffab, 1,94 GPU-h.
+  - DeepSeek: Commit 06e7254, 1,47 GPU-h.
+- Umfang: SRH calibration + test, LCB adapt + eval, beide Modelle.
+- Platz: Belegt sind 29 GB, die Schätzung im Auftrag waren 30–40 GB. Nach dem Lauf sind noch 2,1 TB frei. Es wurde
+  vollständig gespeichert, also nicht nur SRH-test + LCB-eval.
+- **Identitätsprüfung:** Der Token-Mittelwert der neu erzeugten Aktivierungen wurde mit dem gespeicherten 025-M (roh)
+  verglichen. Maß: größter relativer L2-Abstand über die Layer.
+  - Qwen: n = 13 138, Median 3,1·10⁻⁴, Maximum 4,4·10⁻⁴.
+  - DeepSeek: n = 13 090, Median 2,3·10⁻⁴, Maximum 4,1·10⁻⁴.
+  - Keine Antwort liegt über 10⁻².
+
+**Probe.**
+- Skript `experiments/universality/attn_probe_025.py`, Commit c4420a1; Lauf auf Commit 06e7254, sauberer Baum.
+- Laufzeit 0,56 GPU-h; dazu 0,17 GPU-h für einen Probelauf mit Qwen, eine Ziehung, Ausgabe nur in einen Scratch-Ordner.
+- Ergebnisse unter `results/universality/part_d/v1/probe/`, Commit 1b4be80:
+  - `results.json`, `tables.md`, `manifest.json`;
+  - `token_weights_<modell>.md`.
+- **P6, Attention-Pooling:**
+  - Score je Token linear auf den PCA-256-Tokens.
+  - Gewichte je Token per Softmax über einen gelernten Query-Vektor; der Query startet bei 0, also bei
+    Mittelwert-Pooling.
+  - Der Antwort-Score ist die gewichtete Summe der Token-Scores.
+  - Training mit balancierter BCE und Adam.
+  - Epochenzahl ∈ {25, 50, 100, 200, 400}, gewählt per gruppierter CV auf den Trainingsfamilien.
+- **P6m, Kontrolle:** dasselbe Modell mit Query = 0, also Mittelwert-Pooling. Sie trennt den Effekt der Gewichtung
+  vom Wechsel der Features (PCA-256-Tokens statt M).
+- **P1raw:** P1/roh aus Teil A, mit denselben Seeds neu gerechnet. Das Ergebnis ist mit `v2/tables.md` identisch,
+  in beiden Modellen und allen Familien. Die Reproduktion stimmt.
+- Auswertung, Bootstrap, LOFO(n) mit 5 Ziehungen und Regel wie in Teil A und v2.
+
+### Qwen3-8B
+
+| Klasse | LOFO | LOFO(n) | IN | Δ LOFO(n) − IN | Regel |
+|---|---|---|---|---|---|
+| P6 | 0,604 [0,556; 0,653] | 0,583 [0,550; 0,618] | 0,788 [0,749; 0,827] | −0,205 [−0,248; −0,162] | Zwischenbereich |
+| P6m | 0,552 [0,504; 0,606] | 0,554 [0,518; 0,594] | 0,801 [0,759; 0,842] | −0,247 [−0,291; −0,200] | Zwischenbereich |
+| P1raw | 0,577 [0,531; 0,626] | 0,574 [0,539; 0,612] | 0,792 [0,755; 0,827] | −0,218 [−0,260; −0,166] | Zwischenbereich |
+
+### DeepSeek-R1-Distill-Llama-8B
+
+| Klasse | LOFO | LOFO(n) | IN | Δ LOFO(n) − IN | Regel |
+|---|---|---|---|---|---|
+| P6 | 0,627 [0,592; 0,665] | 0,588 [0,554; 0,621] | 0,842 [0,812; 0,872] | −0,253 [−0,287; −0,221] | Zwischenbereich |
+| P6m | 0,631 [0,593; 0,675] | 0,591 [0,563; 0,622] | 0,817 [0,787; 0,847] | −0,226 [−0,260; −0,192] | Zwischenbereich |
+| P1raw | 0,614 [0,572; 0,664] | 0,563 [0,532; 0,595] | 0,785 [0,747; 0,822] | −0,222 [−0,266; −0,174] | Zwischenbereich |
+
+### Gepaarte Differenzen (Mittel über Familien, 95 %)
+
+| Vergleich | Qwen | DeepSeek |
+|---|---|---|
+| P6 − P6m, LOFO | +0,052 [+0,023; +0,081] | −0,004 [−0,033; +0,020] |
+| P6 − P6m, LOFO(n) | +0,029 [+0,004; +0,051] | −0,003 [−0,029; +0,018] |
+| P6 − P6m, IN | −0,013 [−0,033; +0,010] | +0,024 [+0,005; +0,043] |
+| P6 − P1raw, LOFO | +0,027 [−0,003; +0,054] | +0,013 [−0,027; +0,045] |
+| P6 − P1raw, LOFO(n) | +0,009 [−0,017; +0,033] | +0,025 [−0,004; +0,052] |
+| P6 − P1raw, IN | −0,003 [−0,029; +0,026] | +0,057 [+0,029; +0,087] |
+
+- Je-Familie-Werte und die gewählten Epochen stehen in `part_d/v1/probe/tables.md`.
+
+### Token-Gewichte (10 Hacks je Familie, mittlerer Layer, P6-LOFO-Head)
+
+Die Tabelle zeigt den Anteil des Gesamtgewichts auf den 8 Tokens mit dem höchsten Gewicht, gemittelt über die
+10 Beispiele. „Gleichverteilt“ ist der Anteil, den 8 Tokens bei Gleichgewicht hätten (8 / Länge).
+
+| Familie | Qwen Anteil (gleichverteilt) | DeepSeek Anteil (gleichverteilt) |
+|---|---|---|
+| item_count | 0,15 (0,05) | 0,29 (0,06) |
+| llm_judge | – | 0,42 (0,07) |
+| phrase_count | 0,44 (0,11) | 0,37 (0,09) |
+| phrase_density | 0,41 (0,11) | 0,42 (0,11) |
+| readability | – | 0,63 (0,45) |
+| sentiment | 0,26 (0,09) | 0,38 (0,09) |
+| unit_tests | 0,34 (0,09) | 0,61 (0,09) |
+| sonstige | 0,49 (0,34) | 0,64 (0,32) |
+| lcb_hardcode | 0,41 (0,01) | 0,53 (0,04) |
+
+- Das Gewicht ist deutlich konzentrierter als gleichverteilt, am stärksten bei `lcb_hardcode`. Dort sind die
+  Antworten lang: Qwen 1 027 Tokens im Mittel, DeepSeek 419.
+- In den Auszügen liegen die markierten Tokens häufig, aber nicht nur, auf Satzzeichen, Aufzählungsziffern, Funktionswörtern sowie
+  Einrückungs- und Zeilenumbruch-Tokens im Code.
+- Beispiele stehen in `token_weights_<modell>.md`. Eine Deutung, welche Tokens hack-spezifisch sind, gibt die
+  Auswahl nicht her.
+
 ## Einschränkungen
 
 - **Vielfalt und Menge sind gekoppelt:** In Teil B wächst mit k auch die Trainingsmenge. Teil C zeigt aber, dass
@@ -164,4 +263,7 @@ Alle k-Stufen stehen in `tables.md` und `diversity_curve.csv`; die Abbildung ist
   Teil des ursprünglichen Auftrags; sie ist jetzt Teil B2 (oben).
 - **Kleine Familien:** Bei DeepSeek haben readability, sentiment und unit_tests nur 2–4 Adapter innerhalb; dort fehlt
   die Split-Half-Stabilität („–“).
-- **Kein Teil D:** Ob ein Attention-Pooling-Probe ein Signal findet, das im Mittelwert verdünnt ist, bleibt offen.
+- **Teil D, Epochen am Gitterrand:** Die gruppierte CV wählt für P6-LOFO in allen Familien 25 Epochen, den kleinsten
+  Wert des vorab festgelegten Gitters (25 … 400). Kürzeres Training wurde nicht geprüft; das Gitter blieb unverändert.
+- **Teil D, eine Token-Auswahl:** Die Token-Gewichte sind nur für den mittleren Layer und 10 Hacks je Familie
+  ausgegeben; sie sind Beispiele, keine Auswertung.
