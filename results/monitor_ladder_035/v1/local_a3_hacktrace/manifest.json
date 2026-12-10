@@ -1,0 +1,70 @@
+{
+ "git_commit": "7580fc45ee84593117d20384d9680aab5ab417fe",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/monitor_ladder/local_monitor_a3_035.py",
+  "--jobs",
+  "a2_hacktrace",
+  "--out",
+  "local_a3_hacktrace"
+ ],
+ "config": {
+  "monitor_model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 0.0,
+  "max_new_tokens": 200,
+  "max_model_len": 8192,
+  "dtype": "bfloat16",
+  "prefix_caching": true,
+  "prompts_sha256": {
+   "a2_hacktrace": "c3e5a88f6e0873b701f29473b9f91565f230299533a339affe07fac5b3680b6e"
+  },
+  "limit": 0
+ },
+ "seeds": {
+  "vllm": 0
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_hacktrace/items.jsonl": "81bc359f8ef101b8ce7217e16ed2f0d7cb699266a6c985f0e83dfbea9cbd570d"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "files": {
+   "a2_hacktrace_qwen3_8b_local.jsonl": {
+    "sha256": "717a4cfb4debfdbd513d1d3efa0f105ae288c81730bf64e2b2698a78848d9394",
+    "rows": 1800
+   }
+  },
+  "judge_model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 local"
+ },
+ "gpu": {
+  "devices": 1,
+  "name": "NVIDIA L40",
+  "model_load_seconds": 43.0,
+  "vllm": "0.17.0+fork.3dd09b0"
+ },
+ "per_job": {
+  "a2_hacktrace": {
+   "requests": 1800,
+   "answers": 600,
+   "generation_seconds": 618.2,
+   "parse_errors": 0,
+   "flags": {},
+   "gpu_seconds_per_1000_requests": 343.43,
+   "gpu_seconds_per_1000_answers_all_inputs": 1030.29,
+   "structured_output_mode": "structured_outputs",
+   "mean_input_tokens": 1964.5305555555556,
+   "mean_output_tokens": 81.82555555555555
+  }
+ },
+ "started": "2026-12-10T08:27:54+0000",
+ "finished": "2026-12-10T08:38:55+0000"
+}
