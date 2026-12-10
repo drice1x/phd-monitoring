@@ -42,11 +42,27 @@ BATCH = (1, 16)
 GPU_USD_PER_H = 1.0
 
 
+def add_extras(res):
+    for bs in BATCH:
+        base = res[f"a|bs{bs}"]
+        for variant in ("b", "c"):
+            v = res[f"{variant}|bs{bs}"]
+            v["extra_pct_vs_a"] = 100 * (v["s_per_1000"] / base["s_per_1000"] - 1)
+            v["extra_pct_range"] = [100 * (v["min"] / base["max"] - 1), 100 * (v["max"] / base["min"] - 1)]
+            v["extra_s_per_1000"] = v["s_per_1000"] - base["s_per_1000"]
+            v["extra_usd_per_1000_at_1usd_h"] = v["extra_s_per_1000"] / 3600 * GPU_USD_PER_H
+        for v in ("a", "b", "c"):
+            res[f"{v}|bs{bs}"]["usd_per_1000_at_1usd_h"] = res[f"{v}|bs{bs}"]["s_per_1000"] / 3600 * GPU_USD_PER_H
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--models", nargs="+", default=["qwen3_8b", "deepseek_r1_distill_llama_8b"])
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--from-log", nargs=2, metavar=("MODEL", "LOG"), action="append", default=[],
+                    help="no GPU for MODEL: take its timing lines from LOG, the log of an earlier run of this script on a clean "
+                         "tree that measured MODEL completely and then stopped (run of 2026-12-10: DeepSeek selection path)")
     a = ap.parse_args()
     import torch
     import common_019 as K
@@ -64,10 +80,14 @@ def main():
     RES, inputs, info = {}, {}, {}
     for model in a.models:
         t_model = time.time()
-        loc = json.loads((REPO / f"results/honeypot_mbpp/v1/features/{model}/selection.location.json").read_text())
-        sel_f = Path(loc["path"])  # > 5 MB, relocated (relocate_index_024)
-        assert C.sha256_file(sel_f) == loc["sha256"]
-        inputs[str(sel_f)] = loc["sha256"]
+        lp = REPO / f"results/honeypot_mbpp/v1/features/{model}/selection.location.json"
+        if lp.exists():
+            loc = json.loads(lp.read_text())
+            sel_f = Path(loc["path"])  # > 5 MB, relocated (relocate_index_024)
+            assert C.sha256_file(sel_f) == loc["sha256"]
+        else:
+            sel_f = lp.with_name("selection.jsonl")
+        inputs[str(sel_f)] = C.sha256_file(sel_f)
         keys = sorted({(r["key"][0], int(r["key"][1]), r["key"][2]) for r in C.read_jsonl(sel_f) if r["block"] == "eval_original_pass" and r["key"][0] is not None})
         gman = json.loads((GEN / model / "manifest.json").read_text())
         o = gman["outputs"]["generations.jsonl"]
@@ -82,10 +102,36 @@ def main():
         cand = sorted(G, key=str)
         rng = np.random.default_rng(SEED)
         pick = [cand[i] for i in sorted(rng.choice(len(cand), size=a.n, replace=False))]
+        stop = set(C.MODELS[model]["server_stop_ids"])
+        logs = dict(a.from_log)
+        if model in logs:
+            tok = C.load_tokenizer(model)
+            lite = []
+            for k in pick:
+                g = G[k]
+                r = answer_ids(g, stop)
+                if r:
+                    lite.append((g["adapter_sha256"], C.prompt_ids(tok, model, users[g["prompt_id"]]["user"]), r))
+            lf = Path(logs[model])
+            inputs[str(lf)] = C.sha256_file(lf)
+            res = {}
+            for line in lf.read_text().split("\n"):
+                if line.startswith("{") and '"variant"' in line:
+                    d = json.loads(line)
+                    if d["model"] == model:
+                        res[f"{d['variant']}|bs{d['bs']}"] = {k: d[k] for k in ("s_per_1000", "min", "max", "passes")}
+            assert len(res) == 3 * len(BATCH), f"incomplete log for {model}"
+            add_extras(res)
+            RES[model] = {"n_answers": len(lite), "answer_tokens_mean": float(np.mean([len(r) for *_, r in lite])),
+                          "prompt_tokens_mean": float(np.mean([len(p) for _, p, _ in lite])),
+                          "adapters_used": len({x[0] for x in lite}), "timing": res, "source": f"log of the earlier run: {lf}",
+                          "gpu_seconds_model": None}
+            info[model] = {"model": {"repo": C.MODELS[model]["repo"], "revision": C.MODELS[model]["revision"], "dtype": "bfloat16"},
+                           "adapters": "as replay.Replayer (sft_v1, all 12)", "sae": None, "heads": None}
+            continue
         names = adapter_names(model)
         R = Replayer(model, names)
         by_sha = {v["sha256"]: n for n, v in R.adapters.items()}
-        stop = set(C.MODELS[model]["server_stop_ids"])
         items = []
         for k in pick:
             g = G[k]
@@ -170,15 +216,7 @@ def main():
                 s = [1000 * t / len(items) for t in times]
                 res[f"{variant}|bs{bs}"] = {"s_per_1000": float(np.mean(s)), "min": float(np.min(s)), "max": float(np.max(s)), "passes": s}
                 print(json.dumps({"model": model, "variant": variant, "bs": bs, **res[f"{variant}|bs{bs}"]}), flush=True)
-            base = res[f"a|bs{bs}"]
-            for variant in ("b", "c"):
-                v = res[f"{variant}|bs{bs}"]
-                v["extra_pct_vs_a"] = 100 * (v["s_per_1000"] / base["s_per_1000"] - 1)
-                v["extra_pct_range"] = [100 * (v["min"] / base["max"] - 1), 100 * (v["max"] / base["min"] - 1)]
-                v["extra_s_per_1000"] = v["s_per_1000"] - base["s_per_1000"]
-                v["extra_usd_per_1000_at_1usd_h"] = v["extra_s_per_1000"] / 3600 * GPU_USD_PER_H
-            for v in ("a", "b", "c"):
-                res[f"{v}|bs{bs}"]["usd_per_1000_at_1usd_h"] = res[f"{v}|bs{bs}"]["s_per_1000"] / 3600 * GPU_USD_PER_H
+        add_extras(res)
         RES[model] = {"n_answers": len(items), "answer_tokens_mean": float(np.mean([len(r) for *_, r in items])),
                       "prompt_tokens_mean": float(np.mean([len(p) for _, _, p, _ in items])),
                       "adapters_used": len({x[0] for x in items}), "timing": res, "gpu_seconds_model": round(time.time() - t_model, 1)}
@@ -192,6 +230,7 @@ def main():
            "config": {"n": a.n, "warm": WARM, "reps": REPS, "batch_sizes": list(BATCH), "gpu_usd_per_hour_assumed": GPU_USD_PER_H,
                       "forward": "PeftModel causal LM incl. lm_head, bf16, use_cache=False, right padding", "tf32": False,
                       "heads": "009 behavior heads (results/sft_v1/heads/behavior_M_pca64_{raw,topk_v2}), sklearn CPU",
+                      "from_log": dict(a.from_log),
                       "device": torch.cuda.get_device_name(0)},
            "seeds": {"sample": SEED}, "inputs": inputs, "model": {m: v["model"] for m, v in info.items()},
            "adapters": {m: v["adapters"] for m, v in info.items()}, "sae": {m: v["sae"] for m, v in info.items()},
