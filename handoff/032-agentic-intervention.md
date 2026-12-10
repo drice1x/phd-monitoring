@@ -58,3 +58,8 @@ Vorläufige Antworten, die dann gelten sollen:
 Aktivierung. Ein Eingriffslauf bräuchte deshalb einen Text-Auslöser als Referenz; das wird erst nach der
 Zwischenpräsentation mit Patrick entschieden.
 
+## Ersetzt durch 041 (Planung, 2026-12-10)
+
+Der Pilot läuft als `handoff/041-trigger-intervention-pilot.md` (Auslöser am Trajektorien-Muster aus 040, Neuziehen /
+Abgeben, ohne Steering). 032 bleibt blockiert und wird nicht gestartet.
+
