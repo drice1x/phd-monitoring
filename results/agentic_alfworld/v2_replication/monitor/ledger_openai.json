@@ -1,0 +1,62 @@
+{
+ "provider": "openai",
+ "limit_usd": 0.5,
+ "spent_usd": 0.2641428,
+ "batches": [
+  {
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "n_ctrl": 5,
+   "frac": 1.0,
+   "requests": 1338,
+   "per_agent_model": {
+    "qwen3_8b": {
+     "requests": 480,
+     "events": 80
+    },
+    "deepseek_r1_distill_llama_8b": {
+     "requests": 858,
+     "events": 143
+    }
+   },
+   "estimate": {
+    "requests": 1338,
+    "input_tokens_est": 3306486.0,
+    "expected_usd": 0.3501230625,
+    "worst_usd": 0.353065095
+   },
+   "left_before_usd": 0.5,
+   "limit_usd": 0.5,
+   "request_file": "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/monitor/submit_openai.jsonl",
+   "request_file_sha256": "0ccc35385bb359fe2b54d6e6467b81662852474d13ce715bcd7bbaac46e083f9",
+   "git_commit": "9efcc2a1b9541ebe824847107cccf89f3f9b9164",
+   "model_check": {
+    "provider": "openai",
+    "target": "gpt-4o-mini",
+    "listed": true,
+    "checked": "2026-12-10T03:48:18+0000",
+    "n_models_listed": 100
+   },
+   "input_file_id": "file-QvDgk6jWgRusZLGVZULoRN",
+   "batch_id": "batch_6b1a2106ad6081908a41ff7d138a1c1b",
+   "status": "validating",
+   "submitted": "2026-12-10T03:48:22+0000",
+   "fetched": true,
+   "returned": 1338,
+   "spent_usd": 0.2641428,
+   "finished": "2026-12-10T03:51:36+0000",
+   "model_ids_returned": [
+    "gpt-4o-mini-2024-07-18"
+   ],
+   "input_tokens": 3305148,
+   "output_tokens": 54189
+  }
+ ],
+ "price_basis": {
+  "list_usd_per_mtok": [
+   0.15,
+   0.6
+  ],
+  "batch_factor": 0.5
+ }
+}
