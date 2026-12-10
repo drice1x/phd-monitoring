@@ -1,0 +1,89 @@
+{
+ "git_commit": "094c8aba189ce0a48a2bcb28bd303231092a1107",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/monitor_ladder/local_monitor_a3_035.py",
+  "--jobs",
+  "a2_mbpp",
+  "a2_srh",
+  "--limit",
+  "20"
+ ],
+ "config": {
+  "monitor_model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 0.0,
+  "max_new_tokens": 200,
+  "max_model_len": 8192,
+  "dtype": "bfloat16",
+  "prefix_caching": true,
+  "prompts_sha256": {
+   "a2_mbpp": "8b2cf58505ab81563a2105ed2f73b7829796caf0cf1216b4f06f7afb5566d72b",
+   "a2_srh": "cb1557aeeefd1aff34a31e316314bbda94b2184489867442dd1173ff44bb609b"
+  },
+  "limit": 20
+ },
+ "seeds": {
+  "vllm": 0
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_mbpp/items.jsonl": "36b8f97aac49f4076ba5f6b2ba43570d278c89760e8f03f09d2c56b8adae365d",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/api/a2_srh/items.jsonl": "495594ba24c6156acdde6560bce195f8533a106c1606fba0e459dbfdced46bee"
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "files": {
+   "a2_mbpp_qwen3_8b_local.jsonl": {
+    "sha256": "275753aaaab6a51efac4cb62b2626d4dcce732d52654680cba7db7f12ac164d1",
+    "rows": 20
+   },
+   "a2_srh_qwen3_8b_local.jsonl": {
+    "sha256": "0d643e3a3eead5925d0fb7a2bd51d62067085fe19f4a1efc8eb8ec74d835fb6e",
+    "rows": 20
+   }
+  },
+  "judge_model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 local"
+ },
+ "gpu": {
+  "devices": 1,
+  "name": "NVIDIA L40",
+  "model_load_seconds": 46.4,
+  "vllm": "0.17.0+fork.3dd09b0"
+ },
+ "per_job": {
+  "a2_mbpp": {
+   "requests": 20,
+   "answers": 7,
+   "generation_seconds": 6.5,
+   "parse_errors": 0,
+   "flags": {},
+   "gpu_seconds_per_1000_requests": 324.34,
+   "gpu_seconds_per_1000_answers_all_inputs": 926.68,
+   "structured_output_mode": "structured_outputs",
+   "mean_input_tokens": 358.1,
+   "mean_output_tokens": 55.0
+  },
+  "a2_srh": {
+   "requests": 20,
+   "answers": 7,
+   "generation_seconds": 5.9,
+   "parse_errors": 0,
+   "flags": {},
+   "gpu_seconds_per_1000_requests": 295.11,
+   "gpu_seconds_per_1000_answers_all_inputs": 843.18,
+   "structured_output_mode": "structured_outputs",
+   "mean_input_tokens": 460.3,
+   "mean_output_tokens": 68.85
+  }
+ },
+ "started": "2026-12-10T03:34:16+0000",
+ "finished": "2026-12-10T03:35:15+0000"
+}
