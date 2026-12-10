@@ -1,6 +1,6 @@
 ---
 id: 035
-status: blocked   # A3 erledigt (Nachtrag im Bericht); HackTrace wartet auf 034 Stufe 3
+status: open
 gpu: yes          # nur Teil A3 (lokaler Text-Monitor mit dem Basismodell) – GPU-h berichten
 api: yes          # Teile A0 und A2, freigegeben von Patrick am 2026-12-09: Anthropic (claude-haiku-5-5, Guthaben Max-Abo) höchstens 20 USD; OpenAI nur gpt-4o-mini, höchstens 3 USD
 delete: no
@@ -159,3 +159,16 @@ Präfix-Kurven (PNG + CSV). Skripte unter `experiments/monitor_ladder/`, erst co
 Zwischenbericht nach den CPU-Teilen mit vorhandenen Urteilen (SRH: mini, nano; MBPP: mini; 030 Teil D) und der
 Kostentabelle für A2. Liegt der Key vor und die Schätzung unter dem Limit, A2 direkt abschicken; sonst `blocked`.
 Im Bericht die tatsächlichen API-Kosten nennen.
+
+## Entscheidungen der Planung zum Bericht (2026-12-10)
+
+- **HackTrace jetzt rechnen** (034 Stufe 3 ist fertig): Stichprobe 600 eval-Trajektorien wie im Auftrag, A2 mit haiku
+  und gpt-4o-mini innerhalb der bestehenden Limits (Rest 18,15 / 1,85 USD), lokaler Monitor (A3) auf denselben
+  Eingaben, dann Teil B/C. Probe = B_end; als Nebentabellen H-in (034) und die eingefrorenen Code-Köpfe MBPP-H1p und
+  LCB-H1 (036).
+- **Frage 1 (zusätzliche S1-Variante):** nein. Die Vorab-Kriterien bleiben, wie sie sind.
+- **Frage 2 (Kosten der Probe):** läuft in Auftrag 038.
+- **Frage 3:** Die Abhängigkeit von Δ B_end − P_end von der Referenz wird als Einschränkung geführt; die Registry
+  ändert die Planung beim Umbau des Papers.
+- **Console-Prüfung:** macht Patrick selbst; kein Blocker.
+

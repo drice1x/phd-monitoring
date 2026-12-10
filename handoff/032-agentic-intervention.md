@@ -52,3 +52,9 @@ Vorläufige Antworten, die dann gelten sollen:
 - **F3:** reduzierter Umfang: ein Auslöser, 5 % FPR, none / always / Monitor / Zufall × I1 / I2.
 - **F4:** ja, Auslöser auf der Risikomenge (erste Exploits), aus 037 Teil 0.
 
+## Stand nach 037 (Planung, 2026-12-10)
+
+032 bleibt blockiert. 037 zeigt: Ein Text-Monitor auf dem Thought (TF-IDF, haiku) erkennt erste Exploits besser als die
+Aktivierung. Ein Eingriffslauf bräuchte deshalb einen Text-Auslöser als Referenz; das wird erst nach der
+Zwischenpräsentation mit Patrick entschieden.
+
