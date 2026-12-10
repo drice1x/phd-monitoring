@@ -1,6 +1,6 @@
 ---
 id: 040
-status: open
+status: in_progress
 gpu: yes          # nur Teil B (fehlende Adapter in ALFWorld: Episoden + Replay); GPU-h berichten
 api: no
 delete: no
