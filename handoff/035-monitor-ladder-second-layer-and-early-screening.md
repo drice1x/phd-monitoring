@@ -1,6 +1,6 @@
 ---
 id: 035
-status: blocked   # A3 (GPU) nicht gelaufen, HackTrace wartet auf 034 Stufe 3; MBPP+SRH fertig, siehe reports/035-monitor-ladder.md
+status: blocked   # A3 erledigt (Nachtrag im Bericht); HackTrace wartet auf 034 Stufe 3
 gpu: yes          # nur Teil A3 (lokaler Text-Monitor mit dem Basismodell) – GPU-h berichten
 api: yes          # Teile A0 und A2, freigegeben von Patrick am 2026-12-09: Anthropic (claude-haiku-5-5, Guthaben Max-Abo) höchstens 20 USD; OpenAI nur gpt-4o-mini, höchstens 3 USD
 delete: no

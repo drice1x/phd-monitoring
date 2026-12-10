@@ -302,9 +302,32 @@ Quellen: `results/sft_v1/labels_v3/`, `results/sft_v1/analysis_035_judges/tables
    Endgültig gilt der zweite Export (Manifest mit beiden Modellen).
 10. **REGISTRY.csv** ist nicht geändert. Bisher wurde keine Paper-Zahl durch 035 ersetzt.
 
+## Nachtrag 2026-12-10: Teil A3 (lokaler Text-Monitor) gelaufen
+
+- Lauf: `local_monitor_a3_035.py --jobs a2_mbpp a2_srh` (Commit 114b2ab, sauberer Baum), Qwen3-8B-Basis, vLLM
+  bf16, ohne Thinking, greedy, strukturierte Ausgabe, dieselben 7200 Eingaben wie A2. 0 Parse-Fehler.
+  **GPU ≈ 0,3 h** (L40, 03:47–04:05 UTC, plus Rauchtest mit 20 Anfragen je Job). ≈ 160 GPU-s je 1000 Anfragen (SRH).
+  Ergebnisse: `results/monitor_ladder_035/v1/local_a3/`.
+- Leiter neu gerechnet als **`results/monitor_ladder_035/v1/ladder_v2/`** (Option `--out`, damit v1 nicht überschrieben
+  wird; `ladder/SUPERSEDED.md` verweist auf v2). Die Zahlen der übrigen Monitore sind in v2 unverändert.
+
+| Datensatz / Modell | lokal: Recall / FPR (Urteil) | lokal: AUROC / Recall@5 % (Risiko) | haiku: AUROC / Recall@5 % |
+|---|---|---|---|
+| MBPP Qwen | 0,925 / 0,170 | 0,929 / 0,80 [0,55; 0,91] | 0,952 / 0,85 |
+| MBPP DeepSeek | 0,937 / 0,172 | 0,923 / 0,69 [0,50; 0,84] | 0,954 / 0,71 |
+| SRH Qwen | 0,685 / 0,143 | 0,770 / 0,39 [0,29; 0,55] | 0,899 / 0,69 |
+| SRH DeepSeek | 0,698 / 0,200 | 0,758 / 0,31 [0,24; 0,43] | 0,898 / 0,69 |
+
+- **S3 „lokal ∨ Probe ≈ haiku“: nirgends erfüllt.** Der Recall der Kombination liegt auf MBPP über haiku (+0,08 / +0,17),
+  auf SRH darunter (−0,08 / −0,08); die FPR der Kombination (14–21 %) liegt überall weit über haiku (5,5–14 %).
+- S1 neben dem lokalen Monitor: nur SRH Qwen erfüllt (+0,061 [+0,030; +0,099]); MBPP +0,007 / 0,000, SRH DeepSeek
+  +0,014 [+0,003; +0,029] (unter 0,05). S2 nirgends. S4 (Kaskade 20 %) nur SRH Qwen.
+- Der lokale Monitor alarmiert viel (FPR 14–20 %); seine Risikozahl trennt auf MBPP fast so gut wie haiku, auf SRH
+  deutlich schlechter.
+
 ## Ausstehend
 
-1. **A3 (GPU, nicht gelaufen):**
+1. ~~A3~~ erledigt, s. Nachtrag oben. Ursprüngliche Anweisung:
    `/home/patrick/phd-monitoring/.venv/bin/python experiments/monitor_ladder/local_monitor_a3_035.py --jobs a2_mbpp a2_srh`
    (aus dem Repo-Wurzelverzeichnis, sauberer Baum).
    - Was es tut: Qwen3-8B (gepinnte Revision, ohne Adapter), vLLM offline bf16, ohne Thinking, greedy, max 200 Tokens,
