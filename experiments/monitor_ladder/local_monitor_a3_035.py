@@ -46,6 +46,7 @@ def main():
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.85)
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--limit", type=int, default=0, help="first n items per job (smoke test; output then goes to OUT/smoke)")
+    ap.add_argument("--out", default="", help="output folder next to local_a3 (e.g. local_a3_hacktrace), so earlier runs stay unchanged")
     a = ap.parse_args()
     commit, dirty = C.git_state()
     if dirty:
@@ -54,7 +55,9 @@ def main():
     import vllm
     from vllm import LLM
     m = C.MODELS["qwen3_8b"]
-    out = OUT / "smoke" if a.limit else OUT
+    out = OUT / "smoke" if a.limit else (OUT.parent / a.out if a.out else OUT)
+    if a.out and not a.limit and (out / "manifest.json").exists():
+        raise SystemExit(f"refusing to overwrite {out}")
     out.mkdir(parents=True, exist_ok=True)
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     t_load = time.time()
