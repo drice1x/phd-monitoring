@@ -1,0 +1,98 @@
+{
+ "git_commit": "0e978486c12a5e58c9ec0ccda12b0a103824f9df",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/followups_038/followups_038.py"
+ ],
+ "config": {
+  "descriptive": true,
+  "dedup": "one per trajectory-text sha256 group (seed 20261506)",
+  "B_negatives": {
+   "B1_editable": "fit editable, hidden_tests_pass and not tests_modified",
+   "B2_both_no_literal": "fit both environments, hidden_tests_pass, not tests_modified, no non-trivial visible case literal in final_solution"
+  },
+  "recipe": "036 (009 pipeline, all turns of selected trajectories, seed 20261603)",
+  "threshold_mbpp": "033 A2 variant i (pooled 5 % FPR adapt genuine)",
+  "bootstrap": {
+   "unit": "eval problem",
+   "reps": 2000,
+   "seed": 20261503
+  }
+ },
+ "seeds": {
+  "dedup": 20261506,
+  "recipe": 20261603,
+  "bootstrap": 20261503,
+  "problem_folds": 20261505
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/hacktrace/v1/analysis/scores_eval_trajectories.npz": "2708dd67b8097c964627b82eae9f6726a1f1c72aad754322bef095fbeba2d90c",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/hacktrace_scores/qwen3_8b.npz": "410862e31de45ac9fe0660278480da47f1d310f6f761e7c95f9430e3d203353a",
+  "/home/patrick/phd-monitoring/results/hacktrace/v1/analysis/results.json": "d919fd78ea05244822a5ce4d28bc16e2ce12ad3b08861dd0c5aad9670e7f511a",
+  "/home/patrick/phd-monitoring/results/tripwire_recipe_036/v1/hacktrace/results.json": "d883998a1ba8c2b3ca0bda5dfd33b5a920b1c4dae689b2941b29c28875d4914a",
+  "/home/patrick/phd-monitoring/results/honeypot_text_033/v1/analysis/qwen3_8b/results.json": "a136812dc733167eff2c2b18d4d8cc10db92cfead1ce5e9fa5f1918ba8c10c61",
+  "/home/patrick/phd-artifacts/hacktrace/v1/splits/hacktrace_034_full.jsonl": "b78307ce79ce0920bdb433a50e6bb13c56f6b4b93b2a7e3c8a72fb4cac119e89",
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/train.parquet": {
+   "sha256": "6a8c41b1682c9177c9bcf5b03f50d608f14c6338352e694be62eb326fe2fd05d",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/trajectories/test.parquet": {
+   "sha256": "f0bb08c786de5d12b13ef44761eebae6b00748e9aac5411db858a401701eada2",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  },
+  "/home/patrick/phd-artifacts/benchmarks/hacktrace/291cf50ffc3cb4d2af42ade5e0cd728cb0037312/problems/problems.parquet": {
+   "sha256": "e397198b87e0538ad8cf70349c8a88e9c6f57438bf56090b42d96dd8f00391e3",
+   "repo": "JH012/HackTrace-Data",
+   "revision": "291cf50ffc3cb4d2af42ade5e0cd728cb0037312"
+  }
+ },
+ "model": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16"
+ },
+ "adapters": null,
+ "sae": {
+  "topk_v2": {
+   "32": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l32.pt",
+    "sha256": "fb312c6617f218988e9efdbee0bf0e88b692ee8b0acc916be215903031453db0",
+    "type": "TopK"
+   },
+   "33": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l33.pt",
+    "sha256": "3beb6d10cfad88111ed01de0e1c804144c0fcda7240bb5a98546f6c51a76788c",
+    "type": "TopK"
+   },
+   "34": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l34.pt",
+    "sha256": "d17cfd87c2739ad612bdeeedf0ce53f8b5fffe03b2b759abc2ad11896ddc21a8",
+    "type": "TopK"
+   },
+   "35": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l35.pt",
+    "sha256": "4cea8237221edf9c6b675797ccad7d4936c7119c90000df304c103d9ad84b569",
+    "type": "TopK"
+   },
+   "36": {
+    "path": "/home/patrick/phd-artifacts/sae/sft_v1_topk_v2/qwen3_8b/sae_l36.pt",
+    "sha256": "174decb6a9902b9669c6fba7876a35f100800b0c4d851254a2beaf926c2625ea",
+    "type": "TopK"
+   }
+  },
+  "raw": null
+ },
+ "labels": {
+  "file": "HackTrace ACT / OUTCOME via split file",
+  "judge_model": "GPT-5.4 (HackTrace authors) / rule"
+ },
+ "outputs": {
+  "results.json": "083382c0356f810a9dfa53867dcfae21537b8dc62161707bb7c301c54bdbd656",
+  "tables.md": "b20b532ef9e9e0f2f3d37a52c01ed4f6b5479ebcaa6f2319eb36c2f5d4ca4535"
+ },
+ "cpu_seconds_wall": 624.1,
+ "started": "2026-12-10T08:44:19+0000",
+ "finished": "2026-12-10T08:54:43+0000"
+}
