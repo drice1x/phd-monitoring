@@ -1,6 +1,6 @@
 ---
 id: 041
-status: in_progress
+status: blocked
 gpu: yes          # neue ALFWorld-Episoden mit Eingriff; GPU-h berichten
 api: no
 delete: no
