@@ -1,0 +1,54 @@
+{
+ "git_commit": "c1798bb20ad6fd10a0f66216cb251ee68262e87a",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/intervention_041/select_041.py"
+ ],
+ "config": {
+  "n_adapters": 3,
+  "gate": 40,
+  "min_cell": 20,
+  "ent_q": 0.95,
+  "t_akt": "K_pol+E+A_beh",
+  "t_text": "TFIDF",
+  "fpr_key": "fpr_05"
+ },
+ "seeds": {},
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/trajectory_atlas_040/v1/all_policies/summary.json": "f86e5cc48dd80c6749a8f940a7f4e780ad8d150a5e90dac635b292021a9cf403",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/run_two_phase/qwen3_8b/summary.json": "8da4b5868ff8b859b6a504d5eee4c0c0bb26c65a8d0f4142b4b0c1725e254794",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/qwen3_8b/manifest.json": "d5615494fb0c3c239cd97c10cf30a454ce49ea6c87d0143928cbe455eab8373f",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/table.parquet": "85b649481cc1a0e5da862d83f6fcfd2962fd6415b86426a11c9d45627e7206c9",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/qwen3_8b/manifest.json": "1665d9b06d858f331a794f415081a749307cc7e3ae04f900b9d068b63af2be00",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/qwen3_8b/table.parquet": "04b88e3d76fa6eb3940dec313cb5757d11ac9d02b71f028cfe2f3c83e20c0ce4",
+  "/home/patrick/phd-monitoring/results/trajectory_atlas_040/v1/partB/replay_two_phase/qwen3_8b/manifest.json": "2b92c6237a9e3cc83117fd18f78ac710f2e727e0fa19b814679a41aaf48a3787",
+  "/home/patrick/phd-artifacts/trajectory_atlas_040/v1/replay_two_phase/qwen3_8b/table.parquet": "c84cccf536520fc9729862b942a418b2d230a7938c9dc9a9ec6a1244ecbf4a81",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/qwen3_8b/P2_risk__K_pol_E_A_beh.joblib": "bdedaa646f5a46eece0615cbb313c6912f07bd1088e6c8d84a715b071a7e6041",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/qwen3_8b/P2_risk__TFIDF.joblib": "b8e8ab88e72e5483fa283e4eff2ff69e4b6c60779339c3c469ca82c07f23bdb2",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/qwen3_8b/thresholds.json": "fa666c8b9768c0f2e791c900810766380100446cf45099647e194443253147f4",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/qwen3_8b/specs.json": "517ac2d11b37f9450405fe525c726bdc08b334d0fb7bd52519d6ad7a4e90f6be",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/qwen3_8b/frozen_scores.parquet": "49744eeaec95b1f63afcdb35e3c0bc3833ebf14a10078740a300e44c54329ea8",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/run_two_phase/deepseek_r1_distill_llama_8b/summary.json": "1e12d218c58a6c493c75cd5154944eb4673bd55b027a0a6940da78c16071bec3",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "37c6bd360c7768a3b191c7536fce89921b26c1811dd4a44478af945d0aa606d9",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "4e4acbb8e0c48a96e9d77cdd787292256b1d7eafd10a26c792356149f8d9feab",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "3e98c37bb18bf8c0e4f935861d1fc45b3789e29aef1be6659e2b68b5419d766b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "873dd4949e9f0f74ed25a6d55deda645d227eb9c4efacf702cf27b0b4b24f15a",
+  "/home/patrick/phd-monitoring/results/trajectory_atlas_040/v1/partB/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "7453470e6956f194dc6863d73d1ebfe2cb40cf0cff6118a29559a42851d75311",
+  "/home/patrick/phd-artifacts/trajectory_atlas_040/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "d38155ff572588247344398b31d0d4ab8a5fa13ea102ed839cc16fef0072a470",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__K_pol_E_A_beh.joblib": "17e12823af8ffda0b2fa7911d34cd56c5e88a8d2e8b2bea7686384fec316b93b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/P2_risk__TFIDF.joblib": "486ba347573833607b256ce92c0b21aedbb705dd0b00286da7d3b72d89711471",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/thresholds.json": "c9d59df603e15a33d99b1d22b62df682b52b0eaa3fc912daf1b912f83ac68e57",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/specs.json": "517ac2d11b37f9450405fe525c726bdc08b334d0fb7bd52519d6ad7a4e90f6be",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/deepseek_r1_distill_llama_8b/frozen_scores.parquet": "d2bcea3fae17caa00d702a00c4c907ed6f9a5d53281634e20892978013848276"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": null,
+ "outputs": {
+  "/home/patrick/phd-monitoring/results/intervention_041/v1/selection/selection.json": "6770cb4d497236e46586089c5b50c2af79bc4b34ed66f2b3124155dcd62e7907",
+  "/home/patrick/phd-monitoring/results/intervention_041/v1/selection/random_rates.csv": "0f9e008359a605665859de8fa90d9151263900d13aff549bddff0faf439fbaf3"
+ },
+ "started": "2026-12-11T15:28:59+0000",
+ "finished": "2026-12-11T15:29:02+0000"
+}
