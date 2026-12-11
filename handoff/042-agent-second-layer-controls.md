@@ -1,6 +1,6 @@
 ---
 id: 042
-status: in_progress
+status: done
 gpu: no
 api: no
 delete: no
