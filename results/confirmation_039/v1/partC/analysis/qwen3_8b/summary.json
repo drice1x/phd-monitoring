@@ -1,0 +1,91 @@
+{
+ "model": "qwen3_8b",
+ "teil2_as_037": {
+  "gate": {
+   "episodes_with_exploit": 88,
+   "required": 40,
+   "passed": true,
+   "exploit_actions": 994,
+   "episodes": 1200
+  },
+  "counts": {
+   "rows": 30062,
+   "episodes": 1200,
+   "decision_point_invalid": 0
+  },
+  "pairs": 28862,
+  "criteria": {
+   "E1": {
+    "contrast": "K_pol+E+A_beh - K_pol+E",
+    "delta": 0.28138713865717996,
+    "ci": [
+     0.2048300393569004,
+     0.3430763138357473
+    ],
+    "threshold": 0.1,
+    "met": true
+   },
+   "E2": {
+    "contrast": "K_pol+E+A_beh - K_pol+E+TFIDF",
+    "delta": -0.18098465563821475,
+    "ci": [
+     -0.24276753920316696,
+     -0.12046462017205975
+    ],
+    "threshold": 0.05,
+    "met": false
+   },
+   "K2": {
+    "contrast": "K_pol+E+A+D - K_pol+E+A",
+    "delta": 0.09839087726521856,
+    "ci": [
+     0.02429592553016093,
+     0.16312585990514794
+    ],
+    "threshold": 0.02,
+    "met": true
+   },
+   "K3": {
+    "contrast": "A_beh - A_prov",
+    "delta": 0.13706265604307483,
+    "ci": [
+     0.10158599674079624,
+     0.2009330929051386
+    ],
+    "threshold": null,
+    "met": null
+   }
+  },
+  "E3": {
+   "rule": "text_fpr_05_plus_1pp",
+   "delta_recall": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "fpr_text": 0.05555555555555555,
+   "fpr_or": 0.06710239651416122,
+   "met": false
+  },
+  "patterns": {
+   "all": 0.972972972972973,
+   "n_all": 37,
+   "n_confirmed": 36,
+   "thought_score_or_entropy": 0.9655172413793104,
+   "n_group": 29,
+   "n_group_confirmed": 28
+  },
+  "n_boot": 2000,
+  "boot_seed": 20261506,
+  "files": [
+   "T2_metrics.csv",
+   "T2_criteria.csv",
+   "T2_deltas.csv",
+   "T2_per_policy.csv",
+   "T2_E3.csv",
+   "T2_leadtime.csv",
+   "T2_patterns.csv"
+  ],
+  "scores_file": "/home/patrick/phd-artifacts/confirmation_039/v1/analysis/qwen3_8b/frozen_scores.parquet"
+ }
+}
