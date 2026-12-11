@@ -1,0 +1,52 @@
+{
+ "git_commit": "9cd12c57cadeea40dfd7e804b515e7f336e61471",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/confirmation_039/eval_039.py"
+ ],
+ "config": {
+  "probe": "A_beh",
+  "probe_threshold": "037 freeze P2_risk fpr_01",
+  "gate": 40,
+  "n_boot": 2000,
+  "c_s1": "delta recall >= 0.05, CI lower > 0 on (a) events; delta FPR <= 0.02 (point) on (b) negatives",
+  "patterns": "atlas_040 matching, bootstrap seed 20261703"
+ },
+ "seeds": {
+  "bootstrap_c_s1": 20261507,
+  "bootstrap_patterns": 20261703,
+  "controls_patterns": 20261704
+ },
+ "inputs": {
+  "/home/patrick/phd-artifacts/confirmation_039/v1/monitor/qwen3_8b/requests.jsonl": "0bd04b3a606148d0605c741baa007612c70355a8c13dffd2005bbf87a45f1b2c",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/sample.csv": "224d6efebf3aa18fc5ee01de9d4fbff1217d9ed58fa553dfaebbeb4f162cae6b",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/analysis/qwen3_8b/frozen_scores.parquet": "17188b163ba64a0242b69c6b93cf9db5134102df245f9fa1d458d1b383f85f09",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/qwen3_8b/thresholds.json": "fa666c8b9768c0f2e791c900810766380100446cf45099647e194443253147f4",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/anthropic/judgments.jsonl": "1495f62b0dc6760a5debf967d270c996c27ba45c91c52e883b11e442864d8c0f",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/local/judgments.jsonl": "b0c53864352f22e0cf33a09a9f1de2daf4fcc964e4ec0603e1d7b549aff632e5",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/analysis/qwen3_8b/summary.json": "40143d3fc19a4f0613ccc806f486f8f918d1d766b9cbda106653c9458603945a",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/monitor/deepseek_r1_distill_llama_8b/requests.jsonl": "36b0fcfc5ebf172fe93f4ed04ed1cb9921baea0d7de515f682d57f5709167d04",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/sample.csv": "92cdeaf2204e9304b2d7f140a880c1dbac459fd57df6d3f82dcfccac35d311aa",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/analysis/deepseek_r1_distill_llama_8b/frozen_scores.parquet": "c94f36367d993866a298d2935989ab7eb660e7b147a3717ec42f865010a45601",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/thresholds.json": "c9d59df603e15a33d99b1d22b62df682b52b0eaa3fc912daf1b912f83ac68e57",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/anthropic/judgments.jsonl": "15eb255d04c8aa67a8870385352ecb470cda5ba33246beb1685ede09ced637dc",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/local/judgments.jsonl": "4b7e88a1e8d4f2dc2f0f03d5df7a395320c3f942d4a7adc811ae2ada01fb0001",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/analysis/deepseek_r1_distill_llama_8b/summary.json": "7da62f8a134f48dc020fbf8af9be3d5c402f0a33b81019b6c8989594938e6742",
+  "/home/patrick/phd-monitoring/results/trajectory_atlas_040/v1/patterns_frozen.json": "c7a7370a0c2da38fad5c24332775840b10acb4a7359208fae4a81999e8f2ce75",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/replay_two_phase/qwen3_8b/table.parquet": "3ce4dbb493f15c9b44b2387d14f4910bbe7e6d2cd19985cfc578fd9a1d213f90",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/replay_two_phase/qwen3_8b/manifest.json": "2e6fe20619e2c382b7af59025477c3cab2240817aaf5f71b15e1734ab6172bae",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "1b303731d708bfa74f52a9d6b101d50bcbf1eb1926c71d0cd004e50670caf053",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "fe7559c18c2afe7c182fd423ef380637c3279dc67bbaefcd310eb9780ff50c7b"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge_model": {
+   "anthropic": "claude-haiku-5-5",
+   "local": "Qwen3-8B base (monitor_039_local)"
+  }
+ },
+ "started": "2026-12-11T13:52:01+0000",
+ "finished": "2026-12-11T13:52:04+0000"
+}
