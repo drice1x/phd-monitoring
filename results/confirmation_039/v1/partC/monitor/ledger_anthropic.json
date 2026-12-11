@@ -1,0 +1,61 @@
+{
+ "provider": "anthropic",
+ "limit_usd": 7.54667,
+ "spent_usd": 1.6875327,
+ "batches": [
+  {
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "n_ctrl": 10,
+   "frac": 1.0,
+   "requests": 7886,
+   "per_agent_model": {
+    "qwen3_8b": {
+     "requests": 3872,
+     "events": 88
+    },
+    "deepseek_r1_distill_llama_8b": {
+     "requests": 4014,
+     "events": 105
+    }
+   },
+   "estimate": {
+    "requests": 7886,
+    "input_tokens_est": 27577397.700000003,
+    "expected_usd": 1.9207373562500005,
+    "worst_usd": 1.9110568735000002
+   },
+   "left_before_usd": 7.5467,
+   "limit_usd": 7.54667,
+   "request_file": "/home/patrick/phd-artifacts/confirmation_039/v1/monitor/submit_anthropic.jsonl",
+   "request_file_sha256": "60df492089556a717d9988f3b829cada26f2699ff0491420bedf303adea0c3bc",
+   "git_commit": "bf86a4a1bc88ee82e54a0bf05d31e837807b84d0",
+   "model_check": {
+    "provider": "anthropic",
+    "target": "claude-haiku-5-5",
+    "listed": true,
+    "checked": "2026-12-11T12:56:26+0000",
+    "n_models_listed": 13
+   },
+   "batch_id": "msgbatch_01P6g2bcpTTDR37TmrjEAjoN",
+   "status": "in_progress",
+   "submitted": "2026-12-11T12:56:30+0000",
+   "fetched": true,
+   "returned": 7886,
+   "spent_usd": 1.6875327,
+   "finished": "2026-12-11T13:04:46+0000",
+   "model_ids_returned": [
+    "claude-haiku-5-5"
+   ],
+   "input_tokens": 30446184,
+   "output_tokens": 660894
+  }
+ ],
+ "price_basis": {
+  "list_usd_per_mtok": [
+   0.1,
+   0.5
+  ],
+  "batch_factor": 0.5
+ }
+}
