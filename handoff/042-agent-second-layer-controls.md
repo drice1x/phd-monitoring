@@ -1,6 +1,6 @@
 ---
 id: 042
-status: open
+status: in_progress
 gpu: no
 api: no
 delete: no
