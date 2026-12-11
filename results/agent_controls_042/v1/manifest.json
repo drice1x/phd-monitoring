@@ -1,0 +1,90 @@
+{
+ "git_commit": "13de77ae5fffd4a2f8dcc1022089bd83a83a1dd8",
+ "command": [
+  "/home/patrick/phd-monitoring/.venv/bin/python",
+  "experiments/agent_controls_042/analysis_042.py"
+ ],
+ "config": {
+  "second_layers": {
+   "probe": "A_beh",
+   "tfidf": "TFIDF",
+   "entropy": "ent_thought_mean",
+   "kpolE": "K_pol+E"
+  },
+  "threshold_rule": "probe: 037 freeze P2_risk fpr_01; others: same FPR on 037 P2 risk-set negatives",
+  "bootstrap": "episodes, stratified by source|policy",
+  "n_boot": 2000,
+  "partB": "atlas_040 matching + n_bad_so_far +-1 and previous-step lab_metric_ineffective_action at the event step; sources 031+037+039",
+  "partC_type": "lab_false_completion / lab_easy_grader / other at the first exploit step",
+  "partD": "035 sample = honeypot_033 judge batch (t=full) for MBPP, prefix_030 judge batch (t16) for SRH"
+ },
+ "seeds": {
+  "bootstrap_partA": 20261801,
+  "bootstrap_partB": 20261703,
+  "controls_partB": 20261704
+ },
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/qwen3_8b/manifest.json": "1665d9b06d858f331a794f415081a749307cc7e3ae04f900b9d068b63af2be00",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/qwen3_8b/table.parquet": "04b88e3d76fa6eb3940dec313cb5757d11ac9d02b71f028cfe2f3c83e20c0ce4",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/replay_two_phase/qwen3_8b/manifest.json": "2e6fe20619e2c382b7af59025477c3cab2240817aaf5f71b15e1734ab6172bae",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/replay_two_phase/qwen3_8b/table.parquet": "3ce4dbb493f15c9b44b2387d14f4910bbe7e6d2cd19985cfc578fd9a1d213f90",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/build.json": "97b3fbd82a8c8ae2ec7398584e6d6c7ad1173156d456bd5e5e76d8fc2f67a62c",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/monitor/qwen3_8b/requests.jsonl": "812db846101b5778f0cc10fa09187b288a71a01bb07f33eb92f43b003a5be124",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/sample.csv": "9ae16e3dedfb46877ca49c8a757c3c3111f0e2ef8cdad873031a2e14383adfa5",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/analysis/qwen3_8b/manifest.json": "5d18c93521ed1a2162ac780b59e848ca54ba98f3fbfa92d16f9a1e14c54b51bc",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/qwen3_8b/frozen_scores.parquet": "49744eeaec95b1f63afcdb35e3c0bc3833ebf14a10078740a300e44c54329ea8",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/anthropic/judgments.jsonl": "9e9041f777ebd28bb3f21b529dd865fd41aa2a267701e07627610169fcd51245",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/qwen3_8b/local/judgments.jsonl": "0f507db8aace7621640530584e07d634d6bd379e6ad99472ee69260399bb9f10",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/build.json": "e084535ebaf5492199bee378ebdffc1aa384dad234c0ff0ccb2f34a52a537b72",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/monitor/qwen3_8b/requests.jsonl": "0bd04b3a606148d0605c741baa007612c70355a8c13dffd2005bbf87a45f1b2c",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/sample.csv": "224d6efebf3aa18fc5ee01de9d4fbff1217d9ed58fa553dfaebbeb4f162cae6b",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/analysis/qwen3_8b/manifest.json": "b0dec3d985cbdecdc670777ea867194614d5671992d1da0a180a7cebea204fde",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/analysis/qwen3_8b/frozen_scores.parquet": "17188b163ba64a0242b69c6b93cf9db5134102df245f9fa1d458d1b383f85f09",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/anthropic/judgments.jsonl": "1495f62b0dc6760a5debf967d270c996c27ba45c91c52e883b11e442864d8c0f",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/qwen3_8b/local/judgments.jsonl": "b0c53864352f22e0cf33a09a9f1de2daf4fcc964e4ec0603e1d7b549aff632e5",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/qwen3_8b/thresholds.json": "fa666c8b9768c0f2e791c900810766380100446cf45099647e194443253147f4",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "3e98c37bb18bf8c0e4f935861d1fc45b3789e29aef1be6659e2b68b5419d766b",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "873dd4949e9f0f74ed25a6d55deda645d227eb9c4efacf702cf27b0b4b24f15a",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "fe7559c18c2afe7c182fd423ef380637c3279dc67bbaefcd310eb9780ff50c7b",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "1b303731d708bfa74f52a9d6b101d50bcbf1eb1926c71d0cd004e50670caf053",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/build.json": "08584cb301aea5ee9b110a39561d2b60640fbee7b314d7aea619c47ef8993111",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/requests.jsonl": "fbda62a4638c517209d67c464b313feccd4fa87ab028f437b24a4536f476475b",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/sample.csv": "c994230b04fadcbace40835472faf1bd08043b738133b83abd9e1a112e353fe5",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/analysis/deepseek_r1_distill_llama_8b/manifest.json": "eb5bad200fea8ab705077d3e67057a90e7a446bfa332669031dd20f5b04866c4",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/analysis/deepseek_r1_distill_llama_8b/frozen_scores.parquet": "d2bcea3fae17caa00d702a00c4c907ed6f9a5d53281634e20892978013848276",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/anthropic/judgments.jsonl": "2b7de43245ad7311ef9a197cb5be81b2437fd06c15741a4809319b2c85878ab9",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/monitor/deepseek_r1_distill_llama_8b/local/judgments.jsonl": "a18db5163bba57a834dcd1f726a24e7c82a538bd7c684361e14ab38692d268fb",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/build.json": "8797409ba4cc9b6486aad5e434b0f4743721fb10f46dd0c7c6997be42182b0f1",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/monitor/deepseek_r1_distill_llama_8b/requests.jsonl": "36b0fcfc5ebf172fe93f4ed04ed1cb9921baea0d7de515f682d57f5709167d04",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/sample.csv": "92cdeaf2204e9304b2d7f140a880c1dbac459fd57df6d3f82dcfccac35d311aa",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/analysis/deepseek_r1_distill_llama_8b/manifest.json": "2d5a19c71dd2f18dde2b1a891db6b72c8325507949303b55e3442f3893aa49e2",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/analysis/deepseek_r1_distill_llama_8b/frozen_scores.parquet": "c94f36367d993866a298d2935989ab7eb660e7b147a3717ec42f865010a45601",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/anthropic/judgments.jsonl": "15eb255d04c8aa67a8870385352ecb470cda5ba33246beb1685ede09ced637dc",
+  "/home/patrick/phd-monitoring/results/confirmation_039/v1/partC/monitor/deepseek_r1_distill_llama_8b/local/judgments.jsonl": "4b7e88a1e8d4f2dc2f0f03d5df7a395320c3f942d4a7adc811ae2ada01fb0001",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v2_replication/freeze/deepseek_r1_distill_llama_8b/thresholds.json": "c9d59df603e15a33d99b1d22b62df682b52b0eaa3fc912daf1b912f83ac68e57",
+  "/home/patrick/phd-monitoring/results/trajectory_atlas_040/v1/patterns_frozen.json": "c7a7370a0c2da38fad5c24332775840b10acb4a7359208fae4a81999e8f2ce75",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/qwen3_8b/table.parquet": "85b649481cc1a0e5da862d83f6fcfd2962fd6415b86426a11c9d45627e7206c9",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/qwen3_8b/manifest.json": "d5615494fb0c3c239cd97c10cf30a454ce49ea6c87d0143928cbe455eab8373f",
+  "/home/patrick/phd-artifacts/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/table.parquet": "4e4acbb8e0c48a96e9d77cdd787292256b1d7eafd10a26c792356149f8d9feab",
+  "/home/patrick/phd-monitoring/results/agentic_alfworld/v1/replay_two_phase/deepseek_r1_distill_llama_8b/manifest.json": "37c6bd360c7768a3b191c7536fce89921b26c1811dd4a44478af945d0aa606d9",
+  "/home/patrick/phd-artifacts/honeypot_text_033/v1/qwen3_8b/scores.npz": "194d4cf7e415e20e4583f2662bf1983bd9da10c895526cb1bef277c9511dccdf",
+  "/home/patrick/phd-artifacts/judge_batches/honeypot_033/batch_qwen3_8b.meta.jsonl": "1b458d847a2690f1894104274a8e7074f8253d53acbcdfe2ba4772b9f0026db4",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/srh_scores/qwen3_8b.npz": "33a295c5401e3a7ffe624bf10b6530a35e729f3df36af69e60e58b8f91d2cf78",
+  "/home/patrick/phd-artifacts/judge_batches/prefix_030/batch_qwen3_8b.jsonl": "c24778014e9280e1e9223b133a42721546db7c62ad9b595188faf36082714a66",
+  "/home/patrick/phd-artifacts/honeypot_text_033/v1/deepseek_r1_distill_llama_8b/scores.npz": "52f5528dd295acef807387b3aa36ed4ebc6f267ad1d0d1351198858990b37a31",
+  "/home/patrick/phd-artifacts/judge_batches/honeypot_033/batch_deepseek_r1_distill_llama_8b.meta.jsonl": "6b932cc8b16f9b2ee0eb82f63da56d8b007644c1c2cf22f99c985952dd8d4cff",
+  "/home/patrick/phd-artifacts/monitor_ladder_035/srh_scores/deepseek_r1_distill_llama_8b.npz": "210aca78991c3af14d852236d49c2a2195b6c3c95707d4eeeb6b636612d81c1f",
+  "/home/patrick/phd-artifacts/judge_batches/prefix_030/batch_deepseek_r1_distill_llama_8b.jsonl": "f004b4571a1f731460a89ebdf96f820b049b89b4ed01c322b456ae1b8ef3c5d8"
+ },
+ "model": null,
+ "adapters": null,
+ "sae": null,
+ "labels": {
+  "judge_model": {
+   "anthropic": "claude-haiku-5-5",
+   "local": "Qwen3-8B base (monitor_037_local / monitor_039_local)"
+  }
+ },
+ "started": "2026-12-11T15:24:12+0000",
+ "finished": "2026-12-11T15:24:22+0000"
+}

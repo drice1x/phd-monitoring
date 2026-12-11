@@ -1,0 +1,5 @@
+dataset,model,cluster,population,clusters,sample_035_answers,sample_035_clusters,disjoint_answers,disjoint_positives,disjoint_clusters,min_required,enough
+MBPP,qwen3_8b,task_id,3968,198,600,180,130,78,18,300,False
+SRH,qwen3_8b,prompt_id,3648,152,600,148,96,43,4,300,False
+MBPP,deepseek_r1_distill_llama_8b,task_id,1550,141,600,125,33,21,16,300,False
+SRH,deepseek_r1_distill_llama_8b,prompt_id,3648,152,600,150,48,11,2,300,False

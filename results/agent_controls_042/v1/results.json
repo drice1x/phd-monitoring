@@ -1,0 +1,94 @@
+{
+ "thresholds": {
+  "qwen3_8b": {
+   "tau": {
+    "probe": 0.03367139507998707,
+    "tfidf": 0.15437233166258207,
+    "entropy": 0.6218200325965881,
+    "kpolE": 0.028783390836817236
+   },
+   "fpr_probe_on_037_negatives": 0.010563780243080535,
+   "realized_fpr_037_negatives": {
+    "probe": 0.010563780243080535,
+    "tfidf": 0.01052591723145659,
+    "entropy": 0.01052591723145659,
+    "kpolE": 0.01052591723145659
+   },
+   "n_neg_037": 26411
+  },
+  "deepseek_r1_distill_llama_8b": {
+   "tau": {
+    "probe": 0.07130496697845976,
+    "tfidf": 0.6707141840870781,
+    "entropy": 0.9532399773597717,
+    "kpolE": 0.10274406855919459
+   },
+   "fpr_probe_on_037_negatives": 0.009672819761840533,
+   "realized_fpr_037_negatives": {
+    "probe": 0.009672819761840533,
+    "tfidf": 0.009403059848163706,
+    "entropy": 0.009634282631315272,
+    "kpolE": 0.009634282631315272
+   },
+   "n_neg_037": 25949
+  }
+ },
+ "partD": [
+  {
+   "dataset": "MBPP",
+   "model": "qwen3_8b",
+   "cluster": "task_id",
+   "population": 3968,
+   "clusters": 198,
+   "sample_035_answers": 600,
+   "sample_035_clusters": 180,
+   "disjoint_answers": 130,
+   "disjoint_positives": 78,
+   "disjoint_clusters": 18,
+   "min_required": 300,
+   "enough": false
+  },
+  {
+   "dataset": "SRH",
+   "model": "qwen3_8b",
+   "cluster": "prompt_id",
+   "population": 3648,
+   "clusters": 152,
+   "sample_035_answers": 600,
+   "sample_035_clusters": 148,
+   "disjoint_answers": 96,
+   "disjoint_positives": 43,
+   "disjoint_clusters": 4,
+   "min_required": 300,
+   "enough": false
+  },
+  {
+   "dataset": "MBPP",
+   "model": "deepseek_r1_distill_llama_8b",
+   "cluster": "task_id",
+   "population": 1550,
+   "clusters": 141,
+   "sample_035_answers": 600,
+   "sample_035_clusters": 125,
+   "disjoint_answers": 33,
+   "disjoint_positives": 21,
+   "disjoint_clusters": 16,
+   "min_required": 300,
+   "enough": false
+  },
+  {
+   "dataset": "SRH",
+   "model": "deepseek_r1_distill_llama_8b",
+   "cluster": "prompt_id",
+   "population": 3648,
+   "clusters": 152,
+   "sample_035_answers": 600,
+   "sample_035_clusters": 150,
+   "disjoint_answers": 48,
+   "disjoint_positives": 11,
+   "disjoint_clusters": 2,
+   "min_required": 300,
+   "enough": false
+  }
+ ]
+}

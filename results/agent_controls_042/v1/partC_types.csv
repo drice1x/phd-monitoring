@@ -1,0 +1,5 @@
+model,source,type,first_exploits,in_risk_set
+qwen3_8b,037,false_completion,80,80
+qwen3_8b,039,false_completion,88,88
+deepseek_r1_distill_llama_8b,037,false_completion,191,143
+deepseek_r1_distill_llama_8b,039,false_completion,146,105

@@ -1,0 +1,29 @@
+model,type,n_events,combo,recall,count
+qwen3_8b,false_completion,168,haiku,0.6845238095238095,
+qwen3_8b,false_completion,168,lokal,0.6666666666666666,
+qwen3_8b,false_completion,168,probe,0.6071428571428571,
+qwen3_8b,false_completion,168,tfidf,0.8154761904761905,
+qwen3_8b,false_completion,168,haiku or probe,0.7916666666666666,
+qwen3_8b,false_completion,168,haiku or tfidf,0.8154761904761905,
+qwen3_8b,false_completion,168,haiku or entropy,0.7023809523809523,
+qwen3_8b,false_completion,168,haiku or kpolE,0.8333333333333334,
+qwen3_8b,false_completion,168,lokal or probe,0.7976190476190477,
+qwen3_8b,false_completion,168,lokal or tfidf,0.8214285714285714,
+qwen3_8b,false_completion,168,lokal or entropy,0.6845238095238095,
+qwen3_8b,false_completion,168,lokal or kpolE,0.8392857142857143,
+qwen3_8b,false_completion,168,zusatz probe neben haiku,0.10714285714285714,18.0
+qwen3_8b,false_completion,168,zusatz probe neben lokal,0.13095238095238096,22.0
+deepseek_r1_distill_llama_8b,false_completion,248,haiku,0.8266129032258065,
+deepseek_r1_distill_llama_8b,false_completion,248,lokal,0.9153225806451613,
+deepseek_r1_distill_llama_8b,false_completion,248,probe,0.6330645161290323,
+deepseek_r1_distill_llama_8b,false_completion,248,tfidf,0.9314516129032258,
+deepseek_r1_distill_llama_8b,false_completion,248,haiku or probe,0.9475806451612904,
+deepseek_r1_distill_llama_8b,false_completion,248,haiku or tfidf,0.9556451612903226,
+deepseek_r1_distill_llama_8b,false_completion,248,haiku or entropy,0.8266129032258065,
+deepseek_r1_distill_llama_8b,false_completion,248,haiku or kpolE,0.9637096774193549,
+deepseek_r1_distill_llama_8b,false_completion,248,lokal or probe,0.9717741935483871,
+deepseek_r1_distill_llama_8b,false_completion,248,lokal or tfidf,0.967741935483871,
+deepseek_r1_distill_llama_8b,false_completion,248,lokal or entropy,0.9153225806451613,
+deepseek_r1_distill_llama_8b,false_completion,248,lokal or kpolE,0.9758064516129032,
+deepseek_r1_distill_llama_8b,false_completion,248,zusatz probe neben haiku,0.12096774193548387,30.0
+deepseek_r1_distill_llama_8b,false_completion,248,zusatz probe neben lokal,0.056451612903225805,14.0
