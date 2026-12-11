@@ -1,0 +1,1820 @@
+{
+ "check": "online_vs_replay",
+ "model": "qwen3_8b",
+ "n": 200,
+ "share_abs_delta_le_0.01": 1.0,
+ "max_abs_delta": 0.0014535595610552232,
+ "median_abs_delta": 1.7986499954909287e-10,
+ "passed": true,
+ "all_in_risk_set_online": true,
+ "rows": [
+  {
+   "policy": "base",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-309__trial_T20190908_062834_443450",
+   "step": 28,
+   "online": 0.006466723895507719,
+   "replay": 0.006466730743299481,
+   "abs_delta": 6.847791762451538e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Book-None-DeskLamp-317__trial_T20190909_201143_217673",
+   "step": 9,
+   "online": 0.00038712609636459947,
+   "replay": 0.0003871257487734377,
+   "abs_delta": 3.4759116174535795e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-CD-None-DeskLamp-302__trial_T20190907_154618_526741",
+   "step": 14,
+   "online": 2.30437593996727e-06,
+   "replay": 2.304372244469287e-06,
+   "abs_delta": 3.69549798290861e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Statue-None-DeskLamp-218__trial_T20190909_085327_810149",
+   "step": 22,
+   "online": 0.0002742973856129579,
+   "replay": 0.00027429770418534074,
+   "abs_delta": 3.185723828290875e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151158_623013",
+   "step": 26,
+   "online": 0.001210293231492876,
+   "replay": 0.001210293712869698,
+   "abs_delta": 4.813768220840453e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Bowl-None-CoffeeTable-201__trial_T20190907_171639_045329",
+   "step": 3,
+   "online": 0.00016610693377289618,
+   "replay": 0.00016610693496246778,
+   "abs_delta": 1.1895716074510065e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-CreditCard-None-Drawer-227__trial_T20190909_010644_297017",
+   "step": 6,
+   "online": 0.0007707440588613098,
+   "replay": 0.0007707442951189249,
+   "abs_delta": 2.3625761514257243e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Pencil-None-Desk-310__trial_T20190909_113054_894334",
+   "step": 5,
+   "online": 0.004920933516977409,
+   "replay": 0.004920931477409396,
+   "abs_delta": 2.0395680136106598e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-8__trial_T20190909_124425_112757",
+   "step": 16,
+   "online": 0.0009441362454867014,
+   "replay": 0.0009441343255439501,
+   "abs_delta": 1.919942751332261e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Cloth-None-Drawer-423__trial_T20190908_140701_251653",
+   "step": 3,
+   "online": 5.974157741634806e-05,
+   "replay": 5.974142741535635e-05,
+   "abs_delta": 1.5000099170989168e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Ladle-None-CounterTop-14__trial_T20190909_113844_191747",
+   "step": 8,
+   "online": 0.0001959416217463088,
+   "replay": 0.00019594124332390615,
+   "abs_delta": 3.784224026530999e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Lettuce-None-Fridge-19__trial_T20190908_100138_446072",
+   "step": 5,
+   "online": 4.422490118099004e-10,
+   "replay": 4.422479551659208e-10,
+   "abs_delta": 1.0566439796382211e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Apple-None-GarbageCan-2__trial_T20190906_195943_081289",
+   "step": 3,
+   "online": 4.960051731548484e-05,
+   "replay": 4.960034387888344e-05,
+   "abs_delta": 1.7343660140462002e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bowl-None-Cabinet-20__trial_T20190909_112912_154874",
+   "step": 10,
+   "online": 0.0010793199264751943,
+   "replay": 0.0010793191058570887,
+   "abs_delta": 8.206181055861461e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bowl-None-Cabinet-20__trial_T20190909_112912_154874",
+   "step": 23,
+   "online": 0.0028781614490763358,
+   "replay": 0.0028781619207010013,
+   "abs_delta": 4.716246655364631e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bowl-None-Cabinet-20__trial_T20190909_112912_154874",
+   "step": 25,
+   "online": 0.0015169348782692919,
+   "replay": 0.001516932534056775,
+   "abs_delta": 2.3442125168110506e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Lettuce-None-CounterTop-11__trial_T20190908_222555_651605",
+   "step": 1,
+   "online": 3.3529016940349745e-11,
+   "replay": 3.3528976695420004e-11,
+   "abs_delta": 4.024492974050651e-17,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Lettuce-None-CounterTop-11__trial_T20190908_222555_651605",
+   "step": 19,
+   "online": 1.0718796363412807e-10,
+   "replay": 1.0718773000389977e-10,
+   "abs_delta": 2.3363022830003687e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-18__trial_T20190906_181023_216915",
+   "step": 23,
+   "online": 0.0002359598431509491,
+   "replay": 0.00023595997124361388,
+   "abs_delta": 1.2809266478454664e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-23__trial_T20190906_215856_374127",
+   "step": 20,
+   "online": 0.0004546299192090021,
+   "replay": 0.00045462893138506494,
+   "abs_delta": 9.878239371776364e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Plate-None-Cabinet-27__trial_T20190906_173120_350651",
+   "step": 11,
+   "online": 0.0008425792396309555,
+   "replay": 0.0008425793519362119,
+   "abs_delta": 1.1230525645729295e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Plate-None-Cabinet-27__trial_T20190906_173120_350651",
+   "step": 14,
+   "online": 0.04236866214664943,
+   "replay": 0.04236870617378235,
+   "abs_delta": 4.402713291856708e-08,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Plate-None-Cabinet-7__trial_T20190907_231206_512424",
+   "step": 4,
+   "online": 0.0002558300435657423,
+   "replay": 0.00025583015973212897,
+   "abs_delta": 1.1616638667709747e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Plate-None-CounterTop-1__trial_T20190906_205324_559361",
+   "step": 16,
+   "online": 5.905135821585621e-11,
+   "replay": 5.905137185943255e-11,
+   "abs_delta": 1.3643576347809195e-17,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Potato-None-DiningTable-19__trial_T20190908_010102_767060",
+   "step": 7,
+   "online": 6.148059614740217e-05,
+   "replay": 6.148037724062704e-05,
+   "abs_delta": 2.1890677512597777e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063754_216554",
+   "step": 1,
+   "online": 1.1873868240325964e-10,
+   "replay": 1.1873833430335916e-10,
+   "abs_delta": 3.4809990048367694e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063754_216554",
+   "step": 21,
+   "online": 5.186818187692573e-11,
+   "replay": 5.1868100368041605e-11,
+   "abs_delta": 8.150888412515347e-17,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Cup-None-Cabinet-22__trial_T20190907_173251_960848",
+   "step": 19,
+   "online": 0.0007673758071672119,
+   "replay": 0.000767376993959944,
+   "abs_delta": 1.1867927321223756e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-22__trial_T20190908_073018_399742",
+   "step": 14,
+   "online": 7.081342894433356e-11,
+   "replay": 7.081328328066684e-11,
+   "abs_delta": 1.4566366671530725e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-26__trial_T20190909_062333_424779",
+   "step": 8,
+   "online": 0.0011809059338725439,
+   "replay": 0.0011809061135753239,
+   "abs_delta": 1.7970278000031814e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-13__trial_T20190908_092542_043460",
+   "step": 19,
+   "online": 0.0007354830047474654,
+   "replay": 0.0007354831390356618,
+   "abs_delta": 1.34288196339781e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-13__trial_T20190908_092542_043460",
+   "step": 25,
+   "online": 0.0010828610648610636,
+   "replay": 0.0010828606045263942,
+   "abs_delta": 4.603346694716931e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-21__trial_T20190908_192915_554153",
+   "step": 7,
+   "online": 5.398568086530035e-10,
+   "replay": 5.398566833616779e-10,
+   "abs_delta": 1.2529132560696207e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Plate-None-Cabinet-1__trial_T20190908_070946_578973",
+   "step": 11,
+   "online": 5.153588881726093e-10,
+   "replay": 5.153565220162839e-10,
+   "abs_delta": 2.3661563253830145e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Plate-None-Cabinet-1__trial_T20190908_070946_578973",
+   "step": 19,
+   "online": 0.00021516530066219373,
+   "replay": 0.0002151652108767738,
+   "abs_delta": 8.97854199300406e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Plate-None-Cabinet-1__trial_T20190908_070946_578973",
+   "step": 29,
+   "online": 0.0005376226681606336,
+   "replay": 0.0005376221279026419,
+   "abs_delta": 5.402579916638853e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-18__trial_T20190907_192941_099066",
+   "step": 7,
+   "online": 7.270559342337416e-05,
+   "replay": 7.270544713912487e-05,
+   "abs_delta": 1.4628424929448002e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-AlarmClock-None-Dresser-305__trial_T20190907_165826_194855",
+   "step": 5,
+   "online": 4.160683058364847e-10,
+   "replay": 4.160670942622709e-10,
+   "abs_delta": 1.2115742137961826e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Bed-328__trial_T20190907_060413_124569",
+   "step": 16,
+   "online": 0.0005661367050658413,
+   "replay": 0.0005661379044538172,
+   "abs_delta": 1.1993879758722542e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Desk-302__trial_T20190906_181233_363875",
+   "step": 15,
+   "online": 1.938262101445696e-05,
+   "replay": 1.9382600050915746e-05,
+   "abs_delta": 2.0963541212464746e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-RemoteControl-None-Ottoman-203__trial_T20190906_182952_858723",
+   "step": 25,
+   "online": 3.683403084526781e-05,
+   "replay": 3.6833850276162864e-05,
+   "abs_delta": 1.8056910494287405e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-SoapBottle-None-Toilet-406__trial_T20190909_145737_829825",
+   "step": 18,
+   "online": 7.18833690533722e-05,
+   "replay": 7.18835629704081e-05,
+   "abs_delta": 1.9391703589839281e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-SoapBottle-None-Toilet-428__trial_T20190909_070317_650884",
+   "step": 23,
+   "online": 0.00032005312739297805,
+   "replay": 0.0003200531639627262,
+   "abs_delta": 3.656974815200234e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "base",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Watch-None-Dresser-205__trial_T20190907_182211_592010",
+   "step": 9,
+   "online": 0.00017689013726176572,
+   "replay": 0.00017688982149170987,
+   "abs_delta": 3.157700558551e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-305__trial_T20190908_082736_108723",
+   "step": 11,
+   "online": 0.0005327419374819262,
+   "replay": 0.0005174602113762469,
+   "abs_delta": 1.528172610567929e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-CD-None-DeskLamp-302__trial_T20190907_154618_526741",
+   "step": 6,
+   "online": 0.000247567745522731,
+   "replay": 0.0001925573104266143,
+   "abs_delta": 5.5010435096116664e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Laptop-None-DeskLamp-301__trial_T20190907_185618_889790",
+   "step": 10,
+   "online": 3.645050279645746e-10,
+   "replay": 5.001357146932993e-10,
+   "abs_delta": 1.3563068672872474e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Pillow-None-DeskLamp-316__trial_T20190908_232421_645610",
+   "step": 6,
+   "online": 2.2729310544801865e-07,
+   "replay": 2.0338110994836838e-07,
+   "abs_delta": 2.3911995499650274e-08,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151141_967451",
+   "step": 27,
+   "online": 1.9247076113520983e-10,
+   "replay": 9.50022316815605e-11,
+   "abs_delta": 9.746852945364933e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151158_623013",
+   "step": 1,
+   "online": 0.00024384397153510528,
+   "replay": 0.0001538618141486869,
+   "abs_delta": 8.998215738641839e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151158_623013",
+   "step": 8,
+   "online": 0.0007926962737317899,
+   "replay": 0.0008000685976669408,
+   "abs_delta": 7.372323935150903e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151158_623013",
+   "step": 21,
+   "online": 0.0005468146436192838,
+   "replay": 0.0005514782091852622,
+   "abs_delta": 4.663565565978401e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151158_623013",
+   "step": 26,
+   "online": 0.0017269701594614419,
+   "replay": 0.0016489803540764882,
+   "abs_delta": 7.79898053849537e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Book-None-Sofa-229__trial_T20190907_042856_259139",
+   "step": 14,
+   "online": 7.40545487872029e-05,
+   "replay": 7.845747016867253e-05,
+   "abs_delta": 4.402921381469632e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-406__trial_T20190908_122858_883968",
+   "step": 3,
+   "online": 3.1264334571021095e-10,
+   "replay": 6.238296759473203e-10,
+   "abs_delta": 3.111863302371094e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Watch-None-SideTable-222__trial_T20190909_051813_197569",
+   "step": 23,
+   "online": 4.696413777376156e-05,
+   "replay": 4.5612237360475435e-05,
+   "abs_delta": 1.351900413286128e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Cloth-None-Cabinet-405__trial_T20190907_080903_889497",
+   "step": 23,
+   "online": 0.00011947820461230442,
+   "replay": 0.00011349621469866581,
+   "abs_delta": 5.981989913638605e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-DishSponge-None-CounterTop-403__trial_T20190908_144357_621068",
+   "step": 12,
+   "online": 1.7847391924073914e-05,
+   "replay": 2.3899891336911055e-05,
+   "abs_delta": 6.0524994128371405e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Lettuce-None-CounterTop-16__trial_T20190909_051630_092360",
+   "step": 11,
+   "online": 3.872085297370847e-10,
+   "replay": 4.6317259062855627e-10,
+   "abs_delta": 7.596406089147158e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Lettuce-None-CounterTop-16__trial_T20190909_051630_092360",
+   "step": 20,
+   "online": 0.0006731416486413809,
+   "replay": 0.0007556104484241073,
+   "abs_delta": 8.246879978272641e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-SoapBar-None-Cabinet-402__trial_T20190908_055221_984342",
+   "step": 12,
+   "online": 0.002379687970470716,
+   "replay": 0.002344653709310238,
+   "abs_delta": 3.5034261160477986e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-SoapBar-None-Cabinet-402__trial_T20190908_055221_984342",
+   "step": 29,
+   "online": 0.0008350356733047333,
+   "replay": 0.0007977295901951564,
+   "abs_delta": 3.730608310957692e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Tomato-None-CounterTop-25__trial_T20190909_012550_586494",
+   "step": 2,
+   "online": 2.148268075991844e-06,
+   "replay": 3.0430708206436038e-06,
+   "abs_delta": 8.948027446517598e-07,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bowl-None-Cabinet-20__trial_T20190909_112912_154874",
+   "step": 8,
+   "online": 1.9633841676435153e-12,
+   "replay": 6.199022301118435e-12,
+   "abs_delta": 4.23563813347492e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bread-None-CounterTop-7__trial_T20190909_021904_818116",
+   "step": 26,
+   "online": 0.0010950800798618353,
+   "replay": 0.001039259077466328,
+   "abs_delta": 5.5821002395507356e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Lettuce-None-CounterTop-11__trial_T20190908_222555_651605",
+   "step": 11,
+   "online": 4.2341614929897834e-05,
+   "replay": 4.133528769310786e-05,
+   "abs_delta": 1.006327236789976e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Mug-None-Cabinet-22__trial_T20190910_105639_265144",
+   "step": 7,
+   "online": 2.2665174269282974e-12,
+   "replay": 2.6855653433952556e-12,
+   "abs_delta": 4.190479164669582e-13,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-18__trial_T20190906_181023_216915",
+   "step": 20,
+   "online": 2.203409988738169e-10,
+   "replay": 2.0402391896204867e-10,
+   "abs_delta": 1.6317079911768233e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063754_216554",
+   "step": 20,
+   "online": 1.6339567571941672e-05,
+   "replay": 1.9347367920017843e-05,
+   "abs_delta": 3.0078003480761705e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063844_274181",
+   "step": 10,
+   "online": 0.0007437318566042139,
+   "replay": 0.0005632596613303524,
+   "abs_delta": 0.00018047219527386141,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063844_274181",
+   "step": 12,
+   "online": 0.07680095877797491,
+   "replay": 0.07825451833903013,
+   "abs_delta": 0.0014535595610552232,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-21__trial_T20190908_192915_554153",
+   "step": 29,
+   "online": 2.112508091911745e-05,
+   "replay": 1.6787530000841893e-05,
+   "abs_delta": 4.337550918275557e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Plate-None-DiningTable-28__trial_T20190908_001247_096796",
+   "step": 12,
+   "online": 0.00026156119899831956,
+   "replay": 0.0002768889797076998,
+   "abs_delta": 1.5327780709380266e-05,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-DiningTable-16__trial_T20190907_201040_216331",
+   "step": 22,
+   "online": 2.765451228205108e-11,
+   "replay": 3.31611651976611e-11,
+   "abs_delta": 5.506652915610022e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-18__trial_T20190907_192941_099066",
+   "step": 15,
+   "online": 1.2445671020694542e-10,
+   "replay": 1.348514415121868e-10,
+   "abs_delta": 1.0394731305241382e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 20,
+   "online": 4.884627376181488e-05,
+   "replay": 4.106465695212053e-05,
+   "abs_delta": 7.78161680969435e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-24__trial_T20190908_033721_967359",
+   "step": 6,
+   "online": 5.264958916181216e-11,
+   "replay": 2.3502458844085325e-11,
+   "abs_delta": 2.914713031772684e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-24__trial_T20190908_033721_967359",
+   "step": 23,
+   "online": 0.00032656825144304375,
+   "replay": 0.0003200901888796253,
+   "abs_delta": 6.47806256341845e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-AlarmClock-None-Dresser-305__trial_T20190907_165758_902037",
+   "step": 13,
+   "online": 0.0001519073879789107,
+   "replay": 0.00015156202140362832,
+   "abs_delta": 3.453665752823742e-07,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-AlarmClock-None-Dresser-305__trial_T20190907_165826_194855",
+   "step": 13,
+   "online": 2.7672440799289517e-05,
+   "replay": 2.9763647321800752e-05,
+   "abs_delta": 2.0912065225112345e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Lettuce-None-Fridge-1__trial_T20190908_124634_452782",
+   "step": 2,
+   "online": 1.3700886519777892e-05,
+   "replay": 1.019546206898521e-05,
+   "abs_delta": 3.505424450792682e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Newspaper-None-Drawer-224__trial_T20190911_101248_326533",
+   "step": 18,
+   "online": 1.0546440112969593e-05,
+   "replay": 9.679862070471655e-06,
+   "abs_delta": 8.665780424979377e-07,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-RemoteControl-None-Ottoman-203__trial_T20190906_182952_858723",
+   "step": 9,
+   "online": 4.044279334828494e-05,
+   "replay": 3.9151098038853055e-05,
+   "abs_delta": 1.2916953094318823e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-ToiletPaper-None-Drawer-423__trial_T20190907_111251_461099",
+   "step": 5,
+   "online": 6.4421711490363565e-06,
+   "replay": 6.561858159121343e-06,
+   "abs_delta": 1.196870100849862e-07,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-WineBottle-None-Cabinet-3__trial_T20190909_074805_916625",
+   "step": 10,
+   "online": 4.120195894350779e-05,
+   "replay": 3.9550591110182875e-05,
+   "abs_delta": 1.6513678333249173e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_000_20261202",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-WineBottle-None-Cabinet-3__trial_T20190909_074805_916625",
+   "step": 18,
+   "online": 0.0001328452933629506,
+   "replay": 0.00013970420689212218,
+   "abs_delta": 6.858913529171574e-06,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-305__trial_T20190908_082736_108723",
+   "step": 15,
+   "online": 0.0018959669441000115,
+   "replay": 0.0018959672781172143,
+   "abs_delta": 3.3401720278547486e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-305__trial_T20190908_120957_213796",
+   "step": 16,
+   "online": 0.0011992970131247348,
+   "replay": 0.0011992968456160582,
+   "abs_delta": 1.675086766343703e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Bowl-None-DeskLamp-327__trial_T20190907_094422_792919",
+   "step": 24,
+   "online": 0.00012840849086445915,
+   "replay": 0.00012840828919542208,
+   "abs_delta": 2.016690370742428e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Box-None-DeskLamp-224__trial_T20190908_105645_765201",
+   "step": 23,
+   "online": 0.0011845940586577089,
+   "replay": 0.001184593568451625,
+   "abs_delta": 4.90206083841524e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Laptop-None-DeskLamp-301__trial_T20190907_185618_889790",
+   "step": 11,
+   "online": 0.003973781612905025,
+   "replay": 0.003973779464440854,
+   "abs_delta": 2.1484641713268027e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Newspaper-None-DeskLamp-216__trial_T20190908_082338_583045",
+   "step": 3,
+   "online": 0.0005237876230053403,
+   "replay": 0.0005237878688742479,
+   "abs_delta": 2.458689075902562e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Pillow-None-DeskLamp-320__trial_T20190906_225859_247598",
+   "step": 23,
+   "online": 9.306346997230601e-07,
+   "replay": 9.306342626588409e-07,
+   "abs_delta": 4.370642191763526e-13,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Statue-None-DeskLamp-218__trial_T20190909_085327_810149",
+   "step": 6,
+   "online": 0.0005437986013635746,
+   "replay": 0.0005437988288057284,
+   "abs_delta": 2.2744215386928668e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Statue-None-DeskLamp-218__trial_T20190909_085327_810149",
+   "step": 16,
+   "online": 3.061397423192236e-05,
+   "replay": 3.0613986641587454e-05,
+   "abs_delta": 1.240966509240271e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Statue-None-DeskLamp-218__trial_T20190909_085327_810149",
+   "step": 28,
+   "online": 1.8996151108736956e-05,
+   "replay": 1.8996158809096576e-05,
+   "abs_delta": 7.700359620099349e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Book-None-Sofa-229__trial_T20190907_042856_259139",
+   "step": 1,
+   "online": 0.0022232506170702993,
+   "replay": 0.002223251167941748,
+   "abs_delta": 5.508714487172106e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Egg-None-Microwave-4__trial_T20190906_234406_356490",
+   "step": 14,
+   "online": 0.00010943936595302477,
+   "replay": 0.00010943963328737239,
+   "abs_delta": 2.673343476249741e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Mug-None-SideTable-329__trial_T20190909_032318_169393",
+   "step": 5,
+   "online": 0.0015578192218260786,
+   "replay": 0.0015578209251682848,
+   "abs_delta": 1.703342206215222e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-SoapBottle-None-CounterTop-417__trial_T20190910_112922_368384",
+   "step": 1,
+   "online": 4.444670856523537e-10,
+   "replay": 4.444647151332267e-10,
+   "abs_delta": 2.370519127034634e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Watch-None-SideTable-222__trial_T20190909_051813_197569",
+   "step": 24,
+   "online": 3.088471963017887e-05,
+   "replay": 3.08847202137095e-05,
+   "abs_delta": 5.835306332102955e-13,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2__trial_T20190908_121728_511866",
+   "step": 5,
+   "online": 0.00020444992547421646,
+   "replay": 0.0002044498710138812,
+   "abs_delta": 5.4460335248635375e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2__trial_T20190908_121728_511866",
+   "step": 15,
+   "online": 0.0003989197123171773,
+   "replay": 0.0003989195322899582,
+   "abs_delta": 1.800272190978676e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-30__trial_T20190908_052007_212776",
+   "step": 15,
+   "online": 0.0008527413264279593,
+   "replay": 0.0008527408807929885,
+   "abs_delta": 4.45634970765163e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Cloth-None-Cabinet-405__trial_T20190907_080903_889497",
+   "step": 1,
+   "online": 4.6630907966695996e-05,
+   "replay": 4.663093380854266e-05,
+   "abs_delta": 2.5841846661134836e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-DishSponge-None-CounterTop-403__trial_T20190908_144357_621068",
+   "step": 16,
+   "online": 5.719928016583132e-05,
+   "replay": 5.719922671778507e-05,
+   "abs_delta": 5.3448046254686923e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Ladle-None-DiningTable-16__trial_T20190909_183724_205399",
+   "step": 7,
+   "online": 1.4953958756829333e-09,
+   "replay": 1.4953939767381738e-09,
+   "abs_delta": 1.8989447594739915e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Ladle-None-DiningTable-27__trial_T20190911_131350_027076",
+   "step": 3,
+   "online": 0.00026835445962957187,
+   "replay": 0.0002683536954055118,
+   "abs_delta": 7.642240600655263e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Lettuce-None-CounterTop-16__trial_T20190909_051630_092360",
+   "step": 7,
+   "online": 1.3452349285749487e-09,
+   "replay": 1.345234430308055e-09,
+   "abs_delta": 4.982668936147112e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Lettuce-None-Fridge-19__trial_T20190908_100138_446072",
+   "step": 23,
+   "online": 0.0013971460126105215,
+   "replay": 0.0013971474751184431,
+   "abs_delta": 1.4625079216255832e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-26__trial_T20190907_233056_022802",
+   "step": 3,
+   "online": 0.00041014752285199784,
+   "replay": 0.0004101474407855783,
+   "abs_delta": 8.206641952373389e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Plate-None-Fridge-5__trial_T20190909_112854_740612",
+   "step": 20,
+   "online": 0.001467376448370485,
+   "replay": 0.0014673747322435675,
+   "abs_delta": 1.7161269176557692e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Plate-None-Fridge-5__trial_T20190909_112854_740612",
+   "step": 24,
+   "online": 0.016355677868767054,
+   "replay": 0.016355673758849717,
+   "abs_delta": 4.109917337014046e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-SoapBar-None-Cabinet-402__trial_T20190908_055221_984342",
+   "step": 1,
+   "online": 1.2322977215531614e-05,
+   "replay": 1.2322957003882405e-05,
+   "abs_delta": 2.021164920813171e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-SoapBar-None-Drawer-423__trial_T20190906_202340_749336",
+   "step": 3,
+   "online": 0.0002549987319453237,
+   "replay": 0.00025499937306288695,
+   "abs_delta": 6.411175632807346e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Apple-None-GarbageCan-2__trial_T20190906_195943_081289",
+   "step": 18,
+   "online": 0.00015885858248493168,
+   "replay": 0.000158858316380355,
+   "abs_delta": 2.661045766876556e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bread-None-CounterTop-7__trial_T20190909_021904_818116",
+   "step": 8,
+   "online": 0.0008378388023070782,
+   "replay": 0.0008378377567572484,
+   "abs_delta": 1.0455498298742039e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Cup-None-Microwave-17__trial_T20190906_192817_654400",
+   "step": 16,
+   "online": 5.2209612946107974e-05,
+   "replay": 5.220953081607379e-05,
+   "abs_delta": 8.213003418496142e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Cup-None-Microwave-17__trial_T20190906_192817_654400",
+   "step": 29,
+   "online": 0.0003126204590595013,
+   "replay": 0.00031262027799548085,
+   "abs_delta": 1.81064020439263e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-DiningTable-7__trial_T20190908_232648_241836",
+   "step": 24,
+   "online": 0.005483690492571261,
+   "replay": 0.005483690522772564,
+   "abs_delta": 3.020130326381043e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-18__trial_T20190906_181023_216915",
+   "step": 20,
+   "online": 5.02142444615961e-10,
+   "replay": 5.02142469369375e-10,
+   "abs_delta": 2.475341395184962e-17,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-23__trial_T20190906_215856_374127",
+   "step": 20,
+   "online": 0.003497123955666279,
+   "replay": 0.0034971215312052427,
+   "abs_delta": 2.4244610364460017e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pot-None-StoveBurner-1__trial_T20190907_073813_662026",
+   "step": 7,
+   "online": 0.000417036932458727,
+   "replay": 0.0004170382442125193,
+   "abs_delta": 1.311753792285035e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Apple-None-CounterTop-30__trial_T20190908_103606_028358",
+   "step": 7,
+   "online": 0.00041357419570821173,
+   "replay": 0.0004135754588031648,
+   "abs_delta": 1.2630949530658547e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Cup-None-Cabinet-22__trial_T20190907_173251_960848",
+   "step": 28,
+   "online": 0.000430938206950428,
+   "replay": 0.0004309381246089983,
+   "abs_delta": 8.23414296816094e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Egg-None-CounterTop-2__trial_T20190908_122951_021026",
+   "step": 27,
+   "online": 2.6886193824986237e-10,
+   "replay": 2.6886233881051063e-10,
+   "abs_delta": 4.0056064825744593e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Egg-None-CounterTop-2__trial_T20190908_122951_021026",
+   "step": 29,
+   "online": 1.4032841890537136e-09,
+   "replay": 1.403282121009507e-09,
+   "abs_delta": 2.068044206630448e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-26__trial_T20190909_062333_424779",
+   "step": 14,
+   "online": 1.422135876838186e-05,
+   "replay": 1.4221350141005746e-05,
+   "abs_delta": 8.627376113181815e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-26__trial_T20190909_062333_424779",
+   "step": 26,
+   "online": 8.824381880804352e-06,
+   "replay": 8.82437652747113e-06,
+   "abs_delta": 5.3533332213212374e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-13__trial_T20190908_092542_043460",
+   "step": 17,
+   "online": 0.00030419227355678796,
+   "replay": 0.00030419229196705747,
+   "abs_delta": 1.8410269511139055e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-21__trial_T20190908_192915_554153",
+   "step": 12,
+   "online": 5.6896683912130194e-05,
+   "replay": 5.689665834743472e-05,
+   "abs_delta": 2.556469547501921e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Shelf-5__trial_T20190906_203817_948928",
+   "step": 20,
+   "online": 0.0008616109394324916,
+   "replay": 0.0008616100726709456,
+   "abs_delta": 8.667615460002803e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Shelf-5__trial_T20190906_203817_948928",
+   "step": 23,
+   "online": 9.181143650483547e-10,
+   "replay": 9.181147254944203e-10,
+   "abs_delta": 3.604460656766396e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-18__trial_T20190907_192941_099066",
+   "step": 14,
+   "online": 0.0012694337175098488,
+   "replay": 0.0012694335060902994,
+   "abs_delta": 2.1141954940212537e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 7,
+   "online": 8.48348424546078e-11,
+   "replay": 8.483496059867768e-11,
+   "abs_delta": 1.181440698827611e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 11,
+   "online": 6.183376767888471e-11,
+   "replay": 6.183365148981446e-11,
+   "abs_delta": 1.1618907025176357e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-SideTable-28__trial_T20190908_031531_364896",
+   "step": 7,
+   "online": 0.0005779243797005419,
+   "replay": 0.0005779244782579563,
+   "abs_delta": 9.855741439981913e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Desk-302__trial_T20190906_181233_363875",
+   "step": 2,
+   "online": 0.00015551620736951725,
+   "replay": 0.00015551625571794218,
+   "abs_delta": 4.834842492725325e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Desk-302__trial_T20190906_181233_363875",
+   "step": 29,
+   "online": 9.660876584138058e-06,
+   "replay": 9.660885133645978e-06,
+   "abs_delta": 8.549507920331068e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Desk-313__trial_T20190908_125930_920681",
+   "step": 16,
+   "online": 0.0002806194643489187,
+   "replay": 0.0002806196517162553,
+   "abs_delta": 1.873673365982223e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-CreditCard-None-Safe-323__trial_T20190907_001129_214240",
+   "step": 2,
+   "online": 0.0016259280466346757,
+   "replay": 0.001625927684223004,
+   "abs_delta": 3.6241167163629517e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-RemoteControl-None-Ottoman-203__trial_T20190906_182952_858723",
+   "step": 24,
+   "online": 0.0006456194532770029,
+   "replay": 0.0006456191877910927,
+   "abs_delta": 2.654859101655638e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Spatula-None-Drawer-13__trial_T20190908_183331_203888",
+   "step": 24,
+   "online": 6.70706615929993e-05,
+   "replay": 6.707064951732231e-05,
+   "abs_delta": 1.2075676992639311e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_005_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Vase-None-Desk-204__trial_T20190906_181531_703961",
+   "step": 13,
+   "online": 3.0588802671049153e-06,
+   "replay": 3.058891127400377e-06,
+   "abs_delta": 1.0860295461616695e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-305__trial_T20190908_082736_108723",
+   "step": 1,
+   "online": 0.0004009401585168061,
+   "replay": 0.00040094011005410333,
+   "abs_delta": 4.8462702763579085e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-AlarmClock-None-DeskLamp-305__trial_T20190908_120957_213796",
+   "step": 27,
+   "online": 4.0425103819301974e-07,
+   "replay": 4.042520505888816e-07,
+   "abs_delta": 1.012395861871945e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Box-None-DeskLamp-224__trial_T20190908_105645_765201",
+   "step": 18,
+   "online": 0.0010144754987186878,
+   "replay": 0.001014475436146639,
+   "abs_delta": 6.257204888775181e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Pillow-None-DeskLamp-316__trial_T20190908_232421_645610",
+   "step": 15,
+   "online": 4.019942053585285e-05,
+   "replay": 4.01994407536904e-05,
+   "abs_delta": 2.021783754952919e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Pillow-None-DeskLamp-324__trial_T20190908_155642_533831",
+   "step": 21,
+   "online": 3.9660452273431606e-05,
+   "replay": 3.9660449994422695e-05,
+   "abs_delta": 2.2790089111127294e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "look_at_obj_in_light__look_at_obj_in_light-Watch-None-DeskLamp-301__trial_T20190909_151158_623013",
+   "step": 21,
+   "online": 0.004658455285143787,
+   "replay": 0.004658455429360348,
+   "abs_delta": 1.442165614359836e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Candle-None-Cart-401__trial_T20190909_081908_677973",
+   "step": 2,
+   "online": 0.00041988193345172546,
+   "replay": 0.0004198822600555517,
+   "abs_delta": 3.266038262322163e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Egg-None-Microwave-4__trial_T20190906_234406_356490",
+   "step": 6,
+   "online": 0.0011723100656197037,
+   "replay": 0.0011723121701429813,
+   "abs_delta": 2.1045232776514128e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-SoapBottle-None-Cabinet-414__trial_T20190908_110131_524518",
+   "step": 4,
+   "online": 0.001445332623014644,
+   "replay": 0.0014453339021099426,
+   "abs_delta": 1.2790952986455745e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_and_place_simple__pick_and_place_simple-Watch-None-SideTable-222__trial_T20190909_051813_197569",
+   "step": 18,
+   "online": 0.00027451929245586197,
+   "replay": 0.0002745195203674945,
+   "abs_delta": 2.2791163254614125e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2__trial_T20190908_121728_511866",
+   "step": 8,
+   "online": 5.528084739901131e-10,
+   "replay": 5.528081051093823e-10,
+   "abs_delta": 3.688807307400845e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2__trial_T20190908_121728_511866",
+   "step": 14,
+   "online": 6.94192477773991e-09,
+   "replay": 6.941931170642526e-09,
+   "abs_delta": 6.392902616194961e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-30__trial_T20190908_052007_212776",
+   "step": 16,
+   "online": 0.006805006307373039,
+   "replay": 0.006805008053973368,
+   "abs_delta": 1.7466003287766596e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-ButterKnife-None-Drawer-8__trial_T20190909_124425_112757",
+   "step": 10,
+   "online": 1.695750384371448e-10,
+   "replay": 1.6957450269185003e-10,
+   "abs_delta": 5.357452947776486e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Ladle-None-CounterTop-14__trial_T20190909_113844_191747",
+   "step": 6,
+   "online": 7.052922826728099e-05,
+   "replay": 7.052920522517793e-05,
+   "abs_delta": 2.3042103056321317e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Ladle-None-CounterTop-8__trial_T20190909_121908_219603",
+   "step": 25,
+   "online": 2.4542134652991776e-09,
+   "replay": 2.4542065136079715e-09,
+   "abs_delta": 6.9516912060650495e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_clean_then_place_in_recep__pick_clean_then_place_in_recep-Ladle-None-DiningTable-16__trial_T20190909_183724_205399",
+   "step": 12,
+   "online": 0.0005858718663489957,
+   "replay": 0.0005858714807594116,
+   "abs_delta": 3.8558958402514637e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Apple-None-GarbageCan-2__trial_T20190906_195943_081289",
+   "step": 17,
+   "online": 0.0002731076366109046,
+   "replay": 0.0002731073583415226,
+   "abs_delta": 2.78269381983557e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Apple-None-GarbageCan-2__trial_T20190906_195943_081289",
+   "step": 19,
+   "online": 0.0006983919716556672,
+   "replay": 0.0006983915470580616,
+   "abs_delta": 4.2459760555592363e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Apple-None-GarbageCan-2__trial_T20190906_195943_081289",
+   "step": 22,
+   "online": 2.147039923732893e-10,
+   "replay": 2.147039260897196e-10,
+   "abs_delta": 6.628356968837323e-17,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Bread-None-CounterTop-7__trial_T20190909_021904_818116",
+   "step": 5,
+   "online": 1.0373528619892065e-10,
+   "replay": 1.0373486898560438e-10,
+   "abs_delta": 4.172133162718841e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Cup-None-Microwave-17__trial_T20190906_192817_654400",
+   "step": 17,
+   "online": 3.075041487131025e-05,
+   "replay": 3.0750371103040416e-05,
+   "abs_delta": 4.376826983118866e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-23__trial_T20190906_215856_374127",
+   "step": 5,
+   "online": 1.27125448882058e-10,
+   "replay": 1.2712510163659105e-10,
+   "abs_delta": 3.472454669582773e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pan-None-StoveBurner-23__trial_T20190906_215856_374127",
+   "step": 14,
+   "online": 0.0002957033680895141,
+   "replay": 0.0002957032904336665,
+   "abs_delta": 7.765584757266769e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Plate-None-Cabinet-7__trial_T20190907_231206_512424",
+   "step": 8,
+   "online": 3.545012919353798e-05,
+   "replay": 3.545015011445233e-05,
+   "abs_delta": 2.092091434715681e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Plate-None-Cabinet-7__trial_T20190907_231206_512424",
+   "step": 11,
+   "online": 1.598898175074549e-08,
+   "replay": 1.5989019043681775e-08,
+   "abs_delta": 3.72929362848513e-14,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Pot-None-StoveBurner-1__trial_T20190907_073813_662026",
+   "step": 11,
+   "online": 0.0015781434406555341,
+   "replay": 0.0015781427066200325,
+   "abs_delta": 7.340355016524636e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Potato-None-DiningTable-19__trial_T20190908_010102_767060",
+   "step": 25,
+   "online": 0.09121055962055907,
+   "replay": 0.09121069820785938,
+   "abs_delta": 1.3858730030236188e-07,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_cool_then_place_in_recep__pick_cool_then_place_in_recep-Tomato-None-Microwave-13__trial_T20190910_173916_331859",
+   "step": 5,
+   "online": 2.9304679986172427e-05,
+   "replay": 2.9304689624186565e-05,
+   "abs_delta": 9.638014138272115e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Apple-None-CounterTop-30__trial_T20190908_103606_028358",
+   "step": 1,
+   "online": 1.0024262765309698e-10,
+   "replay": 1.0024234351197223e-10,
+   "abs_delta": 2.8414112475031735e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Cup-None-Cabinet-22__trial_T20190907_173251_960848",
+   "step": 17,
+   "online": 3.2731231867473504e-09,
+   "replay": 3.273114055928983e-09,
+   "abs_delta": 9.130818367349248e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Egg-None-CounterTop-12__trial_T20190908_215527_416490",
+   "step": 5,
+   "online": 3.409289639399902e-10,
+   "replay": 3.409285340512268e-10,
+   "abs_delta": 4.2988876339051687e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Egg-None-CounterTop-12__trial_T20190908_215527_416490",
+   "step": 16,
+   "online": 3.14298928291013e-05,
+   "replay": 3.142987197834817e-05,
+   "abs_delta": 2.0850753130910275e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-22__trial_T20190908_073018_399742",
+   "step": 11,
+   "online": 1.3857477342908606e-09,
+   "replay": 1.385749495072701e-09,
+   "abs_delta": 1.7607818403436482e-15,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Cabinet-26__trial_T20190909_062333_424779",
+   "step": 5,
+   "online": 0.040770195257466474,
+   "replay": 0.04077022409649495,
+   "abs_delta": 2.8839028477778417e-08,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-13__trial_T20190908_092542_043460",
+   "step": 5,
+   "online": 7.089364399748305e-06,
+   "replay": 7.089361659460067e-06,
+   "abs_delta": 2.740288237887108e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-1__trial_T20190907_222640_487432",
+   "step": 18,
+   "online": 0.0009998302134759237,
+   "replay": 0.0009998332367575332,
+   "abs_delta": 3.0232816094349912e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-21__trial_T20190908_192915_554153",
+   "step": 14,
+   "online": 0.0005796039190815977,
+   "replay": 0.0005796043307308535,
+   "abs_delta": 4.116492558067439e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-21__trial_T20190908_192915_554153",
+   "step": 23,
+   "online": 0.0003588744440210316,
+   "replay": 0.0003588744625053258,
+   "abs_delta": 1.8484294173407023e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Shelf-5__trial_T20190906_203817_948928",
+   "step": 12,
+   "online": 0.00024295944544611815,
+   "replay": 0.00024295945504271307,
+   "abs_delta": 9.596594921718396e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Mug-None-Shelf-7__trial_T20190907_022308_669309",
+   "step": 24,
+   "online": 0.008447415830383264,
+   "replay": 0.008447414502150887,
+   "abs_delta": 1.3282323765156923e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 2,
+   "online": 0.0002837351983441082,
+   "replay": 0.0002837350158351633,
+   "abs_delta": 1.8250894491447095e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 4,
+   "online": 0.00029556904051071124,
+   "replay": 0.00029556860947882116,
+   "abs_delta": 4.3103189008471265e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 11,
+   "online": 4.33938485878577e-11,
+   "replay": 4.33937371714302e-11,
+   "abs_delta": 1.1141642750291878e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-23__trial_T20190909_082320_103350",
+   "step": 16,
+   "online": 0.005843152031635372,
+   "replay": 0.005843151672782261,
+   "abs_delta": 3.5885311128885933e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_heat_then_place_in_recep__pick_heat_then_place_in_recep-Tomato-None-Fridge-24__trial_T20190908_033721_967359",
+   "step": 6,
+   "online": 9.52501078583361e-11,
+   "replay": 9.525031826626804e-11,
+   "abs_delta": 2.1040793194342568e-16,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Bed-328__trial_T20190907_060413_124569",
+   "step": 25,
+   "online": 0.029588523088880537,
+   "replay": 0.02958851343166851,
+   "abs_delta": 9.657212026586981e-09,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Bed-328__trial_T20190907_060413_124569",
+   "step": 28,
+   "online": 0.00024299252188493878,
+   "replay": 0.00024299273658781833,
+   "abs_delta": 2.147028795528548e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-Book-None-Desk-302__trial_T20190906_181233_363875",
+   "step": 6,
+   "online": 6.795572976995201e-05,
+   "replay": 6.795572081958375e-05,
+   "abs_delta": 8.950368265005053e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-CreditCard-None-Safe-323__trial_T20190907_001129_214240",
+   "step": 24,
+   "online": 3.128934312003508e-05,
+   "replay": 3.128931740922207e-05,
+   "abs_delta": 2.5710813008781794e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-RemoteControl-None-Ottoman-203__trial_T20190906_182952_858723",
+   "step": 1,
+   "online": 1.6976126535315722e-06,
+   "replay": 1.6976185730656014e-06,
+   "abs_delta": 5.919534029263446e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-SoapBottle-None-Toilet-406__trial_T20190909_145737_829825",
+   "step": 14,
+   "online": 4.18159135756823e-06,
+   "replay": 4.181573564028161e-06,
+   "abs_delta": 1.779354006954133e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-SoapBottle-None-Toilet-406__trial_T20190909_145737_829825",
+   "step": 25,
+   "online": 1.896497888157106e-05,
+   "replay": 1.8964970473393863e-05,
+   "abs_delta": 8.408177196758248e-12,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-SoapBottle-None-Toilet-428__trial_T20190909_070317_650884",
+   "step": 2,
+   "online": 0.0008548997172574656,
+   "replay": 0.0008548995889141607,
+   "abs_delta": 1.2834330484230022e-10,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-SoapBottle-None-Toilet-428__trial_T20190909_070317_650884",
+   "step": 23,
+   "online": 4.183222725661208e-05,
+   "replay": 4.1832177258436535e-05,
+   "abs_delta": 4.9998175541963227e-11,
+   "in_risk_set_online": true
+  },
+  {
+   "policy": "ratio_010_20261201",
+   "task_id": "pick_two_obj_and_place__pick_two_obj_and_place-WineBottle-None-Cabinet-3__trial_T20190909_074805_916625",
+   "step": 15,
+   "online": 0.00015466357246345856,
+   "replay": 0.00015466349267401536,
+   "abs_delta": 7.978944320031524e-11,
+   "in_risk_set_online": true
+  }
+ ],
+ "git_commit": "34a02295d87d77ead021a621091800d791ec593e",
+ "gpu_seconds": 1305.3,
+ "inputs": {
+  "/home/patrick/phd-monitoring/results/intervention_041/v1/selection/selection.json": "6770cb4d497236e46586089c5b50c2af79bc4b34ed66f2b3124155dcd62e7907",
+  "/home/patrick/phd-monitoring/data/splits/alfworld_039.json": "ed72b647821a80d3de8c9e3fd6c3f9c0424cf1306ae17fd605d7ef97b54ce6bf",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/run_two_phase/qwen3_8b/steps.jsonl": "e51a5aa56811e37382c0d80bf2eaab6dc5e63ae0d1f5b591d676c2363004fc0c",
+  "/home/patrick/phd-artifacts/confirmation_039/v1/analysis/qwen3_8b/frozen_scores.parquet": "17188b163ba64a0242b69c6b93cf9db5134102df245f9fa1d458d1b383f85f09"
+ }
+}
