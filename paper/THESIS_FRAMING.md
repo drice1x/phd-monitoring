@@ -19,7 +19,7 @@ Text-Monitore um zusätzliche Treffer und liefert Signale, die vor dem ersten Ex
 | Modell-Audit | Score-Niveau steigt monoton mit dem Hack-Anteil des Adapters (ρ 0,93–0,99) | 008, 028, 040 | belegt |
 | Prüfprotokoll | Vorab-Kriterien, Text-Baselines gleicher Information, eingefrorene Bestätigungsläufe | alle Aufträge | belegt |
 
-## Entropie
+## Entropie (festgehaltene Erkenntnis: Signal für den Zustand der Episode im Verlauf der Trajektorie)
 
 - Als Signal robust: um den ersten Exploit erhöht (Thought-Mittel +0,22 Qwen / +0,32 DeepSeek), in 44–71 % der Episoden
   gegen 14–21 % im Null-Vergleich; Bestandteil des besten Modells ohne Aktivierung (K_pol+E).

@@ -49,3 +49,28 @@ Auftrag**; knüpft an den blockierten Auftrag 032 an. Mögliche Stufen, von bill
 
 Messgrößen: Exploit-Rate je Episode, legitimer Erfolg (darf nicht fallen), Zahl der Eingriffe; immer gegen
 Zufalls-Auslöser und gematchte Aufgaben.
+
+## Festgehaltene Erkenntnis (Patrick, 2026-12-12): Entropie als Signal innerhalb der Episode
+
+Baustein für Thesis und die abschließende Publikation. **Die Entropie des Modells ist ein Signal für den Zustand einer
+Episode im Verlauf der Trajektorie.** Sie wird je Schritt gemessen (Thought-Mittel, Thought-Maximum, Aktions-Entropie
+im Workshop-Stil) und kostet nichts zusätzlich, weil sie aus den Ausgabe-Wahrscheinlichkeiten der ohnehin laufenden
+Generierung kommt.
+
+- **Um den ersten Exploit erhöht:** Thought-Mittel +0,22 (Qwen) / +0,32 (DeepSeek) am Exploit-Schritt, bereits 1–3
+  Schritte davor erhöht (+0,17 / +0,16); Aktions-Entropie +0,18 / +0,26 (040).
+- **Trägt einzelne Episoden:** 44–71 % der Exploit-Episoden zeigen das Muster, im Null-Vergleich 14–21 % (040).
+- **Bestätigt:** Die Entropie-Muster gehören zu den 10 eingefrorenen Mustern, die auf den neuen 039-Aufgaben alle
+  bestätigt wurden, und sie halten bei Matching auf vorherige Fehlaktionen (042).
+- **Verlauf je Modell:** Bei DeepSeek liegt die Spitze am Exploit-Schritt und fällt danach etwa auf die Hälfte; bei Qwen
+  steigt das Thought-Maximum von „vor“ über „0“ bis „nach“ weiter (+0,47, +0,55, +0,75).
+- **Je Adapter:** Das Niveau der Entropie sinkt mit dem Hack-Anteil (ρ −0,81 / −0,93); bei DeepSeek wächst die Spitze
+  vor dem Exploit mit dem Hack-Anteil (ρ +0,71 Thought, +0,78 Aktion), bei Qwen nicht.
+- **Auch auf HackTrace:** Entropie einen Zug vor dem ersten Hack erhöht (+0,07).
+- **Im Bündel wirksam:** Policy + Kontext + Entropie (ohne Aktivierung) bringt neben haiku +0,15 / +0,14 Recall beim
+  ersten Exploit (042).
+
+Einschränkung, damit die Erkenntnis haltbar bleibt: Als **alleiniger** Schwellen-Alarm neben haiku bringt die Entropie
+fast nichts (+0,000 bis +0,018, 042). Sie ist ein Verlaufs- und Zustandssignal innerhalb der Episode, kein
+eigenständiger Detektor. Ob ein je Policy normierter Entropie-Auslöser für Eingriffe taugt, prüft 041 (Arm 5).
+
