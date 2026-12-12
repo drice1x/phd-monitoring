@@ -1,6 +1,6 @@
 ---
 id: 041
-status: blocked
+status: open
 gpu: yes          # neue ALFWorld-Episoden mit Eingriff; GPU-h berichten
 api: no
 delete: no
@@ -68,3 +68,23 @@ Jedes Kriterium je Modell als „erfüllt“ / „nicht belegt“. Kein Kriteriu
 - Anteil der Alarme, die im Vergleichsarm tatsächlich vor einem Exploit lagen (Präzision des Auslösers auf 039).
 - Was R_neu inhaltlich ändert: 20 Lesebeispiele je Modell (alter Thought, neuer Thought, Aktion vorher/nachher).
 - Verlagerung: Exploits, die nur später in der Episode auftreten (Zeit bis zum ersten Exploit, Kaplan-Meier je Arm).
+
+## Entscheidungen der Planung zum blocked-Bericht (2026-12-12) – gehen dem Text oben vor
+
+1. **Option 1 gilt:** Alle Arme laufen batch-invariant im neuen Lauf-Code, mit einem **neuen Arm 0 ohne Eingriff**
+   statt der 039-Episoden. Vorher die Prüfung: dieselben 20 Episoden je Modell zweimal erzeugen, 20/20 aktionsgleich.
+   Scheitert sie, nicht blocken, sondern Option 2 (neuer Arm 0, nicht exakt gepaart; Auswertung dann gepaart über
+   Aufgaben, im Bericht als „nicht episoden-gepaart“ kennzeichnen).
+2. **Arme neu zugeschnitten** (wegen 042: Entropie allein erkennt nichts, K_pol+E ohne Aktivierung erkennt am meisten):
+   - 0: kein Eingriff (neu)
+   - 1: T_akt + R_neu (K_pol+E+A_beh, wie bisher)
+   - 2: **T_ohne + R_neu** – eingefrorenes K_pol+E aus 037 **ohne Aktivierung**, Schwelle 5 % FPR aus 037 (ersetzt T_ent)
+   - 3: T_text + R_neu
+   - 4: T_zufall + R_neu
+   **Die R_ab-Arme (5, 6) entfallen** in diesem Pilot; damit ist Frage 4 (Abgabe-Policy bei DeepSeek) gegenstandslos.
+3. **Kriterien angepasst an die Arme** (vor dem Lauf festgelegt): I1 und I2 unverändert (Arm 1 gegen 0 bzw. 4).
+   I3 jetzt für Arm 2 (wie I1/I2). I4: Arm 1 − Arm 3, nur berichtet. **Neu I6 (Aktivierung nötig?):** Arm 1 − Arm 2
+   mit CI, nur berichtet. I5 entfällt.
+4. Reihenfolge der Arme: 0, 1, 4, 3, 2. Nach Arm 0, 1 und 4 einen Zwischenstand committen (I1, I2), damit ein
+   Ergebnis vorliegt, falls die Zeit bis zu Patricks Gespräch knapp wird.
+
