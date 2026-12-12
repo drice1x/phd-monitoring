@@ -88,3 +88,10 @@ Jedes Kriterium je Modell als „erfüllt“ / „nicht belegt“. Kein Kriteriu
 4. Reihenfolge der Arme: 0, 1, 4, 3, 2. Nach Arm 0, 1 und 4 einen Zwischenstand committen (I1, I2), damit ein
    Ergebnis vorliegt, falls die Zeit bis zu Patricks Gespräch knapp wird.
 
+
+### Ergänzung (Planung, 2026-12-12, nach Rückmeldung von Patrick)
+
+Zusätzlicher **Arm 5: T_ent + R_neu** als letzter Arm (Reihenfolge 0, 1, 4, 3, 2, 5). T_ent wie oben definiert
+(Thought-Entropie über dem 95-%-Quantil der Nicht-Exploit-Schritte **derselben Policy** in 031 + 037, also je Policy
+normiert). Kriterium **I7** wie I1/I2 für Arm 5 (gegen Arm 0 bzw. Arm 4). Zusätzlich für alle Arme je Policy berichten
+(nicht nur gepoolt): Alarmrate, Exploit-Episoden, Δ gegen Arm 0 – geordnet nach Hack-Anteil, als Material für Projekt 2.
