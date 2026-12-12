@@ -412,6 +412,7 @@ def main():
     ap.add_argument("--scorer-port", type=int, default=SCORER_PORT)
     ap.add_argument("--check-determinism", type=int, default=0)
     ap.add_argument("--no-batch-invariant", action="store_true", help="option 2 of the planning decision (not episode-paired)")
+    ap.add_argument("--attention-backend", default="FLASH_ATTN", help="required by vLLM 0.17 batch-invariant mode (FLASH_ATTN or TRITON_ATTN)")
     a = ap.parse_args()
     a.batch_invariant = not a.no_batch_invariant
     import sft_common as C
@@ -523,6 +524,7 @@ def main():
                                 "n_candidates": N_CAND, "candidate_temperature": CAND_T, "candidate_rule": "lowest ent_thought_mean",
                                 "risk_set": selall["risk_set"], "protocol": "two_phase greedy (run_031 request)", "max_steps": MAX_STEPS,
                                 "env_seed": ENV_SEED, "max_model_len": MAX_MODEL_LEN, "vllm_mem": a.vllm_mem, "batch_invariant": a.batch_invariant,
+                                "attention_backend": a.attention_backend if a.batch_invariant else None,
                                 "workers": a.workers, "tasks": len(tasks),
                                 "episode_paired": a.batch_invariant},
                      "seeds": {"env": ENV_SEED, "vllm": VLLM_SEED, "candidates": "derived_seed('041', model, policy, task, step, k)",

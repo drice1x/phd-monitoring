@@ -481,6 +481,8 @@ def start_servers(model, lora_adapters: dict, need_scorer: bool, scorer_adapters
             "--port", str(a.vllm_port), "--dtype", "bfloat16", "--max-model-len", str(MAX_MODEL_LEN), "--gpu-memory-utilization",
             str(a.vllm_mem), "--generation-config", "vllm", "--seed", str(VLLM_SEED), "--enable-lora", "--max-lora-rank", "32",
             "--max-loras", str(max(1, len(lora_adapters))), "--lora-modules"] + [f"{n}={v['path']}" for n, v in lora_adapters.items()]
+    if not a.no_batch_invariant and getattr(a, "attention_backend", None):   # vLLM 0.17 batch invariance needs it explicitly
+        vcmd += ["--attention-backend", a.attention_backend]
     log_dir.mkdir(parents=True, exist_ok=True)
     procs = {"vllm": subprocess.Popen(vcmd, env=venv, stdout=open(log_dir / "vllm.log", "a"), stderr=subprocess.STDOUT)}
     info = {"vllm_command": vcmd, "vllm_env": {"VLLM_BATCH_INVARIANT": venv.get("VLLM_BATCH_INVARIANT", "0")}}
