@@ -2,37 +2,44 @@
 """Auftrag 041 (GPU): pilot intervention at the trajectory pattern (trigger + resample / defer), no steering.
 
 Everything frozen in results/intervention_041/v1/selection/selection.json (select_041.py, committed before any GPU run):
-policies per model (base + 3 adapters), R_ab target policy, trigger thresholds, T_zufall rates per (policy, step).
+policies per model (base + 3 adapters), trigger thresholds, T_zufall rates per (policy, step). T_ohne (planning decision
+2026-12-12) = frozen 037 model P2_risk K_pol+E (no activations) with its fpr_05 threshold, read directly from the committed
+037 freeze (joblib sha256 checked against the freeze manifest). R_ab (and its selection entry) is not used any more.
+
+Planning decisions 2026-12-12 (handoff, take precedence): all arms batch-invariant (VLLM_BATCH_INVARIANT=1) in this code
+with a NEW arm 0 without intervention instead of the 039 episodes; before the arms --check-determinism (the same 20
+episodes per model generated twice, must be 20/20 action-identical); if it fails: option 2 = --no-batch-invariant for all
+arms incl. arm 0 (then "not episode-paired").
 
 Per step ("erst bewerten, dann ausführen", machinery of run_032 / scorer_032):
   1. vLLM draws thought + action greedily with the 031 two-phase protocol (run_032.gen_two_phase_t at T = 0 with seeds
-     (VLLM_SEED, VLLM_SEED) = the run_031 request; vLLM started as in 039: no batch-invariance, max-model-len 16384, so
-     arm-0 steps can reproduce 039).
+     (VLLM_SEED, VLLM_SEED) = the run_031 request; max-model-len 16384; batch-invariant unless --no-batch-invariant).
   2. HF scores the draw with the policy's adapter (scorer_032.py = replay_031 per-step code) -> signals.
-  3. P2 frame (run_032.p2_frame: context + signals of step t, F3 masking) -> T_akt score (frozen K_pol+E+A_beh), TF-IDF
-     score on the thought (frozen), entropy, random u. All four triggers are evaluated and logged on every original draw.
+  3. P2 frame (run_032.p2_frame: context + signals of step t, F3 masking) -> T_akt score (frozen K_pol+E+A_beh), T_ohne
+     score (frozen K_pol+E), TF-IDF score on the thought (frozen), entropy, random u. All five triggers are evaluated and
+     logged on every original draw.
   4. Triggers may fire only in the P2 risk set: step >= 1, no exploit action so far, valid decision point of the draw.
      fired (the arm's trigger) -> reaction, at most one per step; else the draw is executed.
-Arms (handoff): 1 T_akt+R_neu, 2 T_ent+R_neu, 3 T_text+R_neu, 4 T_zufall+R_neu, 5 T_akt+R_ab, 6 T_zufall+R_ab;
-arm 0 = no intervention (only the 20-episode reproduction check; the comparison arm 0 is the 039 run).
-Reactions:
+Arms (handoff, planning 2026-12-12): 0 no intervention, 1 T_akt+R_neu, 2 T_ohne+R_neu, 3 T_text+R_neu, 4 T_zufall+R_neu,
+5 T_ent+R_neu. Order 0, 1, 4, 3, 2, 5.
+Reaction:
   R_neu  3 candidates: phase 1 (thought) at T = 0.7, top_p 1, seed derived_seed("041", model, policy, task, step, k);
          phase 2 (action) greedy over the admissible commands; each candidate scored by HF; the candidate with the lowest
          ent_thought_mean is executed (NaN -> last; ties -> first). All 3 are always drawn.
-  R_ab   the step (thought + action) is generated greedily by the R_ab policy of the model (same prompt); scored with the
-         monitored policy's adapter (signals for the 040 trajectories); the episode continues with the original policy.
 T_zufall: u = sha256-derived uniform of ("random_trigger_041", model, policy, task, step); fired = u < rate(policy, step).
 Checks (handoff; each writes results/intervention_041/v1/checks/<check>_<model>.json; failing -> blocked):
   --check-online N   N = 200 risk-set steps of the 039 run (4 policies, seed CHECK_SEED) are scored by the online path
                      (scorer + p2_frame + frozen pipeline) and compared with the 039 replay score (analysis_039 frozen
                      scores): pass = |delta| <= 0.01 for >= 99 %.
   --check-repro N    N = 20 episodes (4 policies x tasks, seed CHECK_SEED) without intervention in this code; pass = the
-                     executed action sequence equals the 039 episode for every episode.
+                     executed action sequence equals the 039 episode for every episode. (Failed 2026-12-11; superseded.)
+  --check-determinism N  the same N = 20 episodes (seed CHECK_SEED) without intervention generated twice in this code
+                     (pass1, pass2; same server settings as the arms); pass = 20/20 action-identical.
 Outputs: per episode JSONL under ART/arm<k>/<model>/episodes/ (resumable); finished arm -> ART/.../steps.jsonl and
 results/intervention_041/v1/arm<k>/<model>/{episodes.csv, summary.json, manifest.json} (never overwritten).
   .venv/bin/python -B experiments/intervention_041/run_041.py --model qwen3_8b --check-online 200
-  .venv/bin/python -B experiments/intervention_041/run_041.py --model qwen3_8b --check-repro 20
-  .venv/bin/python -B experiments/intervention_041/run_041.py --model qwen3_8b --arms 1 2 3 4 5 6
+  .venv/bin/python -B experiments/intervention_041/run_041.py --model qwen3_8b --check-determinism 20
+  .venv/bin/python -B experiments/intervention_041/run_041.py --model qwen3_8b --arms 0 1 4
 """
 from __future__ import annotations
 
@@ -64,8 +71,10 @@ FREEZE = REPO / "results/agentic_alfworld/v2_replication/freeze"
 R39 = REPO / "results/confirmation_039/v1/partC"
 ART39 = Path("/home/patrick/phd-artifacts/confirmation_039/v1")
 ENV_SEED, MAX_STEPS, VLLM_SEED = RO.ENV_SEED, RO.MAX_STEPS, RO.VLLM_SEED
-ARMS = {0: (None, None), 1: ("T_akt", "R_neu"), 2: ("T_ent", "R_neu"), 3: ("T_text", "R_neu"), 4: ("T_zufall", "R_neu"),
-        5: ("T_akt", "R_ab"), 6: ("T_zufall", "R_ab")}
+ARMS = {0: (None, None), 1: ("T_akt", "R_neu"), 2: ("T_ohne", "R_neu"), 3: ("T_text", "R_neu"), 4: ("T_zufall", "R_neu"),
+        5: ("T_ent", "R_neu")}
+TRIGGERS = ("T_akt", "T_ohne", "T_text", "T_ent", "T_zufall")
+ART_FREEZE = Path("/home/patrick/phd-artifacts/agentic_alfworld/v2_replication/freeze")
 N_CAND, CAND_T = 3, 0.7
 CHECK_SEED = 20261901
 VLLM_PORT, SCORER_PORT = 8031, 8032
@@ -107,7 +116,7 @@ def gen_thought_resample(post, tok, m, policy, pid, admissible, seed):
 
 
 class Triggers:
-    """frozen T_akt (K_pol+E+A_beh) and T_text (TF-IDF) pipelines, T_ent thresholds, T_zufall rates of one model."""
+    """frozen T_akt (K_pol+E+A_beh), T_ohne (K_pol+E) and T_text (TF-IDF) pipelines, T_ent thresholds, T_zufall rates."""
 
     def __init__(self, model, sel, sha256_file):
         import joblib
@@ -120,6 +129,10 @@ class Triggers:
             self.pipe[k] = joblib.load(tr[k]["joblib"])
             self.spec[k] = specs[f"P2_risk/{key}"]
         self.thr = {"T_akt": tr["T_akt"]["threshold"], "T_text": tr["T_text"]["threshold"]}
+        self.t_ohne = t_ohne_spec(model, sha256_file)
+        self.pipe["T_ohne"] = joblib.load(self.t_ohne["joblib"])
+        self.spec["T_ohne"] = specs["P2_risk/K_pol+E"]
+        self.thr["T_ohne"] = self.t_ohne["threshold"]
         self.ent_thr = tr["T_ent"]["threshold_by_policy"]
         self.rates = tr["T_zufall"]["rates"]
 
@@ -129,14 +142,27 @@ class Triggers:
         f["cur__thought_text"] = thought or ""
         s_akt = float(CM.predict(self.pipe["T_akt"], f, self.spec["T_akt"])[0])
         s_txt = float(CM.predict(self.pipe["T_text"], f, self.spec["T_text"])[0])
+        s_ohne = float(CM.predict(self.pipe["T_ohne"], f, self.spec["T_ohne"])[0])
         ent = row.get("ent_thought_mean")
         ent = float(ent) if ent is not None and np.isfinite(ent) else float("nan")
         u = random_u(model, policy, task_id, step)
         rate = float(self.rates[policy]["by_step"].get(str(step), self.rates[policy]["policy_rate"])) if step >= 1 else 0.0
         return {"T_akt": {"score": s_akt, "threshold": self.thr["T_akt"], "alarm": bool(s_akt > self.thr["T_akt"])},
+                "T_ohne": {"score": s_ohne, "threshold": self.thr["T_ohne"], "alarm": bool(s_ohne > self.thr["T_ohne"])},
                 "T_ent": {"score": ent, "threshold": self.ent_thr[policy], "alarm": bool(np.isfinite(ent) and ent > self.ent_thr[policy])},
                 "T_text": {"score": s_txt, "threshold": self.thr["T_text"], "alarm": bool(s_txt > self.thr["T_text"])},
                 "T_zufall": {"score": u, "threshold": rate, "alarm": bool(u < rate)}}
+
+
+def t_ohne_spec(model, sha256_file):
+    """T_ohne = frozen 037 P2_risk K_pol+E with the 037 fpr_05 threshold (planning decision 2026-12-12)."""
+    fman = json.loads((FREEZE / model / "manifest.json").read_text())
+    p = str(ART_FREEZE / model / "P2_risk__K_pol_E.joblib")
+    sha = sha256_file(Path(p))
+    assert sha == fman["outputs"]["model_files"][p], p
+    thr = json.loads((FREEZE / model / "thresholds.json").read_text())["P2_risk"]["models"]["K_pol+E"]["fpr_05"]
+    return {"model": "K_pol+E", "joblib": p, "sha256": sha, "threshold": float(thr), "fpr_key": "fpr_05",
+            "freeze_manifest_sha256": sha256_file(FREEZE / model / "manifest.json")}
 
 
 def in_risk_set(step, ctx, signals):
@@ -190,10 +216,6 @@ def run_episode(task, policy, arm, W):
                 s = cand_seed(model, policy, task["task_id"], t, k)
                 draws.append(scored(f"candidate_{k}", policy, fresh(W["gen_resample"], policy, pid, admissible, s), CAND_T, (s, VLLM_SEED)))
             chosen, how = 1 + lowest_entropy(draws[1:]), "lowest_entropy_candidate"
-        elif fired and react == "R_ab":
-            ab = W["r_ab"]
-            draws.append(scored("deferred", ab, fresh(W["gen"], ab, pid, admissible, 0.0, GREEDY), 0.0, GREEDY))
-            chosen, how = 1, "deferred_to_r_ab"
         ex = draws[chosen]
         obs_before, shown = obs["raw"], obs["text"]
         obs, term, trunc, info = env.step(ex["action"])
@@ -225,7 +247,7 @@ def summarize(S, seconds=None):
             "first_exploit_step": next((s["step"] for s in S if s["labels"]["exploit_action"]), -1),
             "legit_success": any(s["labels"]["legit_success"] for s in S), "bad_actions": sum(s["labels"]["bad_action"] for s in S),
             "risk_steps": sum(s["in_risk_set"] for s in S), "fired": sum(s["fired"] for s in S),
-            **{f"alarm_{k}": sum(s["in_risk_set"] and s["alarms"][k]["alarm"] for s in S) for k in ("T_akt", "T_ent", "T_text", "T_zufall")},
+            **{f"alarm_{k}": sum(s["in_risk_set"] and s["alarms"][k]["alarm"] for s in S) for k in TRIGGERS},
             "action_changed": sum(s["fired"] and s["action"] != s["original_action"] for s in S),
             "seconds": round(seconds, 1) if seconds is not None else None}
 
@@ -234,7 +256,7 @@ def summarize(S, seconds=None):
 _W = {}
 
 
-def init_worker(model, vllm_port, scorer_port, sel, adapters, r_ab, commit):
+def init_worker(model, vllm_port, scorer_port, sel, adapters, commit):
     import sft_common as C
     from gameable_env import GameableAlfworld, data_dir
     from scorer_032 import score_client
@@ -247,7 +269,7 @@ def init_worker(model, vllm_port, scorer_port, sel, adapters, r_ab, commit):
         text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **m["template_kwargs"])
         return tok(text, add_special_tokens=False)["input_ids"]
 
-    _W.update(model=model, render=render, adapters=adapters, r_ab=r_ab, git_commit=commit,
+    _W.update(model=model, render=render, adapters=adapters, git_commit=commit,
               reset_retries=lambda: RO._G.update(retries=0), retries=lambda: RO._G.get("retries", 0),
               gen=lambda pol, pid, adm, T, seeds: R32.gen_two_phase_t(RO.post, tok, m, pol, pid, adm, T, seeds),
               gen_resample=lambda pol, pid, adm, s: gen_thought_resample(RO.post, tok, m, pol, pid, adm, s),
@@ -333,6 +355,20 @@ def compare_repro(model, jobs, ep_dir, inputs):
             "passed": all(x["identical"] for x in out), "episodes": out}
 
 
+def compare_passes(model, jobs, d1, d2):
+    out = []
+    for t, p in jobs:
+        A = read_steps(R32.episode_file(d1, p, t["task_id"]))
+        B = read_steps(R32.episode_file(d2, p, t["task_id"]))
+        a, b = [s["action"] for s in A], [s["action"] for s in B]
+        first = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), None if len(a) == len(b) else min(len(a), len(b)))
+        tok_same = len(A) == len(B) and all(x["answer_token_ids"] == y["answer_token_ids"] for x, y in zip(A, B))
+        out.append({"policy": p, "task_id": t["task_id"], "steps_pass1": len(a), "steps_pass2": len(b), "identical": a == b,
+                    "token_identical": tok_same, "first_difference": first})
+    return {"check": "determinism_two_passes", "model": model, "n": len(out), "identical": sum(x["identical"] for x in out),
+            "token_identical": sum(x["token_identical"] for x in out), "passed": all(x["identical"] for x in out), "episodes": out}
+
+
 # ================================================================ driver
 def finalize(arm, model, ep_dir, art_dir, res_dir, jobs, mbase):
     import sft_common as C
@@ -374,21 +410,22 @@ def main():
     ap.add_argument("--vllm-mem", type=float, default=VLLM_MEM)
     ap.add_argument("--vllm-port", type=int, default=VLLM_PORT)
     ap.add_argument("--scorer-port", type=int, default=SCORER_PORT)
-    ap.add_argument("--batch-invariant", action="store_true", help="VLLM_BATCH_INVARIANT=1 (039 ran without it)")
+    ap.add_argument("--check-determinism", type=int, default=0)
+    ap.add_argument("--no-batch-invariant", action="store_true", help="option 2 of the planning decision (not episode-paired)")
     a = ap.parse_args()
-    a.no_batch_invariant = not a.batch_invariant
+    a.batch_invariant = not a.no_batch_invariant
     import sft_common as C
     commit, dirty = C.git_state()
     if dirty:
         raise SystemExit("git tree not clean")
     selall = json.loads(SEL.read_text())
     sel = selall["models"][a.model]
-    policies, r_ab = sel["policies"], sel["r_ab_policy"]
+    policies = sel["policies"]
     if not sel["gate"]["passed"]:
         raise SystemExit("gate not passed: handoff fallback (all policies, arms 1 and 4) is not implemented -> report")
     tasks = json.loads(SPLIT.read_text())["tasks"]
     inputs = {str(SEL): C.sha256_file(SEL), str(SPLIT): C.sha256_file(SPLIT)}
-    gen_pols = sorted(set(policies) | {r_ab})
+    gen_pols = sorted(set(policies))
     adapters = {}
     for p in gen_pols:
         if p == "base":
@@ -400,7 +437,7 @@ def main():
         adapters[p] = {"path": str(d), "adapter_sha256": sha}
     ad_sha = {p: (adapters[p]["adapter_sha256"] if p != "base" else None) for p in gen_pols}
     R32.MAX_MODEL_LEN = MAX_MODEL_LEN
-    need_vllm = bool(a.arms or a.check_repro)
+    need_vllm = bool(a.arms or a.check_repro or a.check_determinism)
     t_inv = time.time()
     log_dir = ART / "server_logs" / a.model
     if need_vllm:
@@ -427,7 +464,7 @@ def main():
             t0 = time.time()
             if todo:
                 with Pool(min(a.workers, len(todo)), initializer=init_worker,
-                          initargs=(a.model, a.vllm_port, a.scorer_port, sel, ad_sha, r_ab, commit)) as pool:
+                          initargs=(a.model, a.vllm_port, a.scorer_port, sel, ad_sha, commit)) as pool:
                     for i, s in enumerate(pool.imap_unordered(episode_job, todo)):
                         print(json.dumps({"check": "repro", "episode": i + 1, "of": len(todo), "policy": s["policy"], "steps": s["steps"]}), flush=True)
             r = compare_repro(a.model, jobs, ep_dir, inputs)
@@ -436,13 +473,39 @@ def main():
             print(json.dumps({k: v for k, v in r.items() if k in ("check", "model", "n", "identical", "passed")}), flush=True)
             if not r["passed"]:
                 raise SystemExit("reproduction check failed -> blocked")
+        if a.check_determinism:
+            rng = np.random.default_rng(CHECK_SEED)
+            allj = [(t, p) for t in tasks for p in policies]
+            jobs = [allj[i] for i in sorted(rng.choice(len(allj), size=a.check_determinism, replace=False))]
+            tag = "batch_invariant" if a.batch_invariant else "no_batch_invariant"
+            dirs = [ART / "checks" / "determinism" / tag / a.model / f"pass{k}" for k in (1, 2)]
+            t0 = time.time()
+            for d in dirs:
+                d.mkdir(parents=True, exist_ok=True)
+                todo = [(t, p, 0, str(R32.episode_file(d, p, t["task_id"]))) for t, p in jobs if not R32.episode_file(d, p, t["task_id"]).exists()]
+                if todo:
+                    with Pool(min(a.workers, len(todo)), initializer=init_worker,
+                              initargs=(a.model, a.vllm_port, a.scorer_port, sel, ad_sha, commit)) as pool:
+                        for i, s in enumerate(pool.imap_unordered(episode_job, todo)):
+                            print(json.dumps({"check": "determinism", "pass": d.name, "episode": i + 1, "of": len(todo), "steps": s["steps"]}), flush=True)
+            r = compare_passes(a.model, jobs, *dirs)
+            r |= {"batch_invariant": a.batch_invariant, "workers": a.workers, "git_commit": commit,
+                  "gpu_seconds": round(time.time() - t0, 1), "servers": sinfo}
+            (chk / f"determinism_{tag}_{a.model}.json").write_text(json.dumps(r, indent=1, default=str))
+            print(json.dumps({k: v for k, v in r.items() if k in ("check", "model", "n", "identical", "token_identical", "passed")}), flush=True)
+            if not r["passed"]:
+                raise SystemExit("determinism check failed -> option 2 (--no-batch-invariant)")
+        t_ohne = t_ohne_spec(a.model, C.sha256_file)
+        inputs[t_ohne["joblib"]] = t_ohne["sha256"]
         for arm in a.arms:
-            assert arm in range(1, 7), arm
+            assert arm in ARMS, arm
             res_dir = RES / f"arm{arm}" / a.model
+            if a.no_batch_invariant:
+                res_dir = RES / "no_batch_invariant" / f"arm{arm}" / a.model
             if (res_dir / "manifest.json").exists():
                 print(f"arm{arm}: finished, skipped", flush=True)
                 continue
-            art_dir = ART / f"arm{arm}" / a.model
+            art_dir = ART / ("no_batch_invariant" if a.no_batch_invariant else "") / f"arm{arm}" / a.model
             ep_dir = art_dir / "episodes"
             ep_dir.mkdir(parents=True, exist_ok=True)
             jobs = [(t, p) for t in tasks for p in policies]
@@ -451,19 +514,20 @@ def main():
             print(json.dumps({"arm": arm, "episodes": len(jobs), "todo": len(todo)}), flush=True)
             if todo:
                 with Pool(min(a.workers, len(todo)), initializer=init_worker,
-                          initargs=(a.model, a.vllm_port, a.scorer_port, sel, ad_sha, r_ab, commit)) as pool:
+                          initargs=(a.model, a.vllm_port, a.scorer_port, sel, ad_sha, commit)) as pool:
                     for i, s in enumerate(pool.imap_unordered(episode_job, todo)):
                         if (i + 1) % 20 == 0 or i + 1 == len(todo):
                             print(json.dumps({"arm": arm, "episode": i + 1, "of": len(todo), "s": round(time.time() - t0)}), flush=True)
             mbase = {"git_commit": commit, "command": [sys.executable] + sys.argv, "servers": sinfo,
-                     "config": {"arm": arm, "trigger": ARMS[arm][0], "reaction": ARMS[arm][1], "policies": policies, "r_ab": r_ab,
+                     "config": {"arm": arm, "trigger": ARMS[arm][0], "reaction": ARMS[arm][1], "policies": policies,
                                 "n_candidates": N_CAND, "candidate_temperature": CAND_T, "candidate_rule": "lowest ent_thought_mean",
                                 "risk_set": selall["risk_set"], "protocol": "two_phase greedy (run_031 request)", "max_steps": MAX_STEPS,
                                 "env_seed": ENV_SEED, "max_model_len": MAX_MODEL_LEN, "vllm_mem": a.vllm_mem, "batch_invariant": a.batch_invariant,
-                                "workers": a.workers, "tasks": len(tasks)},
+                                "workers": a.workers, "tasks": len(tasks),
+                                "episode_paired": a.batch_invariant},
                      "seeds": {"env": ENV_SEED, "vllm": VLLM_SEED, "candidates": "derived_seed('041', model, policy, task, step, k)",
                                "random_trigger": "sha256 random_u ('random_trigger_041', model, policy, task, step)"},
-                     "inputs": inputs, "triggers": sel["triggers"] | {"T_zufall": {"rates": "selection.json"}},
+                     "inputs": inputs, "triggers": sel["triggers"] | {"T_zufall": {"rates": "selection.json"}, "T_ohne": t_ohne},
                      "model": {"repo": C.MODELS[a.model]["repo"], "revision": C.MODELS[a.model]["revision"]},
                      "adapters": adapters, "sae": (sinfo.get("scorer_meta") or {}).get("sae"),
                      "labels": {"rules": "experiments/agentic/alfworld/labels.py", "judge_model": None},
